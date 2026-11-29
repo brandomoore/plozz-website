@@ -830,8 +830,8 @@ h3 {
 }
 
 .hero-sources {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  display: flex;
+  justify-content: center;
   width: 100%;
   max-width: 860px;
   margin: clamp(36px, 8svh, 88px) 0 0;
@@ -845,6 +845,8 @@ h3 {
 
 .hero-sources li {
   display: grid;
+  flex: 1;
+  min-width: 0;
   justify-items: center;
   align-content: start;
   gap: 9px;
@@ -864,10 +866,12 @@ h3 {
 
 @media (max-width: 780px) {
   .hero-sources {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    flex-wrap: wrap;
     max-width: 440px;
     row-gap: 20px;
   }
+
+  .hero-sources li { flex: 0 0 20%; }
 }
 
 @media (max-height: 500px) {
