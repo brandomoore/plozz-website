@@ -26,9 +26,12 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 ## Design Principles
 
 - Give each viewport one dominant idea.
-- Keep the home hero to its headline, provider marks and primary actions. Put
-  platform descriptions, comparison pitches and audio details in feature/FAQ
-  content or their dedicated pages, not supporting paragraphs under the headline.
+- Lead with “Free and open source. Plays practically everything.” and the App
+  Store download. Pair a real app capture with a compact list of direct shares
+  (including SMB3 and WebDAV), media servers and IPTV, not a second pitch.
+  Keep GitHub and Discord in the footer, not beside the hero download.
+- Use the supplied gradient wordmark in the header; the app icon and favicon
+  remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
 - Reserve color for authentic brand artwork, the Plozz logo light, and primary actions.
 - Keep pixel art in the Plozz artwork; use modern Apple-like interface chrome everywhere else.

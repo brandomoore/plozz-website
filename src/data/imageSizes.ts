@@ -20,12 +20,12 @@
  */
 
 /**
- * .hero-devices spans the content column: 100vw minus the container padding,
- * capped by .container's max-width.
+ * The hero TV spans the content column on small screens. In the split hero
+ * it occupies three fifths of the grid after the 36px gap.
  *
- * measured  360:308  480:428  720:668  900:848  1100:1048  1280+:1148
+ * measured  375:323  720:668  860:808  861:462  961:522  1152:637  1440:666
  */
-export const HERO = '(max-width: 1200px) calc(100vw - 52px), 1148px';
+export const HERO = '(max-width: 860px) calc(100vw - 52px), (max-width: 1200px) calc(60vw - 52px), 670px';
 
 /**
  * .shot on the interior pages and .sky-screen in the circadian section. Both

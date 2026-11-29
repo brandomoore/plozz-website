@@ -9,6 +9,7 @@ function versionedAsset(name: string): string {
 }
 
 export const LOGO_PATH = versionedAsset('logo.svg');
+export const WORDMARK_PATH = versionedAsset('plozz-wordmark.svg');
 export const SOCIAL_IMAGE_PATH = versionedAsset('og-image.png');
 export const SOCIAL_IMAGE_ALT =
   'Plozz. Free and open source. Plays practically everything. Your movies, shows and IPTV / Live TV. Apple TV, iPhone and iPad. Jellyfin, Plex, Emby, Silo and network shares.';

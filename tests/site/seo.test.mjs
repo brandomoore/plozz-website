@@ -158,17 +158,25 @@ test('social card uses the current mark and bundled Manrope, not the old glow or
   }
 });
 
-test('website marks and favicons share the current canonical logo revision', () => {
+test('headers use the current wordmark while favicons and footer marks retain the app icon', () => {
   const logo = readFileSync(new URL('../../public/logo.svg', import.meta.url));
   const revision = createHash('sha256').update(logo).digest('hex').slice(0, 16);
   const path = `/logo.svg?v=${revision}`;
+  const wordmark = readFileSync(new URL('../../public/plozz-wordmark.svg', import.meta.url));
+  const wordmarkPath = `/plozz-wordmark.svg?v=${createHash('sha256').update(wordmark).digest('hex').slice(0, 16)}`;
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter((file) => file.endsWith('.html'))) {
     const html = built(file);
     const icon = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag).find((tag) => tag.includes('rel="icon"'));
     assert(icon?.includes(`href="${path}"`), file);
     const marks = [...html.matchAll(/<img\b[^>]*src="(\/logo\.svg[^"]*)"[^>]*>/g)];
-    assert(marks.length >= 2, `${file}: expected page branding and footer mark`);
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    assert(footer.includes(`src="${path}"`), `${file}: expected footer mark`);
     assert(marks.every(([, src]) => src === path), `${file}: stale logo URL`);
+    if (file !== 'privacy/index.html') {
+      const brand = html.match(/<a\b[^>]*class="site-brand"[^>]*>[\s\S]*?<\/a>/)[0];
+      assert(brand.includes(`src="${wordmarkPath}"`), `${file}: expected header wordmark`);
+      assert(brand.includes('aria-label="Plozz home"'));
+    }
   }
 });
 
@@ -268,31 +276,30 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('home hero goes straight from headline to providers and actions', () => {
+test('home introduces direct shares, media servers and live TV with their detail pages', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.match(hero, /<\/h1>\s*<div class="hero-summary"/);
-  assert.doesNotMatch(hero, /href="\/infuse-alternative"|Movies, shows and music/);
-  assert.match(hero, /class="hero-logos"/);
-  assert.match(hero, /Download on the App Store/);
+  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), 'Free and open source. Plays practically everything.');
+  const sources = hero.match(/<nav\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  for (const term of ['Network shares', 'SMB3', 'WebDAV', 'Media servers', 'IPTV / Live TV', 'M3U', 'Xtream']) {
+    assert(plain(sources).includes(term), `Missing visible source: ${term}`);
+  }
+  for (const route of ['/network-shares', '/plex', '/jellyfin', '/emby', '/silo', '/live-tv']) {
+    assert(sources.includes(`href="${route}"`), `Missing source page: ${route}`);
+  }
   assert(plain(built('features/index.html')).includes('Movies, shows and music on Apple TV, iPhone and iPad.'));
   const faq = structured(home).find((item) => item['@type'] === 'FAQPage');
   assert(faq.mainEntity.some((item) => item.name.includes('alternative to Infuse')));
 });
 
-test('hero offers the App Store first with GitHub and the stable Discord shortcut as secondary actions', () => {
+test('the only external hero action is the App Store; community links remain in the footer', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
-  assert.deepEqual(links.map(([, attributes, content]) => attributes.match(/aria-label="([^"]+)"/)?.[1] ?? plain(content)), ['Download on the App Store', 'GitHub', 'Discord']);
-  assert.equal(links.filter(([, attributes]) => attributes.includes('btn-primary')).length, 1);
+  const links = [...hero.matchAll(/<a\b([^>]*href="https?:[^"]*"[^>]*)>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(links.map(([, , content]) => plain(content)), ['Download on the App Store']);
   assert.match(links[0][1], /btn-primary/);
   assert.match(links[0][1], /href="https:\/\/apps\.apple\.com\/app\/plozz-player\/id6782668147"/);
-  assert.match(links[1][1], /btn-light/);
-  assert.match(links[1][1], /href="https:\/\/github\.com\/brandomoore\/Plozz"/);
-  assert.match(links[2][1], /btn-light/);
-  assert.match(links[2][1], /href="https:\/\/plozz\.app\/discord"/);
-  assert.match(links[2][1], /target="_blank"/);
-  assert.match(links[2][1], /rel="noopener"/);
-  assert.match(links[2][2], /<svg\b/);
+  const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /href="https:\/\/github\.com\/brandomoore\/Plozz"/);
+  assert.match(footer, /href="https:\/\/plozz\.app\/discord"/);
 });
 
 test('App Store stays primary except for the explicit beta-page invitation', () => {

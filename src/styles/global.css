@@ -465,17 +465,12 @@ h3 {
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   /* Negative inline margin keeps the lockup on the container edge while the
      padding gives it a 46px tap target. */
   min-height: 46px;
   margin-inline-start: -8px;
   padding-inline: 8px;
   border-radius: var(--r-sm);
-  color: var(--text);
-  font-size: 1.1rem;
-  font-weight: var(--w-bold);
-  letter-spacing: var(--track-ui);
 }
 
 .site-brand:focus-visible {
@@ -483,13 +478,10 @@ h3 {
   outline-offset: -2px;
 }
 
-/* The mark's antennas sit in the box but carry almost no visual weight, so the
-   solid TV body reads about 2px low. Lift it to centre the body, not the box. */
 .site-brand img {
-  width: 30px;
-  height: 30px;
-  transform: translateY(-2px);
-  image-rendering: pixelated;
+  display: block;
+  width: auto;
+  height: 48px;
 }
 
 .site-nav {
@@ -801,107 +793,116 @@ h3 {
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative;
-  padding: clamp(76px, 9vw, 132px) 0 0;
-  text-align: left;
-  /* `clip` rather than `hidden`: it contains the glows just the same, without
-     quietly turning the hero into a scroll container. */
-  overflow: clip;
+  padding-block: clamp(36px, 5.5vw, 80px) 0;
   background: #0b0b0c;
 }
 
-.hero .container {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  max-width: var(--maxw);
-  padding-inline: 24px;
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  column-gap: 36px;
+  row-gap: clamp(28px, 4vw, 56px);
 }
 
 .hero-copy {
-  width: 100%;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
 }
 
 .hero h1 {
-  /* Sized to hold the second sentence on one line once the type hits its 5.2rem
-     ceiling: "Plays practically everything." measures about 1050px in Manrope
-     at that size, where the system face this replaced fitted in 1040. The
-     container gives 1152px to play with, so this keeps a little room spare. */
-  max-width: 1120px;
   margin: 0;
-  /* The floor is 2.2rem: the largest step that still holds the headline to
-     three lines on a 375px phone in Manrope. 2.3rem needs -0.05em of tracking
-     to manage it, which is tighter than the display setting should ever go,
-     and 2.4rem takes four lines however it is tracked. Desktop is capped at
-     5.2rem either way. */
-  font-size: clamp(2.2rem, 6.2vw, 5.2rem);
+  font-size: clamp(2.4rem, 4.65vw, 3.65rem);
   font-weight: var(--w-strong);
   letter-spacing: var(--track-display);
-  /* Not below 1. The headline puts a descender directly above an ascender —
-     the "p" of "open" lands on the "t" of "practically" — and at 0.94 the two
-     collided. 1.0 is still tight enough to read as display type while leaving
-     the pair clear of each other. */
-  line-height: 1;
-  /* Not balance. The markup already sets the break with an explicit <br>, and
-     balance treats that as a suggestion: seeing one line of 816px and one of
-     1042px it "helps" by splitting the longer one, which is how a two-line
-     headline became three. `pretty` still guards against an orphaned last word
-     without re-breaking what the markup decided. Below 700px the <br> is
-     hidden and balance genuinely helps, so it comes back there. */
-  text-wrap: pretty;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-/* One panel under the headline, so the hero has a single structural object
-   instead of a loose stack. It holds what Plozz connects to on the left and how
-   to get it on the right.
-
-   The sources are shown as logos rather than spelled out: three brand marks
-   read faster than three labelled columns of names, and the protocol list they
-   used to carry (SMB, NFS, WebDAV, SFTP, FTP) is detail for /network-shares. */
-/* The break is only there to put the longer sentence on the bottom line. Below
-   ~700px the type is at its floor and the second sentence cannot fit on one
-   line anyway, so forcing the break just orphans "source." onto its own line
-   and costs a fourth line. Let it wrap on its own down there. */
-@media (max-width: 700px) {
-  .h1-break {
-    display: none;
-  }
-
-  /* With the forced break gone the headline wraps on its own, and evening the
-     lines out is now an improvement rather than an override. */
-  .hero h1 {
-    text-wrap: balance;
-  }
+.hero h1 span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 0.78em;
 }
 
-.hero-summary {
-  display: grid;
-  width: 100%;
-  margin-top: clamp(32px, 3.6vw, 48px);
-  grid-template-columns: minmax(0, 1fr) minmax(330px, auto);
-  gap: 0;
+.hero-download {
+  display: flex;
+  flex: none;
+  flex-direction: column;
   align-items: center;
-  padding: 26px var(--panel-inset);
-  border: 1px solid #27272a;
-  border-radius: var(--r-lg);
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
 }
 
-.hero-works {
+.hero-sources {
+  scroll-margin-top: 80px;
+  margin-bottom: 50px; /* Centre on the TV screen, not its playback controls. */
+}
+
+.source-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-block: 14px;
+}
+
+.source-row + .source-row {
+  border-top: 1px solid var(--border);
+}
+
+.source-row > svg {
+  width: 26px;
+  height: 26px;
+  color: var(--text-muted);
+}
+
+.source-row h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: var(--w-regular);
+  color: var(--text-muted);
+}
+
+.source-values {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px clamp(18px, 2.2vw, 26px);
-  padding-right: clamp(24px, 3.2vw, 44px);
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: var(--w-strong);
+  line-height: 1.4;
+}
+
+.hero-sources a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+a.source-row:hover .source-values {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hero-logos {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px clamp(20px, 2.6vw, 30px);
+  gap: 0 12px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.hero-logos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 4px;
 }
 
 /* Sized on drawn height rather than box height: the marks have very different
@@ -910,15 +911,15 @@ h3 {
 .hero-logos img {
   display: block;
   width: auto;
-  height: 22px;
+  height: 18px;
 }
 
 .hero-logos img[alt="Jellyfin"] {
-  height: 24px;
+  height: 20px;
 }
 
 .hero-logos img[alt="Emby"] {
-  height: 23px;
+  height: 19px;
 }
 
 .silo-lockup {
@@ -935,72 +936,14 @@ h3 {
   flex: none;
 }
 
-.cell-visual .silo-lockup {
-  font-size: 1.4rem;
-}
-
 .source-node .silo-lockup img {
   width: 32px;
   height: 32px;
 }
 
-/* Network shares are a category, not a product, so there is no logo to show.
-   Icon plus the name, set to the same weight and size as the three brand marks
-   it sits beside. Shared by the hero panel and the sources cell so the two read
-   as the same object; only --share-h changes between them. */
-.share-lockup {
-  --share-h: 20px;
-  display: flex;
-  align-items: center;
-  gap: calc(var(--share-h) * 0.4);
-  color: var(--text);
-  font-size: calc(var(--share-h) * 0.95);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-ui);
-  line-height: 1;
-}
-
-.share-lockup svg {
-  width: var(--share-h);
-  height: var(--share-h);
-  flex: none;
-}
-
-/* A quarter of the slab is about 210px of usable width at 1280, so the lockup
-   is sized to clear "Network shares" on one line there; at 30px it wrapped and
-   stood 57px tall against the logos' 32px. */
-.cell-visual .share-lockup {
-  --share-h: 24px;
-  white-space: nowrap;
-}
-
-/* A rule rather than whitespace between the two halves, so the panel reads as
-   one object with two parts: what it connects to, and how to get it. */
-.hero-actions {
-  display: flex;
-  align-items: center;
-  padding-left: clamp(24px, 3.2vw, 44px);
-  border-left: 1px solid #27272a;
-}
-
-.hero-cta {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.hero-cta-label-compact {
-  display: none;
-}
-
 .hero-devices {
-  position: relative;
+  min-width: 0;
   width: 100%;
-  min-height: 0;
-  margin: clamp(40px, 4.5vw, 66px) auto 0;
-  overflow: visible;
 }
 
 .tv-frame {
@@ -1038,30 +981,25 @@ h3 {
 .hero-gallery-status {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 18px;
-  color: var(--text-dim);
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 6px 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
   font-size: 0.8rem;
-}
-
-.hero-gallery-status > [data-gallery-label] {
-  min-width: 17ch;
-  text-align: right;
-  white-space: nowrap;
 }
 
 .hero-gallery-control {
   display: inline-flex;
   align-items: center;
   gap: 13px;
-  padding-left: 18px;
-  border-left: 1px solid var(--border);
   font-variant-numeric: tabular-nums;
 }
 
 .hero-gallery-control button {
-  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
   border: 0;
   cursor: pointer;
   color: var(--text-muted);
@@ -1120,28 +1058,33 @@ h3 {
   animation-delay: 0.18s;
 }
 
-@media (max-width: 960px) {
-  .nav-links {
-    gap: 22px;
-  }
-
-  .hero-summary {
+@media (max-width: 860px) {
+  .hero-stage {
     grid-template-columns: 1fr;
-    align-items: start;
   }
 
-  /* Stacked, so the divider turns to run across the panel instead of down it. */
-  .hero-actions {
-    width: 100%;
+  .hero-copy {
+    flex-direction: column;
     align-items: flex-start;
-    padding: 22px 0 0;
-    border-top: 1px solid #27272a;
-    border-left: 0;
-    margin-top: 22px;
   }
 
-  .hero-devices {
-    margin-top: 44px;
+  .hero-download {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .hero-sources {
+    margin-bottom: 0;
+    border-block: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 860px) {
+  .source-row > div {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    align-items: center;
   }
 }
 
@@ -1149,67 +1092,6 @@ h3 {
   .site-header {
     height: 68px;
   }
-
-
-  .hero {
-    padding-top: 56px;
-  }
-
-  /* Short viewports (a 667px iPhone SE) are the case where the screenshot fell
-     entirely below the fold, so the gaps between hero blocks tighten here to
-     buy it back. */
-  .hero-summary {
-    margin-top: 24px;
-    padding: 20px var(--panel-inset);
-    gap: 20px;
-  }
-
-  .hero-devices {
-    margin-top: 32px;
-  }
-
-
-  .hero-copy {
-    padding: 0;
-  }
-
-  .hero-cta {
-    gap: 8px;
-  }
-
-  .hero-cta .btn {
-    flex: 1;
-    min-width: 0;
-    padding-inline: 8px;
-    font-size: 0.85rem;
-  }
-
-  .hero-cta .btn-primary {
-    flex: 1.25;
-  }
-
-  .hero-cta svg,
-  .hero-cta-label-wide {
-    display: none;
-  }
-
-  .hero-cta-label-compact {
-    display: inline;
-  }
-
-  .hero-devices {
-    min-height: 0;
-    margin: 52px 0 0;
-    width: 100%;
-  }
-
-  .device-tv {
-    left: 0;
-    width: 100%;
-    padding: 0;
-    border: 1px solid var(--border);
-  }
-
 }
 
 /* ==========================================================================
