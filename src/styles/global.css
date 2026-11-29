@@ -43,6 +43,7 @@
   --brand-glow: rgba(0, 164, 220, 0.35);
   --brand-2-glow: rgba(170, 92, 195, 0.32);
   --maxw: 1200px;
+  --site-header-height: 76px;
 
   /* Radius scale. Larger surfaces round harder so the whole site reads round. */
   --r-xl: 56px;   /* full-width section panels */
@@ -426,7 +427,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 10;
-  height: 76px;
+  height: var(--site-header-height);
   border-bottom: 1px solid #242426;
   background: #0b0b0c;
   transition:
@@ -793,9 +794,23 @@ h3 {
 
 /* ---------- Hero ---------- */
 .hero {
-  padding-block: clamp(40px, 6vw, 88px) 0;
+  padding-block: 0;
   background: #0b0b0c;
   text-align: center;
+}
+
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Leave the leading edge of the still visible at the bottom of the viewport. */
+  min-height: calc(100svh - var(--site-header-height) - clamp(48px, 10svh, 110px));
+  padding-block: clamp(32px, 6svh, 80px);
+}
+
+.hero-intro .btn {
+  margin-top: clamp(24px, 4svh, 40px);
 }
 
 .hero h1 {
@@ -815,11 +830,50 @@ h3 {
 }
 
 .hero-sources {
-  margin: 18px auto 26px;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  width: 100%;
+  max-width: 860px;
+  margin: clamp(36px, 8svh, 88px) 0 0;
+  padding: 0;
   scroll-margin-top: 80px;
   color: var(--text-muted);
-  line-height: 1.65;
-  text-wrap: balance;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.hero-sources li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 9px;
+}
+
+.hero-sources :is(img, svg) {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  fill: currentColor;
+}
+
+.hero-sources [data-icon="plex-mark"] { color: #e5a00d; }
+.hero-sources [data-icon="jellyfin-mark"] { color: #8761f2; }
+.hero-sources [data-icon="emby-mark"] { color: #52b54b; }
+
+@media (max-width: 780px) {
+  .hero-sources {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 440px;
+    row-gap: 20px;
+  }
+}
+
+@media (max-height: 500px) {
+  .hero-intro { padding-block: 16px; }
+  .hero-intro .btn { margin-top: 16px; }
+  .hero-sources { margin-top: 24px; }
 }
 
 .hero-shot {
@@ -827,7 +881,7 @@ h3 {
   width: 100%;
   max-width: 960px;
   height: auto;
-  margin: clamp(32px, 4.5vw, 64px) auto 0;
+  margin: 0 auto;
   border: 1px solid var(--border);
   border-radius: var(--r-slab);
 }
@@ -852,8 +906,8 @@ h3 {
 }
 
 @media (max-width: 560px) {
-  .site-header {
-    height: 68px;
+  :root {
+    --site-header-height: 68px;
   }
 }
 

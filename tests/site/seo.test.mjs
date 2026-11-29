@@ -276,13 +276,14 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('home introduces supported sources in one line and keeps their detail pages in the footer', () => {
+test('home names every supported source with a decorative icon and keeps detail links in the footer', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), 'Free and open source. Plays practically everything.');
-  const sources = hero.match(/<p\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/p>/)[1];
-  for (const term of ['SMB3', 'WebDAV', 'Plex', 'Jellyfin', 'Emby', 'Silo', 'IPTV / Live TV']) {
-    assert(plain(sources).includes(term), `Missing visible source: ${term}`);
-  }
+  const sources = hero.match(/<ul\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const items = [...sources.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) => item);
+  const names = items.map(item => plain(item.match(/<span\b[^>]*>([\s\S]*?)<\/span>/)[1]));
+  assert.deepEqual(names.sort(), ['Plex', 'Jellyfin', 'Emby', 'Silo', 'IPTV / Live TV', 'SMB3', 'WebDAV', 'NFS', 'SFTP', 'FTP'].sort());
+  for (const item of items) assert.match(item, /<svg\b[^>]*aria-hidden="true"|<img\b[^>]*alt=""/);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for (const route of ['/network-shares', '/plex', '/jellyfin', '/emby', '/silo', '/live-tv']) {
     assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);

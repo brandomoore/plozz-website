@@ -17,6 +17,14 @@ import { faqs, stripHtml } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH } from "../data/brand";
 
 const heroShot = "plozz-demo-tv-home";
+const heroSources = [
+  { label: "Plex", icon: "plex-mark" },
+  { label: "Jellyfin", icon: "jellyfin-mark" },
+  { label: "Emby", icon: "emby-mark" },
+  { label: "Silo", image: "/providers/silo.svg" },
+  { label: "IPTV / Live TV", icon: "ph:broadcast" },
+  ...["SMB3", "WebDAV", "NFS", "SFTP", "FTP"].map(label => ({ label, icon: "ph:hard-drive" })),
+];
 
 const softwareLd = {
   "@context": "https://schema.org",
@@ -103,14 +111,23 @@ const faqLd = {
   <main>
     <section class="hero">
       <div class="container">
-        <h1><span>Free and open source.</span> Plays practically everything.</h1>
-        <p class="hero-sources" id="sources">
-          Play from SMB3 or WebDAV shares, Plex, Jellyfin, Emby, Silo or IPTV / Live TV.
-        </p>
-        <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
-          <Icon name="simple-icons:apple" aria-hidden="true" />
-          Download on the App Store
-        </a>
+        <div class="hero-intro">
+          <h1><span>Free and open source.</span> Plays practically everything.</h1>
+          <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
+            <Icon name="simple-icons:apple" aria-hidden="true" />
+            Download on the App Store
+          </a>
+          <ul class="hero-sources" id="sources" aria-label="Supported media sources" role="list">
+            {heroSources.map(source => (
+              <li>
+                {"image" in source
+                  ? <img src={source.image} width="28" height="28" alt="" />
+                  : <Icon name={source.icon} aria-hidden="true" />}
+                <span>{source.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <Shot
           name={heroShot}
           alt="Plozz on Apple TV with Sol Levante artwork and Continue Watching"
