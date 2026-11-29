@@ -28,7 +28,7 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - Give each viewport one dominant idea.
 - Lead with “Free and open source. Plays practically everything.” and one App
   Store download button. Give each supported source a labeled icon; use the
-  app's server marks and the same drive glyph for each share protocol. Leave
+  app's server marks and distinct monochrome icons for live TV and each share protocol. Leave
   space around the row so the still app capture just enters the first viewport.
   Keep GitHub and Discord in the footer, not beside the hero download.
 - Use the supplied gradient wordmark in the header; the app icon and favicon

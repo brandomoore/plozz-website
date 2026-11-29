@@ -282,8 +282,10 @@ test('home names every supported source with a decorative icon and keeps detail 
   const sources = hero.match(/<ul\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
   const items = [...sources.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) => item);
   const names = items.map(item => plain(item.match(/<span\b[^>]*>([\s\S]*?)<\/span>/)[1]));
-  assert.deepEqual(names.sort(), ['Plex', 'Jellyfin', 'Emby', 'Silo', 'IPTV / Live TV', 'SMB3', 'WebDAV', 'NFS', 'SFTP', 'FTP'].sort());
+  assert.deepEqual(names.sort(), ['Plex', 'Jellyfin', 'Emby', 'Silo', 'IPTV / Live TV', 'SMB', 'WebDAV', 'NFS', 'SFTP', 'FTP'].sort());
   for (const item of items) assert.match(item, /<svg\b[^>]*aria-hidden="true"|<img\b[^>]*alt=""/);
+  const marks = items.map(item => item.match(/<(?:svg|img)\b[^>]*?\s(?:data-icon|src)="([^"]+)"/)[1]);
+  assert.equal(new Set(marks).size, items.length, 'Each supported source has a distinct icon');
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for (const route of ['/network-shares', '/plex', '/jellyfin', '/emby', '/silo', '/live-tv']) {
     assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);
