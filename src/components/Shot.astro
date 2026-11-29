@@ -31,19 +31,14 @@ export interface Props {
    * Park the URLs in data-* attributes instead of src/srcset, leaving the
    * element inert until script promotes them.
    *
-   * "gallery" is for the hero slides, which are stacked on top of each other
-   * inside the frame. They are all technically in the viewport, so
-   * loading="lazy" does not defer them at all and every slide downloads on
-   * arrival; the gallery script promotes them one step ahead of the rotation.
-   *
    * "viewport" is for everything below the fold. Native lazy loading is not
    * enough on a slow connection, because the browser widens its lazy threshold
    * when bandwidth is scarce -- which is exactly backwards. Sixteen marquee
    * tiles would start downloading a second into the page and split the pipe
    * with the LCP image. SiteScripts promotes these on approach instead.
    */
-  defer?: 'gallery' | 'viewport';
-  /** Extra data-* attributes for the hero gallery and the labs. */
+  defer?: 'viewport';
+  /** Extra data-* attributes for the labs. */
   rest?: Record<string, string | boolean | undefined>;
 }
 
@@ -64,10 +59,7 @@ const srcset = (extension: 'avif' | 'webp') => shotSrcset(name, extension);
 const fallback = shotFallback(name);
 ---
 
-<picture
-  data-deferred={defer === 'gallery' ? 'true' : undefined}
-  data-lazy={defer === 'viewport' ? 'true' : undefined}
->
+<picture data-lazy={defer === 'viewport' ? 'true' : undefined}>
   <source
     type="image/avif"
     srcset={defer ? undefined : srcset('avif')}

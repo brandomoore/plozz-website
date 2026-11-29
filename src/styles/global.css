@@ -793,29 +793,14 @@ h3 {
 
 /* ---------- Hero ---------- */
 .hero {
-  padding-block: clamp(36px, 5.5vw, 80px) 0;
+  padding-block: clamp(40px, 6vw, 88px) 0;
   background: #0b0b0c;
-}
-
-.hero-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: center;
-  column-gap: 36px;
-  row-gap: clamp(28px, 4vw, 56px);
-}
-
-.hero-copy {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
+  text-align: center;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 4.65vw, 3.65rem);
+  font-size: clamp(2.25rem, 5.8vw, 4.6rem);
   font-weight: var(--w-strong);
   letter-spacing: var(--track-display);
   line-height: 1.08;
@@ -824,102 +809,27 @@ h3 {
 
 .hero h1 span {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
   color: var(--text-muted);
-  font-size: 0.78em;
-}
-
-.hero-download {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.68em;
 }
 
 .hero-sources {
+  margin: 18px auto 26px;
   scroll-margin-top: 80px;
-  margin-bottom: 50px; /* Centre on the TV screen, not its playback controls. */
-}
-
-.source-row {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-  padding-block: 14px;
-}
-
-.source-row + .source-row {
-  border-top: 1px solid var(--border);
-}
-
-.source-row > svg {
-  width: 26px;
-  height: 26px;
   color: var(--text-muted);
+  line-height: 1.65;
+  text-wrap: balance;
 }
 
-.source-row h2 {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: var(--w-regular);
-  color: var(--text-muted);
-}
-
-.source-values {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 1rem;
-  font-weight: var(--w-strong);
-  line-height: 1.4;
-}
-
-.hero-sources a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-a.source-row:hover .source-values {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.hero-logos {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hero-logos a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  border-radius: 4px;
-}
-
-/* Sized on drawn height rather than box height: the marks have very different
-   aspect ratios, so matching them on width would leave Plex at twice the
-   optical weight of Jellyfin. */
-.hero-logos img {
+.hero-shot {
   display: block;
-  width: auto;
-  height: 18px;
-}
-
-.hero-logos img[alt="Jellyfin"] {
-  height: 20px;
-}
-
-.hero-logos img[alt="Emby"] {
-  height: 19px;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: clamp(32px, 4.5vw, 64px) auto 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-slab);
 }
 
 .silo-lockup {
@@ -939,153 +849,6 @@ a.source-row:hover .source-values {
 .source-node .silo-lockup img {
   width: 32px;
   height: 32px;
-}
-
-.hero-devices {
-  min-width: 0;
-  width: 100%;
-}
-
-.tv-frame {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.035);
-}
-
-.tv-frame img {
-  position: absolute;
-  inset: 1px;
-  display: block;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  object-fit: contain;
-  object-position: center;
-  border: 0;
-  border-radius: calc(var(--r-lg) - 1px);
-}
-
-.hero-slide {
-  opacity: 0;
-  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-slide.is-active {
-  opacity: 1;
-}
-
-.hero-gallery-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 6px 6px 0;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-
-.hero-gallery-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-gallery-control button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 4px;
-  border: 0;
-  cursor: pointer;
-  color: var(--text-muted);
-  font: inherit;
-  background: transparent;
-  transition: color 180ms ease;
-}
-
-.hero-gallery-control button:hover {
-  color: var(--text);
-}
-
-.hero-gallery-control button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-.device-tv {
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 100%;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  transform: none;
-}
-
-.device-tv img {
-  position: absolute;
-  z-index: 1;
-  border-radius: calc(var(--r-lg) - 1px);
-}
-
-@keyframes heroRise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-copy,
-.hero-devices {
-  animation: heroRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-copy {
-  animation-delay: 0.05s;
-}
-
-.hero-devices {
-  animation-delay: 0.18s;
-}
-
-@media (max-width: 860px) {
-  .hero-stage {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-copy {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-download {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
-
-  .hero-sources {
-    margin-bottom: 0;
-    border-block: 1px solid var(--border);
-  }
-}
-
-@media (min-width: 600px) and (max-width: 860px) {
-  .source-row > div {
-    display: grid;
-    grid-template-columns: 128px 1fr;
-    align-items: center;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1944,9 +1707,6 @@ button.btn {
     scroll-behavior: auto !important;
   }
 
-  .hero-slide:not(.is-active) {
-    display: none;
-  }
 }
 
 /* ==========================================================================

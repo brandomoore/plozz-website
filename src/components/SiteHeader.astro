@@ -20,7 +20,9 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         ))}
       </div>
 
-      <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">App Store</a>
+      {path !== '/' && (
+        <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">App Store</a>
+      )}
 
       <button
         class="nav-toggle"

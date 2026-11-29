@@ -20,12 +20,11 @@
  */
 
 /**
- * The hero TV spans the content column on small screens. In the split hero
- * it occupies three fifths of the grid after the 36px gap.
+ * The static home screenshot fills the content column up to 960px.
  *
- * measured  375:323  720:668  860:808  861:462  961:522  1152:637  1440:666
+ * measured  320:272  375:327  720:672  860:812  1003:955  1152+:960
  */
-export const HERO = '(max-width: 860px) calc(100vw - 52px), (max-width: 1200px) calc(60vw - 52px), 670px';
+export const HERO = '(max-width: 1008px) calc(100vw - 48px), 960px';
 
 /**
  * .shot on the interior pages and .sky-screen in the circadian section. Both

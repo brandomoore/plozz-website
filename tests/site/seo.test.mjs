@@ -276,24 +276,28 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('home introduces direct shares, media servers and live TV with their detail pages', () => {
+test('home introduces supported sources in one line and keeps their detail pages in the footer', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), 'Free and open source. Plays practically everything.');
-  const sources = hero.match(/<nav\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  for (const term of ['Network shares', 'SMB3', 'WebDAV', 'Media servers', 'IPTV / Live TV', 'M3U', 'Xtream']) {
+  const sources = hero.match(/<p\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/p>/)[1];
+  for (const term of ['SMB3', 'WebDAV', 'Plex', 'Jellyfin', 'Emby', 'Silo', 'IPTV / Live TV']) {
     assert(plain(sources).includes(term), `Missing visible source: ${term}`);
   }
+  const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for (const route of ['/network-shares', '/plex', '/jellyfin', '/emby', '/silo', '/live-tv']) {
-    assert(sources.includes(`href="${route}"`), `Missing source page: ${route}`);
+    assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);
   }
   assert(plain(built('features/index.html')).includes('Movies, shows and music on Apple TV, iPhone and iPad.'));
   const faq = structured(home).find((item) => item['@type'] === 'FAQPage');
   assert(faq.mainEntity.some((item) => item.name.includes('alternative to Infuse')));
 });
 
-test('the only external hero action is the App Store; community links remain in the footer', () => {
+test('the hero has one static app screenshot and one download action', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  const links = [...hero.matchAll(/<a\b([^>]*href="https?:[^"]*"[^>]*)>([\s\S]*?)<\/a>/g)];
+  assert.equal([...hero.matchAll(/<picture\b/g)].length, 1);
+  assert.doesNotMatch(hero, /<button\b/);
+  assert.doesNotMatch(home.match(/<header\b[\s\S]*?<\/header>/)[0], /apps\.apple\.com/);
+  const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
   assert.deepEqual(links.map(([, , content]) => plain(content)), ['Download on the App Store']);
   assert.match(links[0][1], /btn-primary/);
   assert.match(links[0][1], /href="https:\/\/apps\.apple\.com\/app\/plozz-player\/id6782668147"/);

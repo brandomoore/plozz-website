@@ -22,8 +22,8 @@
  * of small UI text, which is exactly what chroma subsampling smears.
  *
  * Widths are per-image, driven by LADDERS below, because the contexts differ by
- * a lot -- a marquee tile is never wider than 540 CSS px, while a stacked
- * hero TV spans up to 808 CSS px. Generating 2000px variants for the marquee would be dead
+ * a lot -- a marquee tile is never wider than 540 CSS px, while the
+ * hero TV spans up to 960 CSS px. Generating 2000px variants for the marquee would be dead
  * weight in the repo that no browser would ever request.
  *
  * Usage:  node tools/build-images.mjs [--force] [--only <name>]
@@ -62,7 +62,7 @@ const WEBP = { quality: 94 };
  * browser (src/data/imageSizes.ts records the painted width at each viewport)
  * and doubled for retina.
  *
- *   hero             peaks at 808 CSS px on tablets; the 1660 rung covers 2x
+ *   hero             paints up to 960 CSS px, so 2x wants 1920
  *   figure           peaks at 796 CSS px at the 900px breakpoint, so 1600 at 2x
  *   frame            the iPad mockup paints 463 CSS px, the iPhone one 136
  *   marquee          landscape tiles peak at 532 CSS px, so ~1080 at 2x

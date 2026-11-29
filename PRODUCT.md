@@ -26,9 +26,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 ## Design Principles
 
 - Give each viewport one dominant idea.
-- Lead with “Free and open source. Plays practically everything.” and the App
-  Store download. Pair a real app capture with a compact list of direct shares
-  (including SMB3 and WebDAV), media servers and IPTV, not a second pitch.
+- Lead with “Free and open source. Plays practically everything.” and one App
+  Store download button. Name shares, servers and IPTV in one line and show a
+  single still app capture, without a source panel or carousel controls.
   Keep GitHub and Discord in the footer, not beside the hero download.
 - Use the supplied gradient wordmark in the header; the app icon and favicon
   remain separate assets.

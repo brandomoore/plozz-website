@@ -5,7 +5,6 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
 import SiteScripts from "../components/SiteScripts.astro";
-import Marquee from "../components/Marquee.astro";
 import Confluence from "../components/Confluence.astro";
 import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
@@ -17,27 +16,7 @@ import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
 import { faqs, stripHtml } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH } from "../data/brand";
 
-const heroScreenshots = [
-  {
-    name: "plozz-demo-tv-home",
-    alt: "Plozz on Apple TV with Sol Levante artwork and Continue Watching",
-    label: "Home",
-  },
-  {
-    name: "plozz-demo-tv-resume",
-    alt: "Plozz's Continue Watching row with several films in progress",
-    label: "Continue Watching",
-  },
-  {
-    name: "plozz-demo-tv-library",
-    alt: "Plozz's movie library with licensed film artwork",
-    label: "Library",
-  },
-  {
-    name: "plozz-demo-tv-player",
-    alt: "Plozz's playback controls during Wing It!",
-    label: "Playback",
-  },];
+const heroShot = "plozz-demo-tv-home";
 
 const softwareLd = {
   "@context": "https://schema.org",
@@ -110,16 +89,12 @@ const faqLd = {
   title="Plozz — free, open-source media player for Apple TV"
   description="Play from SMB3 and WebDAV shares, Plex, Jellyfin, Emby, Silo or your own IPTV / Live TV playlist. Free and open source for Apple TV, iPhone and iPad."
 >
-  {/* The first hero slide is the LCP element. Preloading the AVIF candidate
-      starts it before the parser reaches the markup near the bottom of the
-      hero. Browsers without AVIF ignore a preload carrying a type they cannot
-      decode, so they are not sent down a wasted fetch. */}
   <link
     slot="head"
     rel="preload"
     as="image"
     type="image/avif"
-    imagesrcset={shotSrcset(heroScreenshots[0].name, "avif")}
+    imagesrcset={shotSrcset(heroShot, "avif")}
     imagesizes={HERO}
     fetchpriority="high"
   />
@@ -127,77 +102,23 @@ const faqLd = {
 
   <main>
     <section class="hero">
-      <div class="container hero-stage">
-        <div class="hero-copy">
-          <h1><span>Free and open source.</span> Plays practically everything.</h1>
-          <div class="hero-download">
-            <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
-              <Icon name="simple-icons:apple" aria-hidden="true" />
-              Download on the App Store
-            </a>
-            <span>Apple TV · iPhone · iPad</span>
-          </div>
-        </div>
-        <div class="hero-devices" data-hero-gallery>
-          <div class="tv-frame device-tv">
-            {
-              heroScreenshots.map((screenshot, index) => (
-                <Shot
-                  name={screenshot.name}
-                  alt={screenshot.alt}
-                  sizes={HERO}
-                  class:list={["hero-slide", { "is-active": index === 0 }]}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchpriority={index === 0 ? "high" : undefined}
-                  defer={index === 0 ? undefined : "gallery"}
-                  rest={{
-                    "data-hero-slide": true,
-                    "data-slide-label": screenshot.label,
-                  }}
-                />
-              ))
-            }
-          </div>
-          <div class="hero-gallery-status" aria-live="polite">
-            <span>Apple TV <span aria-hidden="true">/</span> <span data-gallery-label>{heroScreenshots[0].label}</span></span>
-            <span class="hero-gallery-control">
-              <span
-                ><span data-gallery-index>1</span> of {
-                  heroScreenshots.length
-                }</span
-              >
-              <button type="button" data-gallery-toggle>Pause</button>
-            </span>
-          </div>
-        </div>
-        <nav class="hero-sources" id="sources" aria-label="Supported media sources">
-          <a class="source-row" href="/network-shares">
-            <Icon name="ph:folders" aria-hidden="true" />
-            <div>
-              <h2>Network shares</h2>
-              <span class="source-values">SMB3 · WebDAV · NFS · SFTP · FTP</span>
-            </div>
-          </a>
-          <div class="source-row">
-            <Icon name="ph:hard-drives" aria-hidden="true" />
-            <div>
-              <h2>Media servers</h2>
-              <ul class="hero-logos">
-                <li><a href="/plex"><img src="/providers/plex.svg" alt="Plex" /></a></li>
-                <li><a href="/jellyfin"><img src="/providers/jellyfin.svg" alt="Jellyfin" /></a></li>
-                <li><a href="/emby"><img src="/providers/emby.png" alt="Emby" /></a></li>
-                <li><a class="silo-lockup" href="/silo"><img src="/providers/silo.svg" alt="" />Silo</a></li>
-              </ul>
-            </div>
-          </div>
-          <a class="source-row" href="/live-tv">
-            <Icon name="ph:television-simple" aria-hidden="true" />
-            <div>
-              <h2>IPTV / Live TV</h2>
-              <span class="source-values">M3U playlists · Xtream accounts</span>
-            </div>
-          </a>
-        </nav>
+      <div class="container">
+        <h1><span>Free and open source.</span> Plays practically everything.</h1>
+        <p class="hero-sources" id="sources">
+          Play from SMB3 or WebDAV shares, Plex, Jellyfin, Emby, Silo or IPTV / Live TV.
+        </p>
+        <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
+          <Icon name="simple-icons:apple" aria-hidden="true" />
+          Download on the App Store
+        </a>
+        <Shot
+          name={heroShot}
+          alt="Plozz on Apple TV with Sol Levante artwork and Continue Watching"
+          sizes={HERO}
+          class="hero-shot"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     </section>
 
@@ -210,10 +131,10 @@ const faqLd = {
           <div class="cell merge-visual">
             <Confluence />
           </div>
-          <div class="cell">
+          <a class="cell" href="/network-shares">
             <h3>From folders to films</h3>
             <p>Browse files directly or match them to films and shows. No media server needed.</p>
-          </div>
+          </a>
           <div class="cell">
             <h3>Choose which copy plays</h3>
             <p>When servers share a title, let Plozz pick a copy or choose one yourself.</p>
@@ -295,8 +216,6 @@ const faqLd = {
         </div>
       </div>
     </section>
-
-    <Marquee />
 
     <section class="band" aria-labelledby="watching-heading">
       <div class="container">
@@ -491,186 +410,6 @@ const faqLd = {
   <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <SiteScripts />
-  <script>
-    const gallery = document.querySelector("[data-hero-gallery]");
-
-    if (gallery) {
-      const slides = [...gallery.querySelectorAll("[data-hero-slide]")];
-      const label = gallery.querySelector("[data-gallery-label]");
-      const indexLabel = gallery.querySelector("[data-gallery-index]");
-      const toggle = gallery.querySelector("[data-gallery-toggle]");
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      );
-      let activeIndex = 0;
-      let timer;
-      let paused = reducedMotion.matches;
-
-      /**
-       * Every slide sits stacked inside the frame, so they are all in the
-       * viewport and loading="lazy" would not hold any of them back. The markup
-       * ships slides 2..n with their URLs parked in data-srcset/data-src, and
-       * this promotes them when they are actually wanted — which keeps roughly
-       * 1.4 MB off the initial load.
-       *
-       * The <source> elements have to be filled before the <img>, or the
-       * browser will have already settled on the WebP fallback by the time the
-       * AVIF candidate appears.
-       */
-      const hydrate = (slide) => {
-        const picture = slide.closest("picture[data-deferred]");
-        if (!picture) return;
-
-        picture.querySelectorAll("source[data-srcset]").forEach((source) => {
-          source.srcset = source.dataset.srcset;
-          delete source.dataset.srcset;
-        });
-
-        if (slide.dataset.src) {
-          slide.src = slide.dataset.src;
-          delete slide.dataset.src;
-        }
-
-        delete picture.dataset.deferred;
-      };
-
-      const showSlide = (index) => {
-        activeIndex = index;
-
-        // Whatever is about to be shown must have pixels, and the one after it
-        // is the next thing the timer will reach for.
-        hydrate(slides[activeIndex]);
-        hydrate(slides[(activeIndex + 1) % slides.length]);
-
-        slides.forEach((slide, slideIndex) => {
-          slide.classList.toggle("is-active", slideIndex === activeIndex);
-        });
-
-        label.textContent = slides[activeIndex].dataset.slideLabel;
-        indexLabel.textContent = String(activeIndex + 1);
-      };
-
-      /**
-       * Advance, but only onto a slide that has actually arrived.
-       *
-       * Every slide that becomes visible is a fresh largest-contentful-paint
-       * candidate, so rotating onto one that is still downloading pushes LCP
-       * out to whenever that image finally lands — it measured 44s on Slow 3G.
-       * Waiting also avoids cross-fading to a blank frame. The next slide is
-       * hydrated well ahead of its turn, so on any normal connection this is
-       * ready and the rotation is unaffected.
-       */
-      const advance = () => {
-        const next = (activeIndex + 1) % slides.length;
-        hydrate(slides[next]);
-        if (!slides[next].complete) return;
-        showSlide(next);
-      };
-
-      const stop = () => {
-        window.clearInterval(timer);
-      };
-
-      const start = () => {
-        stop();
-        if (paused || document.hidden || reducedMotion.matches) return;
-        timer = window.setInterval(advance, 5000);
-      };
-
-      toggle.addEventListener("click", () => {
-        paused = !paused;
-        toggle.textContent = paused ? "Play" : "Pause";
-
-        // Starting from a pause means the next slide may still be inert — on
-        // the saveData path nothing was ever warmed. Fetch it now rather than
-        // letting the timer cross-fade to an image that has not arrived.
-        if (!paused) hydrate(slides[(activeIndex + 1) % slides.length]);
-
-        start();
-      });
-
-      /*
-       * Hovering does not stop the rotation. The pointer spends most of its
-       * time over the hero simply because the hero is the biggest thing on the
-       * screen, so pausing there stops the gallery for people who never asked
-       * for it and leaves the shot sitting on one slide.
-       *
-       * Focus does not stop it either. The only focusable thing inside the
-       * gallery is the Pause button, so a focus rule amounts to "paused while
-       * the Pause button is focused" — which nothing about the button's own
-       * label would tell you. The button stays the way to stop it, and now it
-       * is the only way, so what it reads is always what is happening.
-       */
-      document.addEventListener("visibilitychange", start);
-      reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) {
-          paused = true;
-          toggle.textContent = "Play";
-        }
-        start();
-      });
-
-      toggle.textContent = paused ? "Play" : "Pause";
-
-      /**
-       * The gallery does not start on its own — it waits for the visitor to do
-       * something first.
-       *
-       * Every slide that rotates into view is a fresh
-       * largest-contentful-paint candidate, so a carousel that starts on a
-       * timer keeps moving the page's LCP later and later: rotating at the
-       * five second mark measured LCP at 5.98s on a 4G desktop, against 0.9s
-       * for the hero image it had already finished painting. Largest
-       * contentful paint is finalised at the first user input, so holding the
-       * rotation until then means the gallery cannot inflate it, in the lab or
-       * in the field.
-       *
-       * In practice this costs nothing: a pointer move, a scroll or a keypress
-       * all count, and one of those lands within a second or two of arrival.
-       * Someone who never interacts sees the first slide, which is a complete
-       * picture of the app on its own.
-       *
-       * The next slide is fetched at the same moment, so it is ready well
-       * before the first five second tick.
-       */
-      const ENGAGEMENT = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "scroll"];
-      let armed = false;
-
-      const arm = () => {
-        if (armed) return;
-        armed = true;
-        for (const type of ENGAGEMENT) {
-          window.removeEventListener(type, arm, { capture: true });
-        }
-        hydrate(slides[1 % slides.length]);
-        start();
-      };
-
-      /*
-       * On a metered or genuinely slow connection none of it is worth the
-       * bytes: the gallery stays on the first slide until it is asked for by
-       * hand.
-       */
-      const connection = navigator.connection;
-      const frugal = Boolean(
-        connection &&
-          (connection.saveData ||
-            /^(slow-)?2g$/.test(connection.effectiveType || "") ||
-            (typeof connection.downlink === "number" && connection.downlink > 0 && connection.downlink < 1.5)),
-      );
-
-      if (frugal) {
-        paused = true;
-        toggle.textContent = "Play";
-        armed = true;
-        stop();
-      } else if (!paused) {
-        for (const type of ENGAGEMENT) {
-          window.addEventListener(type, arm, { capture: true, passive: true, once: false });
-        }
-      }
-    }
-  </script>
 </Layout>
 
 <style>
