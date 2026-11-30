@@ -33,6 +33,7 @@ const MARK_SCALE = 0.14;
 const ENTRY_X = 48;
 const CYCLE = 6;
 const FLOW_WIDTH = 2100;
+const HALO = { x: 413 - 1400, y: 284 - 850, width: 2800, height: 1700 };
 const stops = SOURCES.map(s => ({ ...s, offset: -s.delay / CYCLE })).sort((a, b) => a.offset - b.offset);
 // Nested strokes share a leading edge; the dimmer, narrower lengths form the tail.
 const TRAIL = [
@@ -109,11 +110,6 @@ const LAYOUTS = [
               <feComponentTransfer><feFuncA type="linear" slope=".38" /></feComponentTransfer>
               <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
-            <filter id={`${cls}-letter-glow`} x="-55%" y="-65%" width="210%" height="230%">
-              <feGaussianBlur stdDeviation="58" />
-              <feComponentTransfer result="aura"><feFuncA type="linear" slope=".18" /></feComponentTransfer>
-              <feMerge><feMergeNode in="aura" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
             {(["color", "beam"] as const).map(tint => (
               <linearGradient id={`${cls}-${tint}`} gradientUnits="userSpaceOnUse" x1={ENTRY_X} x2={ENTRY_X + FLOW_WIDTH} spreadMethod="repeat">
                 {stops.map(s => <stop offset={s.offset} stop-color={s[tint]} />)}
@@ -130,12 +126,13 @@ const LAYOUTS = [
             ))}
             <radialGradient id={`${cls}-falloff`}>
               <stop stop-color="white" />
-              <stop offset=".38" stop-color="white" stop-opacity=".7" />
-              <stop offset=".76" stop-color="white" stop-opacity=".14" />
+              <stop offset=".25" stop-color="white" stop-opacity=".83" />
+              <stop offset=".54" stop-color="white" stop-opacity=".43" />
+              <stop offset=".8" stop-color="white" stop-opacity=".08" />
               <stop offset="1" stop-color="white" stop-opacity="0" />
             </radialGradient>
-            <mask id={`${cls}-halo`} maskUnits="userSpaceOnUse" x="-387" y="-236" width="1600" height="1040">
-              <ellipse cx="413" cy="284" rx="800" ry="520" fill={`url(#${cls}-falloff)`} />
+            <mask id={`${cls}-halo`} maskUnits="userSpaceOnUse" {...HALO}>
+              <rect {...HALO} fill={`url(#${cls}-falloff)`} />
             </mask>
           </defs>
           <g class="source-filaments" filter={`url(#${cls}-filaments)`}>
@@ -144,7 +141,7 @@ const LAYOUTS = [
               height="1.6" fill={`url(#${cls}-bridge)`} stroke="none" />
           </g>
           <g class="word-spectrum" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} mask={`url(#${cls}-halo)`}>
-            <rect class="spectrum-wash" x={-387 - FLOW_WIDTH} y="-236" width={1600 + FLOW_WIDTH} height="1040" fill={`url(#${cls}-beam)`} />
+            <rect class="spectrum-wash" x={HALO.x - FLOW_WIDTH} y={HALO.y} width={HALO.width + FLOW_WIDTH} height={HALO.height} fill={`url(#${cls}-beam)`} />
           </g>
           <g class="source-beams" filter={`url(#${cls}-beam-glow)`} stroke-linecap="round">
             {SOURCES.map((s, i) => (
@@ -156,7 +153,7 @@ const LAYOUTS = [
               </g>
             ))}
           </g>
-          <g class="luminous-word" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} filter={`url(#${cls}-letter-glow)`}>
+          <g class="luminous-word" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`}>
             <image href={WORDMARK_PATH} width="826" height="568" />
             <g mask={`url(#${cls}-ink)`}>
               <rect class="flowing-ink" x={-FLOW_WIDTH} width={826 + FLOW_WIDTH} height="568" fill={`url(#${cls}-color)`} />

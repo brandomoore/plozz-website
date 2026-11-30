@@ -2745,7 +2745,8 @@ a.cell:hover .cell-arrow {
 
 .source-filaments { stroke: #fff; stroke-linecap: round; }
 .confluence-wires .wire { stroke-width: 1.75; opacity: .9; }
-.spectrum-wash { opacity: .43; }
+.spectrum-wash { opacity: .11; }
+.luminous-word { isolation: isolate; }
 .source-beam, .ink-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
 .source-beam { stroke-dasharray: var(--length) 200; }
 
@@ -2779,7 +2780,7 @@ a.cell:hover .cell-arrow {
   to { transform: translateX(var(--flow-width)); }
 }
 @media (forced-colors: active) {
-  .source-filaments, .luminous-word { filter: none; }
+  .source-filaments { filter: none; }
   .confluence-wires .wire { stroke: CanvasText; stroke-width: 1.5; opacity: 1; }
   .word-spectrum, .source-beams { display: none; }
 }
