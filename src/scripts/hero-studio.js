@@ -187,11 +187,14 @@ export async function build(stage, control, motion) {
       float wave=dot(vec2(n.x*n.x-n.y*n.y,2.*n.x*n.y),vec2(cos(swellPhase),sin(swellPhase)));
       float rise=openArc*exp(-offset*offset)*(.090+.078*wave)*(1.-.65*smoothstep(.55,.95,n.y));
       clipPos=projectionMatrix*modelViewMatrix*vec4(position.xy,position.z+rise,1.);
+      // Draw the near arc into the space below the remote, keeping its projected width.
+      float foreground=clamp(ellipse.y,0.,1.2)*smoothstep(0.,.35,ellipse.y);
+      clipPos.y-=.144*foreground*clipPos.w;
       gl_Position=clipPos;
     }`;
   const softFrame=`float frameFade(){vec2 v=clipPos.xy/clipPos.w;
     float sides=1.-smoothstep(.72,.976,abs(v.x)),top=1.-smoothstep(.74,.976,v.y);
-    float front=1.-smoothstep(.87,.97,-v.y);
+    float front=1.-smoothstep(.88,.975,-v.y);
     return sides*top*front*(1.-smoothstep(.97,1.28,length(v*vec2(.88,.81))));}`;
   const illumination=new T.ShaderMaterial({
     transparent:true,depthWrite:false,toneMapped:false,
@@ -245,7 +248,7 @@ export async function build(stage, control, motion) {
   const camera=new T.PerspectiveCamera(16.6, 1, .1, 60), focus=new T.Vector3(.025,1.93,.50);
   const neutralPitch=radians(11),neutralYaw=radians(1),distance=18.5;
   // Extend only the bottom of the original 1800 x 990 view for the floor glow.
-  const renderWidth=1800,renderHeight=1080;
+  const renderWidth=1800,renderHeight=1125;
   camera.setViewOffset(renderWidth,990,0,0,renderWidth,renderHeight);
   camera.position.set(focus.x+distance*Math.cos(neutralPitch)*Math.sin(neutralYaw),
     focus.y+distance*Math.sin(neutralPitch),focus.z+distance*Math.cos(neutralPitch)*Math.cos(neutralYaw));
