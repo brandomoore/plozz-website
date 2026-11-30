@@ -2745,39 +2745,38 @@ a.cell:hover .cell-arrow {
 
 .source-filaments { stroke: #fff; stroke-linecap: round; }
 .confluence-wires .wire { stroke-width: 1.75; opacity: .9; }
-.spectrum-wash { opacity: .32; }
-.wire-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
-.wire-pulse {
-  stroke-width: 3;
-  stroke-dasharray: 22 130;
-}
+.spectrum-wash { opacity: .43; }
+.source-beam, .ink-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
+.source-beam { offset-anchor: 0px 0px; }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .wire-pulse {
+  .source-beam {
     animation: prism-arrival var(--cycle) linear var(--d) infinite;
   }
-  .spectrum-wash { animation: prism-drift var(--cycle) ease-in-out infinite alternate; }
-  /* Just after each pulse reaches the junction, its hue enters the p. Move by one full
-     gradient repeat per cycle so the ink flows continuously, including at the seam. */
-  .flowing-ink {
-    opacity: .87;
+  .ink-pulse {
+    animation: prism-through var(--cycle) linear calc(var(--d) + var(--arrival) - var(--cycle)) infinite;
+  }
+  /* At entry the halo and lettering share the beam's hue and travel speed. */
+  .flowing-ink, .spectrum-wash {
     animation: prism-flow var(--cycle) linear calc(var(--arrival) - var(--cycle)) infinite;
   }
+  .flowing-ink { opacity: .87; }
   /* Restore the supplied artwork's pearly highlights without painting its static hues back on. */
   .ink-sheen { mix-blend-mode: luminosity; opacity: .62; }
 }
 @keyframes prism-arrival {
-  0% { opacity: 0; stroke-dashoffset: 22; }
-  4% { opacity: .86; }
-  18% { opacity: .86; stroke-dashoffset: -78; }
-  22%, 100% { opacity: 0; stroke-dashoffset: -100; }
+  0% { opacity: 0; offset-distance: 0%; }
+  3% { opacity: 1; }
+  30% { opacity: 1; offset-distance: 100%; transform: translateX(0); }
+  35%, 100% { opacity: 0; offset-distance: 100%; transform: translateX(15px); }
+}
+@keyframes prism-through {
+  0% { opacity: 0; transform: translateX(0); }
+  3%, 31% { opacity: .86; }
+  41%, 100% { opacity: 0; transform: translateX(calc(var(--flow-width) * .41)); }
 }
 @keyframes prism-flow {
   to { transform: translateX(var(--flow-width)); }
-}
-@keyframes prism-drift {
-  from { translate: 0 -3px; }
-  to { translate: 0 3px; }
 }
 @media (forced-colors: active) {
   .source-filaments, .luminous-word { filter: none; }
