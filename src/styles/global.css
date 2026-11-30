@@ -853,8 +853,8 @@ h3 {
   to { background-position-x: 88%; }
 }
 @keyframes hero-ink-y {
-  from { background-position-y: 73%; }
-  to { background-position-y: 27%; }
+  from { background-position-y: 67%; }
+  to { background-position-y: 33%; }
 }
 
 .hero-intro .btn {

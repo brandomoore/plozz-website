@@ -40,7 +40,7 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   Keep GitHub and Discord in the footer, not beside the hero download.
 - On the homepage, let the centered wordmark stand alone on arrival. Let its
   pastel bands and pearly highlights meander gently in two dimensions inside
-  the fixed letters, rather than scrolling sideways.
+  the fixed letters. Keep some pastel and some pearl visible throughout the drift.
   Keep the original still artwork for reduced motion. Put a
   compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
   navigation at the top; the app icon and favicon remain separate assets.
