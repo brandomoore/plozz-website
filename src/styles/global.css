@@ -831,16 +831,8 @@ h3 {
   margin-bottom: clamp(16px, 2svh, 24px);
 }
 
-.hero-download {
-  display: inline-flex;
+.hero-intro .btn {
   margin-top: clamp(20px, 3svh, 32px);
-  border-radius: 8px;
-}
-
-.hero-download img {
-  display: block;
-  width: 168px;
-  height: auto;
 }
 
 .hero h1 {
@@ -909,7 +901,7 @@ h3 {
 @media (max-height: 500px) {
   .hero-intro { padding-block: 20px 28px; }
   .hero-wordmark { width: 100px; margin-bottom: 12px; }
-  .hero-download { margin-top: 16px; }
+  .hero-intro .btn { margin-top: 16px; }
   .hero-sources { margin-top: 24px; }
 }
 

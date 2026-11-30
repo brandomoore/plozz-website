@@ -68,10 +68,14 @@ Each AVIF/WebP filename includes a content-and-recipe hash, giving replacement
 captures fresh cache keys. Full regeneration removes obsolete derivatives,
 not third-party caches or Git history.
 
-The homepage uses finished device compositions in `src/assets/hero/`. After a
-Home capture changes, run `python3 tools/frame-hero.py --tv TV.png --ipad IPAD.png
---iphone IPHONE.png` (Pillow), using Apple's original [product bezels](https://developer.apple.com/design/resources/#product-bezels):
-Apple TV 4K, silver 13-inch iPad Pro (M5) portrait, and black iPhone 17 portrait.
-Only commit the finished compositions, never Apple's standalone PNGs or PSDs.
-Apple's artwork is not licensed under the website license. Astro generates the
-responsive versions from each composition.
+The hero is separate from the raw simulator inventory above. `src/assets/hero/sources.json`
+records the full-size US App Store opening panels served for version 2026.11.20,
+their hashes and their display rectangles (left, top, exclusive right and bottom).
+These are derivatives of published artwork, not fresh captures from that build.
+Save the recorded panels as `tv-source.png`, `ipad-source.png` and `iphone-source.png`
+in a local directory. Run `python3 tools/frame-hero.py --panels DIRECTORY --ipad
+IPAD.png --iphone IPHONE.png` (Pillow) with Apple's original silver 13-inch
+iPad Pro (M5) and black iPhone 17 [portrait bezels](https://developer.apple.com/design/resources/#product-bezels).
+The exporter retains the display contents, not the surrounding promotional
+captions or backgrounds. Commit finished compositions, not standalone Apple artwork.
+The separate accessory photograph is credited on the media credits page.

@@ -28,8 +28,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - Give each viewport one dominant idea.
 - Pair the gradient wordmark and “Plays practically everything.” with a plain
   description of the free, open-source player and one App Store download button.
-  Show real home screens inside Apple's device artwork, with the supplied box
-  and remote for Apple TV. Match capture orientation and keep devices unobstructed.
+  Keep the download action a white pill. Layer iPhone and iPad in front of the
+  lower corners of the TV, with the box and remote visible between them.
+  Use the current published app artwork, not older simulator captures, for this hero.
   Below the devices, use the app's server marks and distinct labeled icons
   for live TV and featured share protocols. Feature FTP in the hero; list both
   FTP and SFTP in the network-shares compatibility details.

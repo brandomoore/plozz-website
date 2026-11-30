@@ -306,7 +306,8 @@ test('the hero introduces the player with three device home screens and one down
   assert.doesNotMatch(home.match(/<header\b[\s\S]*?<\/header>/)[0], /apps\.apple\.com/);
   const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
   assert.equal(links.length, 1);
-  assert.match(links[0][2], /alt="Download on the App Store"/);
+  assert.equal(plain(links[0][2]), 'Download on the App Store');
+  assert.match(links[0][1], /\bbtn-primary\b/);
   assert.match(links[0][1], /href="https:\/\/apps\.apple\.com\/app\/plozz-player\/id6782668147"/);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   assert.match(footer, /href="https:\/\/github\.com\/brandomoore\/Plozz"/);

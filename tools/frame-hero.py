@@ -5,31 +5,31 @@ import hashlib
 import json
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTERS = ROOT / "screenshots-src"
 OUTPUT = ROOT / "src/assets/hero"
 
 # Full Apple PNG canvas, screen layer origin and size from its companion PSD,
 # then the largest useful export width. Keep the artwork's transparent margins.
 FRAMES = {
-    "tv": ((4300, 2780), (103, 119), (3840, 2160), 1920),
     "ipad": ((2300, 3000), (118, 124), (2064, 2752), 900),
     "iphone": ((1350, 2760), (72, 69), (1206, 2622), 480),
 }
 
 
-def export(device, bezel_path, reviewed):
+def export(device, panel_dir, record, bezel_path=None):
+    source = panel_dir / f"{device}-source.png"
+    if hashlib.sha256(source.read_bytes()).hexdigest() != record["sha256"]:
+        raise ValueError(f"{device} does not match the recorded App Store panel")
+    capture = Image.open(source).crop(record["displayBounds"]).convert("RGBA")
+    if device == "tv":
+        capture.convert("RGB").save(OUTPUT / "tv-home.webp", lossless=True)
+        return
     canvas, origin, screen, width = FRAMES[device]
-    name = f"plozz-demo-{device}-home"
-    master = MASTERS / f"{name}.png"
-    if hashlib.sha256(master.read_bytes()).hexdigest() != reviewed[name]:
-        raise ValueError(f"{name} does not match the reviewed capture")
     bezel = Image.open(bezel_path).convert("RGBA")
-    capture = Image.open(master).convert("RGBA")
-    if bezel.size != canvas or capture.width * screen[1] != capture.height * screen[0]:
+    if bezel.size != canvas or abs(capture.width - capture.height * screen[0] / screen[1]) > 1:
         raise ValueError(f"Incorrect bezel or capture dimensions for {device}")
 
     # Only the enclosed screen opening may reveal the capture. A rectangular
@@ -43,7 +43,7 @@ def export(device, bezel_path, reviewed):
         raise ValueError(f"Screen opening is not enclosed for {device}")
     interior = mask.point(lambda a: 255 if a == 128 else 0)
     layer = Image.new("RGBA", canvas)
-    layer.paste(capture.resize(screen, Image.Resampling.LANCZOS), origin)
+    layer.paste(ImageOps.pad(capture, screen, method=Image.Resampling.LANCZOS, color="black"), origin)
     layer.putalpha(ImageChops.multiply(layer.getchannel("A"), interior))
     layer.alpha_composite(bezel)
     layer.resize((width, round(width * canvas[1] / canvas[0])), Image.Resampling.LANCZOS).save(
@@ -53,12 +53,10 @@ def export(device, bezel_path, reviewed):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--panels", type=Path, required=True, help="Directory of the three recorded store panels")
     for device in FRAMES:
         parser.add_argument(f"--{device}", type=Path, required=True, help="Apple's original bezel PNG")
-    paths = vars(parser.parse_args())
-    reviewed = {s["name"]: s["sha256"] for s in json.loads(
-        (MASTERS / "provenance.json").read_text()
-    )["screenshots"] if s["reviewed"]}
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    for device, path in paths.items():
-        export(device, path, reviewed)
+    args = parser.parse_args()
+    panels = json.loads((OUTPUT / "sources.json").read_text())["panels"]
+    for device, record in panels.items():
+        export(device, args.panels, record, getattr(args, device, None))

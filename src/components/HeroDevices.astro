@@ -1,49 +1,61 @@
 ---
 import { Picture } from 'astro:assets';
 import { handhelds, television } from '../data/heroDevices';
+import kit from '../assets/hero/tv-kit.webp';
 ---
 
 <figure class="hardware">
   <div class="scene">
-    <Picture {...television} formats={['avif']} fallbackFormat="webp" quality={82}
-      loading="eager" fetchpriority="high" />
-    <div class="handhelds">
-      {handhelds.map(device => (
-        <Picture {...device} formats={['avif']} fallbackFormat="webp" quality={82} loading="lazy" />
-      ))}
+    <div class="tv">
+      <Picture {...television} formats={['avif']} fallbackFormat="webp" quality={82}
+        loading="eager" fetchpriority="high" />
     </div>
+    <img class="kit" src={kit.src} width={kit.width} height={kit.height} alt="" decoding="async" />
+    {handhelds.map(({ position, ...device }) => (
+      <div class={position}>
+        <Picture {...device} formats={['avif']} fallbackFormat="webp" quality={82} loading="lazy" />
+      </div>
+    ))}
   </div>
   <figcaption>iCloud keeps your profiles and settings in sync.</figcaption>
 </figure>
 
 <style>
-  .hardware { margin: 0; }
-  .scene, .handhelds {
-    display: grid;
-    align-items: end;
-    justify-content: center;
+  .hardware { max-width: 1000px; margin: 0 auto; }
+  .scene { position: relative; isolation: isolate; aspect-ratio: 1.89; }
+  .tv, .kit, .phone, .tablet { position: absolute; }
+  .tv {
+    width: 80%; left: 7%; top: 0;
+    padding: .5% .5% .72%;
+    background: #171718;
+    border: 1px solid #525256;
+    border-radius: 6px;
   }
-  .scene { grid-template-columns: minmax(0, 1fr) max-content; gap: 18px; }
-  .handhelds { grid-template-columns: 300px 104px; gap: 12px; }
-  .hardware :global(img) { display: block; width: 100%; height: auto; }
+  .tv::before, .tv::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: .9%; height: 5%;
+    background: #555559;
+    transform: skewX(-23deg);
+  }
+  .tv::before { left: 12%; }
+  .tv::after { right: 12%; transform: skewX(23deg); }
+  .kit { left: 28%; bottom: 1%; width: 13%; height: auto; }
+  .tablet { right: 0; bottom: 1.5%; width: 26.5%; }
+  .phone { left: 2%; bottom: 0; width: 9.2%; }
+  .hardware :global(picture img) { display: block; width: 100%; height: auto; }
+  .tv :global(img) { border-radius: .8% / 1.4%; }
   figcaption {
     margin-top: clamp(18px, 3vw, 30px);
     color: var(--text-muted);
     font-size: .94rem;
   }
-  @media (max-width: 1040px) {
-    .scene { grid-template-columns: minmax(0, 720px); row-gap: 22px; margin-inline: -8px; }
-    .handhelds { justify-self: center; }
-  }
-  @media (max-width: 447px) {
-    .handhelds {
-      grid-template-columns: minmax(0, 300px);
-      justify-items: center;
-      gap: 22px;
-    }
-    .handhelds :global(picture:last-child img) { width: 104px; }
-  }
-  @media (max-width: 359px) {
-    .scene { margin-inline: -24px; }
+  @media (max-width: 600px) {
+    .scene { aspect-ratio: 1.67; margin-inline: -12px; }
+    .tv { width: 87%; left: 4%; border-radius: 3px; }
+    .tablet { width: 33%; }
+    .phone { width: 11.5%; left: 0; }
+    .kit { width: 16%; left: 25%; }
   }
 </style>

@@ -1,0 +1,22 @@
+{
+  "storeVersion": "2026.11.20",
+  "retrievedAt": "2026-11-29",
+  "listing": "https://apps.apple.com/us/app/plozz-player/id6782668147",
+  "panels": {
+    "tv": {
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/cd/e4/b2cde455-ea41-d4d4-3f74-988a7a4ef7b5/01-opening-tv-1920x1080.png/1920x1080bb.png",
+      "sha256": "7c08bae1651d5c5e769583fcc3da5f17230e601c19ea55090e5b71ecb24d1281",
+      "displayBounds": [202, 192, 1718, 1045]
+    },
+    "ipad": {
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/77/08/61/770861e2-8ad5-9172-9ad2-f36068349cdc/01-opening-ipad-2064x2752.png/2064x2752bb.png",
+      "sha256": "8285bbcf33fcd1e7af1bcad8531fe134d6220b9652e01e8c4569dbed3c5f9508",
+      "displayBounds": [287, 599, 1777, 2586]
+    },
+    "iphone": {
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/75/5f/a6/755fa6c1-eb0d-334b-d23e-b5e6c0c55401/01-opening-iphone-1206x2622.png/1206x2622bb.png",
+      "sha256": "dfcda8368fbfb6baf3d0696551f41dfde3ef5e9e307bed572bd1945098024bb1",
+      "displayBounds": [156, 521, 1050, 2463]
+    }
+  }
+}
