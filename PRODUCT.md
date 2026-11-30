@@ -61,7 +61,8 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   text to the grid without drawing borders around it. Carry these same rails
   through the donation row, FAQ, download callout and footer.
 - Pair a real library view with a device sync diagram. Give Apple TV profiles
-  their own section with illustrated household portraits. Each tvOS user can
+  their own section with a mix of full-bleed photos and dimensional avatars.
+  Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
   opt into reopening their last-used Plozz profile; this is not an iCloud
   setting or a permanent server-user assignment. Use three
   illustrated columns for playback controls and a compact index for formats;
