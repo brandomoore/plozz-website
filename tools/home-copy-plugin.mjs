@@ -15,7 +15,7 @@ export function homeCopyPlugin(file = source) {
           res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
           res.end(message);
         }
-        if (req.method !== 'POST') return reply(405, 'Use Save in the local editor.');
+        if (req.method !== 'POST') return reply(405, 'Use the local homepage editor.');
         const origin = URL.parse(req.headers.origin ?? '');
         if (!origin || origin.origin !== `http://${req.headers.host}` || !localHosts.has(origin.hostname) ||
             !loopback.has(req.socket.remoteAddress) || req.headers['content-type'] !== 'application/json') {

@@ -31,12 +31,13 @@ npm run dev      # astro dev — http://localhost:4321
 ```
 
 For visual copy editing, open [the local homepage editor](http://localhost:4321/?edit#sources)
-on the dev server's port. Click a feature heading, description or link label, type
-in place, then choose **Save copy**. This updates `src/data/home-copy.json` in
-your checkout; it does not publish. **Discard** drops the unsaved draft, and
-**Preview** opens the normal page. The editor and its write route aren't part
-of the production build. FAQ answers and site-wide navigation remain shared
-content, not homepage overrides.
+on the dev server's port. Click a feature heading, description or link label and
+type in place. Edits save to `src/data/home-copy.json` after a short pause;
+**Saved locally** means the file was written, not published. Use **⌘Z** (or
+**Ctrl+Z**) while editing to undo, or **Preview** to see the saved homepage.
+If saving fails, the draft stays in that tab and you can retry. The editor and
+its write route aren't part of the production build. FAQ answers and site-wide
+navigation remain shared content, not homepage overrides.
 
 ## Build
 

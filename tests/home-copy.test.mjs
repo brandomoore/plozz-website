@@ -24,8 +24,11 @@ test('homepage editor saves local plain text without accepting stale, unknown or
   const change = { key: 'title', before: 'Before', value: 'Films & shows' };
   assert.equal((await edit([change], 'https://example.org')).status, 403);
   assert.equal((await edit([change])).status, 200);
+  assert.equal((await edit([change])).status, 200, 'a retried autosave is idempotent');
   const other = { key: 'body', before: 'Original', value: 'Changed' };
   assert.equal((await edit([other, { ...change, value: 'Stale' }])).status, 409);
   assert.equal((await edit([other, { ...change, key: 'notAField' }])).status, 400);
   assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), { title: 'Films & shows', body: 'Original' });
+  assert.equal((await edit([{ key: 'title', before: change.value, value: change.before }])).status, 200);
+  assert.equal(JSON.parse(await readFile(file, 'utf8')).title, 'Before', 'undo can save the previous wording');
 });

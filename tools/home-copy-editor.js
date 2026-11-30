@@ -1,4 +1,14 @@
-if (new URLSearchParams(location.search).has('edit') && ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
+import '../src/data/home-copy.json';
+
+const editing = new URLSearchParams(location.search).has('edit') && ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
+// Update previews without reloading the editor or resetting its selection and undo history.
+if (import.meta.hot) import.meta.hot.accept('../src/data/home-copy.json', (updated) => {
+  if (!editing && updated) {
+    for (const el of document.querySelectorAll('[data-home-copy]')) el.textContent = updated.default[el.dataset.homeCopy];
+  }
+});
+
+if (editing) {
   await import('./home-copy-editor.css');
   enableEditor();
 }
@@ -11,17 +21,58 @@ function enableEditor() {
   const toolbar = document.createElement('aside');
   toolbar.className = 'copy-tools';
   toolbar.setAttribute('aria-label', 'Local copy editor');
-  toolbar.innerHTML = `<span role="status"></span><button type="button" class="discard">Discard</button><button type="button" class="save">Save copy</button><a target="_blank" rel="noopener">Preview ↗</a>`;
+  toolbar.innerHTML = `<span role="status"></span><button type="button" class="retry" hidden>Retry</button><button type="button" class="discard" hidden>Discard draft</button><a target="_blank" rel="noopener">Preview ↗</a>`;
   document.body.append(toolbar);
   const status = toolbar.querySelector('[role=status]');
-  const save = toolbar.querySelector('.save');
+  const retry = toolbar.querySelector('.retry');
   const discard = toolbar.querySelector('.discard');
   toolbar.querySelector('a').href = '/' + location.hash;
-  const refresh = (message) => {
+  let timer;
+  let sending;
+  let composing = false;
+  const refresh = (message, failed = false) => {
     sessionStorage.setItem(storageKey, JSON.stringify([...edits.values()]));
-    save.disabled = discard.disabled = !edits.size;
-    status.textContent = message || (edits.size ? `${edits.size} unsaved` : 'Click text to edit');
+    retry.hidden = discard.hidden = !failed;
+    if (status.textContent !== message) status.textContent = message;
   };
+  function schedule() {
+    clearTimeout(timer);
+    timer = undefined;
+    refresh(edits.size || sending ? 'Saving…' : 'Saved locally.');
+    if (edits.size && !composing && !sending) timer = setTimeout(flush, 650);
+  }
+  function flushPending() {
+    if (timer !== undefined) flush();
+  }
+  async function flush() {
+    clearTimeout(timer);
+    timer = undefined;
+    if (sending || composing || !edits.size) return;
+    sending = [...edits.values()];
+    refresh('Saving…');
+    let error;
+    try {
+      const response = await fetch('/__home-copy', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sending),
+      });
+      if (!response.ok) {
+        error = await response.text() || 'Could not save your draft. Try again.';
+      } else {
+        for (const { key, value } of sending) {
+          originals.set(key, value);
+          const pending = edits.get(key);
+          if (pending?.value === value) edits.delete(key);
+          else if (pending) pending.before = value;
+        }
+      }
+    } catch {
+      error = 'Could not reach the dev server. Your draft is still here.';
+    }
+    const sameDraft = sending.length === edits.size && sending.every(edit => edits.get(edit.key)?.value === edit.value);
+    sending = null;
+    if (error && sameDraft) refresh(error, true);
+    else schedule();
+  }
   for (const el of fields) {
     const key = el.dataset.homeCopy;
     const restored = edits.get(key);
@@ -31,42 +82,33 @@ function enableEditor() {
     el.contentEditable = 'plaintext-only';
     el.setAttribute('role', 'textbox');
     el.setAttribute('aria-label', `Edit ${key.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
+    el.addEventListener('compositionstart', () => { composing = true; });
+    el.addEventListener('compositionend', () => { composing = false; schedule(); });
+    el.addEventListener('blur', flushPending);
     el.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' && !event.isComposing) {
         event.preventDefault();
-        if ((event.metaKey || event.ctrlKey) && !save.disabled) save.click();
+        if (event.metaKey || event.ctrlKey) flush();
       }
     });
     el.addEventListener('input', () => {
       const before = edits.get(key)?.before ?? originals.get(key);
       const value = el.textContent.trim();
-      if (value === originals.get(key)) edits.delete(key);
+      if (value === originals.get(key) && !sending?.some(edit => edit.key === key)) edits.delete(key);
       else edits.set(key, { key, before, value });
-      refresh();
+      schedule();
     });
   }
   discard.onclick = () => {
     edits.clear();
-    refresh();
+    sessionStorage.removeItem(storageKey);
     location.reload();
   };
-  save.onclick = async () => {
-    save.disabled = discard.disabled = true;
-    const payload = [...edits.values()];
-    try {
-      const response = await fetch('/__home-copy', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
-      });
-      const message = await response.text();
-      if (response.ok) {
-        for (const { key, value } of payload) {
-          originals.set(key, value);
-          if (edits.get(key)?.value === value) edits.delete(key);
-          else if (edits.has(key)) edits.get(key).before = value;
-        }
-      }
-      refresh(message);
-    } catch { refresh('Could not reach the dev server. Your draft is still here.'); }
-  };
-  refresh();
+  retry.onclick = flush;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushPending(); });
+  window.addEventListener('beforeunload', event => {
+    if (edits.size) { event.preventDefault(); event.returnValue = true; }
+  });
+  if (edits.size) schedule();
+  else refresh('Edits save automatically.');
 }
