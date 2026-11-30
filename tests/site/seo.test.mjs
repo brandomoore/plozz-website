@@ -278,7 +278,6 @@ test('screenshots reference only the reviewed capture inventory', () => {
 
 test('home features FTP with distinct source icons and keeps detail links in the footer', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), 'Free and open source. Plays practically everything.');
   const sources = hero.match(/<ul\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
   const items = [...sources.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) => item);
   const names = items.map(item => plain(item.match(/<span\b[^>]*>([\s\S]*?)<\/span>/)[1]));
@@ -295,9 +294,11 @@ test('home features FTP with distinct source icons and keeps detail links in the
   assert(faq.mainEntity.some((item) => item.name.includes('alternative to Infuse')));
 });
 
-test('the hero has one static app screenshot and one download action', () => {
+test('the hero introduces the player with three device home screens and one download action', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.equal([...hero.matchAll(/<picture\b/g)].length, 1);
+  assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
+  const screens = [...hero.matchAll(/<picture\b[^>]*>[\s\S]*?<img\b[^>]*src="\/screenshots\/plozz-demo-([\w-]+)-\d+\.[^"]+"[^>]*>[\s\S]*?<\/picture>/g)];
+  assert.deepEqual(screens.map(([, screen]) => screen).sort(), ['ipad-home', 'iphone-home', 'tv-home']);
   assert.doesNotMatch(hero, /<button\b/);
   assert.doesNotMatch(home.match(/<header\b[\s\S]*?<\/header>/)[0], /apps\.apple\.com/);
   const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];

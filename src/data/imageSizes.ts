@@ -19,12 +19,10 @@
  * out of device-frames.css gives an answer that is wrong by a third.
  */
 
-/**
- * The static home screenshot fills the content column up to 960px.
- *
- * measured  320:272  375:327  720:672  860:812  1003:955  1152+:960
- */
-export const HERO = '(max-width: 1008px) calc(100vw - 48px), 960px';
+// Home screens inside the 944px hardware composition, excluding their bezels.
+export const HERO_TV = '(max-width: 560px) calc(84.1vw - 40px), (max-width: 992px) calc(74.1vw - 35px), 699px';
+export const HERO_IPAD = '(max-width: 560px) calc(31vw - 14px), (max-width: 992px) calc(24.2vw - 11px), 229px';
+export const HERO_IPHONE = '(max-width: 560px) calc(16.3vw - 7px), (max-width: 992px) calc(11.9vw - 5px), 113px';
 
 /**
  * .shot on the interior pages and .sky-screen in the circadian section. Both

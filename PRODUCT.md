@@ -26,11 +26,12 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 ## Design Principles
 
 - Give each viewport one dominant idea.
-- Lead with “Free and open source. Plays practically everything.” and one App
-  Store download button. Use the app's server marks and distinct labeled icons
+- Pair the gradient wordmark and “Plays practically everything.” with a plain
+  description of the free, open-source player and one App Store download button.
+  Show real home screens inside a TV with an Apple TV box and remote, an iPhone,
+  and an iPad. Below the devices, use the app's server marks and distinct labeled icons
   for live TV and featured share protocols. Feature FTP in the hero; list both
-  FTP and SFTP in the network-shares compatibility details. Leave
-  space around the row so the still app capture just enters the first viewport.
+  FTP and SFTP in the network-shares compatibility details.
   Keep GitHub and Discord in the footer, not beside the hero download.
 - Use the supplied gradient wordmark in the header; the app icon and favicon
   remain separate assets.

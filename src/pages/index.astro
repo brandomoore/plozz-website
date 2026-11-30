@@ -9,12 +9,13 @@ import Confluence from "../components/Confluence.astro";
 import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
-import { HERO, DEVICE_IPAD, DEVICE_IPHONE } from "../data/imageSizes";
+import HeroDevices from "../components/HeroDevices.astro";
+import { HERO_TV, DEVICE_IPAD, DEVICE_IPHONE } from "../data/imageSizes";
 import { shotSrcset } from "../data/shots";
 import { INCLUDED, DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
 import { faqs, stripHtml } from "../data/faqs";
-import { SOCIAL_IMAGE_PATH } from "../data/brand";
+import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
 
 const heroShot = "plozz-demo-tv-home";
 const heroSources = [
@@ -106,7 +107,7 @@ const faqLd = {
     as="image"
     type="image/avif"
     imagesrcset={shotSrcset(heroShot, "avif")}
-    imagesizes={HERO}
+    imagesizes={HERO_TV}
     fetchpriority="high"
   />
   <SiteHeader />
@@ -115,30 +116,25 @@ const faqLd = {
     <section class="hero">
       <div class="container">
         <div class="hero-intro">
-          <h1><span>Free and open source.</span> Plays practically everything.</h1>
+          <img class="hero-wordmark" src={WORDMARK_PATH} width="826" height="568" alt="Plozz" />
+          <h1>Plays practically everything.</h1>
+          <p>A free, open-source media player for Apple TV, iPhone and iPad.</p>
           <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
             <Icon name="simple-icons:apple" aria-hidden="true" />
             Download on the App Store
           </a>
-          <ul class="hero-sources" id="sources" aria-label="Supported media sources" role="list">
-            {heroSources.map(source => (
-              <li>
-                {"image" in source
-                  ? <img src={source.image} width="28" height="28" alt="" />
-                  : <Icon name={source.icon} aria-hidden="true" />}
-                <span>{source.label}</span>
-              </li>
-            ))}
-          </ul>
         </div>
-        <Shot
-          name={heroShot}
-          alt="Plozz on Apple TV with Sol Levante artwork and Continue Watching"
-          sizes={HERO}
-          class="hero-shot"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <HeroDevices tvHome={heroShot} />
+        <ul class="hero-sources" id="sources" aria-label="Supported media sources" role="list">
+          {heroSources.map(source => (
+            <li>
+              {"image" in source
+                ? <img src={source.image} width="28" height="28" alt="" />
+                : <Icon name={source.icon} aria-hidden="true" />}
+              <span>{source.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
