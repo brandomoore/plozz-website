@@ -174,24 +174,33 @@ export async function build(stage, control, motion) {
   const remoteBounds=ground(remote);
   if(remoteBounds.min.x-boxBounds.max.x < .06)throw Error('Insufficient clearance between box and remote');
 
-  // A single tapered caustic sits under the shadows, not over the screen textures.
-  const lightVertex=`varying vec2 uv0;varying vec4 clipPos;void main(){uv0=uv;
-    clipPos=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=clipPos;}`;
+  // Lift only the rim in two shallow swells; the surrounding spill stays on the floor.
+  const lightVertex=`uniform float swellPhase;varying vec2 uv0,ellipse;varying vec4 clipPos;
+    void main(){
+      uv0=uv;
+      ellipse=vec2((position.x+.09)/4.43,(-position.y-.48+.105*position.x)/1.82);
+      float r=length(ellipse),offset=(r-1.)/.32;
+      vec2 n=ellipse/max(r,.001);
+      float wave=dot(vec2(n.x*n.x-n.y*n.y,2.*n.x*n.y),vec2(cos(swellPhase),sin(swellPhase)));
+      float rise=exp(-offset*offset)*(.090+.078*wave)*(1.-.65*smoothstep(.55,.95,n.y));
+      clipPos=projectionMatrix*modelViewMatrix*vec4(position.xy,position.z+rise,1.);
+      gl_Position=clipPos;
+    }`;
   const softFrame=`float frameFade(){vec2 v=clipPos.xy/clipPos.w;
     float sides=1.-smoothstep(.72,.976,abs(v.x)),top=1.-smoothstep(.74,.976,v.y);
     float front=1.-smoothstep(.90,.993,-v.y);
     return sides*top*front*(1.-smoothstep(.97,1.28,length(v*vec2(.88,.81))));}`;
   const illumination=new T.ShaderMaterial({
     transparent:true,depthWrite:false,toneMapped:false,
-    uniforms:{spectrum:{value:spectrum},response:{value:new T.Vector2()},tide:{value:new T.Vector2()}},
+    uniforms:{spectrum:{value:spectrum},response:{value:new T.Vector2()},tide:{value:new T.Vector2()},swellPhase:{value:0}},
     vertexShader:lightVertex,
-    fragmentShader:`uniform sampler2D spectrum;uniform vec2 response,tide;varying vec2 uv0;varying vec4 clipPos;
+    fragmentShader:`uniform sampler2D spectrum;uniform vec2 response,tide;varying vec2 uv0,ellipse;varying vec4 clipPos;
       ${softFrame}
       void main(){
         vec2 p=vec2((uv0.x-.5)*10.8,(.5-uv0.y)*8.);
         float u=clamp(.465+p.x/9.6+.105*tide.x,0.,1.);
         vec3 hue=texture2D(spectrum,vec2(u,.5)).rgb;
-        vec2 e=vec2((p.x+.09)/4.23,(p.y-.48+.105*p.x)/1.72);
+        vec2 e=ellipse;
         float r=length(e), theta=atan(e.y,e.x);
         float d=r-1.+.037*sin(2.*theta+.38)+dot(tide*vec2(.031,.039),e);
         float wingL=exp(-dot((e-vec2(-.81,.38))*vec2(1.7,1.06),(e-vec2(-.81,.38))*vec2(1.7,1.06)));
@@ -201,8 +210,8 @@ export async function build(stage, control, motion) {
         float side=.28+.72*max(wingL,wingR);
         float gap=(e.x-.03)/.49;
         side*=1.-.22*smoothstep(.42,.93,e.y)*exp(-gap*gap);
-        float band=exp(-abs(d)*14.)*.22;
-        float caustic=exp(-abs(d)*mix(38.,80.,wingL))*.29;
+        float band=exp(-abs(d)*13.)*.22;
+        float caustic=exp(-abs(d)*mix(36.,76.,wingL))*.29;
         float spill=exp(-d*d*13.)*.14;
         float inner=exp(-dot(e*vec2(.85,1.02),e*vec2(.85,1.02))*1.6)*.056;
         float edge=(1.-smoothstep(.85,1.,abs(2.*uv0.x-1.)))*(1.-smoothstep(.84,1.,abs(2.*uv0.y-1.)))*frameFade();
@@ -213,7 +222,7 @@ export async function build(stage, control, motion) {
         #include <colorspace_fragment>
       }`
   });
-  const sweep=new T.Mesh(new T.PlaneGeometry(10.8,8),illumination);
+  const sweep=new T.Mesh(new T.PlaneGeometry(10.8,8,64,40),illumination);
   sweep.rotation.x=-Math.PI/2;sweep.position.set(0,-.013,.44);sweep.renderOrder=-2;scene.add(sweep);
   const sc=document.createElement('canvas');sc.width=sc.height=128;
   const ctx=sc.getContext('2d'),gradient=ctx.createRadialGradient(64,64,0,64,64,63);
@@ -280,6 +289,7 @@ export async function build(stage, control, motion) {
     if(previous && settled && now-previous<40){frame=requestAnimationFrame(tick);return;}
     const dt=previous?Math.min(.12,(now-previous)/1000):1/60;previous=now;
     time+=dt;illumination.uniforms.tide.value.set(Math.sin(time*.78),Math.cos(time*.78));
+    illumination.uniforms.swellPhase.value=time*.30;
     let moving=false;
     for(const a of actors) {
       const k=1-Math.exp(-dt*a.speed);
@@ -295,7 +305,7 @@ export async function build(stage, control, motion) {
   }
   function wake(){if(!frame&&running()){stage.classList.add('animating');frame=requestAnimationFrame(tick);}}
   function rest(){for(const a of actors)a.target.fill(0);wake();}
-  function snapHome(){time=0;illumination.uniforms.tide.value.set(0,1);for(const a of actors){a.target.fill(0);a.value.fill(0);a.apply(0,0,0);}previous=0;}
+  function snapHome(){time=0;illumination.uniforms.tide.value.set(0,1);illumination.uniforms.swellPhase.value=0;for(const a of actors){a.target.fill(0);a.value.fill(0);a.apply(0,0,0);}previous=0;}
   function sync(){
     const live=motion.matches && !lost;
     stage.classList.toggle('live',live);
