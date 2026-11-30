@@ -840,15 +840,21 @@ h3 {
     inset: 0;
     pointer-events: none;
     mask: var(--mark-mask) center / contain no-repeat;
-    background: var(--mark-ribbon) 0 0 / 200% 100% repeat-x;
-    animation: hero-ink-drift 24s linear infinite;
+    background: var(--mark-paint) center / 125% 150% no-repeat;
+    animation: hero-ink-x 10.7s ease-in-out -5.35s infinite alternate,
+               hero-ink-y 7.9s ease-in-out -3.95s infinite alternate;
   }
   .hero:has(.studio-motion[data-paused="true"]) .hero-wordmark::after {
     animation-play-state: paused;
   }
 }
-@keyframes hero-ink-drift {
-  to { background-position: -200% 0; }
+@keyframes hero-ink-x {
+  from { background-position-x: 12%; }
+  to { background-position-x: 88%; }
+}
+@keyframes hero-ink-y {
+  from { background-position-y: 73%; }
+  to { background-position-y: 27%; }
 }
 
 .hero-intro .btn {

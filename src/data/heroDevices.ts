@@ -10,14 +10,13 @@ export const spectrum = [...(paints[0]?.[2] ?? '').matchAll(/<stop (?:offset="([
   .map(([, offset, color]) => [Number(offset ?? 0), color] as const);
 if (spectrum.length < 2) throw new Error('Missing wordmark gradient for the homepage');
 
-// Unclip the same paint layers onto a ribbon. A mirrored second tile makes
-// both the pastel bands and their pearly highlights continuous at the seam.
-const ribbon = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1652 568">
+// Extend the original paints beyond all four edges. At 125% x 150%, their
+// centered crop matches the original 826 x 568 artwork without scaling it.
+const paint = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-103.25 -142 1032.5 852">
   <defs>${paints.map(([gradient]) => gradient).join('')}</defs>
-  <g id="tile">${paints.map(([, id]) => `<rect width="826" height="568" fill="url(#${id})"/>`).join('')}</g>
-  <use xlink:href="#tile" transform="translate(1652 0) scale(-1 1)"/>
+  ${paints.map(([, id]) => `<rect x="-103.25" y="-142" width="1032.5" height="852" fill="url(#${id})"/>`).join('')}
 </svg>`;
-export const wordmarkRibbon = `data:image/svg+xml,${encodeURIComponent(ribbon)}`;
+export const wordmarkPaint = `data:image/svg+xml,${encodeURIComponent(paint)}`;
 
 export const poster = {
   src: medium.src,
