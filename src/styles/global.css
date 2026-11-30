@@ -2745,11 +2745,11 @@ a.cell:hover .cell-arrow {
 }
 
 .source-filaments { stroke-linecap: round; }
-.confluence-wires .wire { stroke-width: 3.2; opacity: .36; }
-.spectrum-band { opacity: .53; }
+.confluence-wires .wire { stroke-width: 3.2; opacity: .21; }
+.spectrum-band { opacity: .14; }
 .wire-pulse, .ink-pulse { opacity: 0; }
 .wire-pulse {
-  stroke-width: 5.5;
+  stroke-width: 4;
   stroke-dasharray: 14 120;
 }
 
@@ -2764,20 +2764,20 @@ a.cell:hover .cell-arrow {
 }
 @keyframes prism-arrival {
   0% { opacity: 0; stroke-dashoffset: 14; }
-  3% { opacity: 1; }
-  18% { opacity: 1; stroke-dashoffset: -86; }
+  5% { opacity: .42; }
+  18% { opacity: .42; stroke-dashoffset: -86; }
   21%, 100% { opacity: 0; stroke-dashoffset: -100; }
 }
 @keyframes prism-refraction {
   0%, 15% { opacity: 0; transform: translateX(-268px); }
-  18% { opacity: 1; transform: translateX(-54px); }
-  32% { opacity: 1; transform: translateX(675px); }
+  18% { opacity: .32; transform: translateX(-54px); }
+  32% { opacity: .32; transform: translateX(675px); }
   38%, 100% { opacity: 0; transform: translateX(1020px); }
 }
 @keyframes prism-bloom {
-  0%, 18%, 72%, 100% { opacity: .50; transform: scale(.93, .95); }
-  32% { opacity: .86; transform: scale(1.02, 1.13); }
-  47% { opacity: .70; transform: scale(1.15, 1.08); }
+  0%, 18%, 72%, 100% { opacity: .14; transform: scale(.97, .98); }
+  32% { opacity: .25; transform: scale(1.02, 1.05); }
+  47% { opacity: .19; transform: scale(1.08, 1.03); }
 }
 @media (forced-colors: active) {
   .source-filaments, .luminous-word { filter: none; }

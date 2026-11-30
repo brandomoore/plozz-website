@@ -2,13 +2,13 @@
 import { Icon } from "astro-icon/components";
 import { WORDMARK_PATH } from "../data/brand";
 
-// Source colors mirror Plozz's CoreUI/ProviderBrandMark.brandTint.
+// Match each source's hue to a pastel stop in public/plozz-wordmark.svg.
 const SOURCES = [
-  { name: "Plex", src: "/providers/plex.svg", color: "#e5a00d", origin: [113, 285], angle: -27, delay: -2.4 },
-  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#8761f2", origin: [252, 208], angle: -12, delay: 0 },
-  { name: "Emby", src: "/providers/emby.png", color: "#52b54b", origin: [377, 284], angle: -2, delay: -4.8 },
-  { name: "Silo", mark: "/providers/silo.svg", color: "#0034fb", origin: [539, 285], angle: 12, delay: -1.2 },
-  { name: "Shares", icon: "ph:folders", color: "#2aa89e", origin: [708, 310], angle: 27, delay: -3.6 },
+  { name: "Plex", src: "/providers/plex.svg", color: "#FFE3A9", origin: [113, 285], angle: -27, delay: -2.4 },
+  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#D9ADEE", origin: [252, 208], angle: -12, delay: 0 },
+  { name: "Emby", src: "/providers/emby.png", color: "#B8E6CE", origin: [377, 284], angle: -2, delay: -4.8 },
+  { name: "Silo", mark: "/providers/silo.svg", color: "#AEB8F2", origin: [539, 285], angle: 12, delay: -1.2 },
+  { name: "Shares", icon: "ph:folders", color: "#A2DFEC", origin: [708, 310], angle: 27, delay: -3.6 },
 ];
 
 /* Vertical position of each source, as a percentage of the stage height. Shared
@@ -89,21 +89,19 @@ const LAYOUTS = [
               <feGaussianBlur stdDeviation="10" />
             </filter>
             <filter id={`${cls}-letter-glow`} x="-55%" y="-65%" width="210%" height="230%">
-              <feGaussianBlur stdDeviation="62" result="aura" />
-              <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="near" />
-              <feMerge><feMergeNode in="aura" /><feMergeNode in="near" /><feMergeNode in="SourceGraphic" /></feMerge>
+              <feGaussianBlur stdDeviation="58" />
+              <feComponentTransfer result="aura"><feFuncA type="linear" slope=".18" /></feComponentTransfer>
+              <feMerge><feMergeNode in="aura" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
             {SOURCES.map((s, i) => (<>
               <linearGradient id={`${cls}-wash-${i}`} x1="0" y1=".55" x2="1" y2=".45">
                 <stop stop-color={s.color} stop-opacity="0" />
-                <stop offset=".32" stop-color={s.color} />
-                <stop offset=".63" stop-color={`color-mix(in srgb, ${s.color}, white 40%)`} />
-                <stop offset=".76" stop-color={`color-mix(in srgb, ${s.color}, white 82%)`} />
+                <stop offset=".5" stop-color={s.color} />
                 <stop offset="1" stop-color={s.color} stop-opacity="0" />
               </linearGradient>
               <linearGradient id={`${cls}-beam-${i}`}>
                 <stop stop-color={s.color} stop-opacity="0" />
-                <stop offset=".12" stop-color={`color-mix(in srgb, ${s.color}, white 30%)`} />
+                <stop offset=".22" stop-color={s.color} />
                 <stop offset=".5" stop-color={s.color} stop-opacity=".88" />
                 <stop offset="1" stop-color={s.color} stop-opacity="0" />
               </linearGradient>
@@ -115,7 +113,7 @@ const LAYOUTS = [
             ))}
             {paths.map((d, i) => (
               <path class="wire-pulse" d={d} pathLength="100"
-                stroke={`color-mix(in srgb, ${SOURCES[i].color}, white 32%)`} style={`--d:${SOURCES[i].delay}s`} />
+                stroke={SOURCES[i].color} style={`--d:${SOURCES[i].delay}s`} />
             ))}
           </g>
           <g class="word-spectrum" transform={`translate(${markX} ${markY})`} filter={`url(#${cls}-diffusion)`}>
