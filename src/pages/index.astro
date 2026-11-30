@@ -121,24 +121,26 @@ const faqLd = {
 
     <div class="feature-grid">
     <section id="sources" class="source-grid" aria-labelledby="merge-heading">
-      <div class="source-intro">
-        <h2 id="merge-heading"><Copy field="libraryTitle" /></h2>
-        <p><Copy field="libraryBody" /></p>
+      <div class="source-spread">
+        <div class="source-intro">
+          <h2 id="merge-heading"><Copy field="libraryTitle" /></h2>
+          <p><Copy field="libraryBody" /></p>
+        </div>
+        <div class="source-figure"><Confluence /></div>
+        <a class="source-detail" href="/network-shares">
+          <Icon name="ph:folders" aria-hidden="true" />
+          <h3><Copy field="sharesTitle" /></h3>
+          <p><Copy field="sharesBody" /></p>
+          <small>SMB · NFS · WebDAV · SFTP · FTP</small>
+          <span class="source-link"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
+        </a>
+        <a class="source-detail" href="/live-tv">
+          <Icon name="ph:television" aria-hidden="true" />
+          <h3><Copy field="liveTitle" /></h3>
+          <p><Copy field="liveBody" /></p>
+          <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
+        </a>
       </div>
-      <div class="source-figure"><Confluence /></div>
-      <a class="source-detail" href="/network-shares">
-        <Icon name="ph:folders" aria-hidden="true" />
-        <h3><Copy field="sharesTitle" /></h3>
-        <p><Copy field="sharesBody" /></p>
-        <small>SMB · NFS · WebDAV · SFTP · FTP</small>
-        <span class="source-link"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-      </a>
-      <a class="source-detail" href="/live-tv">
-        <Icon name="ph:television" aria-hidden="true" />
-        <h3><Copy field="liveTitle" /></h3>
-        <p><Copy field="liveBody" /></p>
-        <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-      </a>
     </section>
 
     <section class="band" aria-labelledby="icloud-heading">
@@ -202,7 +204,7 @@ const faqLd = {
       </div>
     </section>
 
-    <section class="band" aria-labelledby="watching-heading">
+    <section class="band chapter-start" aria-labelledby="watching-heading">
       <div class="container">
         <div class="band-head">
           <h2 id="watching-heading"><Copy field="watchTitle" /></h2>

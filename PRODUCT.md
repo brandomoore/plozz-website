@@ -30,18 +30,16 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   description of the free, open-source player and one App Store download button.
   Keep the download action a white pill. Layer iPhone and iPad in front of the
   lower corners of the TV, with the box and remote visible between them.
-  Let the front arc reach into the space between the remote and the iCloud
-  caption. Keep the sides in place and the edge gently rising and falling.
+  Let the front arc extend below the remote. Keep the sides in place and the edge gently rising and falling.
   Keep it in the wordmark palette and leave the screens untinted.
   Let the handhelds drift slowly and independently. Offer a pause
   control and a matching still for reduced motion.
   Use the current published app artwork, not older simulator captures, for this hero.
-  Below the devices, use the app's server marks and distinct labeled icons
-  for live TV and featured share protocols. Feature FTP in the hero; list both
-  FTP and SFTP in the network-shares compatibility details.
+  Immediately below the devices, show the supported servers once in the
+  library diagram. Give NAS protocols and live TV their own linked surfaces.
   Keep GitHub and Discord in the footer, not beside the hero download.
-- On the homepage, let the centered wordmark stand alone on arrival. Put the
-  sticky navigation after the hero. Interior pages keep their wordmark and
+- On the homepage, let the centered wordmark stand alone on arrival. Put a
+  compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
   navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
 - Reserve color for authentic brand artwork, the Plozz logo light, and primary actions.
@@ -49,6 +47,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - Use authentic provider assets without altering their artwork.
 - Make every visible word earn its place; prefer short labels over explanatory copy.
 - Vary section treatment by importance instead of repeating the same container pattern.
+- On the homepage, use faint outer rails and occasional full-width chapter
+  rules. Leave space between rounded media and link surfaces; align plain
+  text to the grid without drawing borders around it.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Demonstrate a setting, do not list it. A page of option names is raw data, not
   design. Lead with the question a person arrives with, answer it in one line,
@@ -169,7 +170,7 @@ channels or channel subscription. Source setup carries an Experimental note on
 both TV and mobile; navigation is simply Live TV.
 
 IPTV / Live TV is a first-class supported source: include it in navigation,
-the hero's source list and social artwork, not in extra hero paragraphs.
+the sources section below the hero and social artwork, not in extra hero paragraphs.
 `/live-tv` owns the details. Current capabilities were checked against
 [`docs/live-tv-prototype.md` at e95ccd6](https://github.com/brandomoore/Plozz/blob/e95ccd6c907cfbac64b3c3ee8aca902a266c7428/docs/live-tv-prototype.md)
 on October 17, 2026: up to four-channel Multiview, guide/search, favorites,

@@ -2708,43 +2708,125 @@ a.cell:hover .cell-arrow {
 
 
 .feature-grid {
-  --grid-inset: clamp(22px, 3.8vw, 56px);
-  width: min(calc(100% - 32px), var(--maxw));
-  margin-inline: auto;
-  border: 1px solid var(--border);
-  background: #0b0b0c;
+  --rail: max(4%, calc((100% - var(--maxw)) / 2));
+  --inset: clamp(12px, 1.6vw, 24px);
+  --gutter: clamp(12px, 1.3vw, 20px);
+  --tile-padding: clamp(20px, 2.4vw, 36px);
+  --chapter-space: clamp(56px, 7vw, 104px);
+  --rule: #212124;
+  --tile: #151518;
+  --stage: #1b1b20;
+  position: relative;
+  border-block: 1px solid var(--rule);
 }
-.feature-grid .band { padding: 0; border-top: 1px solid var(--border); }
-.feature-grid .band > .container { max-width: none; padding: 0; }
-.feature-grid .band-head { max-width: none; margin: 0; padding: var(--grid-inset); }
-.feature-grid .slab { border: 0; border-top: 1px solid var(--border); border-radius: 0; }
-.feature-grid .cell { padding: var(--grid-inset); }
-.source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
-.source-grid > * { min-width: 0; padding: var(--grid-inset); }
-.source-grid > :nth-child(even) { border-left: 1px solid var(--border); }
-.source-intro, .source-figure { display: grid; align-content: center; }
+/* The rails belong to the page, not to the cards. Chapter rules cross both rails. */
+.feature-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--rail);
+  border-inline: 1px solid var(--rule);
+  pointer-events: none;
+}
+.feature-grid .band, .source-grid { padding: 0; }
+.feature-grid .band > .container, .source-spread {
+  width: auto;
+  max-width: none;
+  margin-inline: var(--rail);
+  padding: 0 var(--inset) var(--chapter-space);
+}
+.feature-grid .chapter-start { padding-top: var(--chapter-space); border-top: 1px solid var(--rule); }
+.feature-grid .band-head { margin: 0 0 clamp(24px, 3vw, 44px); padding-inline: var(--inset); }
+.feature-grid .slab { gap: var(--gutter); overflow: visible; border: 0; border-radius: 0; background: none; }
+.feature-grid .cell {
+  justify-content: center;
+  padding: var(--tile-padding);
+  background: transparent;
+}
+.feature-grid .cell p { max-width: 54ch; color: var(--text-muted); }
+.feature-grid a.cell,
+.feature-grid :is(.icloud-visual, .sky-cell, .source-figure, .source-detail) {
+  border-radius: var(--r-md);
+  background: var(--tile);
+}
+.feature-grid :is(a.cell, .source-detail):is(:hover, :focus-visible) { background: #202024; }
+.feature-grid :is(a.cell, .source-detail):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.feature-grid .icloud-visual {
+  align-items: center;
+  overflow: hidden;
+  background: var(--stage);
+}
+.feature-grid .icloud-devices { max-width: 100%; }
+.feature-grid .sky-cell { padding: 0; overflow: hidden; }
+.feature-grid .playback-formats { row-gap: clamp(24px, 3vw, 44px); }
+.feature-grid .playback-formats > :not(a), .feature-grid li.cell {
+  justify-content: flex-start;
+  padding: 8px var(--inset);
+}
+.feature-grid .cell-go, .source-link {
+  display: inline-flex; align-items: center; align-self: flex-start; gap: 8px;
+  padding: 7px 12px; border-radius: var(--r-pill);
+  color: var(--text); background: #2a2a2e; font-size: .82rem;
+}
+.source-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  padding-top: var(--chapter-space);
+}
+.source-grid { scroll-margin-top: 40px; }
+.source-intro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  gap: var(--gutter); align-items: end;
+  margin-bottom: clamp(18px, 2.6vw, 40px);
+  padding-inline: var(--inset);
+}
 .source-intro h2 {
-  margin: 0; max-width: 12ch; font: var(--w-strong) clamp(2.1rem, 4.7vw, 4.25rem)/1.04 var(--font);
+  max-width: 14ch; margin: 0;
+  font: var(--w-strong) clamp(2.1rem, 4.3vw, 3.8rem)/1.04 var(--font);
   letter-spacing: var(--track-heading); text-wrap: balance;
 }
-.source-grid p { max-width: 42ch; margin: 14px 0 0; color: var(--text-muted); line-height: 1.55; }
-.source-figure .confluence { max-width: 480px; }
-.source-detail {
-  display: flex; flex-direction: column; align-items: flex-start;
-  border-top: 1px solid var(--border); color: var(--text); text-decoration: none;
+.source-grid p { max-width: 42ch; margin: 0; color: var(--text-muted); line-height: 1.55; }
+.feature-grid .source-figure {
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  min-width: 0;
+  padding: var(--tile-padding);
+  background: var(--stage);
 }
-.source-detail:hover, .source-detail:focus-visible { background: var(--bg-card); }
-.source-detail > svg { width: 28px; height: 28px; color: var(--text-muted); }
-.source-detail h3 { margin: 18px 0 0; font-size: clamp(1.2rem, 2vw, 1.6rem); letter-spacing: var(--track-ui); }
-.source-detail p { margin-top: 8px; }
-.source-detail small { margin-top: 12px; color: var(--text-muted); font: .78rem/1.5 var(--font-mono); }
-.source-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; font-size: .9rem; }
-@media (max-width: 650px) {
-  .source-grid { grid-template-columns: 1fr; }
-  .source-grid > :nth-child(even) { border-left: 0; }
-  .source-intro { padding-bottom: 0; }
-  .source-intro h2 { max-width: none; }
+.source-figure .confluence { max-width: 460px; }
+.source-detail {
+  display: grid; align-content: center; justify-items: start;
+  grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px;
+  padding: var(--tile-padding); color: var(--text); text-decoration: none;
+}
+.source-detail > svg {
+  grid-row: 1 / 3; width: 44px; height: 44px; padding: 10px;
+  border-radius: var(--r-sm); color: var(--text-muted); background: #26262b;
+}
+.source-detail > :not(svg) { grid-column: 2; }
+.source-detail h3 { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: var(--track-ui); }
+.source-detail small { color: var(--text-muted); font-size: .8rem; }
+.source-link { margin-top: 10px; }
+@media (max-width: 760px) {
+  .source-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .source-intro { grid-template-columns: 1fr; }
+  .feature-grid .source-figure { grid-column: 1 / -1; grid-row: auto; }
+  .source-figure .confluence { max-width: 330px; }
+  .source-detail { grid-template-columns: 1fr; }
+  .source-detail > svg, .source-detail > :not(svg) { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .feature-grid { --rail: 0px; --inset: 16px; }
+  .feature-grid::before { display: none; }
+  .source-spread { grid-template-columns: 1fr; }
+  .source-intro, .feature-grid .band-head { padding-inline: 4px; }
   .source-figure .confluence { max-width: 288px; }
+  .source-detail { grid-template-columns: auto minmax(0, 1fr); }
+  .source-detail > svg { grid-column: 1; grid-row: 1 / 3; }
+  .source-detail > :not(svg) { grid-column: 2; }
 }
 
 /* ---------- Merge confluence ----------
