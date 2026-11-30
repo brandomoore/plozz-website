@@ -189,7 +189,7 @@ export async function build(stage, control, motion) {
       clipPos=projectionMatrix*modelViewMatrix*vec4(position.xy,position.z+rise,1.);
       // Draw the near arc into the space below the remote, keeping its projected width.
       float foreground=clamp(ellipse.y,0.,1.2)*smoothstep(0.,.35,ellipse.y);
-      clipPos.y-=.144*foreground*clipPos.w;
+      clipPos.y-=.082*foreground*clipPos.w;
       gl_Position=clipPos;
     }`;
   const softFrame=`float frameFade(){vec2 v=clipPos.xy/clipPos.w;
