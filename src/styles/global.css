@@ -2745,39 +2745,47 @@ a.cell:hover .cell-arrow {
 }
 
 .source-filaments { stroke-linecap: round; }
-.confluence-wires .wire { stroke: #b0b0b0; stroke-width: 3.2; opacity: .21; }
-.spectrum-band { opacity: .14; }
-.wire-pulse, .ink-pulse { opacity: 0; }
+.confluence-wires .wire { stroke: #fff; stroke-width: 2; opacity: .58; }
+.spectrum-band { opacity: .22; }
+.wire-pulse, .entry-light, .flowing-ink, .ink-sheen { opacity: 0; }
 .wire-pulse {
-  stroke-width: 4;
-  stroke-dasharray: 14 120;
+  stroke-width: 4.6;
+  stroke-dasharray: 22 130;
 }
 
-/* The light starts spreading as the pulse crosses the ink, not after it exits. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .confluence-wires :is(.wire-pulse, .ink-pulse, .spectrum-band) {
-    animation: var(--phase) 6s linear var(--d) infinite;
+  .confluence-wires :is(.wire-pulse, .entry-light, .spectrum-band) {
+    animation: var(--phase) var(--cycle) linear var(--d) infinite;
   }
   .wire-pulse { --phase: prism-arrival; }
-  .ink-pulse { --phase: prism-refraction; }
+  .entry-light { --phase: prism-entry; }
   .spectrum-band { --phase: prism-bloom; }
+  /* At handoff, the arriving beam's stop is at the p. Move by one full
+     gradient repeat per cycle so the ink flows continuously, including at the seam. */
+  .flowing-ink {
+    opacity: .87;
+    animation: prism-flow var(--cycle) linear calc(var(--arrival) - var(--cycle)) infinite;
+  }
+  /* Restore the supplied artwork's pearly highlights without painting its static hues back on. */
+  .ink-sheen { mix-blend-mode: luminosity; opacity: .62; }
 }
 @keyframes prism-arrival {
-  0% { opacity: 0; stroke-dashoffset: 14; }
-  5% { opacity: .42; }
-  18% { opacity: .42; stroke-dashoffset: -86; }
-  21%, 100% { opacity: 0; stroke-dashoffset: -100; }
+  0% { opacity: 0; stroke-dashoffset: 22; }
+  4% { opacity: .86; }
+  18% { opacity: .86; stroke-dashoffset: -78; }
+  22%, 100% { opacity: 0; stroke-dashoffset: -100; }
 }
-@keyframes prism-refraction {
-  0%, 15% { opacity: 0; transform: translateX(-268px); }
-  18% { opacity: .32; transform: translateX(-54px); }
-  32% { opacity: .32; transform: translateX(675px); }
-  38%, 100% { opacity: 0; transform: translateX(1020px); }
+@keyframes prism-entry {
+  0%, 15%, 28%, 100% { opacity: 0; }
+  19% { opacity: .52; }
+}
+@keyframes prism-flow {
+  to { transform: translateX(var(--flow-width)); }
 }
 @keyframes prism-bloom {
-  0%, 18%, 72%, 100% { opacity: .14; transform: scale(.97, .98); }
-  32% { opacity: .25; transform: scale(1.02, 1.05); }
-  47% { opacity: .19; transform: scale(1.08, 1.03); }
+  0%, 10%, 65%, 100% { opacity: .22; transform: scale(.98); }
+  22% { opacity: .38; transform: scale(1.02); }
+  42% { opacity: .29; transform: scale(1.06); }
 }
 @media (forced-colors: active) {
   .source-filaments, .luminous-word { filter: none; }

@@ -4,11 +4,11 @@ import { WORDMARK_PATH } from "../data/brand";
 
 // Match each source's hue to a pastel stop in public/plozz-wordmark.svg.
 const SOURCES = [
-  { name: "Plex", src: "/providers/plex.svg", color: "#FFE3A9", origin: [113, 285], angle: -27, delay: -2.4 },
-  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#D9ADEE", origin: [252, 208], angle: -12, delay: 0 },
-  { name: "Emby", src: "/providers/emby.png", color: "#B8E6CE", origin: [377, 284], angle: -2, delay: -4.8 },
-  { name: "Silo", mark: "/providers/silo.svg", color: "#AEB8F2", origin: [539, 285], angle: 12, delay: -1.2 },
-  { name: "Shares", icon: "ph:folders", color: "#A2DFEC", origin: [708, 310], angle: 27, delay: -3.6 },
+  { name: "Plex", src: "/providers/plex.svg", color: "#FFE3A9", x: 113, angle: 43, delay: -2.4 },
+  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#D9ADEE", x: 252, angle: 80, delay: 0 },
+  { name: "Emby", src: "/providers/emby.png", color: "#B8E6CE", x: 377, angle: 0, delay: -4.8 },
+  { name: "Silo", mark: "/providers/silo.svg", color: "#AEB8F2", x: 539, angle: 61, delay: -1.2 },
+  { name: "Shares", icon: "ph:folders", color: "#A2DFEC", x: 708, angle: 22, delay: -3.6 },
 ];
 
 /* Vertical position of each source, as a percentage of the stage height. Shared
@@ -28,8 +28,12 @@ const WIDE: Layout = { h: 380, lockRight: 31.25, hubLeft: 54 };
 const NARROW: Layout = { h: 368, lockRight: 40, hubLeft: 59 };
 
 const VB_W = 480;
-// Origins are inside the five letters in the original 826 × 568 artwork.
 const MARK_SCALE = 0.14;
+// In the original artwork, (48,284) is the edge of the p where the wires arrive.
+const ENTRY_X = 48;
+const CYCLE = 6;
+const FLOW_WIDTH = 2100;
+const stops = SOURCES.map(s => ({ offset: -s.delay / CYCLE, color: s.color })).sort((a, b) => a.offset - b.offset);
 
 function wires(L: Layout) {
   const hubY = L.h / 2;
@@ -56,14 +60,14 @@ const LAYOUTS = [
   { cls: "wires-narrow", L: NARROW },
 ].map(({ cls, L }) => ({
   cls, L, paths: wires(L),
-  markX: L.hubLeft * VB_W / 100 - 48 * MARK_SCALE,
+  markX: L.hubLeft * VB_W / 100 - ENTRY_X * MARK_SCALE,
   markY: L.h / 2 - 284 * MARK_SCALE,
 }));
 ---
 
 <div
   class="confluence"
-  style={`--lock-right-wide:${WIDE.lockRight}%;--lock-right-narrow:${NARROW.lockRight}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h}`}
+  style={`--lock-right-wide:${WIDE.lockRight}%;--lock-right-narrow:${NARROW.lockRight}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h};--cycle:${CYCLE}s;--flow-width:${FLOW_WIDTH}px;--arrival:${CYCLE * .18}s`}
 >
   <div class="confluence-stage" aria-hidden="true">
     {
@@ -80,9 +84,9 @@ const LAYOUTS = [
             <mask id={`${cls}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="826" height="568" style="mask-type:alpha">
               <image href={WORDMARK_PATH} width="826" height="568" />
             </mask>
-            <filter id={`${cls}-filaments`} x="-12%" y="-8%" width="124%" height="116%">
+            <filter id={`${cls}-filaments`} x="-18%" y="-8%" width="136%" height="116%">
               <feGaussianBlur stdDeviation="4.3" result="mist" />
-              <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="core" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="core" />
               <feMerge><feMergeNode in="mist" /><feMergeNode in="core" /></feMerge>
             </filter>
             <filter id={`${cls}-diffusion`} x="-20%" y="-65%" width="140%" height="230%">
@@ -93,19 +97,17 @@ const LAYOUTS = [
               <feComponentTransfer result="aura"><feFuncA type="linear" slope=".18" /></feComponentTransfer>
               <feMerge><feMergeNode in="aura" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
-            {SOURCES.map((s, i) => (<>
-              <linearGradient id={`${cls}-wash-${i}`} x1="0" y1=".55" x2="1" y2=".45">
-                <stop stop-color={s.color} stop-opacity="0" />
-                <stop offset=".5" stop-color={s.color} />
+            <linearGradient id={`${cls}-flow`} gradientUnits="userSpaceOnUse" x1={ENTRY_X} x2={ENTRY_X + FLOW_WIDTH} spreadMethod="repeat">
+              {stops.map(({ offset, color }) => <stop offset={offset} stop-color={color} />)}
+              <stop offset="1" stop-color={stops[0].color} />
+            </linearGradient>
+            {SOURCES.map((s, i) => (
+              <radialGradient id={`${cls}-light-${i}`} fx=".35">
+                <stop stop-color={s.color} />
+                <stop offset=".48" stop-color={s.color} stop-opacity=".6" />
                 <stop offset="1" stop-color={s.color} stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id={`${cls}-beam-${i}`}>
-                <stop stop-color={s.color} stop-opacity="0" />
-                <stop offset=".22" stop-color={s.color} />
-                <stop offset=".5" stop-color={s.color} stop-opacity=".88" />
-                <stop offset="1" stop-color={s.color} stop-opacity="0" />
-              </linearGradient>
-            </>))}
+              </radialGradient>
+            ))}
           </defs>
           <g class="source-filaments" filter={`url(#${cls}-filaments)`}>
             {paths.map((d) => (
@@ -116,22 +118,29 @@ const LAYOUTS = [
                 stroke={SOURCES[i].color} style={`--d:${SOURCES[i].delay}s`} />
             ))}
           </g>
-          <g class="word-spectrum" transform={`translate(${markX} ${markY})`} filter={`url(#${cls}-diffusion)`}>
+          <g class="word-spectrum" transform={`translate(${markX} ${L.h / 2})`} filter={`url(#${cls}-diffusion)`}>
             {SOURCES.map((s, i) => (
-              <g transform={`translate(${s.origin[0] * MARK_SCALE} ${s.origin[1] * MARK_SCALE}) rotate(${s.angle})`}>
-                <path class="spectrum-band" d="M-28 -8 Q96 -24 320 -53 V53 Q96 24 -28 8 Z"
-                  fill={`url(#${cls}-beam-${i})`} style={`--d:${s.delay}s`} />
+              <g transform={`translate(${s.x * MARK_SCALE} 0)`}>
+                <g class="spectrum-band" fill={`url(#${cls}-light-${i})`}
+                  style={`--d:${s.delay + (s.x - ENTRY_X) * CYCLE / FLOW_WIDTH}s`}>
+                  {(s.angle ? [-s.angle, s.angle] : [0]).map(angle => (
+                    <ellipse transform={`rotate(${angle})`} cx={angle ? 66 : 102} cy="0"
+                      rx={angle ? 99 : 143} ry={angle ? 29 : 36} />
+                  ))}
+                </g>
               </g>
             ))}
           </g>
+          {SOURCES.map((s, i) => (
+            <ellipse class="entry-light" cx={L.hubLeft * VB_W / 100} cy={L.h / 2} rx="13" ry="6"
+              fill={`url(#${cls}-light-${i})`} style={`--d:${s.delay}s`} />
+          ))}
           <g class="luminous-word" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} filter={`url(#${cls}-letter-glow)`}>
             <image href={WORDMARK_PATH} width="826" height="568" />
             <g mask={`url(#${cls}-ink)`}>
-              {SOURCES.map((s, i) => (
-                <rect class="ink-pulse" x="-220" y="0" width="536" height="568"
-                  fill={`url(#${cls}-wash-${i})`} style={`--d:${s.delay}s`} />
-              ))}
+              <rect class="flowing-ink" x={-FLOW_WIDTH} width={826 + FLOW_WIDTH} height="568" fill={`url(#${cls}-flow)`} />
             </g>
+            <image class="ink-sheen" href={WORDMARK_PATH} width="826" height="568" />
           </g>
         </svg>
       ))
