@@ -13,7 +13,7 @@ import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
 import { PROFILE_LIBRARY } from "../data/imageSizes";
-import { poster, spectrum } from "../data/heroDevices";
+import { poster, wordmarkRibbon } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
 import { faqs, stripHtml } from "../data/faqs";
@@ -114,7 +114,7 @@ const faqLd = {
     <section class="hero">
       <div class="container">
         <div class="hero-intro">
-          <h1 class="hero-wordmark" style={`--mark-mask:url('${WORDMARK_PATH}');--mark-colors:${spectrum.map(([at, color]) => `${color} ${at * 100}%`).join(',')}`}>
+          <h1 class="hero-wordmark" style={`--mark-mask:url('${WORDMARK_PATH}');--mark-ribbon:url("${wordmarkRibbon}")`}>
             <img src={WORDMARK_PATH} width="826" height="568" alt="Plozz" />
           </h1>
           <p><Copy field="hero" /></p>
