@@ -2644,29 +2644,12 @@ a.cell:hover .cell-arrow {
   min-width: 0;
   overflow: hidden;
   padding: var(--tile-padding);
-  background:
-    radial-gradient(ellipse at 95% 47%, #393948, transparent 58%),
-    #18191c;
+  background: transparent;
+  mask-image: linear-gradient(to right, #000 79%, transparent);
 }
 .source-figure .confluence {
   --border-bright: #84858d;
-  --brand: #c5dce9;
   max-width: 460px;
-}
-/* The five wires meet the mark; the spectrum opens out from that same point. */
-.source-figure .confluence-stage::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: var(--hub-left);
-  width: 140%;
-  height: 240%;
-  transform: translateY(-50%);
-  background: conic-gradient(at 0 50%, transparent 39deg, #54496b 54deg,
-    #9c84ab 66deg, #bec8d5 73deg, #93b7b9 78deg, #e9dcba 87deg,
-    #c4a797 96deg, #886876 105deg, #57485d 119deg, transparent 144deg);
-  filter: blur(6px);
-  pointer-events: none;
 }
 .source-detail {
   display: grid; align-content: center; justify-items: start;
@@ -2688,7 +2671,6 @@ a.cell:hover .cell-arrow {
 }
 .source-detail:is(:hover, :focus-visible) .source-link { text-decoration: underline; text-underline-offset: .25em; }
 @media (forced-colors: active) {
-  .source-figure .confluence-stage::before { display: none; }
   .source-detail { outline: 1px solid LinkText; }
 }
 @media (max-width: 760px) {
@@ -2724,11 +2706,7 @@ a.cell:hover .cell-arrow {
 
 .confluence-stage {
   --lock-right: var(--lock-right-wide);
-  --hub-left: var(--hub-left-wide);
   --logo-h: 7.7cqh;
-  --hub-icon: calc(var(--logo-h) * 1.25);
-  --hub-pad: calc(var(--logo-h) * 0.4);
-  --hub-pad-x: calc(var(--logo-h) * 0.68);
   position: relative;
   aspect-ratio: var(--wide-aspect);
   container-type: size;
@@ -2738,14 +2716,9 @@ a.cell:hover .cell-arrow {
 @container (max-width: 430px) {
   .confluence-stage {
     --lock-right: var(--lock-right-narrow);
-    --hub-left: var(--hub-left-narrow);
     /* Capped at the size the wide arrangement tops out at, so a narrow window
        never shows larger wordmarks than a desktop one. */
     --logo-h: min(9cqh, 34px);
-    /* Trim the hub so the lockup fits inside the narrower stage. */
-    --hub-icon: calc(var(--logo-h) * 0.9);
-    --hub-pad: calc(var(--logo-h) * 0.26);
-    --hub-pad-x: calc(var(--logo-h) * 0.44);
     aspect-ratio: var(--narrow-aspect);
   }
 }
@@ -2778,68 +2751,51 @@ a.cell:hover .cell-arrow {
   fill: none;
 }
 
-/* A short lit segment riding the same path, so the direction of travel reads as
-   "into Plozz" without animating the line itself.
-
-   pathLength normalises every wire to 100 units. Without it the dash offsets
-   are in real path units, and the outer wires are 231px against the inner
-   ones' 168px, so their pulses reached the hub at different moments.
-
-   With dash D on a 100-unit path and a gap of 100 (period P = D + 100), the
-   dash sits at [P - offset, P - offset + D]. Running the offset from P + D
-   (head on the start) to P - 100 (tail through the end) puts the head on the
-   end at exactly 100 / (100 + D) of that run. D = 25 makes it 80%.
-
-   The run occupies part of the cycle and the wire then rests: 1.5s of travel
-   within the 4.1s period, which is 36.585%, so impact lands at
-   0.8 x 36.585% = 29.268%, or 1.2s. The impact keyframe is stated outright
-   rather than left to fall out of the interpolation, so the moment survives a
-   change to the timings.
-   Linear throughout, because easing would move that moment in time while
-   leaving it at 80% of the value, which is how the flash drifted before.
-
-   No fade-out is needed. Past 29.268% the head has left the path and the tail
-   has not, so the dash is drawn shorter and shorter until it is gone at
-   36.585% -- it
-   is eaten by the panel edge, which is the absorption itself. */
-.confluence-wires .wire-pulse {
-  stroke: var(--brand);
-  stroke-width: 2.6;
-  /* Container units, so the glow keeps its proportion to the wire at every
-     size; a fixed px radius reads far heavier on a phone. Both stops are wide
-     and faint rather than one tight and bright: a small high-alpha shadow just
-     thickens the stroke into a hard edge instead of reading as light. */
-  filter: drop-shadow(0 0 0.75cqw rgba(96, 202, 255, 0.4))
-    drop-shadow(0 0 1.9cqw rgba(0, 164, 220, 0.28));
-  fill: none;
-  stroke-linecap: round;
-  stroke-dasharray: 25 100;
-  stroke-dashoffset: 150;
-  animation: confluence-travel 4.1s linear infinite;
-  /* Launch offset comes from the component, which owns the cycle's rhythm. */
-  animation-delay: var(--d);
+.ray-spine { stroke: currentColor; stroke-width: 1; opacity: .48; }
+.ray-halo { fill: currentColor; opacity: .19; }
+.wire-pulse, .ray-pulse, .ink-pulse { opacity: 0; }
+.wire-pulse {
+  stroke: currentColor; stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 14 120;
 }
+.wire-pulse, .ray-pulse { filter: drop-shadow(0 0 3px currentColor); }
 
-@keyframes confluence-travel {
-  0% {
-    stroke-dashoffset: 150;
-    opacity: 0;
+/* Each source shares its clock with a band of refracted color inside the ink
+   and one emitted ray. The pulse reaches the p at 18% and the last z at 32%. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .confluence-wires :is(.wire-pulse, .ink-pulse, .ray-pulse, .ray-halo) {
+    animation: var(--phase) 6s linear var(--d) infinite;
   }
-  3% {
-    opacity: 1;
-  }
-  29.268% {
-    stroke-dashoffset: 50;
-    opacity: 1;
-  }
-  36.585% {
-    stroke-dashoffset: 25;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 25;
-    opacity: 1;
-  }
+  .wire-pulse { --phase: prism-arrival; }
+  .ink-pulse { --phase: prism-refraction; }
+  .ray-pulse { --phase: prism-emission; }
+  .ray-halo { --phase: prism-afterglow; }
+}
+@keyframes prism-arrival {
+  0% { opacity: 0; stroke-dashoffset: 14; }
+  3% { opacity: 1; }
+  18% { opacity: 1; stroke-dashoffset: -86; }
+  21%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+@keyframes prism-refraction {
+  0%, 15% { opacity: 0; transform: translateX(-268px); }
+  18% { opacity: 1; transform: translateX(-54px); }
+  32% { opacity: 1; transform: translateX(675px); }
+  38%, 100% { opacity: 0; transform: translateX(1020px); }
+}
+@keyframes prism-emission {
+  0%, 31% { opacity: 0; transform: translateX(0); }
+  32% { opacity: 1; transform: translateX(0); }
+  55% { opacity: 1; transform: translateX(var(--travel)); }
+  60%, 100% { opacity: 0; transform: translateX(calc(var(--travel) + 48px)); }
+}
+@keyframes prism-afterglow {
+  0%, 31%, 65%, 100% { opacity: .19; }
+  37% { opacity: .62; }
+}
+@media (forced-colors: active) {
+  .confluence-wires .wire, .ray-spine { stroke: CanvasText; }
+  .ray-halo { display: none; }
 }
 
 .confluence-sources {
@@ -2886,122 +2842,6 @@ a.cell:hover .cell-arrow {
   line-height: 1;
 }
 
-/* Anchor the wordmark by the edge where the wires converge. */
-.confluence-hub {
-  position: absolute;
-  left: var(--hub-left);
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  padding: var(--hub-pad) var(--hub-pad-x);
-  overflow: hidden;
-  border-radius: calc((var(--hub-icon) + var(--hub-pad) * 2) * 0.3);
-  background: #17171a;
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
-/* Each arrival then disperses across the surface rather than flaring at the
-   edge: a soft body of light that enters at the contact point, travels the
-   width of the panel, and spreads and dims as it goes. Eased out, so it moves
-   quickly on impact and slows as it dissipates, which is how light actually
-   falls off. Clipped by the container, so it stays inside the surface.
-
-   One layer per wire, each carrying its own wire's delay. Arrivals land about a
-   second apart and a sweep takes about 1.6s to cross, so they still overlap; a
-   single shared element could only ever show one. */
-.hub-absorb {
-  position: absolute;
-  /* Overruns the panel on both axes: the body of light is wider than the
-     surface it crosses, and running it past the top and bottom keeps it full
-     through the middle instead of fading to nothing inside the panel. The
-     container clips the excess. */
-  top: -28%;
-  bottom: -28%;
-  left: 0;
-  width: 116%;
-  transform-origin: center center;
-  /* closest-side, so the gradient always resolves to zero exactly at the
-     layer's own edge. A fixed radius wider than the layer's half-width gets cut
-     off by that edge instead, which drew a hard vertical seam across the panel.
-     The layer is wider than it is tall, so the light spreads along the
-     direction of travel. Blue rather than the cyan-leaning --brand: 210deg
-     against its 196deg, and faint, since several overlap and compound. */
-  background: radial-gradient(
-    closest-side,
-    rgba(125, 187, 255, 0.34),
-    rgba(45, 125, 255, 0.12) 50%,
-    rgba(45, 125, 255, 0) 100%
-  );
-  opacity: 0;
-  pointer-events: none;
-  /* Same period and same launch offset as its wire, pushed on by the 29.268% of
-     the period the pulse takes to reach the hub (1.2s of 4.1s), so the two
-     cannot drift. Peaks on its first frame, so the flash is the impact rather than a
-     fade-in after it. */
-  animation: hub-absorb 4.1s linear calc(var(--d) + 1.2s) infinite;
-}
-
-/* Offsets are a share of the layer's own width, and the layer is 116% of the
-   panel, so -55% starts its centre on the panel's left edge and 62% carries it
-   just past the right one.
-
-   The crossing takes 39% of the period, about 1.6s, so the light moves through
-   the panel rather than drifting across it.
-
-   Timed linear with the shape carried by the stops rather than an easing curve.
-   An ease-out ran the opacity down to 0.46 within 600ms, so the light peaked
-   while it was still small and off to the left and had all but gone by the time
-   it reached the panel. Holding it up through the first half of the crossing
-   lets it survive the trip; the x and scale stops still decelerate, so the
-   movement keeps its ease. */
-@keyframes hub-absorb {
-  0% {
-    opacity: 1;
-    transform: translateX(-55%) scale(0.55);
-  }
-  6% {
-    opacity: 0.92;
-    transform: translateX(-20%) scale(0.9);
-  }
-  16% {
-    opacity: 0.72;
-    transform: translateX(10%) scale(1.18);
-  }
-  28% {
-    opacity: 0.4;
-    transform: translateX(36%) scale(1.45);
-  }
-  39% {
-    opacity: 0;
-    transform: translateX(62%) scale(1.75);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(62%) scale(1.75);
-  }
-}
-
-.hub-mark {
-  display: block;
-  flex: none;
-  position: relative;
-  width: auto;
-  height: calc(var(--hub-icon) * 1.3);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .confluence-wires .wire-pulse {
-    animation: none;
-    opacity: 0;
-  }
-
-  /* The layer's resting state is transparent, so dropping the animation leaves
-     no glow behind. */
-  .hub-absorb {
-    animation: none;
-  }
-}
 
 
 /* ---------- Setup, playback and formats ---------- */

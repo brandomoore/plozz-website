@@ -1,70 +1,47 @@
 ---
-/**
- * Five sources, one library.
- *
- * Hairlines leave the source lockups and converge on a single point where
- * the Plozz mark sits. Sources are shown as their real wordmarks so they read
- * as the products people already know; network shares have no logo, so that
- * node is an icon plus the word. The hub is named too: every source carries its
- * name, so leaving the destination unlabelled asked a first-time visitor to
- * recognise the icon cold.
- *
- * Both layouts are generated from one set of percentages, and those same numbers
- * are handed to CSS as custom properties, so the SVG endpoints and the
- * CSS-positioned lockups cannot drift apart. Editing one side alone previously
- * left the wires ending 10px inside the hub. Narrow stages give the source
- * names more width by shortening the wire run.
- */
 import { Icon } from "astro-icon/components";
 import { WORDMARK_PATH } from "../data/brand";
 
 const SOURCES = [
-  { name: "Plex", src: "/providers/plex.svg" },
-  { name: "Jellyfin", src: "/providers/jellyfin.svg" },
-  { name: "Emby", src: "/providers/emby.png" },
-  { name: "Silo", mark: "/providers/silo.svg" },
-  { name: "Shares", icon: "ph:folders" },
+  { name: "Plex", src: "/providers/plex.svg", color: "#c197f1", angle: -31, delay: -2.4 },
+  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#82cfea", angle: -16, delay: 0 },
+  { name: "Emby", src: "/providers/emby.png", color: "#8de1c6", angle: -4, delay: -4.8 },
+  { name: "Silo", mark: "/providers/silo.svg", color: "#ffda99", angle: 12, delay: -1.2 },
+  { name: "Shares", icon: "ph:folders", color: "#eea3c6", angle: 29, delay: -3.6 },
 ];
 
 /* Vertical position of each source, as a percentage of the stage height. Shared
    by both layouts and by the CSS, so rows and wire ends always agree. */
 const ROW_PCT = [8, 29, 50, 71, 92];
 
-/* Staggered within the shared 4.1s cycle, out of row order. */
-const DELAY_S = [2.9, 0.85, 1.8, 0.1, 3.65];
-
-/* The hub is a lockup whose width depends on its own type, so it is anchored by
-   its left edge -- the side the wires actually touch. Anchoring by centre would
-   move the convergence point every time the label's width changed. */
-
 type Layout = {
   /* viewBox height; width is always 480 so one unit means the same in both. */
   h: number;
   /* Where the lockup column ends, as a percentage of stage width. */
   lockRight: number;
-  /* The hub lockup's left edge, as a percentage of stage width. */
+  /* The first letter's ink edge, as a percentage of stage width. */
   hubLeft: number;
 };
 
-const WIDE: Layout = { h: 380, lockRight: 31.25, hubLeft: 68 };
-const NARROW: Layout = { h: 368, lockRight: 40, hubLeft: 62 };
+const WIDE: Layout = { h: 380, lockRight: 31.25, hubLeft: 54 };
+const NARROW: Layout = { h: 368, lockRight: 40, hubLeft: 59 };
 
 const VB_W = 480;
+// In the original 826 × 568 artwork: enter the p at (48,284), exit the top lip of the last z at (777,231).
+const MARK_SCALE = 0.14;
+const BEAM_LENGTH = 310;
 
 function wires(L: Layout) {
   const hubY = L.h / 2;
   const startX = (L.lockRight / 100) * VB_W + 16;
-  /* Ends just inside the hub rather than short of it: the panel is opaque and
-     painted after the wires, so the last couple of units are hidden and the
-     line reads as meeting the edge with no gap. */
-  const endX = (L.hubLeft / 100) * VB_W + 2;
+  const endX = (L.hubLeft / 100) * VB_W;
   const run = endX - startX;
 
   return ROW_PCT.map((p) => {
     const y = (p / 100) * L.h;
     /* Lines leave and arrive flat and do their bending in the middle. The
        outgoing handle grows with vertical distance, so the outer lines hold
-       their        line longer and the sources arrive as a fan rather than a braid.
+       their line longer and the sources arrive as a fan rather than a braid.
        Scaling it by the run keeps that shape when the run gets short. */
     const vFrac = Math.abs(y - hubY) / hubY;
     const cp1 = startX + run * (0.45 + 0.35 * vFrac);
@@ -77,38 +54,87 @@ function wires(L: Layout) {
 const LAYOUTS = [
   { cls: "wires-wide", L: WIDE },
   { cls: "wires-narrow", L: NARROW },
-];
+].map(({ cls, L }) => ({
+  cls, L, paths: wires(L),
+  markX: L.hubLeft * VB_W / 100 - 48 * MARK_SCALE,
+  markY: L.h / 2 - 284 * MARK_SCALE,
+}));
 ---
 
 <div
   class="confluence"
-  style={`--lock-right-wide:${WIDE.lockRight}%;--hub-left-wide:${WIDE.hubLeft}%;--lock-right-narrow:${NARROW.lockRight}%;--hub-left-narrow:${NARROW.hubLeft}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h}`}
+  style={`--lock-right-wide:${WIDE.lockRight}%;--lock-right-narrow:${NARROW.lockRight}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h}`}
 >
   <div class="confluence-stage" aria-hidden="true">
     {
-      LAYOUTS.map(({ cls, L }) => (
+      LAYOUTS.map(({ cls, L, paths, markX, markY }) => (
         <svg
           class:list={["confluence-wires", cls]}
           viewBox={`0 0 ${VB_W} ${L.h}`}
           fill="none"
           aria-hidden="true"
+          focusable="false"
           preserveAspectRatio="xMidYMid meet"
         >
-          {/* All static wires first, then all pulses. Pairing each
-              wire with its own pulse in a group meant a later wire painted
-              over an earlier pulse, and since the wires converge, every pulse
-              was clipped by its neighbours just before it landed. */}
-          {wires(L).map((d) => (
+          <defs>
+            <mask id={`${cls}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="826" height="568" style="mask-type:alpha">
+              <image href={WORDMARK_PATH} width="826" height="568" />
+            </mask>
+            <linearGradient id={`${cls}-falloff`}>
+              <stop stop-color="white" />
+              <stop offset=".45" stop-color="white" stop-opacity=".85" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </linearGradient>
+            <mask id={`${cls}-rays`} maskUnits="userSpaceOnUse" x="-4" y="-180" width={BEAM_LENGTH + 4} height="360">
+              <rect x="-4" y="-180" width={BEAM_LENGTH + 4} height="360" fill={`url(#${cls}-falloff)`} />
+            </mask>
+            <filter id={`${cls}-bloom`} filterUnits="userSpaceOnUse" x="-12" y="-48" width={BEAM_LENGTH + 28} height="96">
+              <feGaussianBlur stdDeviation="3.5" />
+            </filter>
+            {SOURCES.map((s, i) => (<>
+              <linearGradient id={`${cls}-wash-${i}`} x1="0" y1=".55" x2="1" y2=".45">
+                <stop stop-color={s.color} stop-opacity="0" />
+                <stop offset=".28" stop-color={SOURCES[(i + 1) % SOURCES.length].color} />
+                <stop offset=".6" stop-color={s.color} />
+                <stop offset=".76" stop-color="#fff5ec" />
+                <stop offset="1" stop-color={s.color} stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id={`${cls}-trail-${i}`}>
+                <stop stop-color={s.color} stop-opacity="0" />
+                <stop offset=".69" stop-color={s.color} />
+                <stop offset="1" stop-color="#fff5ec" />
+              </linearGradient>
+            </>))}
+          </defs>
+          {paths.map((d) => (
             <path class="wire" d={d} />
           ))}
-          {wires(L).map((d, i) => (
+          {paths.map((d, i) => (
             <path
               class="wire-pulse"
               d={d}
               pathLength="100"
-              style={`--d:${DELAY_S[i]}s`}
+              style={`--d:${SOURCES[i].delay}s; color:${SOURCES[i].color}`}
             />
           ))}
+          <g transform={`translate(${markX + 777 * MARK_SCALE} ${markY + 231 * MARK_SCALE})`} mask={`url(#${cls}-rays)`}>
+            {SOURCES.map((s, i) => (
+              <g transform={`rotate(${s.angle})`} style={`color:${s.color};--d:${s.delay}s;--travel:${BEAM_LENGTH}px`}>
+                <path class="ray-halo" d={`M0 0 L${BEAM_LENGTH} -26 V20 Z`} filter={`url(#${cls}-bloom)`} />
+                <path class="ray-spine" d={`M0 0 h${BEAM_LENGTH}`} />
+                <path class="ray-pulse" d="M-48 0 Q-24 -1 -2 -1.5 Q2 0 -2 1.5 Z" fill={`url(#${cls}-trail-${i})`} />
+              </g>
+            ))}
+          </g>
+          <g transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`}>
+            <image href={WORDMARK_PATH} width="826" height="568" />
+            <g mask={`url(#${cls}-ink)`}>
+              {SOURCES.map((s, i) => (
+                <rect class="ink-pulse" x="-220" y="0" width="536" height="568"
+                  fill={`url(#${cls}-wash-${i})`} style={`--d:${s.delay}s`} />
+              ))}
+            </g>
+          </g>
         </svg>
       ))
     }
@@ -131,17 +157,6 @@ const LAYOUTS = [
       }
     </ul>
 
-    <div class="confluence-hub">
-      {
-        /* One wash per wire rather than one shared element, so overlapping
-           arrivals each get their own, instead of the second waiting its
-           turn. Each takes its wire's launch offset. */
-        DELAY_S.map((d) => (
-          <span class="hub-absorb" style={`--d:${d}s`} aria-hidden="true" />
-        ))
-      }
-      <img class="hub-mark" src={WORDMARK_PATH} alt="" width="826" height="568" />
-    </div>
   </div>
 
   <span class="sr-only">
