@@ -2648,7 +2648,6 @@ a.cell:hover .cell-arrow {
   mask-image: linear-gradient(to right, #000 79%, transparent);
 }
 .source-figure .confluence {
-  --border-bright: #84858d;
   max-width: 460px;
 }
 .source-detail {
@@ -2692,7 +2691,7 @@ a.cell:hover .cell-arrow {
 }
 
 /* ---------- Merge confluence ----------
-   Five hairlines converge on one point. Geometry is authored in a 480-wide
+   Five streams feed the wordmark. Geometry is authored in a 480-wide
    viewBox and the stage is locked to that aspect, so the percentage-placed
    lockups land exactly on the wire ends. The outer element is the query
    container; the stage inside it is the size container the art scales against,
@@ -2745,31 +2744,23 @@ a.cell:hover .cell-arrow {
   }
 }
 
-.confluence-wires .wire {
-  stroke: var(--border-bright);
-  stroke-width: 1.25;
-  fill: none;
-}
-
-.ray-spine { stroke: currentColor; stroke-width: 1; opacity: .48; }
-.ray-halo { fill: currentColor; opacity: .19; }
-.wire-pulse, .ray-pulse, .ink-pulse { opacity: 0; }
+.source-filaments { stroke-linecap: round; }
+.confluence-wires .wire { stroke-width: 3.2; opacity: .36; }
+.spectrum-band { opacity: .53; }
+.wire-pulse, .ink-pulse { opacity: 0; }
 .wire-pulse {
-  stroke: currentColor; stroke-width: 2.5; stroke-linecap: round;
+  stroke-width: 5.5;
   stroke-dasharray: 14 120;
 }
-.wire-pulse, .ray-pulse { filter: drop-shadow(0 0 3px currentColor); }
 
-/* Each source shares its clock with a band of refracted color inside the ink
-   and one emitted ray. The pulse reaches the p at 18% and the last z at 32%. */
+/* The light starts spreading as the pulse crosses the ink, not after it exits. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .confluence-wires :is(.wire-pulse, .ink-pulse, .ray-pulse, .ray-halo) {
+  .confluence-wires :is(.wire-pulse, .ink-pulse, .spectrum-band) {
     animation: var(--phase) 6s linear var(--d) infinite;
   }
   .wire-pulse { --phase: prism-arrival; }
   .ink-pulse { --phase: prism-refraction; }
-  .ray-pulse { --phase: prism-emission; }
-  .ray-halo { --phase: prism-afterglow; }
+  .spectrum-band { --phase: prism-bloom; }
 }
 @keyframes prism-arrival {
   0% { opacity: 0; stroke-dashoffset: 14; }
@@ -2783,19 +2774,15 @@ a.cell:hover .cell-arrow {
   32% { opacity: 1; transform: translateX(675px); }
   38%, 100% { opacity: 0; transform: translateX(1020px); }
 }
-@keyframes prism-emission {
-  0%, 31% { opacity: 0; transform: translateX(0); }
-  32% { opacity: 1; transform: translateX(0); }
-  55% { opacity: 1; transform: translateX(var(--travel)); }
-  60%, 100% { opacity: 0; transform: translateX(calc(var(--travel) + 48px)); }
-}
-@keyframes prism-afterglow {
-  0%, 31%, 65%, 100% { opacity: .19; }
-  37% { opacity: .62; }
+@keyframes prism-bloom {
+  0%, 18%, 72%, 100% { opacity: .50; transform: scale(.93, .95); }
+  32% { opacity: .86; transform: scale(1.02, 1.13); }
+  47% { opacity: .70; transform: scale(1.15, 1.08); }
 }
 @media (forced-colors: active) {
-  .confluence-wires .wire, .ray-spine { stroke: CanvasText; }
-  .ray-halo { display: none; }
+  .source-filaments, .luminous-word { filter: none; }
+  .confluence-wires .wire { stroke: CanvasText; stroke-width: 1.5; opacity: 1; }
+  .word-spectrum { display: none; }
 }
 
 .confluence-sources {

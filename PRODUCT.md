@@ -42,8 +42,8 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
   navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
-- In the server diagram, let each pulse color the letters themselves and
-  emerge from the final “z” as a ray. Leave the wordmark unboxed. Use
+- In the server diagram, carry each provider’s app tint along its feathered
+  path, through the letters and into a soft glow from the whole unboxed wordmark. Use
   neutral surfaces for the drive and broadcast monitor illustrations. Leave
   screens and provider marks untinted.
 - Distinguish media-server support from direct network-share support.
