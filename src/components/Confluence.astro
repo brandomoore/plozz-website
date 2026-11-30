@@ -4,11 +4,11 @@ import { WORDMARK_PATH } from "../data/brand";
 
 // Match each source's hue to a pastel stop in public/plozz-wordmark.svg.
 const SOURCES = [
-  { name: "Plex", src: "/providers/plex.svg", color: "#FFE3A9", x: 113, angle: 43, delay: -2.4 },
-  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#D9ADEE", x: 252, angle: 80, delay: 0 },
-  { name: "Emby", src: "/providers/emby.png", color: "#B8E6CE", x: 377, angle: 0, delay: -4.8 },
-  { name: "Silo", mark: "/providers/silo.svg", color: "#AEB8F2", x: 539, angle: 61, delay: -1.2 },
-  { name: "Shares", icon: "ph:folders", color: "#A2DFEC", x: 708, angle: 22, delay: -3.6 },
+  { name: "Plex", src: "/providers/plex.svg", color: "#FFE3A9", delay: -2.4 },
+  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#D9ADEE", delay: 0 },
+  { name: "Emby", src: "/providers/emby.png", color: "#B8E6CE", delay: -4.8 },
+  { name: "Silo", mark: "/providers/silo.svg", color: "#AEB8F2", delay: -1.2 },
+  { name: "Shares", icon: "ph:folders", color: "#A2DFEC", delay: -3.6 },
 ];
 
 /* Vertical position of each source, as a percentage of the stage height. Shared
@@ -20,16 +20,16 @@ type Layout = {
   h: number;
   /* Where the lockup column ends, as a percentage of stage width. */
   lockRight: number;
-  /* The first letter's ink edge, as a percentage of stage width. */
-  hubLeft: number;
 };
 
-const WIDE: Layout = { h: 380, lockRight: 31.25, hubLeft: 54 };
-const NARROW: Layout = { h: 368, lockRight: 40, hubLeft: 59 };
+const WIDE: Layout = { h: 380, lockRight: 28 };
+const NARROW: Layout = { h: 368, lockRight: 30 };
 
 const VB_W = 480;
+const JUNCTION_X = VB_W / 2;
+const CENTER_X = (JUNCTION_X + VB_W) / 2;
 const MARK_SCALE = 0.14;
-// In the original artwork, (48,284) is the edge of the p where the wires arrive.
+// In artwork coordinates the p begins at x=48; the full mark is 826 units wide.
 const ENTRY_X = 48;
 const CYCLE = 6;
 const FLOW_WIDTH = 2100;
@@ -38,7 +38,7 @@ const stops = SOURCES.map(s => ({ offset: -s.delay / CYCLE, color: s.color })).s
 function wires(L: Layout) {
   const hubY = L.h / 2;
   const startX = (L.lockRight / 100) * VB_W + 4;
-  const endX = (L.hubLeft / 100) * VB_W;
+  const endX = JUNCTION_X;
   const run = endX - startX;
 
   return ROW_PCT.map((p) => {
@@ -60,14 +60,14 @@ const LAYOUTS = [
   { cls: "wires-narrow", L: NARROW },
 ].map(({ cls, L }) => ({
   cls, L, paths: wires(L),
-  markX: L.hubLeft * VB_W / 100 - ENTRY_X * MARK_SCALE,
+  markX: CENTER_X - 413 * MARK_SCALE,
   markY: L.h / 2 - 284 * MARK_SCALE,
 }));
 ---
 
 <div
   class="confluence"
-  style={`--lock-right-wide:${WIDE.lockRight}%;--lock-right-narrow:${NARROW.lockRight}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h};--cycle:${CYCLE}s;--flow-width:${FLOW_WIDTH}px;--arrival:${CYCLE * .18}s`}
+  style={`--lock-right-wide:${WIDE.lockRight}%;--lock-right-narrow:${NARROW.lockRight}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h};--cycle:${CYCLE}s;--flow-width:${FLOW_WIDTH}px;--arrival:${CYCLE * .21}s`}
 >
   <div class="confluence-stage" aria-hidden="true">
     {
@@ -85,12 +85,9 @@ const LAYOUTS = [
               <image href={WORDMARK_PATH} width="826" height="568" />
             </mask>
             <filter id={`${cls}-filaments`} x="-18%" y="-8%" width="136%" height="116%">
-              <feGaussianBlur stdDeviation="4.3" result="mist" />
-              <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="core" />
-              <feMerge><feMergeNode in="mist" /><feMergeNode in="core" /></feMerge>
-            </filter>
-            <filter id={`${cls}-diffusion`} x="-20%" y="-65%" width="140%" height="230%">
-              <feGaussianBlur stdDeviation="10" />
+              <feGaussianBlur stdDeviation="1.8" />
+              <feComponentTransfer><feFuncA type="linear" slope=".38" /></feComponentTransfer>
+              <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
             <filter id={`${cls}-letter-glow`} x="-55%" y="-65%" width="210%" height="230%">
               <feGaussianBlur stdDeviation="58" />
@@ -101,40 +98,38 @@ const LAYOUTS = [
               {stops.map(({ offset, color }) => <stop offset={offset} stop-color={color} />)}
               <stop offset="1" stop-color={stops[0].color} />
             </linearGradient>
-            {SOURCES.map((s, i) => (
-              <radialGradient id={`${cls}-light-${i}`} fx=".35">
-                <stop stop-color={s.color} />
-                <stop offset=".48" stop-color={s.color} stop-opacity=".6" />
-                <stop offset="1" stop-color={s.color} stop-opacity="0" />
-              </radialGradient>
-            ))}
+            <radialGradient id={`${cls}-falloff`}>
+              <stop stop-color="white" />
+              <stop offset=".38" stop-color="white" stop-opacity=".7" />
+              <stop offset=".76" stop-color="white" stop-opacity=".14" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </radialGradient>
+            <mask id={`${cls}-halo`} maskUnits="userSpaceOnUse" x="-112" y="-75" width="224" height="150">
+              <ellipse rx="112" ry="75" fill={`url(#${cls}-falloff)`} />
+            </mask>
+            <linearGradient id={`${cls}-rays`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-47" y2="47">
+              <stop stop-color={SOURCES[0].color} stop-opacity=".32" />
+              {SOURCES.map((s, i) => (
+                <>
+                  <stop offset={(i + .5) / SOURCES.length} stop-color={`color-mix(in srgb, ${s.color} 62%, #252638)`} />
+                  <stop offset={(i + 1) / SOURCES.length} stop-color={s.color} stop-opacity=".32" />
+                </>
+              ))}
+            </linearGradient>
           </defs>
           <g class="source-filaments" filter={`url(#${cls}-filaments)`}>
-            {paths.map((d) => (
-              <path class="wire" d={d} />
-            ))}
+            <path class="wire" d={paths.join(" ")} />
             {paths.map((d, i) => (
               <path class="wire-pulse" d={d} pathLength="100"
-                stroke={SOURCES[i].color} style={`--d:${SOURCES[i].delay}s`} />
+                style={`--d:${SOURCES[i].delay}s`} />
             ))}
           </g>
-          <g class="word-spectrum" transform={`translate(${markX} ${L.h / 2})`} filter={`url(#${cls}-diffusion)`}>
-            {SOURCES.map((s, i) => (
-              <g transform={`translate(${s.x * MARK_SCALE} 0)`}>
-                <g class="spectrum-band" fill={`url(#${cls}-light-${i})`}
-                  style={`--d:${s.delay + (s.x - ENTRY_X) * CYCLE / FLOW_WIDTH}s`}>
-                  {(s.angle ? [-s.angle, s.angle] : [0]).map(angle => (
-                    <ellipse transform={`rotate(${angle})`} cx={angle ? 66 : 102} cy="0"
-                      rx={angle ? 99 : 143} ry={angle ? 29 : 36} />
-                  ))}
-                </g>
-              </g>
-            ))}
+          <g class="word-spectrum" transform={`translate(${CENTER_X} ${L.h / 2})`}>
+            <g mask={`url(#${cls}-halo)`}>
+              <rect class="spectrum-wash" x="-120" y="-90" width="240" height="180"
+                transform="rotate(-9)" fill={`url(#${cls}-rays)`} />
+            </g>
           </g>
-          {SOURCES.map((s, i) => (
-            <ellipse class="entry-light" cx={L.hubLeft * VB_W / 100} cy={L.h / 2} rx="13" ry="6"
-              fill={`url(#${cls}-light-${i})`} style={`--d:${s.delay}s`} />
-          ))}
           <g class="luminous-word" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} filter={`url(#${cls}-letter-glow)`}>
             <image href={WORDMARK_PATH} width="826" height="568" />
             <g mask={`url(#${cls}-ink)`}>

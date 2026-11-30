@@ -2645,7 +2645,6 @@ a.cell:hover .cell-arrow {
   overflow: hidden;
   padding: var(--tile-padding);
   background: transparent;
-  mask-image: linear-gradient(to right, #000 79%, transparent);
 }
 .source-figure .confluence {
   max-width: 460px;
@@ -2744,23 +2743,21 @@ a.cell:hover .cell-arrow {
   }
 }
 
-.source-filaments { stroke-linecap: round; }
-.confluence-wires .wire { stroke: #fff; stroke-width: 2; opacity: .58; }
-.spectrum-band { opacity: .22; }
-.wire-pulse, .entry-light, .flowing-ink, .ink-sheen { opacity: 0; }
+.source-filaments { stroke: #fff; stroke-linecap: round; }
+.confluence-wires .wire { stroke-width: 1.75; opacity: .9; }
+.spectrum-wash { opacity: .32; }
+.wire-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
 .wire-pulse {
-  stroke-width: 4.6;
+  stroke-width: 3;
   stroke-dasharray: 22 130;
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .confluence-wires :is(.wire-pulse, .entry-light, .spectrum-band) {
-    animation: var(--phase) var(--cycle) linear var(--d) infinite;
+  .wire-pulse {
+    animation: prism-arrival var(--cycle) linear var(--d) infinite;
   }
-  .wire-pulse { --phase: prism-arrival; }
-  .entry-light { --phase: prism-entry; }
-  .spectrum-band { --phase: prism-bloom; }
-  /* At handoff, the arriving beam's stop is at the p. Move by one full
+  .spectrum-wash { animation: prism-drift var(--cycle) ease-in-out infinite alternate; }
+  /* Just after each pulse reaches the junction, its hue enters the p. Move by one full
      gradient repeat per cycle so the ink flows continuously, including at the seam. */
   .flowing-ink {
     opacity: .87;
@@ -2775,17 +2772,12 @@ a.cell:hover .cell-arrow {
   18% { opacity: .86; stroke-dashoffset: -78; }
   22%, 100% { opacity: 0; stroke-dashoffset: -100; }
 }
-@keyframes prism-entry {
-  0%, 15%, 28%, 100% { opacity: 0; }
-  19% { opacity: .52; }
-}
 @keyframes prism-flow {
   to { transform: translateX(var(--flow-width)); }
 }
-@keyframes prism-bloom {
-  0%, 10%, 65%, 100% { opacity: .22; transform: scale(.98); }
-  22% { opacity: .38; transform: scale(1.02); }
-  42% { opacity: .29; transform: scale(1.06); }
+@keyframes prism-drift {
+  from { translate: 0 -3px; }
+  to { translate: 0 3px; }
 }
 @media (forced-colors: active) {
   .source-filaments, .luminous-word { filter: none; }
