@@ -178,17 +178,20 @@ export async function build(stage, control, motion) {
   const lightVertex=`uniform float swellPhase;varying vec2 uv0,ellipse;varying vec4 clipPos;
     void main(){
       uv0=uv;
-      ellipse=vec2((position.x+.09)/4.43,(-position.y-.48+.105*position.x)/1.82);
+      float x=(position.x+.09)/4.23;
+      // Open the oval front to back without moving its left and right tips.
+      float openArc=1.-smoothstep(.42,.95,abs(x));
+      ellipse=vec2(x,(-position.y-.48+.105*position.x)/mix(1.72,1.94,openArc));
       float r=length(ellipse),offset=(r-1.)/.32;
       vec2 n=ellipse/max(r,.001);
       float wave=dot(vec2(n.x*n.x-n.y*n.y,2.*n.x*n.y),vec2(cos(swellPhase),sin(swellPhase)));
-      float rise=exp(-offset*offset)*(.090+.078*wave)*(1.-.65*smoothstep(.55,.95,n.y));
+      float rise=openArc*exp(-offset*offset)*(.090+.078*wave)*(1.-.65*smoothstep(.55,.95,n.y));
       clipPos=projectionMatrix*modelViewMatrix*vec4(position.xy,position.z+rise,1.);
       gl_Position=clipPos;
     }`;
   const softFrame=`float frameFade(){vec2 v=clipPos.xy/clipPos.w;
     float sides=1.-smoothstep(.72,.976,abs(v.x)),top=1.-smoothstep(.74,.976,v.y);
-    float front=1.-smoothstep(.90,.993,-v.y);
+    float front=1.-smoothstep(.87,.97,-v.y);
     return sides*top*front*(1.-smoothstep(.97,1.28,length(v*vec2(.88,.81))));}`;
   const illumination=new T.ShaderMaterial({
     transparent:true,depthWrite:false,toneMapped:false,
@@ -210,8 +213,8 @@ export async function build(stage, control, motion) {
         float side=.28+.72*max(wingL,wingR);
         float gap=(e.x-.03)/.49;
         side*=1.-.22*smoothstep(.42,.93,e.y)*exp(-gap*gap);
-        float band=exp(-abs(d)*13.)*.22;
-        float caustic=exp(-abs(d)*mix(36.,76.,wingL))*.29;
+        float band=exp(-abs(d)*14.)*.22;
+        float caustic=exp(-abs(d)*mix(38.,80.,wingL))*.29;
         float spill=exp(-d*d*13.)*.14;
         float inner=exp(-dot(e*vec2(.85,1.02),e*vec2(.85,1.02))*1.6)*.056;
         float edge=(1.-smoothstep(.85,1.,abs(2.*uv0.x-1.)))*(1.-smoothstep(.84,1.,abs(2.*uv0.y-1.)))*frameFade();
@@ -241,7 +244,9 @@ export async function build(stage, control, motion) {
 
   const camera=new T.PerspectiveCamera(16.6, 1, .1, 60), focus=new T.Vector3(.025,1.93,.50);
   const neutralPitch=radians(11),neutralYaw=radians(1),distance=18.5;
-  camera.aspect=20/11;camera.updateProjectionMatrix();
+  // Extend only the bottom of the original 1800 x 990 view for the floor glow.
+  const renderWidth=1800,renderHeight=1080;
+  camera.setViewOffset(renderWidth,990,0,0,renderWidth,renderHeight);
   camera.position.set(focus.x+distance*Math.cos(neutralPitch)*Math.sin(neutralYaw),
     focus.y+distance*Math.sin(neutralPitch),focus.z+distance*Math.cos(neutralPitch)*Math.cos(neutralYaw));
   camera.lookAt(focus);camera.updateMatrixWorld();scene.updateMatrixWorld(true);
@@ -319,8 +324,8 @@ export async function build(stage, control, motion) {
   control.addEventListener('click',()=>{paused=!paused;sync();});
   function resize() {
     const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-    renderer.setSize(still?1800:w,still?990:h,false);
-    camera.aspect=20/11;camera.updateProjectionMatrix();if(!lost)paint();wake();
+    renderer.setSize(still?renderWidth:w,still?renderHeight:h,false);
+    if(!lost)paint();wake();
   }
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;if(inView)wake();else{stop();rest();}}).observe(stage);
@@ -331,7 +336,7 @@ export async function build(stage, control, motion) {
     let remaining=1;
     for(const a of actors) {
       const {min,max}=a.bounds,dx=Math.max(min.x-px,0,px-max.x),dy=Math.max(min.y-py,0,py-max.y);
-      const edge=1-T.MathUtils.smoothstep(Math.hypot(dx,dy*11/20),0,.025);
+      const edge=1-T.MathUtils.smoothstep(Math.hypot(dx,dy*r.height/r.width),0,.025);
       const weight=edge*remaining;remaining*=1-edge;
       a.target[0]=weight;
       a.target[1]=weight*T.MathUtils.clamp((2*px-min.x-max.x)/(max.x-min.x),-1,1);

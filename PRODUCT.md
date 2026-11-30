@@ -30,7 +30,8 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   description of the free, open-source player and one App Store download button.
   Keep the download action a white pill. Layer iPhone and iPad in front of the
   lower corners of the TV, with the box and remote visible between them.
-  Give the floor ring a wide footprint and a gently rising and falling edge.
+  Give the floor ring depth from front to back. Let its edge gently rise and
+  fall without spreading farther to the sides.
   Keep it in the wordmark palette and leave the screens untinted.
   Let the handhelds drift slowly and independently. Offer a pause
   control and a matching still for reduced motion.
