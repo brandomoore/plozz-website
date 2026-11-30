@@ -12,7 +12,7 @@ import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
-import { DEVICE_IPAD, DEVICE_IPHONE } from "../data/imageSizes";
+import { PROFILE_LIBRARY } from "../data/imageSizes";
 import { poster } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
@@ -110,7 +110,7 @@ const faqLd = {
     fetchpriority="high"
   />
   <HomeMenu />
-  <main>
+  <main class="homepage-content">
     <section class="hero">
       <div class="container">
         <div class="hero-intro">
@@ -151,62 +151,38 @@ const faqLd = {
 
     <section id="setup" class="band" aria-labelledby="icloud-heading">
       <div class="container">
-        <div class="sync-showcase">
-          <div class="band-head">
-            <h2 id="icloud-heading"><Copy field="syncTitle" /></h2>
-          </div>
-          <div class="sync-stage">
-            <div class="icloud-devices">
-              <div class="icloud-device-slot icloud-ipad-slot">
-                <div
-                  class="device device-ipad-pro device-spacegray device-demo-portrait"
-                >
-                  <div class="device-frame">
-                    <Shot
-                      name="plozz-demo-ipad-home"
-                      alt="Plozz on iPad"
-                      sizes={DEVICE_IPAD}
-                      fetchpriority="low"
-                      defer="viewport"
-                      class="device-screen"
-                    />
-                  </div>
-                  <div class="device-btns"></div>
-                  <div class="device-sensors"></div>
-                </div>
-              </div>
-              <div class="icloud-device-slot icloud-iphone-slot">
-                <div class="device device-iphone-14-pro device-black">
-                  <div class="device-frame">
-                    <Shot
-                      name="plozz-demo-iphone-library"
-                      alt="A populated film library in Plozz on iPhone"
-                      sizes={DEVICE_IPHONE}
-                      fetchpriority="low"
-                      defer="viewport"
-                      class="device-screen"
-                    />
-                  </div>
-                  <div class="device-stripe"></div>
-                  <div class="device-header"></div>
-                  <div class="device-sensors"></div>
-                  <div class="device-btns"></div>
-                  <div class="device-power"></div>
-                  <div class="device-home"></div>
-                </div>
+        <div class="band-head setup-intro">
+          <h2 id="icloud-heading"><Copy field="syncTitle" /></h2>
+          <p><Copy field="syncIntro" /></p>
+        </div>
+        <div class="setup-spread">
+          <article class="setup-panel profile-panel">
+            <h3><Copy field="profilesTitle" /></h3>
+            <p><Copy field="profilesBody" /></p>
+            <div class="profile-window">
+              <Shot name="plozz-demo-tv-library" sizes={PROFILE_LIBRARY}
+                alt="Movie posters in the Plozz library on Apple TV" defer="viewport" />
+            </div>
+          </article>
+          <article class="setup-panel sync-panel">
+            <h3><Copy field="syncSettingsTitle" /></h3>
+            <p><Copy field="syncSettingsBody" /></p>
+            <div class="sync-map" role="img" aria-label="iCloud sync between Apple TV, iPhone and iPad">
+              <Icon name="ph:cloud" aria-hidden="true" />
+              <svg class="sync-routes" viewBox="0 0 300 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M150 0v58 M150 4c0 31-100 10-100 54 M150 4c0 31 100 10 100 54" stroke="currentColor" />
+              </svg>
+              <div class="sync-endpoints" aria-hidden="true">
+                <span><Icon name="ph:television" />Apple TV</span>
+                <span><Icon name="ph:device-mobile" />iPhone</span>
+                <span><Icon name="ph:device-tablet" />iPad</span>
               </div>
             </div>
-          </div>
-          <div class="sync-notes">
-            <div class="cell">
-              <h3><Copy field="syncSettingsTitle" /></h3>
-              <p><Copy field="syncSettingsBody" /></p>
-            </div>
-            <div class="cell">
-              <h3><Copy field="profilesTitle" /></h3>
-              <p><Copy field="profilesBody" /></p>
-            </div>
-          </div>
+            <details class="sync-signin">
+              <summary><Copy field="syncSignInTitle" /></summary>
+              <p><Copy field="syncSignInBody" /></p>
+            </details>
+          </article>
         </div>
       </div>
     </section>
@@ -279,7 +255,7 @@ const faqLd = {
       </div>
     </section>
 
-    <section class="band" aria-labelledby="nopay-heading">
+    <section class="band included-band" id="included" aria-labelledby="nopay-heading">
       <div class="container">
         <div class="band-head">
           <h2 id="nopay-heading"><Copy field="includedTitle" /></h2>
@@ -300,9 +276,7 @@ const faqLd = {
         </ul>
       </div>
     </section>
-    </div>
-
-    <section class="donate" aria-labelledby="donate-heading">
+    <section class="donate" id="donate" aria-labelledby="donate-heading">
       <div class="container">
         <div class="donate-body">
           <div class="donate-copy">
@@ -355,7 +329,8 @@ const faqLd = {
       </div>
     </section>
 
-    <Closer />
+    <Closer downloadOnly />
+    </div>
   </main>
 
   <SiteFooter />

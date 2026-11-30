@@ -6,18 +6,19 @@ export interface Props {
   /** The second button. Defaults to the GitHub source link. */
   secondaryHref?: string;
   secondaryLabel?: string;
+  downloadOnly?: boolean;
 }
 
-const { secondaryHref = GITHUB_URL, secondaryLabel = "Read the source" } =
+const { secondaryHref = GITHUB_URL, secondaryLabel = "Read the source", downloadOnly = false } =
   Astro.props;
 const external = secondaryHref.startsWith("http");
 const github = secondaryHref.startsWith("https://github.com/");
 const docs = secondaryHref === DOCS_URL || secondaryHref.startsWith(`${DOCS_URL}/`);
 ---
 
-<section class="closer" aria-labelledby="closer-heading">
+<section class:list={["closer", { "closer-download": downloadOnly }]} aria-labelledby="closer-heading">
   <div class="container">
-    <h2 id="closer-heading">Free forever. <br />Open source.</h2>
+    <h2 id="closer-heading">Free forever. {!downloadOnly && <br />}Open source.</h2>
     <div class="closer-cta">
       <a
         class="btn btn-primary btn-lg btn-cta"
@@ -28,7 +29,7 @@ const docs = secondaryHref === DOCS_URL || secondaryHref.startsWith(`${DOCS_URL}
         <Icon name="simple-icons:apple" />
         Download on the App Store
       </a>
-      <a
+      {!downloadOnly && <a
         class="btn btn-light btn-lg"
         href={secondaryHref}
         target={external ? "_blank" : undefined}
@@ -37,7 +38,7 @@ const docs = secondaryHref === DOCS_URL || secondaryHref.startsWith(`${DOCS_URL}
         {github && <Icon name="simple-icons:github" />}
         {docs && <Icon name="ph:book-open" />}
         {secondaryLabel}
-      </a>
+      </a>}
     </div>
   </div>
 </section>

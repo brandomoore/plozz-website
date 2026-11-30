@@ -150,7 +150,7 @@ src/pages/          One .astro file per route (index, features, formats,
                     testflight, privacy, 404)
 src/components/      Reusable page sections
 src/data/           Site copy, FAQs, and the screenshot manifest
-src/styles/          Global and device-frame CSS
+src/styles/          Shared styles and homepage layouts
 public/              Static assets + the generated screenshots/ ladders
 functions/           Shared OAuth handlers (also used by legacy Pages previews)
 worker/              Production Worker router and static-asset 404 fallback

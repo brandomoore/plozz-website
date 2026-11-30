@@ -1,5 +1,3 @@
-@import "./device-frames.css";
-
 /* Manrope, self-hosted. One variable file covering the whole 400–700 range the
    design system uses, latin subset only, 24KB — smaller than the three static
    instances it replaces and a request to our own origin rather than a third
@@ -368,11 +366,7 @@ picture {
    normal <picture> it never generates a box in the first place. Source
    selection is part of HTML's candidate algorithm and does not consult display,
    so hiding them costs nothing. */
-picture > source,
-/* device-frames.css blankets `.device *` at (0,1,0), which outranks the bare
-   element selector and turns every <source> inside a device frame back into a
-   rendered box. It is the only such rule in the sheet. */
-.device picture > source {
+picture > source {
   display: none;
 }
 
@@ -1033,46 +1027,6 @@ h3 {
   /* Stack the diagram: the connector becomes the rule under the inputs. */
 
 
-}
-
-/* ---------- iCloud sync ---------- */
-.icloud-devices {
-  --tablet: .47;
-  --phone: .25;
-  position: relative;
-  width: calc(560px * var(--tablet) + 300px * var(--phone));
-  height: calc(729px * var(--tablet) + 10px);
-}
-
-.icloud-device-slot {
-  position: absolute;
-}
-
-.icloud-ipad-slot {
-  top: 0;
-  left: 0;
-}
-
-.icloud-ipad-slot .device {
-  transform: scale(var(--tablet));
-  transform-origin: top left;
-}
-
-.icloud-iphone-slot {
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  width: calc(428px * var(--phone));
-  height: calc(868px * var(--phone));
-}
-
-.icloud-iphone-slot .device {
-  transform: scale(var(--phone));
-  transform-origin: top left;
-}
-
-@media (max-width: 560px) {
-  .icloud-devices { --tablet: .32; --phone: .175; }
 }
 
 @media (max-width: 560px) {
@@ -2612,19 +2566,22 @@ a.cell:hover .cell-arrow {
 }
 
 
-.feature-grid {
+.homepage-content, .homepage-content + .site-footer {
   --rail: max(4%, calc((100% - var(--maxw)) / 2));
   --inset: clamp(12px, 1.6vw, 24px);
+  --text-inset: calc(2 * var(--inset));
+  --rule: #212124;
+}
+.feature-grid {
   --gutter: clamp(12px, 1.3vw, 20px);
   --tile-padding: clamp(20px, 2.4vw, 36px);
   --chapter-space: clamp(56px, 7vw, 104px);
-  --rule: #212124;
   --tile: #151518;
   position: relative;
   border-block: 1px solid var(--rule);
 }
 /* The rails belong to the page, not to the cards. Chapter rules cross both rails. */
-.feature-grid::before {
+.feature-grid::before, .homepage-content + .site-footer::before {
   content: "";
   position: absolute;
   inset: 0 var(--rail);
@@ -2648,7 +2605,7 @@ a.cell:hover .cell-arrow {
 }
 .feature-grid .cell p { max-width: 54ch; color: var(--text-muted); }
 .feature-grid a.cell,
-.feature-grid :is(.sync-showcase, .sky-cell, .source-figure, .source-detail) {
+.feature-grid :is(.sky-cell, .source-figure, .source-detail) {
   border-radius: var(--r-md);
   background: var(--tile);
 }
@@ -2743,8 +2700,8 @@ a.cell:hover .cell-arrow {
   .source-object { grid-area: auto / 1; width: 110px; }
 }
 @media (max-width: 560px) {
-  .feature-grid { --rail: 0px; --inset: 16px; }
-  .feature-grid::before { display: none; }
+  .homepage-content, .homepage-content + .site-footer { --rail: 0px; --inset: 16px; --text-inset: 20px; }
+  .feature-grid::before, .homepage-content + .site-footer::before { display: none; }
   .source-spread { grid-template-columns: 1fr; }
   .source-intro, .feature-grid .band-head { padding-inline: 4px; }
   .source-figure .confluence { max-width: 288px; }
@@ -3048,33 +3005,43 @@ a.cell:hover .cell-arrow {
 
 
 /* ---------- Setup, playback and formats ---------- */
-.sync-showcase { overflow: hidden; }
-.feature-grid .sync-showcase .band-head {
-  max-width: none; margin: 0; padding: var(--tile-padding) var(--tile-padding) 0;
+.feature-grid .setup-intro {
+  display: grid; grid-template-columns: 1.12fr 1fr; align-items: end;
+  gap: var(--gutter); max-width: none;
 }
-.sync-stage {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: grid; place-items: center;
-  padding: clamp(32px, 5vw, 64px) 0 28px;
+.setup-intro p { margin: 0; max-width: 40ch; }
+.setup-spread { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gutter); }
+.setup-panel {
+  min-width: 0; display: flex; flex-direction: column; padding: var(--tile-padding);
+  border-radius: var(--r-md); background: var(--tile);
 }
-.sync-stage::before {
-  content: ""; position: absolute; z-index: -1;
-  left: calc(50% + min(12vw, 128px)); top: 46%; transform: translate(-50%, -50%);
-  width: clamp(174px, 30vw, 340px); aspect-ratio: 1;
-  background: url("/art/sync-light.svg") center / contain no-repeat;
+.setup-panel h3 { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.45rem); letter-spacing: var(--track-ui); }
+.setup-panel p { margin: 8px 0 0; max-width: 52ch; color: var(--text-muted); line-height: 1.5; }
+.profile-panel { padding-bottom: 0; overflow: hidden; background: #1d1d21; }
+.profile-panel > p { margin-bottom: clamp(24px, 3vw, 44px); }
+.profile-window {
+  margin: auto calc(-1 * var(--tile-padding)) 0 0;
+  border-radius: var(--r-sm) 0 0; overflow: hidden; aspect-ratio: 2.45;
+  background: #101012; box-shadow: -2px -1px 14px rgb(0 0 0 / 18%);
 }
-.sync-stage::after {
-  content: ""; position: absolute; z-index: -1;
-  inset: auto 0 4px; height: 48px;
-  background: radial-gradient(ellipse closest-side, #09090be6, transparent);
-  width: min(72%, 440px); margin-inline: auto;
+.profile-window picture, .profile-window img { display: block; width: 100%; height: auto; }
+.sync-map {
+  display: grid; align-content: center; justify-items: center;
+  width: min(100%, 300px); flex: 1; align-self: center;
+  padding-block: clamp(24px, 3.2vw, 48px); color: #a3a4b3;
 }
-.sync-notes {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--tile-padding); margin-inline: var(--tile-padding);
-  border-top: 1px solid #333337;
+.sync-map > svg:first-child { width: 44px; height: 44px; color: #d7dbe4; }
+.sync-map .sync-routes { width: 100%; height: 50px; }
+.sync-endpoints { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.sync-endpoints span { display: grid; justify-items: center; gap: 6px; font-size: .79rem; color: var(--text-muted); }
+.sync-endpoints svg { width: 27px; height: 27px; color: var(--text); }
+.sync-signin { border-top: 1px solid var(--border); }
+.sync-signin summary { padding-top: 12px; cursor: pointer; font-size: .85rem; }
+.sync-signin p { font-size: .85rem; }
+@media (max-width: 740px) {
+  .feature-grid .setup-intro, .setup-spread { grid-template-columns: 1fr; }
+  .profile-window { aspect-ratio: 2.15; }
 }
-.feature-grid .sync-notes .cell { justify-content: start; padding: var(--tile-padding) 0; }
 .feature-grid .playback-band > .container { padding-bottom: 0; }
 .playback-plate { border-block: 1px solid var(--rule); }
 .control-grid {
@@ -3128,9 +3095,6 @@ a.cell:hover .cell-arrow {
   .control-grid .cell + .cell { border-inline: 0; border-top: 1px solid var(--rule); }
   .control-grid .cell > :not(svg) { grid-column: 1; }
   .control-grid .playback-drawing { grid-area: 1 / 2 / span 3; align-self: center; padding: 0; margin: auto; }
-  .sync-notes { grid-template-columns: 1fr; gap: 0; padding-block: 20px; }
-  .feature-grid .sync-notes .cell { padding: 0; }
-  .sync-notes .cell + .cell { margin-top: 20px; }
 }
 @media (max-width: 560px) {
   .format-specs { grid-template-columns: 1fr; gap: 20px; }
@@ -3140,6 +3104,37 @@ a.cell:hover .cell-arrow {
 @media (max-width: 440px) {
   .feature-grid .control-grid .cell { display: flex; padding-inline: var(--tile-padding); }
   .control-grid .playback-drawing { width: 200px; margin-top: 8px; }
+}
+
+/* Keep the lower chapters on the same rails and text keyline as the feature bands. */
+.feature-grid .included-band li.cell {
+  background: var(--tile); border-radius: var(--r-md); padding: var(--inset);
+}
+.feature-grid :is(.donate, .faq-section, .closer-download) > .container,
+.homepage-content + .site-footer > .container {
+  width: auto; max-width: none; margin-inline: var(--rail); padding-inline: var(--text-inset);
+}
+.feature-grid .donate { border-block: 1px solid var(--rule); padding: 0; }
+.feature-grid .donate-body { border: 0; border-radius: 0; padding: clamp(24px, 3vw, 44px) 0; }
+.feature-grid .faq-section { padding-block: var(--chapter-space); }
+.feature-grid .faq-list { border: 0; }
+.feature-grid .faq-list details { border: 0; }
+.feature-grid .faq-list details + details { border-top: 1px dotted var(--border-bright); }
+.feature-grid .faq-list summary { padding-block: 14px; font-weight: var(--w-regular); }
+.feature-grid .faq-list details:first-child summary { padding-top: 4px; }
+.closer-download { padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--rule); }
+.closer-download > .container {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.closer-download h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.closer-download .closer-cta { margin: 0; }
+.homepage-content + .site-footer { position: relative; margin: 0; border-top: 0; }
+@media (max-width: 560px) {
+  .feature-grid .included-band li.cell {
+    display: grid; grid-template-columns: 30px 1fr; column-gap: 12px;
+  }
+  .included-band .cell-icon { grid-row: span 2; margin: 0; }
+  .included-band .cell p { grid-column: 2; }
 }
 
 /* ---------- Showcase slab ---------- */

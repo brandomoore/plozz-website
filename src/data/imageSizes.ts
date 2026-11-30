@@ -13,10 +13,7 @@
  * Each expression sits at or just above the measured width at every one of
  * those viewports — never under it.
  *
- * If a layout changes, re-measure rather than re-deriving. The device mockups
- * in particular paint at a size the CSS does not obviously predict, because
- * they are scaled by transform inside a sized slot: reading the frame widths
- * out of device-frames.css gives an answer that is wrong by a third.
+ * If a layout changes, re-measure rather than re-deriving.
  */
 
 /**
@@ -62,11 +59,5 @@ export const MARQUEE_PORTRAIT = '(max-width: 947px) 95px, (max-width: 1421px) 10
  */
 export const THUMB = '(max-width: 480px) calc(100vw - 118px), 410px';
 
-/**
- * The iPad and iPhone screens in the setup showcase.
- *
- * measured ipad    320-560:162  561+:238
- * measured iphone  320-560:68   561+:98
- */
-export const DEVICE_IPAD = '(max-width: 560px) 162px, 238px';
-export const DEVICE_IPHONE = '(max-width: 560px) 69px, 98px';
+/** Profile panel: 320:268, 560:508, 740:637, 741:411, 1280:716, 1440:722. */
+export const PROFILE_LIBRARY = '(max-width: 560px) calc(100vw - 52px), (max-width: 740px) calc(92vw - 44px), (max-width: 1304px) 56vw, 731px';
