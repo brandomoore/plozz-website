@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="180" viewBox="0 0 216 180" fill="none">
+  <defs>
+    <linearGradient id="case" x2=".25" y2="1"><stop stop-color="#727575"/><stop offset=".35" stop-color="#454a4b"/><stop offset="1" stop-color="#25292a"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#171a1b"/><stop offset=".76" stop-color="#25292b"/><stop offset="1" stop-color="#656866"/></linearGradient>
+    <linearGradient id="light" x2=".84" y2="1"><stop stop-color="#fff" stop-opacity=".24"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#080c13" stop-opacity=".44"/></linearGradient>
+    <radialGradient id="vignette"><stop offset=".61" stop-color="#0e1624" stop-opacity="0"/><stop offset="1" stop-color="#0e1624" stop-opacity=".44"/></radialGradient>
+    <radialGradient id="shadow"><stop stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <pattern id="scan" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 2.5h3" stroke="#191d2c" stroke-opacity=".28"/></pattern>
+    <path id="glass" d="M18 15Q61 10 108 15q5 .7 6 6 4 28 0 53-.5 6-7 7-45 4-89-1-5-.8-5.8-6-3-26 .1-52 .6-5.7 5.7-7Z"/>
+    <clipPath id="screen"><use href="#glass"/></clipPath>
+  </defs>
+  <ellipse cx="112" cy="148" rx="98" ry="18" fill="url(#shadow)"/>
+  <path d="m27 48 32-19q3-2 7-1l117 12q5 .5 5 5l-33 20Z" fill="#6a6e6e"/>
+  <path d="m155 61 33-18v81q0 3-4 5l-30 17Z" fill="#303536"/>
+  <g transform="matrix(1 .108 0 1 24 46)">
+    <rect width="134" height="89" rx="5" fill="url(#case)" stroke="#838786" stroke-width=".8"/>
+    <rect x="5" y="5" width="116" height="80" rx="6" fill="url(#rim)"/>
+    <g clip-path="url(#screen)">
+      <path fill="#ddd9cd" d="M10 10h106v75H10z"/>
+      <path fill="#d6b77a" d="M26 10h15v59H26z"/><path fill="#7fa7ab" d="M41 10h15v59H41z"/>
+      <path fill="#93ad91" d="M56 10h15v59H56z"/><path fill="#b28fae" d="M71 10h15v59H71z"/>
+      <path fill="#bc807c" d="M86 10h15v59H86z"/><path fill="#7188a6" d="M101 10h15v59h-15z"/>
+      <path fill="#212736" d="M10 65h106v21H10z"/><path fill="#aab4b6" d="M23 67h17v16H23z"/>
+      <path fill="#626580" d="M40 67h19v16H40z"/><path fill="#141819" d="M78 67h15v16H78z"/>
+      <use href="#glass" fill="url(#scan)"/><use href="#glass" fill="url(#light)"/><use href="#glass" fill="url(#vignette)"/>
+    </g>
+    <path d="M124 15h5m-5 3h5m-5 3h5m-5 3h5m-5 3h5" stroke="#262a2b" stroke-width="1.4"/>
+    <circle cx="126" cy="63" r="3" fill="#25292a" stroke="#787e7d" stroke-width=".8"/>
+    <circle cx="126" cy="74" r="1.2" fill="#c1caae"/>
+  </g>
+</svg>

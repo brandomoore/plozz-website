@@ -42,9 +42,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
   navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
-- Use the wordmark spectrum for selected homepage backgrounds: violet for the
-  library diagram, sage for NAS, rose for live TV and sky blue behind the
-  iCloud devices. Keep the page canvas neutral and never tint the artwork itself.
+- Let the wordmark spectrum emerge where the server diagram converges. Use
+  neutral surfaces for the drive and broadcast monitor illustrations, and a
+  warm studio backdrop for the devices. Leave screens and provider marks untinted.
 - Distinguish media-server support from direct network-share support.
 - Use authentic provider assets without altering their artwork.
 - Make every visible word earn its place; prefer short labels over explanatory copy.

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="180" viewBox="0 0 216 180" fill="none">
+  <defs>
+    <linearGradient id="top" x1="0" x2="1" y2=".6">
+      <stop stop-color="#777e7f"/><stop offset=".46" stop-color="#c1c7c4"/><stop offset="1" stop-color="#878e8f"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".95" y2=".5">
+      <stop stop-color="#c6cac6"/><stop offset=".12" stop-color="#9ca19e"/><stop offset=".75" stop-color="#818786"/><stop offset="1" stop-color="#626968"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".8" y2="1">
+      <stop stop-color="#808786"/><stop offset=".27" stop-color="#545b5b"/><stop offset="1" stop-color="#262b2c"/>
+    </linearGradient>
+    <linearGradient id="bay" x2=".7" y2="1">
+      <stop stop-color="#555b5b"/><stop offset=".5" stop-color="#303536"/><stop offset="1" stop-color="#161a1b"/>
+    </linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <pattern id="vents" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#222829"/></pattern>
+    <g id="tray">
+      <rect width="21" height="75" rx="3.3" fill="#202526" stroke="#cdd1cb" stroke-opacity=".55" stroke-width=".8"/>
+      <rect x="2.1" y="2.7" width="16.8" height="62" rx="1.8" fill="url(#bay)"/>
+      <path d="M4 5h12M4 66h13" stroke="#a1a7a4" stroke-opacity=".55"/>
+      <path d="M6 69h9" stroke="#15191a" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="113" cy="152" rx="97" ry="19" fill="url(#shadow)"/>
+  <path d="m22 52 65-32q3-1.6 7-.8l94 22q4 1 4 5l-64 36Z" fill="url(#top)"/>
+  <path d="m130 77 62-33v76q0 5-4 7l-61 32Z" fill="url(#side)"/>
+  <g transform="matrix(1 -.52 0 1 139 80)"><rect width="44" height="39" rx="5" fill="url(#vents)"/></g>
+  <g transform="matrix(1 .236 0 1 21 51)">
+    <rect width="110" height="84" rx="4" fill="url(#face)"/>
+    <path d="M4 .7h101" stroke="#ebefea" stroke-opacity=".8"/>
+    <use href="#tray" x="7" y="4.5"/><use href="#tray" x="31" y="4.5"/><use href="#tray" x="55" y="4.5"/>
+    <rect x="91" y="16" width="6" height="1.7" rx=".8" fill="#d0edc0"/>
+    <rect x="91" y="21" width="6" height="1.7" rx=".8" fill="#a9c49e"/>
+    <circle cx="94" cy="67" r="4" fill="#686f6f" stroke="#c9ceca" stroke-width=".8"/>
+  </g>
+</svg>

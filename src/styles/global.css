@@ -2753,8 +2753,9 @@ a.cell:hover .cell-arrow {
   align-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 86% 9%, #aec6cf 0%, #7995ab 20%, transparent 57%),
-    linear-gradient(155deg, #363853 8%, #394d69 50%, #1a2e3a 88%);
+    radial-gradient(ellipse 75% 13% at 50% 92%, #49495088, transparent),
+    radial-gradient(ellipse at 20% 5%, #ebd8be, transparent 56%),
+    linear-gradient(164deg, #d5cfcc, #acabae 49%, #818592 75%, #a8a6a4);
 }
 .feature-grid .icloud-devices { max-width: 100%; }
 .feature-grid .sky-cell { padding: 0; overflow: hidden; }
@@ -2763,7 +2764,7 @@ a.cell:hover .cell-arrow {
   justify-content: flex-start;
   padding: 8px var(--inset);
 }
-.feature-grid .cell-go, .source-link {
+.feature-grid .cell-go {
   display: inline-flex; align-items: center; align-self: flex-start; gap: 8px;
   padding: 7px 12px; border-radius: var(--r-pill);
   color: var(--text); background: #2a2a2e; font-size: .82rem;
@@ -2794,40 +2795,53 @@ a.cell:hover .cell-arrow {
   place-items: center;
   grid-row: span 2;
   min-width: 0;
+  overflow: hidden;
   padding: var(--tile-padding);
   background:
-    radial-gradient(ellipse at 101% 99%, #a18092 0%, #67567e 18%, transparent 49%),
-    linear-gradient(150deg, #454262 0%, #272a42 42%, #202a3b 67%, #3c465e 100%);
+    radial-gradient(ellipse at 95% 47%, #393948, transparent 58%),
+    #18191c;
 }
 .source-figure .confluence {
-  --border-bright: #9898b4;
-  --brand: #91dbf3;
+  --border-bright: #84858d;
+  --brand: #c5dce9;
   max-width: 460px;
 }
-.feature-grid .source-nas {
-  --text-muted: #d0e4db;
-  background: linear-gradient(118deg, #182423 6%, #243b36 58%, #446252);
-}
-.feature-grid .source-live {
-  --text-muted: #ebd8d6;
-  background: linear-gradient(122deg, #2b202b 5%, #432e38 56%, #704b43);
+/* The five wires meet the mark; the spectrum opens out from that same point. */
+.source-figure .confluence-stage::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--hub-left);
+  width: 140%;
+  height: 240%;
+  transform: translateY(-50%);
+  background: conic-gradient(at 0 50%, transparent 39deg, #54496b 54deg,
+    #9c84ab 66deg, #bec8d5 73deg, #93b7b9 78deg, #e9dcba 87deg,
+    #c4a797 96deg, #886876 105deg, #57485d 119deg, transparent 144deg);
+  filter: blur(6px);
+  pointer-events: none;
 }
 .source-detail {
   display: grid; align-content: center; justify-items: start;
-  grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px;
-  padding: var(--tile-padding); color: var(--text); text-decoration: none;
+  grid-template-columns: minmax(0, 1fr) clamp(90px, 12vw, 156px);
+  column-gap: 12px; row-gap: 8px;
+  padding: var(--tile-padding); padding-right: var(--inset);
+  color: var(--text); text-decoration: none;
 }
-.source-detail > svg {
-  grid-row: 1 / 3; width: 44px; height: 44px; padding: 10px;
-  border-radius: var(--r-sm); color: var(--text-muted); background: rgb(255 255 255 / 8%);
+.source-object {
+  grid-area: 1 / 2 / span 4;
+  align-self: center; width: 100%; height: auto;
 }
-.source-detail > :not(svg) { grid-column: 2; }
+.source-detail > :not(.source-object) { grid-column: 1; }
 .source-detail h3 { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: var(--track-ui); }
 .source-detail small { color: var(--text-muted); font-size: .8rem; }
-.source-link { margin-top: 10px; background: rgb(12 12 16 / 48%); }
-.source-detail:is(:hover, :focus-visible) .source-link { background: var(--text); color: var(--bg); }
+.source-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 6px; font-size: .82rem; font-weight: var(--w-strong);
+}
+.source-detail:is(:hover, :focus-visible) .source-link { text-decoration: underline; text-underline-offset: .25em; }
 @media (forced-colors: active) {
-  .feature-grid :is(.source-nas, .source-live, .source-figure, .icloud-visual) { background: Canvas; }
+  .source-figure .confluence-stage::before { display: none; }
   .source-detail { outline: 1px solid LinkText; }
 }
 @media (max-width: 760px) {
@@ -2835,8 +2849,8 @@ a.cell:hover .cell-arrow {
   .source-intro { grid-template-columns: 1fr; }
   .feature-grid .source-figure { grid-column: 1 / -1; grid-row: auto; }
   .source-figure .confluence { max-width: 330px; }
-  .source-detail { grid-template-columns: 1fr; }
-  .source-detail > svg, .source-detail > :not(svg) { grid-column: 1; grid-row: auto; }
+  .source-detail { grid-template-columns: 1fr; align-content: start; padding: var(--tile-padding); }
+  .source-object { grid-area: auto / 1; width: 110px; }
 }
 @media (max-width: 560px) {
   .feature-grid { --rail: 0px; --inset: 16px; }
@@ -2844,9 +2858,8 @@ a.cell:hover .cell-arrow {
   .source-spread { grid-template-columns: 1fr; }
   .source-intro, .feature-grid .band-head { padding-inline: 4px; }
   .source-figure .confluence { max-width: 288px; }
-  .source-detail { grid-template-columns: auto minmax(0, 1fr); }
-  .source-detail > svg { grid-column: 1; grid-row: 1 / 3; }
-  .source-detail > :not(svg) { grid-column: 2; }
+  .source-detail { grid-template-columns: minmax(0, 1fr) 24%; }
+  .source-object { grid-area: 1 / 2 / span 4; width: 100%; }
 }
 
 /* ---------- Merge confluence ----------
