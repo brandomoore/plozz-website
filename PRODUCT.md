@@ -60,7 +60,10 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   rules. Leave space between rounded media and link surfaces; align plain
   text to the grid without drawing borders around it. Carry these same rails
   through the donation row, FAQ, download callout and footer.
-- Pair a real library view with a device sync diagram for profiles. Use three
+- Pair a real library view with a device sync diagram. Give Apple TV profiles
+  their own section with illustrated household portraits. Each tvOS user can
+  opt into reopening their last-used Plozz profile; this is not an iCloud
+  setting or a permanent server-user assignment. Use three
   illustrated columns for playback controls and a compact index for formats;
   keep compatibility notes visible alongside the format names.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.

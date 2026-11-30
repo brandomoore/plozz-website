@@ -12,6 +12,7 @@ import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
+import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import SyncCloud from "../icons/sync-cloud.svg";
 import SyncTVBox from "../icons/sync-tv-box.svg";
 import SyncPhone from "../icons/sync-phone.svg";
@@ -156,11 +157,10 @@ const faqLd = {
       </div>
     </section>
 
-    <section id="setup" class="band" aria-labelledby="icloud-heading">
+    <section id="setup" class="band" aria-labelledby="setup-heading">
       <div class="container">
-        <div class="band-head setup-intro">
-          <h2 id="icloud-heading"><Copy field="syncTitle" /></h2>
-          <p><Copy field="syncIntro" /></p>
+        <div class="band-head">
+          <h2 id="setup-heading"><Copy field="syncTitle" /></h2>
         </div>
         <div class="setup-spread">
           <article class="setup-panel profile-panel">
@@ -191,6 +191,17 @@ const faqLd = {
             </details>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="profiles" class="band chapter-start household-band" aria-labelledby="household-heading">
+      <div class="container">
+        <div class="band-head">
+          <h2 id="household-heading"><Copy field="householdTitle" /></h2>
+          <p><Copy field="householdBody" /></p>
+          <a class="control-link" href="https://docs.plozz.app/apple-tv-profiles/"><Copy field="householdLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+        </div>
+        <HouseholdPortraits />
       </div>
     </section>
 

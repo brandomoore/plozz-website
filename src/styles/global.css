@@ -2856,11 +2856,6 @@ a.cell:hover .cell-arrow {
 
 
 /* ---------- Setup, playback and formats ---------- */
-.feature-grid .setup-intro {
-  display: grid; grid-template-columns: 1.12fr 1fr; align-items: end;
-  gap: var(--gutter); max-width: none;
-}
-.setup-intro p { margin: 0; max-width: 40ch; }
 .setup-spread { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gutter); }
 .setup-panel {
   min-width: 0; display: flex; flex-direction: column; padding: var(--tile-padding);
@@ -2889,8 +2884,15 @@ a.cell:hover .cell-arrow {
 .sync-signin { border-top: 1px solid var(--border); }
 .sync-signin summary { padding-top: 12px; cursor: pointer; font-size: .85rem; }
 .sync-signin p { font-size: .85rem; }
+.feature-grid .household-band > .container {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: var(--tile-padding); align-items: center; padding-inline: var(--text-inset);
+}
+.feature-grid .household-band .band-head { margin: 0; padding: 0; }
+.household-band .band-head p { max-width: 43ch; }
+.household-band .control-link { margin-top: 12px; }
 @media (max-width: 740px) {
-  .feature-grid .setup-intro, .setup-spread { grid-template-columns: 1fr; }
+  .setup-spread, .feature-grid .household-band > .container { grid-template-columns: 1fr; }
   .profile-window { aspect-ratio: 2.15; }
 }
 .feature-grid .playback-band > .container { padding-bottom: 0; }
