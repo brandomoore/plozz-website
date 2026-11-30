@@ -7,6 +7,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
 import SiteScripts from "../components/SiteScripts.astro";
 import Confluence from "../components/Confluence.astro";
+import PlaybackDrawing from "../components/PlaybackDrawing.astro";
 import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
@@ -21,6 +22,11 @@ import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
 const included = [
   ['surround', 'ph:speaker-hifi'], ['airplay', 'ph:airplay'],
   ['offline', 'ph:download-simple'], ['subtitles', 'ph:subtitles'],
+] as const;
+
+const formatIndex = [
+  ['hdr', 'ph:sun-horizon'], ['hdrPlus', 'ph:aperture'],
+  ['audio', 'ph:waveform'], ['codecs', 'ph:film-strip'],
 ] as const;
 
 const softwareLd = {
@@ -143,14 +149,13 @@ const faqLd = {
       </div>
     </section>
 
-    <section class="band" aria-labelledby="icloud-heading">
+    <section id="setup" class="band" aria-labelledby="icloud-heading">
       <div class="container">
-        <div class="band-head">
-          <h2 id="icloud-heading"><Copy field="syncTitle" /></h2>
-        </div>
-
-        <div class="slab icloud-slab">
-          <div class="cell icloud-visual">
+        <div class="sync-showcase">
+          <div class="band-head">
+            <h2 id="icloud-heading"><Copy field="syncTitle" /></h2>
+          </div>
+          <div class="sync-stage">
             <div class="icloud-devices">
               <div class="icloud-device-slot icloud-ipad-slot">
                 <div
@@ -192,71 +197,66 @@ const faqLd = {
               </div>
             </div>
           </div>
-          <div class="cell">
-            <h3><Copy field="syncSettingsTitle" /></h3>
-            <p><Copy field="syncSettingsBody" /></p>
-          </div>
-          <div class="cell">
-            <h3><Copy field="profilesTitle" /></h3>
-            <p><Copy field="profilesBody" /></p>
+          <div class="sync-notes">
+            <div class="cell">
+              <h3><Copy field="syncSettingsTitle" /></h3>
+              <p><Copy field="syncSettingsBody" /></p>
+            </div>
+            <div class="cell">
+              <h3><Copy field="profilesTitle" /></h3>
+              <p><Copy field="profilesBody" /></p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band chapter-start" aria-labelledby="watching-heading">
+    <section id="playback" class="band chapter-start playback-band" aria-labelledby="watching-heading">
       <div class="container">
         <div class="band-head">
           <h2 id="watching-heading"><Copy field="watchTitle" /></h2>
         </div>
-        <div class="slab watch-grid">
-          <a class="cell" href="/features#can-i-use-less-data">
+      </div>
+      <div class="playback-plate">
+        <div class="control-grid">
+          <div class="cell">
             <h3><Copy field="qualityTitle" /></h3>
             <p><Copy field="qualityBody" /></p>
-            <span class="cell-go"><Copy field="qualityLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-          </a>
-          <a class="cell" href="/features#can-i-change-versions-mid-film">
+            <a class="control-link" href="/features#can-i-use-less-data"><Copy field="qualityLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+            <PlaybackDrawing kind="quality" />
+          </div>
+          <div class="cell">
             <h3><Copy field="versionsTitle" /></h3>
             <p><Copy field="versionsBody" /></p>
-            <span class="cell-go"><Copy field="versionsLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-          </a>
+            <a class="control-link" href="/features#can-i-change-versions-mid-film"><Copy field="versionsLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+            <PlaybackDrawing kind="versions" />
+          </div>
           <div class="cell">
             <h3><Copy field="historyTitle" /></h3>
             <p><Copy field="historyBody" /></p>
+            <PlaybackDrawing kind="history" />
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="plays-heading">
+    <section id="format-support" class="band" aria-labelledby="plays-heading">
       <div class="container">
-        <div class="band-head">
-          <h2 id="plays-heading"><Copy field="formatsTitle" /></h2>
+        <div class="format-index">
+          <div class="band-head"><h2 id="plays-heading"><Copy field="formatsTitle" /></h2></div>
+          <ul class="format-specs">
+            {formatIndex.map(([key, icon]) => (
+              <li><Icon name={icon} aria-hidden="true" />
+                <div><h3><Copy field={`${key}Title`} /></h3><p><Copy field={`${key}Body`} /></p></div>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div class="slab playback-formats" style="--cols: 6">
-          <div class="cell format-third">
-            <h3><Copy field="hdrTitle" /></h3>
-            <p><Copy field="hdrBody" /></p>
-          </div>
-          <div class="cell format-third">
-            <h3><Copy field="hdrPlusTitle" /></h3>
-            <p><Copy field="hdrPlusBody" /></p>
-          </div>
-          <div class="cell format-third">
-            <h3><Copy field="audioTitle" /></h3>
-            <p><Copy field="audioBody" /></p>
-          </div>
-          <div class="cell format-half">
-            <h3><Copy field="codecsTitle" /></h3>
-            <p><Copy field="codecsBody" /></p>
-          </div>
-          <a class="cell format-half" href="/formats">
-            <h3><Copy field="formatListTitle" /></h3>
-            <p><Copy field="formatListBody" /></p>
-            <span class="cell-go"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-          </a>
-        </div>
+        <a class="format-guide" href="/formats">
+          <Icon name="ph:book-open" aria-hidden="true" />
+          <div><strong><Copy field="formatListTitle" /></strong><p><Copy field="formatListBody" /></p></div>
+          <span class="guide-action"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
+        </a>
       </div>
     </section>
 
@@ -367,18 +367,3 @@ const faqLd = {
   <SiteScripts />
   {import.meta.env.DEV && <script is:inline type="module" src="/tools/home-copy-editor.js"></script>}
 </Layout>
-
-<style>
-  @media (min-width: 561px) and (max-width: 900px) {
-    .watch-grid > :last-child, .playback-formats > :last-child { grid-column: 1 / -1; }
-  }
-  @media (min-width: 901px) {
-    .playback-formats > .format-third {
-      grid-column: span 2;
-    }
-
-    .playback-formats > .format-half {
-      grid-column: span 3;
-    }
-  }
-</style>

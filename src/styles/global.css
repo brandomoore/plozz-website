@@ -1037,9 +1037,11 @@ h3 {
 
 /* ---------- iCloud sync ---------- */
 .icloud-devices {
+  --tablet: .47;
+  --phone: .25;
   position: relative;
-  width: min(46vw, 540px);
-  min-height: 470px;
+  width: calc(560px * var(--tablet) + 300px * var(--phone));
+  height: calc(729px * var(--tablet) + 10px);
 }
 
 .icloud-device-slot {
@@ -1047,127 +1049,30 @@ h3 {
 }
 
 .icloud-ipad-slot {
-  top: 50%;
+  top: 0;
   left: 0;
-  width: 359px;
-  height: 467px;
-  transform: translateY(-50%);
 }
 
 .icloud-ipad-slot .device {
-  transform: scale(0.64);
+  transform: scale(var(--tablet));
   transform-origin: top left;
 }
 
 .icloud-iphone-slot {
   right: 0;
-  bottom: -26px;
+  bottom: 0;
   z-index: 3;
-  width: 150px;
-  height: 304px;
+  width: calc(428px * var(--phone));
+  height: calc(868px * var(--phone));
 }
 
 .icloud-iphone-slot .device {
-  transform: scale(0.35);
+  transform: scale(var(--phone));
   transform-origin: top left;
 }
 
-.icloud-mark {
-  position: absolute;
-  top: 18px;
-  right: 3%;
-  z-index: 4;
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 50%;
-  color: #f5f5f7;
-  background: rgba(20, 20, 22, 0.82);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-.icloud-mark svg {
-  width: 24px;
-  height: 24px;
-}
-
-@media (max-width: 1100px) {
-  .icloud-body {
-    grid-template-columns: 1fr;
-    gap: 38px;
-    text-align: center;
-  }
-
-  .icloud-sync p {
-    margin-inline: auto;
-  }
-
-  .icloud-devices {
-    width: min(100%, 540px);
-    min-height: 470px;
-    margin-inline: auto;
-  }
-}
-
-@media (max-width: 720px) {
-  .icloud-devices {
-    width: min(100%, 390px);
-    min-height: 320px;
-  }
-
-  .icloud-ipad-slot {
-    width: 236px;
-    height: 307px;
-  }
-
-  .icloud-ipad-slot .device {
-    transform: scale(0.42);
-  }
-
-  .icloud-iphone-slot {
-    width: 103px;
-    height: 208px;
-    bottom: -16px;
-  }
-
-  .icloud-iphone-slot .device {
-    transform: scale(0.24);
-  }
-}
-
-@media (max-width: 420px) {
-  .icloud-devices {
-    min-height: 260px;
-  }
-
-  .icloud-ipad-slot {
-    width: 191px;
-    height: 248px;
-  }
-
-  .icloud-ipad-slot .device {
-    transform: scale(0.34);
-  }
-
-  .icloud-iphone-slot {
-    width: 81px;
-    height: 165px;
-    bottom: -12px;
-  }
-
-  .icloud-iphone-slot .device {
-    transform: scale(0.19);
-  }
-
-  .icloud-mark {
-    top: 8px;
-    width: 42px;
-    height: 42px;
-  }
+@media (max-width: 560px) {
+  .icloud-devices { --tablet: .32; --phone: .175; }
 }
 
 @media (max-width: 560px) {
@@ -2743,31 +2648,16 @@ a.cell:hover .cell-arrow {
 }
 .feature-grid .cell p { max-width: 54ch; color: var(--text-muted); }
 .feature-grid a.cell,
-.feature-grid :is(.icloud-visual, .sky-cell, .source-figure, .source-detail) {
+.feature-grid :is(.sync-showcase, .sky-cell, .source-figure, .source-detail) {
   border-radius: var(--r-md);
   background: var(--tile);
 }
 .feature-grid a.cell:is(:hover, :focus-visible) { background: #202024; }
 .feature-grid :is(a.cell, .source-detail):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.feature-grid .icloud-visual {
-  align-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 75% 13% at 50% 92%, #49495088, transparent),
-    radial-gradient(ellipse at 20% 5%, #ebd8be, transparent 56%),
-    linear-gradient(164deg, #d5cfcc, #acabae 49%, #818592 75%, #a8a6a4);
-}
-.feature-grid .icloud-devices { max-width: 100%; }
 .feature-grid .sky-cell { padding: 0; overflow: hidden; }
-.feature-grid .playback-formats { row-gap: clamp(24px, 3vw, 44px); }
-.feature-grid .playback-formats > :not(a), .feature-grid li.cell {
+.feature-grid li.cell {
   justify-content: flex-start;
   padding: 8px var(--inset);
-}
-.feature-grid .cell-go {
-  display: inline-flex; align-items: center; align-self: flex-start; gap: 8px;
-  padding: 7px 12px; border-radius: var(--r-pill);
-  color: var(--text); background: #2a2a2e; font-size: .82rem;
 }
 .source-spread {
   display: grid;
@@ -3157,18 +3047,99 @@ a.cell:hover .cell-arrow {
 }
 
 
-/* ---------- iCloud slab ----------
-   Devices sit on the right, so the wide column is the second one. The visual
-   is placed explicitly rather than reordered: it spans both rows, and `order`
-   would leave auto-placement to drop it into a third row. */
-.icloud-slab {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+/* ---------- Setup, playback and formats ---------- */
+.sync-showcase { overflow: hidden; }
+.feature-grid .sync-showcase .band-head {
+  max-width: none; margin: 0; padding: var(--tile-padding) var(--tile-padding) 0;
 }
-
-.icloud-visual {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  justify-content: center;
+.sync-stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; place-items: center;
+  padding: clamp(32px, 5vw, 64px) 0 28px;
+}
+.sync-stage::before {
+  content: ""; position: absolute; z-index: -1;
+  left: calc(50% + min(12vw, 128px)); top: 46%; transform: translate(-50%, -50%);
+  width: clamp(174px, 30vw, 340px); aspect-ratio: 1;
+  background: url("/art/sync-light.svg") center / contain no-repeat;
+}
+.sync-stage::after {
+  content: ""; position: absolute; z-index: -1;
+  inset: auto 0 4px; height: 48px;
+  background: radial-gradient(ellipse closest-side, #09090be6, transparent);
+  width: min(72%, 440px); margin-inline: auto;
+}
+.sync-notes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tile-padding); margin-inline: var(--tile-padding);
+  border-top: 1px solid #333337;
+}
+.feature-grid .sync-notes .cell { justify-content: start; padding: var(--tile-padding) 0; }
+.feature-grid .playback-band > .container { padding-bottom: 0; }
+.playback-plate { border-block: 1px solid var(--rule); }
+.control-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: var(--rail);
+}
+.feature-grid .control-grid .cell {
+  justify-content: start;
+  padding: clamp(22px, 3vw, 44px) calc(2 * var(--inset)) 20px;
+}
+.control-grid .cell + .cell { border-inline-start: 1px solid var(--rule); }
+.control-link {
+  display: inline-flex; align-items: center; align-self: flex-start; gap: 8px;
+  margin-top: 6px; min-height: 36px; font-size: .85rem;
+  color: var(--text); text-decoration: none;
+}
+.control-link:hover, .control-link:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+.control-grid .playback-drawing { box-sizing: content-box; padding-top: 20px; }
+.format-index {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr);
+  gap: var(--tile-padding); padding: var(--chapter-space) var(--inset) 0;
+}
+.feature-grid .format-index .band-head { padding: 0; margin: 0; max-width: none; }
+.format-specs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px var(--tile-padding); margin: 0; padding: 0; list-style: none;
+}
+.format-specs li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+.format-specs svg, .format-guide > svg { width: 24px; height: 24px; color: var(--text-muted); }
+.format-specs h3, .format-guide strong { margin: 0; font-size: 1rem; font-weight: var(--w-strong); }
+.format-specs p, .format-guide p { color: var(--text-muted); font-size: .9rem; line-height: 1.5; margin: 6px 0 0; }
+.format-guide {
+  display: flex; align-items: center; gap: 16px;
+  margin: clamp(24px, 4vw, 48px) var(--inset) 0;
+  padding: 16px 20px; border-radius: var(--r-sm);
+  color: var(--text); background: var(--tile); text-decoration: none;
+}
+.format-guide p { margin-top: 2px; }
+.guide-action {
+  display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto;
+  padding: 8px 14px; border-radius: var(--r-pill); background: #29292d; font-size: .85rem;
+}
+.format-guide:is(:hover, :focus-visible) .guide-action { background: var(--text); color: var(--bg); }
+@media (max-width: 900px) {
+  .format-index { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .control-grid { grid-template-columns: 1fr; }
+  .feature-grid .control-grid .cell {
+    display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 0 18px; align-content: center;
+  }
+  .control-grid .cell + .cell { border-inline: 0; border-top: 1px solid var(--rule); }
+  .control-grid .cell > :not(svg) { grid-column: 1; }
+  .control-grid .playback-drawing { grid-area: 1 / 2 / span 3; align-self: center; padding: 0; margin: auto; }
+  .sync-notes { grid-template-columns: 1fr; gap: 0; padding-block: 20px; }
+  .feature-grid .sync-notes .cell { padding: 0; }
+  .sync-notes .cell + .cell { margin-top: 20px; }
+}
+@media (max-width: 560px) {
+  .format-specs { grid-template-columns: 1fr; gap: 20px; }
+  .format-guide { display: grid; grid-template-columns: 24px 1fr; gap: 10px 12px; }
+  .guide-action { grid-column: 2; justify-self: start; margin: 0; }
+}
+@media (max-width: 440px) {
+  .feature-grid .control-grid .cell { display: flex; padding-inline: var(--tile-padding); }
+  .control-grid .playback-drawing { width: 200px; margin-top: 8px; }
 }
 
 /* ---------- Showcase slab ---------- */
@@ -3200,19 +3171,9 @@ a.cell:hover .cell-arrow {
 }
 
 @media (max-width: 900px) {
-  .icloud-slab,
   .showcase-slab,
   .showcase-slab.is-flipped {
     grid-template-columns: 1fr;
-  }
-
-  .icloud-visual {
-    grid-row: auto;
-  }
-
-  /* Back to DOM order once stacked, so the devices lead again. */
-  .icloud-visual {
-    grid-column: auto;
   }
 
   .showcase-slab.is-flipped .showcase-demo {

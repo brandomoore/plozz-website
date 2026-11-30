@@ -63,11 +63,10 @@ export const MARQUEE_PORTRAIT = '(max-width: 947px) 95px, (max-width: 1421px) 10
 export const THUMB = '(max-width: 480px) calc(100vw - 118px), 410px';
 
 /**
- * The iPad and iPhone mockups in the iCloud section. The slot goes wide at the
- * 720px breakpoint, and the iPad jumps from 304 to 463 CSS px across it.
+ * The iPad and iPhone screens in the setup showcase.
  *
- * measured ipad    360:286  480-720:304  768+:463
- * measured iphone  360:74   480-720:93   768+:136
+ * measured ipad    320-560:162  561+:238
+ * measured iphone  320-560:68   561+:98
  */
-export const DEVICE_IPAD = '(max-width: 720px) 310px, 463px';
-export const DEVICE_IPHONE = '(max-width: 720px) 95px, 136px';
+export const DEVICE_IPAD = '(max-width: 560px) 162px, 238px';
+export const DEVICE_IPHONE = '(max-width: 560px) 69px, 98px';

@@ -44,7 +44,7 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - Use rich black, white, and neutral gray as the foundation.
 - Let the wordmark spectrum emerge where the server diagram converges. Use
   neutral surfaces for the drive and broadcast monitor illustrations, and a
-  warm studio backdrop for the devices. Leave screens and provider marks untinted.
+  pearlescent disc behind the paired devices. Leave screens and provider marks untinted.
 - Distinguish media-server support from direct network-share support.
 - Use authentic provider assets without altering their artwork.
 - Make every visible word earn its place; prefer short labels over explanatory copy.
@@ -52,6 +52,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - On the homepage, use faint outer rails and occasional full-width chapter
   rules. Leave space between rounded media and link surfaces; align plain
   text to the grid without drawing borders around it.
+- Put the setup and profile notes beneath the devices they describe. Use three
+  illustrated columns for playback controls and a compact index for formats;
+  keep compatibility notes visible alongside the format names.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Demonstrate a setting, do not list it. A page of option names is raw data, not
   design. Lead with the question a person arrives with, answer it in one line,
