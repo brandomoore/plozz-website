@@ -2881,11 +2881,11 @@ a.cell:hover .cell-arrow {
   width: min(100%, 300px); flex: 1; align-self: center;
   padding-block: clamp(24px, 3.2vw, 48px); color: #a3a4b3;
 }
-.sync-map > svg:first-child { width: 44px; height: 44px; color: #d7dbe4; }
+.sync-map > svg:first-child { width: 44px; height: 34px; color: #d7dbe4; }
 .sync-map .sync-routes { width: 100%; height: 50px; }
 .sync-endpoints { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
 .sync-endpoints span { display: grid; justify-items: center; gap: 6px; font-size: .79rem; color: var(--text-muted); }
-.sync-endpoints svg { width: 27px; height: 27px; color: var(--text); }
+.sync-endpoints svg { width: 40px; height: 32px; color: var(--text); }
 .sync-signin { border-top: 1px solid var(--border); }
 .sync-signin summary { padding-top: 12px; cursor: pointer; font-size: .85rem; }
 .sync-signin p { font-size: .85rem; }

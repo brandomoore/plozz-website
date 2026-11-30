@@ -12,6 +12,10 @@ import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
+import SyncCloud from "../icons/sync-cloud.svg";
+import SyncTVBox from "../icons/sync-tv-box.svg";
+import SyncPhone from "../icons/sync-phone.svg";
+import SyncTablet from "../icons/sync-tablet.svg";
 import { PROFILE_LIBRARY } from "../data/imageSizes";
 import { poster, wordmarkPaint } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
@@ -171,14 +175,14 @@ const faqLd = {
             <h3><Copy field="syncSettingsTitle" /></h3>
             <p><Copy field="syncSettingsBody" /></p>
             <div class="sync-map" role="img" aria-label="iCloud sync between Apple TV, iPhone and iPad">
-              <Icon name="ph:cloud" aria-hidden="true" />
+              <SyncCloud aria-hidden="true" />
               <svg class="sync-routes" viewBox="0 0 300 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
                 <path d="M150 0v58 M150 4c0 31-100 10-100 54 M150 4c0 31 100 10 100 54" stroke="currentColor" />
               </svg>
               <div class="sync-endpoints" aria-hidden="true">
-                <span><Icon name="ph:television" />Apple TV</span>
-                <span><Icon name="ph:device-mobile" />iPhone</span>
-                <span><Icon name="ph:device-tablet" />iPad</span>
+                <span><SyncTVBox />Apple TV</span>
+                <span><SyncPhone />iPhone</span>
+                <span><SyncTablet />iPad</span>
               </div>
             </div>
             <details class="sync-signin">
