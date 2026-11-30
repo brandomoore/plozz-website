@@ -43,7 +43,7 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
 - In the server diagram, suggest each source with a pastel from the Plozz wordmark,
-  not its literal brand color. Keep the paths feathered, the pulse translucent
+  not its literal brand color. Keep the paths gray and feathered, the pastel pulse translucent
   and the halo faint so the original lettering stays clear. Use
   neutral surfaces for the drive and broadcast monitor illustrations. Leave
   screens and provider marks untinted.

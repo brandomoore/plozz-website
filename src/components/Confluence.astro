@@ -108,8 +108,8 @@ const LAYOUTS = [
             </>))}
           </defs>
           <g class="source-filaments" filter={`url(#${cls}-filaments)`}>
-            {paths.map((d, i) => (
-              <path class="wire" d={d} stroke={SOURCES[i].color} />
+            {paths.map((d) => (
+              <path class="wire" d={d} />
             ))}
             {paths.map((d, i) => (
               <path class="wire-pulse" d={d} pathLength="100"

@@ -2745,7 +2745,7 @@ a.cell:hover .cell-arrow {
 }
 
 .source-filaments { stroke-linecap: round; }
-.confluence-wires .wire { stroke-width: 3.2; opacity: .21; }
+.confluence-wires .wire { stroke: #b0b0b0; stroke-width: 3.2; opacity: .21; }
 .spectrum-band { opacity: .14; }
 .wire-pulse, .ink-pulse { opacity: 0; }
 .wire-pulse {
