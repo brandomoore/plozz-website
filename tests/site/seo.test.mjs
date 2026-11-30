@@ -297,6 +297,7 @@ test('home features FTP with distinct source icons and keeps detail links in the
 test('the hero introduces the player with three device home screens and one download action', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
+  assert(home.indexOf('<header') > home.indexOf(hero), 'Homepage navigation follows the hero in reading order');
   const screens = [...hero.matchAll(/<picture\b[^>]*>[\s\S]*?<img\b[^>]*src="\/screenshots\/plozz-demo-([\w-]+)-\d+\.[^"]+"[^>]*>[\s\S]*?<\/picture>/g)];
   assert.deepEqual(screens.map(([, screen]) => screen).sort(), ['ipad-home', 'iphone-home', 'tv-home']);
   assert.doesNotMatch(hero, /<button\b/);

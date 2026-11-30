@@ -5,7 +5,7 @@ import { WORDMARK_PATH } from '../data/brand';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="site-header">
+<header class="site-header" data-auto-hide={path !== '/' || undefined}>
   <div class="container">
     <a class="site-brand" href="/" aria-label="Plozz home">
       <img src={WORDMARK_PATH} alt="" width="826" height="568" />

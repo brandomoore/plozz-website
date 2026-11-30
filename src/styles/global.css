@@ -652,6 +652,23 @@ h3 {
   }
 }
 
+@media (max-width: 960px) and (scripting: none) {
+  .site-header:not([data-auto-hide]) {
+    position: static;
+    height: auto;
+  }
+
+  .site-header:not([data-auto-hide]) .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px 20px;
+    padding-block: 16px;
+  }
+
+  .site-header:not([data-auto-hide]) .nav-toggle { display: none; }
+}
+
 .github-link {
   display: inline-flex;
   align-items: center;
@@ -794,7 +811,8 @@ h3 {
 
 /* ---------- Hero ---------- */
 .hero {
-  padding-block: 0;
+  min-height: 100svh;
+  padding-block: 0 clamp(32px, 5vw, 64px);
   background: #0b0b0c;
   text-align: center;
 }
@@ -804,7 +822,7 @@ h3 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(24px, 4svh, 56px) 0 clamp(32px, 4.5svh, 64px);
+  padding: clamp(44px, 8svh, 96px) 0 clamp(32px, 4.5svh, 64px);
 }
 
 .hero-wordmark {

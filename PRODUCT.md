@@ -33,8 +33,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   for live TV and featured share protocols. Feature FTP in the hero; list both
   FTP and SFTP in the network-shares compatibility details.
   Keep GitHub and Discord in the footer, not beside the hero download.
-- Use the supplied gradient wordmark in the header; the app icon and favicon
-  remain separate assets.
+- On the homepage, let the centered wordmark stand alone on arrival. Put the
+  sticky navigation after the hero. Interior pages keep their wordmark and
+  navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
 - Reserve color for authentic brand artwork, the Plozz logo light, and primary actions.
 - Keep pixel art in the Plozz artwork; use modern Apple-like interface chrome everywhere else.
