@@ -62,10 +62,10 @@ function extractArtwork(file) {
   return { body, viewBox };
 }
 
-const tv = extractArtwork('logo.svg');
+const wordmark = extractArtwork('plozz-wordmark.svg');
 const font = readFileSync(join(PUBLIC, 'fonts/manrope-v20-latin.woff2')).toString('base64');
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Plozz — ${escapeXml(COPY.headline.join(' '))}">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Plozz — ${escapeXml(COPY.headline.join(' '))}">
   <title>Plozz — ${escapeXml(COPY.headline.join(' '))}</title>
   <style>
     @font-face {
@@ -78,8 +78,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
   </style>
   <rect width="${WIDTH}" height="${HEIGHT}" fill="#09090b"/>
   <rect x="24" y="24" width="1152" height="582" rx="32" fill="#0b0b0c" stroke="#27272a"/>
-  <svg x="76" y="70" width="64" height="64" viewBox="${tv.viewBox}" fill="none" shape-rendering="crispEdges">${tv.body}</svg>
-  <text x="154" y="118" fill="#f4f4f5" font-size="34" font-weight="700" letter-spacing="-1">Plozz</text>
+  <svg x="74" y="56" width="151" height="104" viewBox="${wordmark.viewBox}" fill="none">${wordmark.body}</svg>
   <text x="1120" y="112" text-anchor="end" fill="#a1a1aa" font-size="22" font-weight="500">plozz.app</text>
   <text x="80" y="258" fill="#f4f4f5" font-size="64" font-weight="600" letter-spacing="-2">${escapeXml(COPY.headline[0])}</text>
   <text x="80" y="336" fill="#f4f4f5" font-size="64" font-weight="600" letter-spacing="-2">${escapeXml(COPY.headline[1])}</text>

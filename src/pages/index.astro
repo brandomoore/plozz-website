@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getImage } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -12,13 +11,12 @@ import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
 import { DEVICE_IPAD, DEVICE_IPHONE } from "../data/imageSizes";
-import { television } from "../data/heroDevices";
+import { poster } from "../data/heroDevices";
 import { INCLUDED, DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
 import { faqs, stripHtml } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
 
-const tvPreload = await getImage({ ...television, format: "avif", quality: 82 });
 const heroSources = [
   { label: "Plex", icon: "plex-mark" },
   { label: "Jellyfin", icon: "jellyfin-mark" },
@@ -106,9 +104,9 @@ const faqLd = {
     slot="head"
     rel="preload"
     as="image"
-    type="image/avif"
-    imagesrcset={tvPreload.srcSet.attribute}
-    imagesizes={television.sizes}
+    type="image/webp"
+    imagesrcset={poster.srcset}
+    imagesizes={poster.sizes}
     fetchpriority="high"
   />
   <main>

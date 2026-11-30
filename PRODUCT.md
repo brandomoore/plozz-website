@@ -16,8 +16,8 @@ Explain what Plozz supports, establish trust in the open-source project, and hel
 
 Dark, precise, and slightly dry. Plozz is a media player for people who care about
 settings, so the site should sound like it was written by the person who built it.
-The Plozz logo keeps its pixel-art identity; everything else is modern Apple-like
-interface chrome.
+The gradient Plozz wordmark identifies the site; the matching square app icon
+identifies the app in compact contexts.
 
 ## Anti-references
 
@@ -30,6 +30,8 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   description of the free, open-source player and one App Store download button.
   Keep the download action a white pill. Layer iPhone and iPad in front of the
   lower corners of the TV, with the box and remote visible between them.
+  Keep the studio's floor light in the wordmark palette and leave the screens
+  untinted. Offer a pause control and a matching still for reduced motion.
   Use the current published app artwork, not older simulator captures, for this hero.
   Below the devices, use the app's server marks and distinct labeled icons
   for live TV and featured share protocols. Feature FTP in the hero; list both
@@ -40,7 +42,6 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
 - Reserve color for authentic brand artwork, the Plozz logo light, and primary actions.
-- Keep pixel art in the Plozz artwork; use modern Apple-like interface chrome everywhere else.
 - Distinguish media-server support from direct network-share support.
 - Use authentic provider assets without altering their artwork.
 - Make every visible word earn its place; prefer short labels over explanatory copy.
@@ -62,8 +63,6 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   and no panel should ever set padding-inline directly.
 - Interactive things need a 44px tap target. Give it with padding and pull the
   box back with a negative margin, so the visible mark stays on the column.
-- The Plozz mark's antennas carry almost no visual weight, so its solid body
-  reads about 2px below the box centre. Lift the image, not the text.
 - Follow the natural-writing rules: no promotional verbs, no rule of three, no false
   ranges, sparing em dashes, sentence case headings.
 - Use contractions. Copy without them reads like a machine wrote it.

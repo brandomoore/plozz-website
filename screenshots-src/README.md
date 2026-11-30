@@ -72,8 +72,17 @@ The hero is separate from the raw simulator inventory above. `src/assets/hero/so
 records the full-size US App Store opening panels served for version 2026.11.20,
 their hashes and their display rectangles (left, top, exclusive right and bottom).
 These are derivatives of published artwork, not fresh captures from that build.
-Save the recorded panels as `tv-source.png`, `ipad-source.png` and `iphone-source.png`
-in a local directory. Run `python3 tools/frame-hero.py --panels DIRECTORY --ipad
+The studio uses unframed WebP crops from those rectangles (`*-screen.webp`),
+with maximum widths of 1516, 840 and 460 pixels for TV, iPad and iPhone.
+The responsive `studio-*.webp` stills are from the same Three.js scene.
+In `npm run dev`, `/?studio=still` renders its neutral 1800 × 990 transparent
+canvas for export; the page supplies the soft background separately.
+Review [Apple's App Store marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/)
+before publishing: they prohibit simulated Apple hardware in marketing materials.
+
+For the earlier static composition, save the recorded panels as `tv-source.png`,
+`ipad-source.png` and `iphone-source.png` in a local directory.
+Run `python3 tools/frame-hero.py --panels DIRECTORY --ipad
 IPAD.png --iphone IPHONE.png` (Pillow) with Apple's original silver 13-inch
 iPad Pro (M5) and black iPhone 17 [portrait bezels](https://developer.apple.com/design/resources/#product-bezels).
 The exporter retains the display contents, not the surrounding promotional

@@ -818,6 +818,8 @@ h3 {
 }
 
 .hero-intro {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1601,22 +1603,17 @@ section {
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  justify-self: start;
   min-height: 44px;
   margin-inline-start: -8px;
   padding-inline: 8px;
   border-radius: var(--r-sm);
-  font-size: 1rem;
-  font-weight: var(--w-bold);
-  letter-spacing: var(--track-ui);
-  color: var(--text);
 }
 
 .footer-brand img {
-  width: 24px;
-  height: 24px;
-  transform: translateY(-1.5px);
-  image-rendering: pixelated;
+  display: block;
+  width: auto;
+  height: 48px;
 }
 
 .footer-nav {
@@ -2964,16 +2961,7 @@ a.cell:hover .cell-arrow {
   line-height: 1;
 }
 
-/* Where everything lands: the same mark-and-word lockup as the site header, so
-   the destination is named rather than left for a first-time visitor to
-   recognise cold. The bare mark is used, not the app icon, because a squircle
-   tile inside a rounded container reads as a logo inside a logo.
-
-   Anchored by its left edge, the side the wires touch, so the label's width
-   cannot drag the convergence point around.
-
-   Proportions are the header's, derived from its rendered 30px mark: the word
-   at 0.587 of the mark, the gap at 0.367, and the same optical lift. */
+/* Anchor the wordmark by the edge where the wires converge. */
 .confluence-hub {
   position: absolute;
   left: var(--hub-left);
@@ -2981,17 +2969,7 @@ a.cell:hover .cell-arrow {
   transform: translateY(-50%);
   display: flex;
   align-items: center;
-  gap: calc(var(--hub-icon) * 0.367);
-  /* The mark carries transparent margin: in the optical band its ink starts at
-     x=3 of logo.svg's 32-unit box, so a symmetric box padding lands ~9.4% of
-     the mark's width further out on the left than the type does on the right.
-     Measured at 27.3px vs 23.0px before this. Take that inset back off the
-     left so the two ink gaps match. */
-  /* Bottom is trimmed: the mark is lifted to centre its body rather than its
-     box, which leaves the space under it reading heavier than the space above. */
-  padding: var(--hub-pad) var(--hub-pad-x)
-    calc(var(--hub-pad) - var(--logo-h) * 0.059)
-    calc(var(--hub-pad-x) - var(--hub-icon) * 0.094);
+  padding: var(--hub-pad) var(--hub-pad-x);
   overflow: hidden;
   border-radius: calc((var(--hub-icon) + var(--hub-pad) * 2) * 0.3);
   background: #17171a;
@@ -3083,21 +3061,8 @@ a.cell:hover .cell-arrow {
   display: block;
   flex: none;
   position: relative;
-  width: var(--hub-icon);
-  height: var(--hub-icon);
-  /* The antennas sit in the box but carry almost no weight, so the solid TV
-     body reads low. Lift it to centre the body, not the box. */
-  transform: translateY(calc(var(--hub-icon) * -0.067));
-  image-rendering: pixelated;
-}
-
-.hub-name {
-  position: relative;
-  font-size: calc(var(--hub-icon) * 0.587);
-  font-weight: var(--w-bold);
-  letter-spacing: var(--track-ui);
-  line-height: 1;
-  color: var(--text);
+  width: auto;
+  height: calc(var(--hub-icon) * 1.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

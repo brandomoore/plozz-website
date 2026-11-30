@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import { GITHUB_URL } from '../data/site';
-import { LOGO_PATH } from '../data/brand';
+import { WORDMARK_PATH } from '../data/brand';
 
 const CONTACT_EMAIL = 'feedback@plozz.app';
 const SENTRY_PRIVACY_URL = 'https://sentry.io/privacy/';
@@ -17,9 +17,8 @@ const LAST_UPDATED = 'November 4, 2026';
 >
   <main class="legal">
     <div class="container">
-      <a class="legal-home" href="/">
-        <img src={LOGO_PATH} alt="" width="28" height="28" />
-        <span>Plozz</span>
+      <a class="legal-home" href="/" aria-label="Plozz home">
+        <img src={WORDMARK_PATH} alt="" width="826" height="568" />
       </a>
 
       <h1>Privacy Policy</h1>
@@ -185,21 +184,12 @@ const LAST_UPDATED = 'November 4, 2026';
   .legal-home {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-weight: var(--w-strong);
-    color: var(--text-muted);
     margin-bottom: 48px;
-    transition: color 0.15s ease;
-  }
-
-  .legal-home:hover {
-    color: var(--text);
   }
 
   .legal-home img {
-    width: 28px;
-    height: 28px;
-    image-rendering: pixelated;
+    width: auto;
+    height: 48px;
   }
 
   .legal h1 {

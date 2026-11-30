@@ -140,25 +140,25 @@ test('every page uses the current image revision for Open Graph and Twitter', ()
   assert.equal(structured(home).find((item) => item['@type'] === 'SoftwareApplication').image, url);
 });
 
-test('social card uses the current mark and bundled Manrope, not the old glow or pixel wordmark', () => {
+test('social card embeds the same gradient wordmark as the site and bundled Manrope', () => {
   const png = readFileSync(new URL('../../public/og-image.png', import.meta.url));
   assert.equal(png.readUInt32BE(16), 1200);
   assert.equal(png.readUInt32BE(20), 630);
   assert(png.length < 1_000_000);
   const svg = readFileSync(new URL('../../public/og-image.svg', import.meta.url), 'utf8');
-  const logo = readFileSync(new URL('../../public/logo.svg', import.meta.url), 'utf8')
+  const logo = readFileSync(new URL('../../public/plozz-wordmark.svg', import.meta.url), 'utf8')
     .replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
   const font = readFileSync(new URL('../../public/fonts/manrope-v20-latin.woff2', import.meta.url)).toString('base64');
   assert(svg.includes(logo), 'Embed the current canonical mark without changing its artwork');
   assert(svg.includes(`data:font/woff2;base64,${font}`));
   assert.match(svg, /font-family: Manrope/);
-  assert.doesNotMatch(svg, /radialGradient|og-glow|plozz-wordmark/);
+  assert.match(svg, /xmlns:xlink="http:\/\/www.w3.org\/1999\/xlink"/);
   for (const text of ['Free and open source.', 'Plays practically everything.', 'IPTV / Live TV', 'Apple TV', 'iPhone', 'iPad', 'Jellyfin', 'Plex', 'Emby', 'Silo', 'Network shares']) {
     assert(svg.includes(text), `Missing social-card copy: ${text}`);
   }
 });
 
-test('headers use the current wordmark while favicons and footer marks retain the app icon', () => {
+test('every page uses the supplied wordmark for site identity and square app icon for its favicon', () => {
   const logo = readFileSync(new URL('../../public/logo.svg', import.meta.url));
   const revision = createHash('sha256').update(logo).digest('hex').slice(0, 16);
   const path = `/logo.svg?v=${revision}`;
@@ -168,15 +168,12 @@ test('headers use the current wordmark while favicons and footer marks retain th
     const html = built(file);
     const icon = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag).find((tag) => tag.includes('rel="icon"'));
     assert(icon?.includes(`href="${path}"`), file);
-    const marks = [...html.matchAll(/<img\b[^>]*src="(\/logo\.svg[^"]*)"[^>]*>/g)];
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
-    assert(footer.includes(`src="${path}"`), `${file}: expected footer mark`);
-    assert(marks.every(([, src]) => src === path), `${file}: stale logo URL`);
-    if (file !== 'privacy/index.html') {
-      const brand = html.match(/<a\b[^>]*class="site-brand"[^>]*>[\s\S]*?<\/a>/)[0];
-      assert(brand.includes(`src="${wordmarkPath}"`), `${file}: expected header wordmark`);
-      assert(brand.includes('aria-label="Plozz home"'));
-    }
+    assert(footer.includes(`src="${wordmarkPath}"`), `${file}: expected footer wordmark`);
+    const brand = html.match(/<a\b[^>]*class="(?:site-brand|legal-home)"[^>]*>[\s\S]*?<\/a>/)[0];
+    assert(brand.includes(`src="${wordmarkPath}"`), `${file}: expected header wordmark`);
+    assert(brand.includes('aria-label="Plozz home"'));
+    assert.doesNotMatch(html, /<img\b[^>]*src="\/logo\.svg/);
   }
 });
 
@@ -298,11 +295,17 @@ test('the hero introduces the player with three device home screens and one down
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
   assert(home.indexOf('<header') > home.indexOf(hero), 'Homepage navigation follows the hero in reading order');
-  const screens = [...hero.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/g)].map(([, picture]) => picture);
-  assert.deepEqual(screens.map(picture => picture.match(/alt="The Plozz home screen on ([^"]+)"/)[1]), ['Apple TV', 'iPad', 'iPhone']);
+  const stage = hero.match(/<div\b[^>]*class="studio-stage"[^>]*>/)[0];
+  assert.match(stage, /role="img"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
+  const poster = hero.match(/<img\b[^>]*class="studio-poster"[^>]*>/)[0];
   const preload = home.match(/<link\b[^>]*\bimagesrcset="([^"]+)"[^>]*\bimagesizes="([^"]+)"/);
-  assert(screens[0].includes(`srcset="${preload[1]}"`) && screens[0].includes(`sizes="${preload[2]}"`));
-  assert.doesNotMatch(hero, /<button\b/);
+  assert(poster.includes(`srcset="${preload[1]}"`) && poster.includes(`sizes="${preload[2]}"`));
+  for (const [, path] of preload[1].matchAll(/(\/_astro\/[^,\s]+\.webp) \d+w/g)) {
+    assert.equal(readFileSync(new URL(`../../dist${path}`, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
+  }
+  const controls = [...hero.matchAll(/<button\b[^>]*>/g)];
+  assert.equal(controls.length, 1);
+  assert.match(controls[0][0], /aria-label="Pause animation"[^>]*hidden/);
   assert.doesNotMatch(home.match(/<header\b[\s\S]*?<\/header>/)[0], /apps\.apple\.com/);
   const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
   assert.equal(links.length, 1);

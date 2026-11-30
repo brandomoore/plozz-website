@@ -6,12 +6,13 @@ export function onRequestGet() {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Connect PublicMetaDB · Plozz</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/publicmetadb-pair.css">
   <script type="module" src="/publicmetadb-pair.js"></script>
 </head>
 <body>
   <main>
-    <img src="/logo.svg" width="48" height="48" alt="Plozz">
+    <img src="/plozz-wordmark.svg" width="70" height="48" alt="Plozz">
     <h1>PublicMetaDB</h1>
     <form id="code-form">
       <label for="code">Pairing code</label>

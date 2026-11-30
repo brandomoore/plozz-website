@@ -393,9 +393,7 @@ history sync. The App Store is the primary download; the public TestFlight
 invitation remains available for beta testing without promising that the
 latest internal build has cleared external review.
 
-Social cards use the current site logo and the bundled Manrope font, with the
-same neutral styling as the website. The pixel wordmark and blue glow are no
-longer used:
+Social cards embed the gradient wordmark and bundled Manrope font:
 
 ```bash
 npm run og
@@ -407,16 +405,12 @@ homepage and the image alternative in [`src/data/brand.ts`](src/data/brand.ts).
 Regenerate both SVG and PNG after changing it. Manrope is embedded in the SVG
 so exports don't depend on installed fonts or an external font service.
 
-`brand.ts` derives content hashes from the committed PNG and shared logo at build time.
+`brand.ts` derives content hashes from the committed PNG and SVG artwork at build time.
 Open Graph, Twitter and the app's structured data use that same versioned image
-URL; header, footer, favicon and other site marks use the versioned logo URL.
+URL. Use `public/plozz-wordmark.svg` for the site signature and `public/logo.svg`
+for the square app icon (favicon and account-linking flows).
 This gives changed artwork a new cache key; existing Discord messages
 may still retain their old unfurl until Discord refreshes it.
-
-The logo is imported unchanged from
-[`brandomoore/brando/logos/plozz.svg`](https://github.com/brandomoore/brando/blob/7b26334e4cb6ed73a8e9633227ca402cda9e5776/logos/plozz.svg).
-Update `public/logo.svg` from the canonical artwork rather than redrawing it;
-the site and social card share that file.
 
 ## Screenshots
 
@@ -467,7 +461,7 @@ MIT — see [LICENSE](LICENSE).
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/brandomoore/Mozz" title="Mozz — Your music, wherever it lives"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/mozz-dark.svg" /><img src="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/mozz-light.svg" height="40" alt="Mozz" /></picture></a>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/brandomoore/Plozz" title="Plozz — Movies &amp; TV on Apple TV, iPhone &amp; iPad"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/plozz-dark.svg" /><img src="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/plozz-light.svg" height="40" alt="Plozz" /></picture></a>
+  <a href="https://github.com/brandomoore/Plozz" title="Plozz — Movies &amp; TV on Apple TV, iPhone &amp; iPad"><img src="public/logo.svg" height="40" alt="Plozz" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/brandomoore/strozz" title="Strozz — Twitch on Apple TV, with real emotes"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/strozz-dark.svg" /><img src="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/strozz-light.svg" height="40" alt="Strozz" /></picture></a>
 </p>
