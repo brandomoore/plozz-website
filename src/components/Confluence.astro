@@ -12,10 +12,8 @@
  * Both layouts are generated from one set of percentages, and those same numbers
  * are handed to CSS as custom properties, so the SVG endpoints and the
  * CSS-positioned lockups cannot drift apart. Editing one side alone previously
- * left the wires ending 10px inside the hub. A wide arrangement suits
- * the two-column slab; below ~430px of illustration width the wordmarks would
- * be too small to read, so a taller arrangement gives the lockup column roughly
- * half the width and shortens the wire run instead.
+ * left the wires ending 10px inside the hub. Narrow stages give the source
+ * names more width by shortening the wire run.
  */
 import { Icon } from "astro-icon/components";
 import { WORDMARK_PATH } from "../data/brand";
@@ -49,7 +47,7 @@ type Layout = {
 };
 
 const WIDE: Layout = { h: 380, lockRight: 31.25, hubLeft: 68 };
-const NARROW: Layout = { h: 520, lockRight: 40, hubLeft: 62 };
+const NARROW: Layout = { h: 368, lockRight: 40, hubLeft: 62 };
 
 const VB_W = 480;
 
@@ -84,9 +82,9 @@ const LAYOUTS = [
 
 <div
   class="confluence"
-  style={`--lock-right-wide:${WIDE.lockRight}%;--hub-left-wide:${WIDE.hubLeft}%;--lock-right-narrow:${NARROW.lockRight}%;--hub-left-narrow:${NARROW.hubLeft}%`}
+  style={`--lock-right-wide:${WIDE.lockRight}%;--hub-left-wide:${WIDE.hubLeft}%;--lock-right-narrow:${NARROW.lockRight}%;--hub-left-narrow:${NARROW.hubLeft}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h}`}
 >
-  <div class="confluence-stage">
+  <div class="confluence-stage" aria-hidden="true">
     {
       LAYOUTS.map(({ cls, L }) => (
         <svg

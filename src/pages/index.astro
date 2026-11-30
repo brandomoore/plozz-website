@@ -1,7 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
-import SiteHeader from "../components/SiteHeader.astro";
+import HomeMenu from "../components/HomeMenu.astro";
+import Copy from "../components/HomeCopy.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
 import SiteScripts from "../components/SiteScripts.astro";
@@ -12,22 +13,15 @@ import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
 import { DEVICE_IPAD, DEVICE_IPHONE } from "../data/imageSizes";
 import { poster } from "../data/heroDevices";
-import { INCLUDED, DONATION_AMOUNTS } from "../data/site";
+import { DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
 import { faqs, stripHtml } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
 
-const heroSources = [
-  { label: "Plex", icon: "plex-mark" },
-  { label: "Jellyfin", icon: "jellyfin-mark" },
-  { label: "Emby", icon: "emby-mark" },
-  { label: "Silo", image: "/providers/silo.svg" },
-  { label: "IPTV / Live TV", icon: "ph:television" },
-  { label: "SMB", icon: "ph:folder-user" },
-  { label: "WebDAV", icon: "ph:globe" },
-  { label: "NFS", icon: "ph:tree-structure" },
-  { label: "FTP", icon: "ph:arrows-down-up" },
-];
+const included = [
+  ['surround', 'ph:speaker-hifi'], ['airplay', 'ph:airplay'],
+  ['offline', 'ph:download-simple'], ['subtitles', 'ph:subtitles'],
+] as const;
 
 const softwareLd = {
   "@context": "https://schema.org",
@@ -109,62 +103,48 @@ const faqLd = {
     imagesizes={poster.sizes}
     fetchpriority="high"
   />
+  <HomeMenu />
   <main>
     <section class="hero">
       <div class="container">
         <div class="hero-intro">
           <h1 class="hero-wordmark"><img src={WORDMARK_PATH} width="826" height="568" alt="Plozz" /></h1>
-          <p>A free, open-source media player for Apple TV, iPhone and iPad.</p>
+          <p><Copy field="hero" /></p>
           <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
             <Icon name="simple-icons:apple" aria-hidden="true" />
             Download on the App Store
           </a>
         </div>
         <HeroDevices />
-        <ul class="hero-sources" id="sources" aria-label="Supported media sources" role="list">
-          {heroSources.map(source => (
-            <li>
-              {"image" in source
-                ? <img src={source.image} width="28" height="28" alt="" />
-                : <Icon name={source.icon} aria-hidden="true" />}
-              <span>{source.label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 
-    <SiteHeader />
-
-    <section class="band" aria-labelledby="merge-heading">
-      <div class="container">
-        <div class="band-head">
-          <h2 id="merge-heading">Folders and servers, together.</h2>
-        </div>
-        <div class="slab merge-slab">
-          <div class="cell merge-visual">
-            <Confluence />
-          </div>
-          <a class="cell" href="/network-shares">
-            <h3>From folders to films</h3>
-            <p>Browse files directly or match them to films and shows. No media server needed.</p>
-          </a>
-          <div class="cell">
-            <h3>Choose which copy plays</h3>
-            <p>When servers share a title, let Plozz pick a copy or choose one yourself.</p>
-          </div>
-          <div class="cell">
-            <h3>Keep your watch history</h3>
-            <p>Keep each server’s history separate, or turn on cross-server sync.</p>
-          </div>
-        </div>
+    <div class="feature-grid">
+    <section id="sources" class="source-grid" aria-labelledby="merge-heading">
+      <div class="source-intro">
+        <h2 id="merge-heading"><Copy field="libraryTitle" /></h2>
+        <p><Copy field="libraryBody" /></p>
       </div>
+      <div class="source-figure"><Confluence /></div>
+      <a class="source-detail" href="/network-shares">
+        <Icon name="ph:folders" aria-hidden="true" />
+        <h3><Copy field="sharesTitle" /></h3>
+        <p><Copy field="sharesBody" /></p>
+        <small>SMB · NFS · WebDAV · SFTP · FTP</small>
+        <span class="source-link"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
+      </a>
+      <a class="source-detail" href="/live-tv">
+        <Icon name="ph:television" aria-hidden="true" />
+        <h3><Copy field="liveTitle" /></h3>
+        <p><Copy field="liveBody" /></p>
+        <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
+      </a>
     </section>
 
     <section class="band" aria-labelledby="icloud-heading">
       <div class="container">
         <div class="band-head">
-          <h2 id="icloud-heading">iCloud sync</h2>
+          <h2 id="icloud-heading"><Copy field="syncTitle" /></h2>
         </div>
 
         <div class="slab icloud-slab">
@@ -211,21 +191,12 @@ const faqLd = {
             </div>
           </div>
           <div class="cell">
-            <h3>Synced to all of your devices</h3>
-            <p>
-              Sync profiles, preferences and server setup through iCloud.
-              Supported sign-ins can also sync through iCloud Keychain on
-              iPhone and iPad. Use device setup or sign in on Apple TV;
-              Silo always asks you to approve each device separately.
-            </p>
+            <h3><Copy field="syncSettingsTitle" /></h3>
+            <p><Copy field="syncSettingsBody" /></p>
           </div>
           <div class="cell">
-            <h3>Your profile, your layout</h3>
-            <p>
-              Each Plozz profile keeps its own presentation and library choices,
-              with native profile switching on Apple TV. Server users still
-              own their watch history and restrictions.
-            </p>
+            <h3><Copy field="profilesTitle" /></h3>
+            <p><Copy field="profilesBody" /></p>
           </div>
         </div>
       </div>
@@ -234,33 +205,23 @@ const faqLd = {
     <section class="band" aria-labelledby="watching-heading">
       <div class="container">
         <div class="band-head">
-          <h2 id="watching-heading">Keep watching your way.</h2>
+          <h2 id="watching-heading"><Copy field="watchTitle" /></h2>
         </div>
-        <div class="slab">
+        <div class="slab watch-grid">
           <a class="cell" href="/features#can-i-use-less-data">
-            <h3>Quality for the connection</h3>
-            <p>
-              On iPhone and iPad, choose movie and episode quality for home,
-              remote networks and cellular. Use a preset or set your own limits.
-            </p>
-            <span class="cell-go">Streaming quality<span class="cell-arrow" aria-hidden="true"></span></span>
+            <h3><Copy field="qualityTitle" /></h3>
+            <p><Copy field="qualityBody" /></p>
+            <span class="cell-go"><Copy field="qualityLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
           </a>
           <a class="cell" href="/features#can-i-change-versions-mid-film">
-            <h3>Another file. Same player.</h3>
-            <p>
-              Switch files or editions on the active server without leaving
-              playback. Your position and settings carry over.
-            </p>
-            <span class="cell-go">Version controls<span class="cell-arrow" aria-hidden="true"></span></span>
+            <h3><Copy field="versionsTitle" /></h3>
+            <p><Copy field="versionsBody" /></p>
+            <span class="cell-go"><Copy field="versionsLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
           </a>
-          <a class="cell" href="/live-tv">
-            <h3>Your channels. One guide.</h3>
-            <p>
-              Bring your own IPTV playlist or Xtream account. Browse the guide,
-              save favorites and watch up to four channels together in Multiview.
-            </p>
-            <span class="cell-go">Explore IPTV / Live TV<span class="cell-arrow" aria-hidden="true"></span></span>
-          </a>
+          <div class="cell">
+            <h3><Copy field="historyTitle" /></h3>
+            <p><Copy field="historyBody" /></p>
+          </div>
         </div>
       </div>
     </section>
@@ -268,47 +229,30 @@ const faqLd = {
     <section class="band" aria-labelledby="plays-heading">
       <div class="container">
         <div class="band-head">
-          <h2 id="plays-heading">It plays what you already have.</h2>
+          <h2 id="plays-heading"><Copy field="formatsTitle" /></h2>
         </div>
 
         <div class="slab playback-formats" style="--cols: 6">
           <div class="cell format-third">
-            <h3>HDR10</h3>
-            <p>
-              High-dynamic-range video on compatible devices and displays,
-              with output dependent on the file and playback path.
-            </p>
+            <h3><Copy field="hdrTitle" /></h3>
+            <p><Copy field="hdrBody" /></p>
           </div>
           <div class="cell format-third">
-            <h3>HDR10+</h3>
-            <p>
-              Dynamic metadata from supported files, with output dependent on
-              your device, display and playback path.
-            </p>
+            <h3><Copy field="hdrPlusTitle" /></h3>
+            <p><Copy field="hdrPlusBody" /></p>
           </div>
           <div class="cell format-third">
-            <h3>Dolby Digital Plus Atmos</h3>
-            <p>
-              E-AC-3 JOC stays intact on compatible playback paths.
-            </p>
+            <h3><Copy field="audioTitle" /></h3>
+            <p><Copy field="audioBody" /></p>
           </div>
           <div class="cell format-half">
-            <h3>Every codec worth having</h3>
-            <p>
-              HEVC, H.264, AV1, VP9, MPEG-2, VC-1 and the rest, in MKV, MP4 or a
-              Blu-ray image.
-            </p>
+            <h3><Copy field="codecsTitle" /></h3>
+            <p><Copy field="codecsBody" /></p>
           </div>
           <a class="cell format-half" href="/formats">
-            <h3>The full list</h3>
-            <p>
-              Audio, subtitles and containers, with the edge cases stated
-              plainly.
-            </p>
-            <span class="cell-go"
-              >Every supported format<span class="cell-arrow" aria-hidden="true"
-              ></span></span
-            >
+            <h3><Copy field="formatListTitle" /></h3>
+            <p><Copy field="formatListBody" /></p>
+            <span class="cell-go"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
           </a>
         </div>
       </div>
@@ -317,7 +261,7 @@ const faqLd = {
     <section class="band" aria-labelledby="circadian-heading">
       <div class="container">
         <div class="band-head">
-          <h2 id="circadian-heading">Circadian mode</h2>
+          <h2 id="circadian-heading"><Copy field="nightTitle" /></h2>
         </div>
 
         <div class="slab sky-slab">
@@ -326,11 +270,8 @@ const faqLd = {
           </div>
           <div class="cell">
             <CircadianDial />
-            <h3>A quieter screen at night</h3>
-            <p>
-              Automatically tint and dim the screen following sunrise and sunset
-              or a custom schedule.
-            </p>
+            <h3><Copy field="nightFeatureTitle" /></h3>
+            <p><Copy field="nightBody" /></p>
           </div>
         </div>
       </div>
@@ -339,34 +280,32 @@ const faqLd = {
     <section class="band" aria-labelledby="nopay-heading">
       <div class="container">
         <div class="band-head">
-          <h2 id="nopay-heading">Everything is included.</h2>
+          <h2 id="nopay-heading"><Copy field="includedTitle" /></h2>
         </div>
 
-        <ul class="slab" style="--cols: 3">
+        <ul class="slab" style="--cols: 4">
           {
-            INCLUDED.map((item) => (
+            included.map(([key, icon]) => (
               <li class="cell">
                 <span class="cell-icon" aria-hidden="true">
-                  <Icon name={item.icon} />
+                  <Icon name={icon} />
                 </span>
-                <h3>{item.name}</h3>
-                <p>{item.detail}</p>
+                <h3><Copy field={`${key}Title`} /></h3>
+                <p><Copy field={`${key}Body`} /></p>
               </li>
             ))
           }
         </ul>
       </div>
     </section>
+    </div>
 
     <section class="donate" aria-labelledby="donate-heading">
       <div class="container">
         <div class="donate-body">
           <div class="donate-copy">
-            <h2 id="donate-heading">Consider donating.</h2>
-            <p>
-              If you’ve enjoyed using Plozz, a donation means a lot.
-              It’s free either way.
-            </p>
+            <h2 id="donate-heading"><Copy field="donateTitle" /></h2>
+            <p><Copy field="donateBody" /></p>
           </div>
           <div class="donate-action">
             <ul class="donate-amounts">
@@ -424,9 +363,13 @@ const faqLd = {
   <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <SiteScripts />
+  {import.meta.env.DEV && <script is:inline type="module" src="/tools/home-copy-editor.js"></script>}
 </Layout>
 
 <style>
+  @media (min-width: 561px) and (max-width: 900px) {
+    .watch-grid > :last-child, .playback-formats > :last-child { grid-column: 1 / -1; }
+  }
   @media (min-width: 901px) {
     .playback-formats > .format-third {
       grid-column: span 2;

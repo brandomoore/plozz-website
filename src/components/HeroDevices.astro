@@ -31,14 +31,11 @@ const falloff = [[0, 1], [.24, .83], [.50, .43], [.73, .13], [.90, .019], [1, 0]
     </svg>
     <img class="studio-poster" {...poster} alt="" decoding="async" fetchpriority="high" />
   </div>
-  <figcaption>
-    iCloud keeps your profiles and settings in sync.
-    <button class="studio-motion" type="button" aria-label="Pause animation" hidden>
+  <button class="studio-motion" type="button" aria-label="Pause animation" hidden>
       <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
         <path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z"/><path class="play" d="M4.5 2.5l8 5.5-8 5.5z"/>
       </svg>
-    </button>
-  </figcaption>
+  </button>
 </figure>
 
 <script>
@@ -79,16 +76,14 @@ const falloff = [[0, 1], [.24, .83], [.50, .43], [.73, .13], [.90, .019], [1, 0]
 </script>
 
 <style>
-  .hardware { max-width: 1000px; margin: 0 auto; }
+  .hardware { position: relative; max-width: 1000px; margin: 0 auto; }
   .studio-stage { position: relative; width: 100%; isolation: isolate; }
   .studio-aura { position: absolute; left: 0; top: 0; z-index: -1; display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
   .studio-poster { display: block; width: 100%; height: auto; pointer-events: none; }
   .studio-stage :global(canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
   .studio-stage.live .studio-poster, .studio-stage:not(.live) :global(canvas) { visibility: hidden; }
-  /* The last 2.5% of the scene width is extra canvas below the arc, not new caption spacing. */
-  figcaption { margin: calc(clamp(16px, 2.4vw, 27px) - 2.5%) auto 0; color: var(--text-muted); font-size: .94rem; }
   .studio-motion:not([hidden]) {
-    position: relative; display: inline-grid; place-items: center; vertical-align: middle;
+    position: absolute; bottom: 0; right: 12px; display: inline-grid; place-items: center;
     width: 44px; height: 44px; color: var(--text-muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer;
   }
   .studio-motion:is(:hover, :focus-visible) { background: var(--bg-elev); color: var(--text); }
@@ -112,6 +107,5 @@ const falloff = [[0, 1], [.24, .83], [.50, .43], [.73, .13], [.90, .019], [1, 0]
   }
   @media (max-width: 700px) {
     .hardware { margin-inline: calc((100% - 100vw) / 2); }
-    figcaption { padding-inline: 24px; }
   }
 </style>

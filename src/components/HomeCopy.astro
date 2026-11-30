@@ -1,0 +1,6 @@
+---
+import copy from '../data/home-copy.json';
+interface Props { field: keyof typeof copy }
+const { field } = Astro.props;
+---
+{import.meta.env.DEV ? <span data-home-copy={field}>{copy[field]}</span> : copy[field]}

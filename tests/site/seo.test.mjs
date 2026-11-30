@@ -170,6 +170,10 @@ test('every page uses the supplied wordmark for site identity and square app ico
     assert(icon?.includes(`href="${path}"`), file);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert(footer.includes(`src="${wordmarkPath}"`), `${file}: expected footer wordmark`);
+    if (file === 'index.html') {
+      assert(html.match(/<h1\b[\s\S]*?<\/h1>/)[0].includes(`src="${wordmarkPath}"`));
+      continue;
+    }
     const brand = html.match(/<a\b[^>]*class="(?:site-brand|legal-home)"[^>]*>[\s\S]*?<\/a>/)[0];
     assert(brand.includes(`src="${wordmarkPath}"`), `${file}: expected header wordmark`);
     assert(brand.includes('aria-label="Plozz home"'));
@@ -197,7 +201,8 @@ test('visible FAQ answers and structured data stay identical on home and compari
   for (const html of [home, landing, comparisons, formats, liveTv]) {
     const faq = structured(html).find((item) => item['@type'] === 'FAQPage');
     assert(faq);
-    const details = [...html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)];
+    const region = html.match(/<section\b[^>]*class="faq-section"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const details = [...region.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)];
     assert.equal(faq.mainEntity.length, details.length);
     for (const [index, [, content]] of details.entries()) {
       assert.equal(plain(content.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/)[1]), faq.mainEntity[index].name);
@@ -211,8 +216,8 @@ test('IPTV is prominent in navigation, home sources, social metadata and its own
     assert.match(html.match(/<nav\b[^>]*aria-label="Main navigation"[\s\S]*?<\/nav>/)[0], /href="\/live-tv"/);
     assert.match(metadata(html, 'og:image:alt'), /IPTV \/ Live TV/);
   }
-  const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert(plain(hero).includes('IPTV / Live TV'));
+  const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(sources, /href="\/live-tv"/);
   assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/live-tv"/);
   assert.match(metadata(home, 'description'), /IPTV \/ Live TV/);
   assert.match(liveTv, /<link rel="canonical" href="https:\/\/plozz\.app\/live-tv\/"/);
@@ -229,7 +234,7 @@ test('IPTV is prominent in navigation, home sources, social metadata and its own
 test('source-checked docs are linked in desktop, mobile and footer navigation', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
-    for (const [tag, count] of [['header', 2], ['footer', 1]]) {
+    for (const [tag, count] of [['header', file === 'index.html' ? 1 : 2], ['footer', 1]]) {
       if (tag === 'header' && file === 'privacy/index.html') continue;
       const region = html.match(new RegExp(`<${tag}\\b[\\s\\S]*?<\\/${tag}>`))[0];
       const links = [...region.matchAll(/<a\b[^>]*href="https:\/\/docs\.plozz\.app"[^>]*>([\s\S]*?)<\/a>/g)];
@@ -273,15 +278,16 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('home features FTP with distinct source icons and keeps detail links in the footer', () => {
-  const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  const sources = hero.match(/<ul\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
-  const items = [...sources.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) => item);
-  const names = items.map(item => plain(item.match(/<span\b[^>]*>([\s\S]*?)<\/span>/)[1]));
-  assert.deepEqual(names.sort(), ['Plex', 'Jellyfin', 'Emby', 'Silo', 'IPTV / Live TV', 'SMB', 'WebDAV', 'NFS', 'FTP'].sort());
-  for (const item of items) assert.match(item, /<svg\b[^>]*aria-hidden="true"|<img\b[^>]*alt=""/);
-  const marks = items.map(item => item.match(/<(?:svg|img)\b[^>]*?\s(?:data-icon|src)="([^"]+)"/)[1]);
-  assert.equal(new Set(marks).size, items.length, 'Each supported source has a distinct icon');
+test('one source grid immediately follows the studio and distinguishes servers, shares and live TV', () => {
+  const sections = [...home.matchAll(/<section\b([^>]*)>/g)].map(([, attrs]) => attrs);
+  assert.match(sections[0], /class="hero"/);
+  assert.match(sections[1], /id="sources"/);
+  assert.doesNotMatch(home, /hero-sources|data-home-copy|home-copy-editor|__home-copy/);
+  const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
+  for (const name of ['Plex', 'Jellyfin', 'Emby', 'Silo', 'SMB', 'NFS', 'WebDAV', 'SFTP', 'FTP']) {
+    assert(plain(sources).includes(name), name);
+  }
+  assert.match(sources, /href="\/network-shares"/);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for (const route of ['/network-shares', '/plex', '/jellyfin', '/emby', '/silo', '/live-tv']) {
     assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);
@@ -295,7 +301,7 @@ test('the hero introduces the player with three device home screens and one down
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(hero, /<h1\b[^>]*>\s*<img\b[^>]*alt="Plozz"[^>]*>\s*<\/h1>/);
   assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
-  assert(home.indexOf('<header') > home.indexOf(hero), 'Homepage navigation follows the hero in reading order');
+  assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
   const stage = hero.match(/<div\b[^>]*class="studio-stage"[^>]*>/)[0];
   assert.match(stage, /role="img"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
   const poster = hero.match(/<img\b[^>]*class="studio-poster"[^>]*>/)[0];

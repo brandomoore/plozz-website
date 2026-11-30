@@ -1,0 +1,16 @@
+astro-dev-toolbar { display: none; }
+[data-home-copy][contenteditable] { cursor: text; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-home-copy][contenteditable]:hover { outline: 1px dashed var(--text-muted); outline-offset: 3px; }
+[data-home-copy][contenteditable]:focus { outline: 2px solid var(--brand); outline-offset: 3px; }
+[data-home-copy][contenteditable]:empty::before { content: "\00a0"; }
+.copy-tools {
+  position: fixed; z-index: 100; bottom: max(14px, env(safe-area-inset-bottom)); right: 12px;
+  max-width: calc(100vw - 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 6px; border: 1px solid var(--border-bright); border-radius: 14px; background: var(--bg-card);
+  color: var(--text); font: 500 13px/1.4 var(--font); box-shadow: 0 4px 20px #0006;
+}
+.copy-tools span { padding: 0 6px; max-width: 240px; }
+.copy-tools :is(button, a) { border: 0; border-radius: 8px; padding: 0 9px; display: inline-flex; align-items: center; min-height: 38px; color: inherit; background: transparent; font: inherit; text-decoration: none; cursor: pointer; }
+.copy-tools .save { background: var(--text); color: var(--bg); }
+.copy-tools button:disabled { opacity: .48; cursor: default; }
+.copy-tools :is(button, a):focus-visible { outline: 2px solid var(--brand); }

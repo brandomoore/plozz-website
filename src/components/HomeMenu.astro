@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+import { NAV_LINKS } from '../data/site';
+---
+<header class="home-menu">
+  <details>
+    <summary><Icon name="ph:list" aria-hidden="true" /> Menu</summary>
+    <nav aria-label="Main navigation">
+      {NAV_LINKS.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+  </details>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.home-menu details');
+  if (menu) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+</script>
+<style>
+  .home-menu { position: absolute; z-index: 5; top: 12px; right: max(16px, calc((100% - var(--maxw)) / 2 + 24px)); }
+  summary { display: flex; align-items: center; gap: 7px; cursor: pointer; min-height: 44px; padding-inline: 12px; color: var(--text-muted); font-size: .9rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 18px; height: 18px; }
+  nav { position: absolute; right: 0; min-width: 180px; padding: 6px; background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: var(--r-sm); }
+  nav a { display: flex; align-items: center; min-height: 44px; padding-inline: 14px; color: var(--text); text-decoration: none; border-radius: 8px; }
+  nav a:is(:hover, :focus-visible) { background: var(--border); }
+</style>
