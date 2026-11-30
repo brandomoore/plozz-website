@@ -10,11 +10,14 @@ const comparisons = built('apple-tv-media-players/index.html');
 const formats = built('formats/index.html');
 const liveTv = built('live-tv/index.html');
 const home = built('index.html');
+const homeCopy = JSON.parse(readFileSync(new URL('../../src/data/home-copy.json', import.meta.url), 'utf8'));
 const plain = (html) => html
   .replace(/<[^>]+>/g, '')
-  .replaceAll('&amp;', '&')
+  .replaceAll('&lt;', '<')
+  .replaceAll('&gt;', '>')
   .replaceAll('&#39;', "'")
   .replaceAll('&quot;', '"')
+  .replaceAll('&amp;', '&')
   .replace(/\s+/g, ' ')
   .trim();
 const metadata = (html, key) => {
@@ -294,7 +297,7 @@ test('one source grid immediately follows the studio and distinguishes servers, 
   }
   assert(plain(built('features/index.html')).includes('Movies, shows and music on Apple TV, iPhone and iPad.'));
   const faq = structured(home).find((item) => item['@type'] === 'FAQPage');
-  assert(faq.mainEntity.some((item) => item.name.includes('alternative to Infuse')));
+  assert(faq.mainEntity.some((item) => item.name === homeCopy.faqInfuseQuestion));
 });
 
 test('the hero introduces the player with three device home screens and one download action', () => {
@@ -339,10 +342,10 @@ test('App Store stays primary except for the explicit beta-page invitation', () 
   assert.equal(software.downloadUrl, store);
   assert.equal(software.installUrl, store);
   assert(software.sameAs.includes(store));
-  const install = structured(home).find(item => item['@type'] === 'FAQPage').mainEntity.find(item => item.name === 'How do I install it?');
-  assert(install.acceptedAnswer.text.includes('App Store'));
-  assert(install.acceptedAnswer.text.includes('upcoming changes'));
-  assert(home.includes('href="/testflight"'), 'Link beta guidance without replacing the main App Store download');
+  const install = [...home.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)]
+    .map(([, row]) => row).find(row => plain(row.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/)[1]) === homeCopy.faqInstallQuestion);
+  assert(install?.includes(`href="${store}"`) && install.includes('href="/testflight"'),
+    'Keep the App Store and optional beta links in the editable install answer');
 });
 
 test('TestFlight page explains the beta and provides verified device-specific joining steps', () => {

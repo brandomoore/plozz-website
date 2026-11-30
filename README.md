@@ -36,8 +36,9 @@ type in place. Edits save to `src/data/home-copy.json` after a short pause;
 **Saved locally** means the file was written, not published. Use **⌘Z** (or
 **Ctrl+Z**) while editing to undo, or **Preview** to see the saved homepage.
 If saving fails, the draft stays in that tab and you can retry. The editor and
-its write route aren't part of the production build. FAQ answers and site-wide
-navigation remain shared content, not homepage overrides.
+its write route aren't part of the production build. In [Common questions](http://localhost:4321/?edit#faq),
+answers open automatically so you can edit questions, answers and link labels.
+Link destinations and site-wide navigation aren't editable.
 
 ## Build
 

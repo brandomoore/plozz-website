@@ -16,7 +16,8 @@ import { PROFILE_LIBRARY } from "../data/imageSizes";
 import { poster, wordmarkPaint } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
-import { faqs, stripHtml } from "../data/faqs";
+import copy from "../data/home-copy.json";
+import { faqs } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
 
 const included = [
@@ -90,8 +91,8 @@ const faqLd = {
   "@type": "FAQPage",
   mainEntity: faqs.map((faq) => ({
     "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: { "@type": "Answer", text: stripHtml(faq.a) },
+    name: copy[faq.question],
+    acceptedAnswer: { "@type": "Answer", text: [copy[faq.answer], ...(faq.links ?? []).map(link => copy[link.field])].join(" ") },
   })),
 };
 ---
@@ -319,12 +320,15 @@ const faqLd = {
 
     <section class="faq-section" id="faq" aria-labelledby="faq-heading">
       <div class="container">
-        <h2 id="faq-heading">Common questions</h2>
+        <h2 id="faq-heading"><Copy field="faqTitle" /></h2>
         <div class="faq-list">
           {faqs.map((faq) => (
             <details>
-              <summary>{faq.q}</summary>
-              <p set:html={faq.a} />
+              <summary><Copy field={faq.question} /></summary>
+              <p><Copy field={faq.answer} />{faq.links?.map(({ field, href }) => (
+                <Fragment>{' '}<a href={href} target={href.startsWith('https:') ? '_blank' : undefined}
+                  rel={href.startsWith('https:') ? 'noopener' : undefined}><Copy field={field} /></a></Fragment>
+              ))}</p>
             </details>
           ))}
         </div>
@@ -340,7 +344,7 @@ const faqLd = {
   <script type="application/ld+json" set:html={JSON.stringify(softwareLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(publisherLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd).replaceAll('<', '\\u003c')} />
   <SiteScripts />
   {import.meta.env.DEV && <script is:inline type="module" src="/tools/home-copy-editor.js"></script>}
 </Layout>

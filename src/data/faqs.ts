@@ -1,76 +1,29 @@
-// The homepage renders both the visible answers and FAQPage data from this list.
+import type copy from './home-copy.json';
 import { APP_STORE_URL, DISCORD_URL, GITHUB_URL } from './site';
 
-export interface Faq {
-  q: string;
-  /** May contain HTML (rendered with set:html in the visible list). */
-  a: string;
-}
+type CopyField = keyof typeof copy;
+type Faq = {
+  question: CopyField;
+  answer: CopyField;
+  links?: { field: CopyField; href: string }[];
+};
 
 export const faqs: Faq[] = [
-  {
-    q: 'Is Plozz really free?',
-    a: 'Yes. Plozz is free software, licensed under the GPL-3.0 and open source — no subscriptions, no ads, no upsells. If it\u2019s useful to you, sponsorship is welcome but never required.',
-  },
-  {
-    q: 'Is Plozz a free alternative to Infuse on Apple TV?',
-    a: 'Yes. Plozz is a completely free, open-source player for Apple TV, iPhone and iPad, with no subscription or paid feature tier. Connect your supported media server or network share. <a href="/infuse-alternative">See Plozz as an Infuse alternative</a>, including connection options and limitations.',
-  },
-  {
-    q: 'How does Plozz compare with other Apple TV media apps?',
-    a: 'Plozz combines supported servers and network shares in a completely free, open-source player. Infuse, VLC, Plex, Emby and Swiftfin each suit different setups; VLC and Swiftfin are also free and open source. <a href="/apple-tv-media-players">Compare the players</a> by library, workflow and what to check before switching.',
-  },
-  {
-    q: 'Does Plozz support IPTV and Live TV?',
-    a: 'Yes, on Apple TV, iPhone and iPad. Connect your own M3U playlist or Xtream account, add an XMLTV guide, or use authorized Plex, Jellyfin and Emby channels. The guide includes search, favorites, recents and up to four-channel Multiview. <a href="/live-tv">Explore IPTV / Live TV.</a> Plozz does not supply channels or a channel subscription.',
-  },
-  {
-    q: 'Do I need a media server?',
-    a: 'Use a Jellyfin, Plex, Emby or Silo server you have access to, or connect directly to SMB, NFS, WebDAV, SFTP or FTP storage. You can also bring your own IPTV playlist without a media-server account. Plozz doesn\u2019t provide films, shows or public channels.',
-  },
-  {
-    q: 'Does Plozz collect my data or track me?',
-    a: 'There\u2019s no Plozz account or usage-analytics service. Diagnostics sharing is optional. Profiles and settings can sync through iCloud, and supported sign-ins can transfer through iCloud Keychain on iPhone and iPad or approved device setup. Silo always needs separate device approval. Connected services receive requests and account-linked activity according to the features you use and their privacy policies. <a href="/privacy">Read the privacy policy.</a>',
-  },
-  {
-    q: 'How do I install it?',
-    a: `Download <a href="${APP_STORE_URL}" target="_blank" rel="noopener">Plozz Player from the App Store</a> for Apple TV, iPhone and iPad. To try upcoming changes, learn about the optional <a href="/testflight">TestFlight beta</a>.`,
-  },
-  {
-    q: 'What\u2019s different on each device?',
-    a: 'All three have native playback, libraries, profiles and in-player version selection. iPhone and iPad add offline downloads, movie/episode streaming-quality controls, Picture in Picture and AirPlay. Apple TV has remote-focused navigation and Top Shelf. There are no offline downloads or mobile-style streaming-quality controls on Apple TV.',
-  },
-  {
-    q: 'Does Silo need its Jellyfin compatibility mode?',
-    a: 'No. Plozz connects to Silo\u2019s native v2 API. Approve the device in Silo, then choose the server profile. Its library restrictions, PIN protection and watch history remain server-owned. <a href="/silo">Silo support and limitations.</a>',
-  },
-  {
-    q: 'Can I reduce streaming data use?',
-    a: 'On iPhone and iPad, set movie and episode quality for your local network, remote Wi-Fi/Ethernet and cellular connections. Choose a preset or independent resolution and total-bitrate limits. Originals play when they fit; otherwise the server must support conversion. These controls don\u2019t change music, Live TV, downloads or network-share playback. <a href="/features#can-i-use-less-data">Quality details.</a>',
-  },
-  {
-    q: 'Can I change versions without leaving the player?',
-    a: 'Yes, on Apple TV, iPhone and iPad. Pick another file or edition on the active server/account while keeping your position, pause state, speed, quality and matching tracks. Different cuts can have different timelines. This is version switching, not in-player server switching.',
-  },
-  {
-    q: 'Are Plozz profiles the same as server users?',
-    a: 'No. Plozz profiles keep presentation, library choices and preferences separate. Connected server users or profiles still own their permissions and watch history. A Plozz household profile doesn\u2019t create or replace a Plex or Silo identity.',
-  },
-  {
-    q: 'Is every server feature available without a subscription?',
-    a: 'Plozz has no paid tier, but it can\u2019t remove a server\u2019s requirements. Transcoding, downloads and other server-backed features depend on its capabilities, configuration and permissions. Plex Common Sense Media topic guidance requires an eligible active Plex user with Plex Pass access; it isn\u2019t available across all providers.',
-  },
-  {
-    q: 'Is there a Plozz community?',
-    a: `Join the <a href="${DISCORD_URL}" target="_blank" rel="noopener">Plozz Discord</a> to chat with other users and discuss the app.`,
-  },
-  {
-    q: 'I found a bug or want a feature.',
-    a: `Open an issue on <a href="${GITHUB_URL}/issues" target="_blank" rel="noopener">GitHub</a> \u2014 that\u2019s the best place to report bugs and request features.`,
-  },
+  { question: 'faqFreeQuestion', answer: 'faqFreeAnswer' },
+  { question: 'faqInfuseQuestion', answer: 'faqInfuseAnswer', links: [{ field: 'faqInfuseLink', href: '/infuse-alternative' }] },
+  { question: 'faqPlayersQuestion', answer: 'faqPlayersAnswer', links: [{ field: 'faqPlayersLink', href: '/apple-tv-media-players' }] },
+  { question: 'faqLiveQuestion', answer: 'faqLiveAnswer', links: [{ field: 'faqLiveLink', href: '/live-tv' }] },
+  { question: 'faqServerQuestion', answer: 'faqServerAnswer' },
+  { question: 'faqPrivacyQuestion', answer: 'faqPrivacyAnswer', links: [{ field: 'faqPrivacyLink', href: '/privacy' }] },
+  { question: 'faqInstallQuestion', answer: 'faqInstallAnswer', links: [
+    { field: 'faqStoreLink', href: APP_STORE_URL }, { field: 'faqBetaLink', href: '/testflight' },
+  ] },
+  { question: 'faqDevicesQuestion', answer: 'faqDevicesAnswer' },
+  { question: 'faqSiloQuestion', answer: 'faqSiloAnswer', links: [{ field: 'faqSiloLink', href: '/silo' }] },
+  { question: 'faqDataQuestion', answer: 'faqDataAnswer', links: [{ field: 'faqDataLink', href: '/features#can-i-use-less-data' }] },
+  { question: 'faqVersionsQuestion', answer: 'faqVersionsAnswer' },
+  { question: 'faqProfilesQuestion', answer: 'faqProfilesAnswer' },
+  { question: 'faqSubscriptionsQuestion', answer: 'faqSubscriptionsAnswer' },
+  { question: 'faqCommunityQuestion', answer: 'faqCommunityAnswer', links: [{ field: 'faqCommunityLink', href: DISCORD_URL }] },
+  { question: 'faqIssuesQuestion', answer: 'faqIssuesAnswer', links: [{ field: 'faqIssuesLink', href: `${GITHUB_URL}/issues` }] },
 ];
-
-/** Strip HTML tags for plain-text contexts (e.g. JSON-LD answers). */
-export function stripHtml(html: string): string {
-  return html.replace(/<[^>]+>/g, '');
-}

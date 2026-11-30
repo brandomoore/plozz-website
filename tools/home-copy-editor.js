@@ -79,6 +79,12 @@ function enableEditor() {
     if (restored?.value === el.textContent) edits.delete(key);
     else if (restored) el.textContent = restored.value;
     el.closest('a')?.removeAttribute('href');
+    const faqRow = el.closest('#faq summary')?.closest('details');
+    if (faqRow) {
+      faqRow.open = true;
+      el.addEventListener('focus', () => { faqRow.open = true; });
+      el.addEventListener('click', event => event.preventDefault());
+    }
     el.contentEditable = 'plaintext-only';
     el.setAttribute('role', 'textbox');
     el.setAttribute('aria-label', `Edit ${key.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
