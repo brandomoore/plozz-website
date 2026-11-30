@@ -2602,7 +2602,7 @@ a.cell:hover .cell-arrow {
   --gutter: clamp(12px, 1.3vw, 20px);
   --tile-padding: clamp(20px, 2.4vw, 36px);
   --chapter-space: clamp(56px, 7vw, 104px);
-  --tile: #151518;
+  --tile: #111113;
   position: relative;
   border-block: 1px solid var(--rule);
 }
@@ -2868,7 +2868,7 @@ a.cell:hover .cell-arrow {
 }
 .setup-panel h3 { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.45rem); letter-spacing: var(--track-ui); }
 .setup-panel p { margin: 8px 0 0; max-width: 52ch; color: var(--text-muted); line-height: 1.5; }
-.profile-panel { padding-bottom: 0; overflow: hidden; background: #1d1d21; }
+.profile-panel { padding-bottom: 0; overflow: hidden; background: #17171a; }
 .profile-panel > p { margin-bottom: clamp(24px, 3vw, 44px); }
 .profile-window {
   margin: auto calc(-1 * var(--tile-padding)) 0 0;

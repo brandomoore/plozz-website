@@ -59,10 +59,10 @@ export const FORMAT_TABLE = [
   {
     group: 'Audio',
     rows: [
-      { name: 'Dolby Digital Plus Atmos', note: 'E-AC-3 with JOC, copied without re-encoding on compatible playback paths' },
+      { name: 'Dolby Digital Plus (E-AC-3)', note: 'Compatible native playback preserves the original stream, including JOC metadata' },
       { name: 'Dolby TrueHD and MLP', note: 'Channel-based playback to surround or lossless FLAC' },
       { name: 'DTS, DTS-HD MA', note: 'Channel-based playback to surround or lossless FLAC' },
-      { name: 'E-AC-3 and AC-3', note: 'Copied without re-encoding' },
+      { name: 'Dolby Digital (AC-3)', note: 'Copied without re-encoding on compatible paths' },
       { name: 'FLAC and ALAC', note: 'Copied without re-encoding' },
       { name: 'AAC, HE-AAC, HE-AACv2', note: '' },
       { name: 'MP3, MP2, Opus, Vorbis, PCM', note: '' },

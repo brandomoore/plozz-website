@@ -379,12 +379,15 @@ test('all public Discord links use the stable app-owned shortcut', () => {
 test('audio formats retain channel-based playback and output qualifications', () => {
   const content = plain(formats);
   for (const term of [
-    'Dolby Digital Plus Atmos', 'E-AC-3 with JOC', 'Dolby TrueHD and MLP',
+    'Dolby Digital Plus (E-AC-3)', 'including JOC metadata', 'Dolby TrueHD and MLP',
     'DTS, DTS-HD MA', 'Channel-based playback', 'lossless FLAC',
     'Output depends on the whole playback chain',
   ]) {
     assert(content.includes(term), `Missing audio qualification: ${term}`);
   }
+  const faq = structured(formats).find(item => item['@type'] === 'FAQPage');
+  const surround = faq.mainEntity.find(item => item.name.includes('surround sound'));
+  assert.match(surround?.acceptedAnswer.text ?? '', /native playback.*JOC metadata.*Software playback decodes it to PCM.*channel-based audio/);
 });
 
 test('both comparison pages are connected through content links, footer and sitemap', () => {
