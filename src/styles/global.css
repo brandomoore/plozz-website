@@ -821,6 +821,8 @@ h3 {
 }
 
 .hero-wordmark {
+  position: relative;
+  isolation: isolate;
   width: clamp(116px, min(15vw, 17svh), 194px);
   margin: 0 0 clamp(16px, 2svh, 24px);
 }
@@ -829,6 +831,28 @@ h3 {
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero-wordmark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: var(--mark-mask) center / contain no-repeat;
+    background: linear-gradient(104deg, var(--mark-colors)) 50% 50% / 140% 135% no-repeat;
+    mix-blend-mode: color;
+    opacity: .58;
+    animation: hero-ink-drift 16s ease-in-out infinite;
+  }
+  .hero:has(.studio-motion[data-paused="true"]) .hero-wordmark::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes hero-ink-drift {
+  0%, 100% { background-position: 50% 50%; }
+  30% { background-position: 16% 78%; }
+  72% { background-position: 84% 22%; }
 }
 
 .hero-intro .btn {

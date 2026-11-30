@@ -38,7 +38,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   Immediately below the devices, show the supported servers once in the
   library diagram. Give NAS protocols and live TV their own linked surfaces.
   Keep GitHub and Discord in the footer, not beside the hero download.
-- On the homepage, let the centered wordmark stand alone on arrival. Put a
+- On the homepage, let the centered wordmark stand alone on arrival. Let its
+  pastels drift slowly inside the letters without moving the white highlights.
+  Keep the original still artwork for reduced motion. Put a
   compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
   navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.

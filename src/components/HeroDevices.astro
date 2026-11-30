@@ -1,13 +1,5 @@
 ---
-import { readFileSync } from 'node:fs';
-import { poster } from '../data/heroDevices';
-
-// The first gradient is the wordmark's spectrum; the others are white highlights.
-const wordmark = readFileSync('public/plozz-wordmark.svg', 'utf8');
-const gradient = wordmark.match(/<linearGradient\b[^>]*>([\s\S]*?)<\/linearGradient>/)?.[1];
-const spectrum = [...(gradient ?? '').matchAll(/<stop (?:offset="([\d.]+)" )?stop-color="(#[\da-fA-F]{6})"/g)]
-  .map(([, offset, color]) => [Number(offset ?? 0), color] as const);
-if (spectrum.length < 2) throw new Error('Missing wordmark gradient for the homepage studio');
+import { poster, spectrum } from '../data/heroDevices';
 const washes = [
   { name: 'left', color: spectrum[0][1], peak: .165, cx: 262, cy: 68, rx: 219, ry: 244 },
   { name: 'center', color: '#198abf', peak: .088, cx: 507, cy: 52, rx: 339, ry: 207 },
