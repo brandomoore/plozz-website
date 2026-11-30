@@ -45,8 +45,8 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - In the server diagram, bring feathered white paths to one point. A faint
   white thread connects that point to the wordmark without crowding the letters.
   Only the moving light is colored: the head and tail follow the same curve,
-  then carry their pastel into the lettering. Keep the halo broad and faint,
-  with no bright rim; the letters and incoming pulses carry the color. Use
+  then carry their pastel into the lettering. Let faint wisps drift around
+  different letters rather than forming one circular halo. Use
   neutral surfaces for the drive and broadcast monitor illustrations. Leave
   screens and provider marks untinted.
 - Distinguish media-server support from direct network-share support.

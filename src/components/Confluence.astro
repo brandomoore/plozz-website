@@ -34,6 +34,12 @@ const ENTRY_X = 48;
 const CYCLE = 6;
 const FLOW_WIDTH = 2100;
 const HALO = { x: 413 - 1400, y: 284 - 850, width: 2800, height: 1700 };
+// In wordmark coordinates: soft pockets above the p, past the z, and below the bowl.
+const WISPS = [
+  { x: 40, y: 96, rx: 950, ry: 305, angle: 18, delay: -2 },
+  { x: 730, y: 195, rx: 1020, ry: 260, angle: -21, delay: -7 },
+  { x: 450, y: 510, rx: 1100, ry: 335, angle: 12, delay: -12 },
+];
 const stops = SOURCES.map(s => ({ ...s, offset: -s.delay / CYCLE })).sort((a, b) => a.offset - b.offset);
 // Nested strokes share a leading edge; the dimmer, narrower lengths form the tail.
 const TRAIL = [
@@ -132,7 +138,12 @@ const LAYOUTS = [
               <stop offset="1" stop-color="white" stop-opacity="0" />
             </radialGradient>
             <mask id={`${cls}-halo`} maskUnits="userSpaceOnUse" {...HALO}>
-              <rect {...HALO} fill={`url(#${cls}-falloff)`} />
+              {WISPS.map(({ x, y, rx, ry, angle, delay }) => (
+                <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+                  <ellipse class="halo-wisp" rx={rx} ry={ry} fill={`url(#${cls}-falloff)`}
+                    style={`--d:${delay}s`} />
+                </g>
+              ))}
             </mask>
           </defs>
           <g class="source-filaments" filter={`url(#${cls}-filaments)`}>

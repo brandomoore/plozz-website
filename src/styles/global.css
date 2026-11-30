@@ -2745,7 +2745,8 @@ a.cell:hover .cell-arrow {
 
 .source-filaments { stroke: #fff; stroke-linecap: round; }
 .confluence-wires .wire { stroke-width: 1.75; opacity: .9; }
-.spectrum-wash { opacity: .11; }
+.spectrum-wash { opacity: .10; }
+.halo-wisp { opacity: .7; }
 .luminous-word { isolation: isolate; }
 .source-beam, .ink-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
 .source-beam { stroke-dasharray: var(--length) 200; }
@@ -2762,6 +2763,7 @@ a.cell:hover .cell-arrow {
     animation: prism-flow var(--cycle) linear calc(var(--arrival) - var(--cycle)) infinite;
   }
   .flowing-ink { opacity: .87; }
+  .halo-wisp { animation: prism-wisp 16s ease-in-out var(--d) infinite; }
   /* Restore the supplied artwork's pearly highlights without painting its static hues back on. */
   .ink-sheen { mix-blend-mode: luminosity; opacity: .62; }
 }
@@ -2778,6 +2780,10 @@ a.cell:hover .cell-arrow {
 }
 @keyframes prism-flow {
   to { transform: translateX(var(--flow-width)); }
+}
+@keyframes prism-wisp {
+  0%, 100% { opacity: .48; transform: translate(-45px, -38px) scale(.96, .91); }
+  50% { opacity: .84; transform: translate(60px, 42px) scale(1.02, 1.07); }
 }
 @media (forced-colors: active) {
   .source-filaments { filter: none; }
