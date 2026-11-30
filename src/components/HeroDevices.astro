@@ -1,146 +1,49 @@
 ---
-import Shot from "./Shot.astro";
-import { HERO_TV, HERO_IPAD, HERO_IPHONE } from "../data/imageSizes";
-
-interface Props { tvHome: string }
-const { tvHome } = Astro.props;
+import { Picture } from 'astro:assets';
+import { handhelds, television } from '../data/heroDevices';
 ---
 
 <figure class="hardware">
   <div class="scene">
-    <div class="television">
-      <Shot name={tvHome} alt="The Plozz home screen on Apple TV" sizes={HERO_TV} loading="eager" fetchpriority="high" />
-    </div>
-    <svg class="accessories" viewBox="0 0 200 112" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="box-face"><stop stop-color="#151517"/><stop offset=".45" stop-color="#333335"/><stop offset="1" stop-color="#171719"/></linearGradient>
-        <linearGradient id="remote-metal" x2="1" y2=".25" gradientUnits="objectBoundingBox"><stop stop-color="#7c7d80"/><stop offset=".16" stop-color="#c5c6c8"/><stop offset=".87" stop-color="#a8a9ab"/><stop offset="1" stop-color="#727377"/></linearGradient>
-      </defs>
-      <!-- Low front face, shallow lid, and the single status light. -->
-      <path d="M7 79Q7 75 13 74L104 70Q114 70 115 77V94Q115 100 106 101L19 104Q7 104 7 96Z" fill="url(#box-face)" stroke="#4d4d50"/>
-      <path d="M8 77 19 64Q21 61 29 61L101 59Q106 59 109 62L115 74Q117 80 107 81L20 85Q8 85 8 77Z" fill="#303033" stroke="#525255"/>
-      <circle cx="101" cy="90" r="1.5" fill="#ededee"/>
-      <!-- The aluminum remote: clickpad, back and TV keys, then the volume rocker. -->
-      <g transform="translate(145 7) rotate(10 15 50)">
-        <rect x="1" y="1" width="31" height="102" rx="6" fill="url(#remote-metal)" stroke="#eee" stroke-width=".8"/>
-        <circle cx="25" cy="7" r="2" fill="#444448"/>
-        <circle cx="16.5" cy="24" r="12" fill="#202023"/><circle cx="16.5" cy="24" r="8" fill="#252528" stroke="#535357" stroke-width=".8"/>
-        <g fill="#29292c"><circle cx="10" cy="46" r="5"/><circle cx="23" cy="46" r="5"/><circle cx="10" cy="59" r="5"/><circle cx="10" cy="72" r="5"/><rect x="18" y="54" width="10" height="23" rx="5"/></g>
-        <path d="m11 44-2 2 2 2m10-4h4v3h-4zm1 14h3m-1.5-1.5v3M22 72h3" stroke="#e2e2e4" stroke-width=".9"/>
-      </g>
-    </svg>
-    <div class="tablet">
-      <Shot name="plozz-demo-ipad-home" alt="The Plozz home screen on iPad" sizes={HERO_IPAD} loading="eager" />
-    </div>
-    <div class="phone">
-      <Shot name="plozz-demo-iphone-home" alt="The Plozz home screen on iPhone" sizes={HERO_IPHONE} loading="eager" />
+    <Picture {...television} formats={['avif']} fallbackFormat="webp" quality={82}
+      loading="eager" fetchpriority="high" />
+    <div class="handhelds">
+      {handhelds.map(device => (
+        <Picture {...device} formats={['avif']} fallbackFormat="webp" quality={82} loading="lazy" />
+      ))}
     </div>
   </div>
   <figcaption>iCloud keeps your profiles and settings in sync.</figcaption>
 </figure>
 
 <style>
-  .hardware {
-    max-width: 944px;
-    margin: 0 auto;
+  .hardware { margin: 0; }
+  .scene, .handhelds {
+    display: grid;
+    align-items: end;
+    justify-content: center;
   }
-  .scene {
-    position: relative;
-    isolation: isolate;
-    container-type: inline-size;
-    aspect-ratio: 2 / 1;
-  }
-  .scene :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .television, .tablet, .phone, .accessories { position: absolute; }
-  .television {
-    top: 0;
-    left: 10%;
-    width: 75%;
-    padding: .48cqw .48cqw .75cqw;
-    border: 1px solid #5b5b5f;
-    border-radius: .65cqw;
-    background: #161618;
-  }
-  .television::before, .television::after {
-    position: absolute;
-    top: 100%;
-    width: 1.1%;
-    height: 6.4%;
-    content: "";
-    background: linear-gradient(90deg, #343436, #747478 48%, #242426);
-    transform: skewX(-23deg);
-  }
-  .television::before { left: 14%; }
-  .television::after { right: 14%; transform: skewX(23deg); }
-  .accessories { width: 20%; left: 22%; bottom: .5%; }
-  .tablet, .phone {
-    background: #09090a;
-    border: 1px solid #9a999b;
-    box-shadow: inset 0 0 0 .19cqw #4c4a4b, 0 .65cqw .9cqw #0009;
-  }
-  .tablet {
-    right: 0;
-    bottom: 1%;
-    width: 26.5%;
-    padding: 1.15cqw;
-    border-radius: 1.6cqw;
-  }
-  .tablet :global(img) { border-radius: .55cqw; }
-  .tablet::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: .42cqw;
-    width: .32cqw;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #394251;
-  }
-  .phone {
-    left: 1%;
-    bottom: 0;
-    width: 13%;
-    padding: .55cqw;
-    border-radius: 2.2cqw;
-  }
-  .phone :global(img) { border-radius: 1.65cqw; }
-  .phone::before {
-    content: "";
-    position: absolute;
-    left: 35%;
-    top: 1.02cqw;
-    width: 30%;
-    height: 3.3%;
-    border-radius: 99px;
-    background: #050505;
-  }
-  .phone::after {
-    content: "";
-    position: absolute;
-    left: -.23cqw;
-    top: 24%;
-    width: .18cqw;
-    height: 8%;
-    background: #8e8d90;
-    box-shadow: 0 2.5cqw #8e8d90;
-  }
+  .scene { grid-template-columns: minmax(0, 1fr) max-content; gap: 18px; }
+  .handhelds { grid-template-columns: 300px 104px; gap: 12px; }
+  .hardware :global(img) { display: block; width: 100%; height: auto; }
   figcaption {
     margin-top: clamp(18px, 3vw, 30px);
     color: var(--text-muted);
     font-size: .94rem;
   }
-  @media (max-width: 560px) {
-    .scene { aspect-ratio: 1.65; }
-    .television { left: 6%; width: 85%; }
-    .tablet { width: 34%; padding: 1.5cqw; border-radius: 2.3cqw; }
-    .tablet :global(img) { border-radius: 1cqw; }
-    .phone { left: 0; width: 18%; padding: .85cqw; border-radius: 3cqw; }
-    .phone :global(img) { border-radius: 2.15cqw; }
-    .phone::before { top: 1.6cqw; }
-    .accessories { width: 25%; left: 25%; }
+  @media (max-width: 1040px) {
+    .scene { grid-template-columns: minmax(0, 720px); row-gap: 22px; margin-inline: -8px; }
+    .handhelds { justify-self: center; }
+  }
+  @media (max-width: 447px) {
+    .handhelds {
+      grid-template-columns: minmax(0, 300px);
+      justify-items: center;
+      gap: 22px;
+    }
+    .handhelds :global(picture:last-child img) { width: 104px; }
+  }
+  @media (max-width: 359px) {
+    .scene { margin-inline: -24px; }
   }
 </style>

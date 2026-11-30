@@ -67,3 +67,11 @@ derivative hash; unknown, changed or leftover published images fail validation.
 Each AVIF/WebP filename includes a content-and-recipe hash, giving replacement
 captures fresh cache keys. Full regeneration removes obsolete derivatives,
 not third-party caches or Git history.
+
+The homepage uses finished device compositions in `src/assets/hero/`. After a
+Home capture changes, run `python3 tools/frame-hero.py --tv TV.png --ipad IPAD.png
+--iphone IPHONE.png` (Pillow), using Apple's original [product bezels](https://developer.apple.com/design/resources/#product-bezels):
+Apple TV 4K, silver 13-inch iPad Pro (M5) portrait, and black iPhone 17 portrait.
+Only commit the finished compositions, never Apple's standalone PNGs or PSDs.
+Apple's artwork is not licensed under the website license. Astro generates the
+responsive versions from each composition.

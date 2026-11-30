@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getImage } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -10,14 +11,14 @@ import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
-import { HERO_TV, DEVICE_IPAD, DEVICE_IPHONE } from "../data/imageSizes";
-import { shotSrcset } from "../data/shots";
+import { DEVICE_IPAD, DEVICE_IPHONE } from "../data/imageSizes";
+import { television } from "../data/heroDevices";
 import { INCLUDED, DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
 import { faqs, stripHtml } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
 
-const heroShot = "plozz-demo-tv-home";
+const tvPreload = await getImage({ ...television, format: "avif", quality: 82 });
 const heroSources = [
   { label: "Plex", icon: "plex-mark" },
   { label: "Jellyfin", icon: "jellyfin-mark" },
@@ -106,8 +107,8 @@ const faqLd = {
     rel="preload"
     as="image"
     type="image/avif"
-    imagesrcset={shotSrcset(heroShot, "avif")}
-    imagesizes={HERO_TV}
+    imagesrcset={tvPreload.srcSet.attribute}
+    imagesizes={television.sizes}
     fetchpriority="high"
   />
   <main>
@@ -117,12 +118,11 @@ const faqLd = {
           <img class="hero-wordmark" src={WORDMARK_PATH} width="826" height="568" alt="Plozz" />
           <h1>Plays practically everything.</h1>
           <p>A free, open-source media player for Apple TV, iPhone and iPad.</p>
-          <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
-            <Icon name="simple-icons:apple" aria-hidden="true" />
-            Download on the App Store
+          <a class="hero-download" href={APP_STORE_URL} target="_blank" rel="noopener">
+            <img src="/download-on-the-app-store.svg" width="168" height="56" alt="Download on the App Store" />
           </a>
         </div>
-        <HeroDevices tvHome={heroShot} />
+        <HeroDevices />
         <ul class="hero-sources" id="sources" aria-label="Supported media sources" role="list">
           {heroSources.map(source => (
             <li>

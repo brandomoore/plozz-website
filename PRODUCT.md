@@ -28,8 +28,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - Give each viewport one dominant idea.
 - Pair the gradient wordmark and “Plays practically everything.” with a plain
   description of the free, open-source player and one App Store download button.
-  Show real home screens inside a TV with an Apple TV box and remote, an iPhone,
-  and an iPad. Below the devices, use the app's server marks and distinct labeled icons
+  Show real home screens inside Apple's device artwork, with the supplied box
+  and remote for Apple TV. Match capture orientation and keep devices unobstructed.
+  Below the devices, use the app's server marks and distinct labeled icons
   for live TV and featured share protocols. Feature FTP in the hero; list both
   FTP and SFTP in the network-shares compatibility details.
   Keep GitHub and Discord in the footer, not beside the hero download.
