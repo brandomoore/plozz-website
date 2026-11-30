@@ -2715,7 +2715,6 @@ a.cell:hover .cell-arrow {
   --chapter-space: clamp(56px, 7vw, 104px);
   --rule: #212124;
   --tile: #151518;
-  --stage: #1b1b20;
   position: relative;
   border-block: 1px solid var(--rule);
 }
@@ -2748,12 +2747,14 @@ a.cell:hover .cell-arrow {
   border-radius: var(--r-md);
   background: var(--tile);
 }
-.feature-grid :is(a.cell, .source-detail):is(:hover, :focus-visible) { background: #202024; }
+.feature-grid a.cell:is(:hover, :focus-visible) { background: #202024; }
 .feature-grid :is(a.cell, .source-detail):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .feature-grid .icloud-visual {
   align-items: center;
   overflow: hidden;
-  background: var(--stage);
+  background:
+    radial-gradient(ellipse at 86% 9%, #aec6cf 0%, #7995ab 20%, transparent 57%),
+    linear-gradient(155deg, #363853 8%, #394d69 50%, #1a2e3a 88%);
 }
 .feature-grid .icloud-devices { max-width: 100%; }
 .feature-grid .sky-cell { padding: 0; overflow: hidden; }
@@ -2794,9 +2795,23 @@ a.cell:hover .cell-arrow {
   grid-row: span 2;
   min-width: 0;
   padding: var(--tile-padding);
-  background: var(--stage);
+  background:
+    radial-gradient(ellipse at 101% 99%, #a18092 0%, #67567e 18%, transparent 49%),
+    linear-gradient(150deg, #454262 0%, #272a42 42%, #202a3b 67%, #3c465e 100%);
 }
-.source-figure .confluence { max-width: 460px; }
+.source-figure .confluence {
+  --border-bright: #9898b4;
+  --brand: #91dbf3;
+  max-width: 460px;
+}
+.feature-grid .source-nas {
+  --text-muted: #d0e4db;
+  background: linear-gradient(118deg, #182423 6%, #243b36 58%, #446252);
+}
+.feature-grid .source-live {
+  --text-muted: #ebd8d6;
+  background: linear-gradient(122deg, #2b202b 5%, #432e38 56%, #704b43);
+}
 .source-detail {
   display: grid; align-content: center; justify-items: start;
   grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px;
@@ -2804,12 +2819,17 @@ a.cell:hover .cell-arrow {
 }
 .source-detail > svg {
   grid-row: 1 / 3; width: 44px; height: 44px; padding: 10px;
-  border-radius: var(--r-sm); color: var(--text-muted); background: #26262b;
+  border-radius: var(--r-sm); color: var(--text-muted); background: rgb(255 255 255 / 8%);
 }
 .source-detail > :not(svg) { grid-column: 2; }
 .source-detail h3 { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: var(--track-ui); }
 .source-detail small { color: var(--text-muted); font-size: .8rem; }
-.source-link { margin-top: 10px; }
+.source-link { margin-top: 10px; background: rgb(12 12 16 / 48%); }
+.source-detail:is(:hover, :focus-visible) .source-link { background: var(--text); color: var(--bg); }
+@media (forced-colors: active) {
+  .feature-grid :is(.source-nas, .source-live, .source-figure, .icloud-visual) { background: Canvas; }
+  .source-detail { outline: 1px solid LinkText; }
+}
 @media (max-width: 760px) {
   .source-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .source-intro { grid-template-columns: 1fr; }
