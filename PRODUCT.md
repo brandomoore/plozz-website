@@ -42,10 +42,10 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
   navigation at the top; the app icon and favicon remain separate assets.
 - Use rich black, white, and neutral gray as the foundation.
-- In the server diagram, bring feathered white paths to one point. Leave a
-  clear gap, then center the wordmark in the remaining space. Only the moving
-  light is colored: each beam follows its white path, crosses the unlined gap,
-  and carries its pastel into the lettering. The halo follows the ink's color
+- In the server diagram, bring feathered white paths to one point. A faint
+  white thread connects that point to the wordmark without crowding the letters.
+  Only the moving light is colored: the head and tail follow the same curve,
+  then carry their pastel into the lettering. The halo follows the ink's color
   without adding stripes or a second set of paths. Use
   neutral surfaces for the drive and broadcast monitor illustrations. Leave
   screens and provider marks untinted.

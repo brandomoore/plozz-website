@@ -2747,7 +2747,7 @@ a.cell:hover .cell-arrow {
 .confluence-wires .wire { stroke-width: 1.75; opacity: .9; }
 .spectrum-wash { opacity: .43; }
 .source-beam, .ink-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
-.source-beam { offset-anchor: 0px 0px; }
+.source-beam { stroke-dasharray: var(--length) 200; }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .source-beam {
@@ -2765,14 +2765,14 @@ a.cell:hover .cell-arrow {
   .ink-sheen { mix-blend-mode: luminosity; opacity: .62; }
 }
 @keyframes prism-arrival {
-  0% { opacity: 0; offset-distance: 0%; }
-  3% { opacity: 1; }
-  30% { opacity: 1; offset-distance: 100%; transform: translateX(0); }
-  35%, 100% { opacity: 0; offset-distance: 100%; transform: translateX(15px); }
+  0% { opacity: 0; stroke-dashoffset: var(--length); }
+  2%, 35% { opacity: 1; }
+  /* The head reaches 100 at 30% of the cycle. Keep going until the tail has entered. */
+  39%, 100% { opacity: 0; stroke-dashoffset: calc(var(--length) - 130); }
 }
 @keyframes prism-through {
   0% { opacity: 0; transform: translateX(0); }
-  3%, 31% { opacity: .86; }
+  1%, 31% { opacity: .86; }
   41%, 100% { opacity: 0; transform: translateX(calc(var(--flow-width) * .41)); }
 }
 @keyframes prism-flow {
@@ -2781,7 +2781,7 @@ a.cell:hover .cell-arrow {
 @media (forced-colors: active) {
   .source-filaments, .luminous-word { filter: none; }
   .confluence-wires .wire { stroke: CanvasText; stroke-width: 1.5; opacity: 1; }
-  .word-spectrum { display: none; }
+  .word-spectrum, .source-beams { display: none; }
 }
 
 .confluence-sources {

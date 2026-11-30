@@ -26,7 +26,7 @@ const WIDE: Layout = { h: 380, lockRight: 28 };
 const NARROW: Layout = { h: 368, lockRight: 30 };
 
 const VB_W = 480;
-const JUNCTION_X = VB_W / 2;
+const JUNCTION_X = VB_W * .55;
 const CENTER_X = (JUNCTION_X + VB_W) / 2;
 const MARK_SCALE = 0.14;
 // In artwork coordinates the p begins at x=48; the full mark is 826 units wide.
@@ -34,6 +34,13 @@ const ENTRY_X = 48;
 const CYCLE = 6;
 const FLOW_WIDTH = 2100;
 const stops = SOURCES.map(s => ({ ...s, offset: -s.delay / CYCLE })).sort((a, b) => a.offset - b.offset);
+// Nested strokes share a leading edge; the dimmer, narrower lengths form the tail.
+const TRAIL = [
+  { length: 22, width: 3, opacity: .24 },
+  { length: 17, width: 4, opacity: .45 },
+  { length: 12, width: 5, opacity: .68 },
+  { length: 6, width: 5.5, opacity: 1 },
+];
 
 function wires(L: Layout) {
   const hubY = L.h / 2;
@@ -81,6 +88,19 @@ const LAYOUTS = [
           preserveAspectRatio="xMidYMid meet"
         >
           <defs>
+            {paths.map((d, i) => (
+              <path id={`${cls}-route-${i}`} d={`${d} H${markX + ENTRY_X * MARK_SCALE + 3}`} pathLength="100" />
+            ))}
+            <linearGradient id={`${cls}-bridge`}>
+              <stop stop-color="white" stop-opacity=".85" />
+              <stop offset=".45" stop-color="white" stop-opacity=".34" />
+              <stop offset="1" stop-color="white" stop-opacity=".10" />
+            </linearGradient>
+            <filter id={`${cls}-beam-glow`} filterUnits="userSpaceOnUse" x="0" y="0" width={VB_W} height={L.h}>
+              <feGaussianBlur stdDeviation="3" result="bloom" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation=".85" result="core" />
+              <feMerge><feMergeNode in="bloom" /><feMergeNode in="core" /></feMerge>
+            </filter>
             <mask id={`${cls}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="826" height="568" style="mask-type:alpha">
               <image href={WORDMARK_PATH} width="826" height="568" />
             </mask>
@@ -101,7 +121,7 @@ const LAYOUTS = [
               </linearGradient>
             ))}
             {SOURCES.map((s, i) => (
-              <radialGradient id={`${cls}-pulse-${i}`} fx="76%">
+              <radialGradient id={`${cls}-pulse-${i}`}>
                 <stop stop-color={s.beam} />
                 <stop offset=".34" stop-color={s.beam} stop-opacity=".92" />
                 <stop offset=".72" stop-color={s.beam} stop-opacity=".32" />
@@ -120,17 +140,22 @@ const LAYOUTS = [
           </defs>
           <g class="source-filaments" filter={`url(#${cls}-filaments)`}>
             <path class="wire" d={paths.join(" ")} />
+            <rect x={JUNCTION_X} y={L.h / 2 - .8} width={markX + ENTRY_X * MARK_SCALE - JUNCTION_X}
+              height="1.6" fill={`url(#${cls}-bridge)`} stroke="none" />
           </g>
           <g class="word-spectrum" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} mask={`url(#${cls}-halo)`}>
             <rect class="spectrum-wash" x={-387 - FLOW_WIDTH} y="-236" width={1600 + FLOW_WIDTH} height="1040" fill={`url(#${cls}-beam)`} />
           </g>
-          {paths.map((d, i) => (
-            <g class="source-beam" fill={`url(#${cls}-pulse-${i})`}
-              style={`--d:${SOURCES[i].delay}s;offset-path:path('${d} H${markX + ENTRY_X * MARK_SCALE}')`}>
-              <ellipse cx="-15" rx="33" ry="7" opacity=".8" />
-              <ellipse cx="-7" rx="17" ry="3" />
-            </g>
-          ))}
+          <g class="source-beams" filter={`url(#${cls}-beam-glow)`} stroke-linecap="round">
+            {SOURCES.map((s, i) => (
+              <g stroke={s.beam} style={`--d:${s.delay}s`}>
+                {TRAIL.map(({ length, width, opacity }) => (
+                  <use class="source-beam" href={`#${cls}-route-${i}`} stroke-width={width}
+                    stroke-opacity={opacity} style={`--length:${length}`} />
+                ))}
+              </g>
+            ))}
+          </g>
           <g class="luminous-word" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} filter={`url(#${cls}-letter-glow)`}>
             <image href={WORDMARK_PATH} width="826" height="568" />
             <g mask={`url(#${cls}-ink)`}>
