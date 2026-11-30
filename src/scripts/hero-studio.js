@@ -266,8 +266,8 @@ export async function build(stage, control, motion) {
       illumination.uniforms.response.value[channel]=weight;
     });
   }
-  floating(phone,phoneShadow,phoneLight,'x',{speed:11,turn:-11,side:14,pitch:7,lift:.21,period:5.5,phase:.3});
-  floating(pad,padShadow,padLight,'y',{speed:7,turn:9,side:12,pitch:5,lift:.16,period:7.2,phase:2.2});
+  floating(phone,phoneShadow,phoneLight,'x',{speed:5.5,turn:-11,side:14,pitch:7,lift:.21,period:11,phase:.3});
+  floating(pad,padShadow,padLight,'y',{speed:3.5,turn:9,side:12,pitch:5,lift:.16,period:14.4,phase:2.2});
   actor(remote,10,w=>{ringMat.color.setRGB(.043+w*.063,.046+w*.066,.050+w*.077);capMat.roughness=.43-w*.11;});
   actor(player,10,w=>{ledMat.emissiveIntensity=.20+w*1.1;});
   actor(tv,6,(w,x)=>{tv.rotation.y=radians(1*w+3.2*x);});

@@ -27,7 +27,7 @@ const PUBLIC = join(ROOT, 'public');
  * text alternative lives in src/data/brand.ts.
  */
 const COPY = {
-  headline: ['Free and open source.', 'Plays practically everything.'],
+  headline: 'Free and open source.',
   media: 'Your movies, shows & IPTV / Live TV.',
   platforms: 'Apple TV · iPhone · iPad',
   sources: 'Jellyfin · Plex · Emby · Silo · Network shares',
@@ -65,8 +65,8 @@ function extractArtwork(file) {
 const wordmark = extractArtwork('plozz-wordmark.svg');
 const font = readFileSync(join(PUBLIC, 'fonts/manrope-v20-latin.woff2')).toString('base64');
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Plozz — ${escapeXml(COPY.headline.join(' '))}">
-  <title>Plozz — ${escapeXml(COPY.headline.join(' '))}</title>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Plozz — ${escapeXml(COPY.headline)}">
+  <title>Plozz — ${escapeXml(COPY.headline)}</title>
   <style>
     @font-face {
       font-family: Manrope;
@@ -80,9 +80,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.
   <rect x="24" y="24" width="1152" height="582" rx="32" fill="#0b0b0c" stroke="#27272a"/>
   <svg x="74" y="56" width="151" height="104" viewBox="${wordmark.viewBox}" fill="none">${wordmark.body}</svg>
   <text x="1120" y="112" text-anchor="end" fill="#a1a1aa" font-size="22" font-weight="500">plozz.app</text>
-  <text x="80" y="258" fill="#f4f4f5" font-size="64" font-weight="600" letter-spacing="-2">${escapeXml(COPY.headline[0])}</text>
-  <text x="80" y="336" fill="#f4f4f5" font-size="64" font-weight="600" letter-spacing="-2">${escapeXml(COPY.headline[1])}</text>
-  <text x="80" y="393" fill="#e4e4e7" font-size="28" font-weight="500" letter-spacing="-0.5">${escapeXml(COPY.media)}</text>
+  <text x="80" y="298" fill="#f4f4f5" font-size="64" font-weight="600" letter-spacing="-2">${escapeXml(COPY.headline)}</text>
+  <text x="80" y="355" fill="#e4e4e7" font-size="28" font-weight="500" letter-spacing="-0.5">${escapeXml(COPY.media)}</text>
   <path d="M80 436H1120" stroke="#27272a"/>
   <text x="80" y="499" fill="#e4e4e7" font-size="28" font-weight="500" letter-spacing="-0.5">${escapeXml(COPY.platforms)}</text>
   <text x="80" y="546" fill="#a1a1aa" font-size="24" font-weight="400">${escapeXml(COPY.sources)}</text>

@@ -135,7 +135,7 @@ test('every page uses the current image revision for Open Graph and Twitter', ()
     assert.equal(metadata(html, 'og:image:width'), '1200');
     assert.equal(metadata(html, 'og:image:height'), '630');
     assert.equal(metadata(html, 'og:image:alt'), metadata(html, 'twitter:image:alt'));
-    assert.match(metadata(html, 'og:image:alt'), /Free and open source\. Plays practically everything/);
+    assert.match(metadata(html, 'og:image:alt'), /Free and open source\. Your movies, shows/);
   }
   assert.equal(structured(home).find((item) => item['@type'] === 'SoftwareApplication').image, url);
 });
@@ -153,7 +153,7 @@ test('social card embeds the same gradient wordmark as the site and bundled Manr
   assert(svg.includes(`data:font/woff2;base64,${font}`));
   assert.match(svg, /font-family: Manrope/);
   assert.match(svg, /xmlns:xlink="http:\/\/www.w3.org\/1999\/xlink"/);
-  for (const text of ['Free and open source.', 'Plays practically everything.', 'IPTV / Live TV', 'Apple TV', 'iPhone', 'iPad', 'Jellyfin', 'Plex', 'Emby', 'Silo', 'Network shares']) {
+  for (const text of ['Free and open source.', 'IPTV / Live TV', 'Apple TV', 'iPhone', 'iPad', 'Jellyfin', 'Plex', 'Emby', 'Silo', 'Network shares']) {
     assert(svg.includes(text), `Missing social-card copy: ${text}`);
   }
 });
@@ -293,6 +293,7 @@ test('home features FTP with distinct source icons and keeps detail links in the
 
 test('the hero introduces the player with three device home screens and one download action', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(hero, /<h1\b[^>]*>\s*<img\b[^>]*alt="Plozz"[^>]*>\s*<\/h1>/);
   assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
   assert(home.indexOf('<header') > home.indexOf(hero), 'Homepage navigation follows the hero in reading order');
   const stage = hero.match(/<div\b[^>]*class="studio-stage"[^>]*>/)[0];

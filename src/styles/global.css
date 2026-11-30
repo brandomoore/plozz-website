@@ -829,26 +829,22 @@ h3 {
 
 .hero-wordmark {
   width: clamp(116px, min(15vw, 17svh), 194px);
+  margin: 0 0 clamp(16px, 2svh, 24px);
+}
+
+.hero-wordmark img {
+  display: block;
+  width: 100%;
   height: auto;
-  margin-bottom: clamp(16px, 2svh, 24px);
 }
 
 .hero-intro .btn {
   margin-top: clamp(20px, 3svh, 32px);
 }
 
-.hero h1 {
-  margin: 0;
-  font-size: clamp(2.25rem, 4.8vw, 4.15rem);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-display);
-  line-height: 1.08;
-  text-wrap: balance;
-}
-
 .hero-intro p {
   max-width: 48ch;
-  margin-top: 12px;
+  margin: 0;
   color: var(--text-muted);
   font-size: clamp(1rem, 1.6vw, 1.3rem);
   line-height: 1.45;

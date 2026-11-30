@@ -26,12 +26,13 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 ## Design Principles
 
 - Give each viewport one dominant idea.
-- Pair the gradient wordmark and “Plays practically everything.” with a plain
+- Pair the gradient wordmark with a plain
   description of the free, open-source player and one App Store download button.
   Keep the download action a white pill. Layer iPhone and iPad in front of the
   lower corners of the TV, with the box and remote visible between them.
   Keep the studio's floor light in the wordmark palette and leave the screens
-  untinted. Offer a pause control and a matching still for reduced motion.
+  untinted. Let the handhelds drift slowly and independently. Offer a pause
+  control and a matching still for reduced motion.
   Use the current published app artwork, not older simulator captures, for this hero.
   Below the devices, use the app's server marks and distinct labeled icons
   for live TV and featured share protocols. Feature FTP in the hero; list both
