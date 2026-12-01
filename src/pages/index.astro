@@ -13,6 +13,7 @@ import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
+import CommunityArtwork from "../components/CommunityArtwork.astro";
 import SyncCloud from "../icons/sync-cloud.svg";
 import SyncTVBox from "../icons/sync-tv-box.svg";
 import SyncPhone from "../icons/sync-phone.svg";
@@ -296,25 +297,31 @@ const faqLd = {
     </section>
     <section id="community" class="band chapter-start community-band" aria-labelledby="mission-heading">
       <div class="container">
-        <div class="band-head">
-          <h2 id="mission-heading"><Copy field="missionTitle" /></h2>
-          <p><Copy field="missionBody" /></p>
-        </div>
-        <div class="band-head">
-          <h2><Copy field="communityTitle" /></h2>
-          <p>
-            <Copy field="communityBody" />{' '}<Copy field="communityDiscordBody" />{' '}
-            <a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}><Copy field="communityBugLink" /></a>.{' '}
-            <Copy field="communityCodeBody" />
-          </p>
-          <div class="community-actions">
-            <a class="btn community-discord" href={DISCORD_URL}>
-              <Icon name="simple-icons:discord" aria-hidden="true" /><Copy field="communityDiscordLink" />
-            </a>
-            <a class="btn community-github" href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}>
-              <Icon name="simple-icons:github" aria-hidden="true" /><Copy field="communityCodeLink" />
-            </a>
+        <div class="community-column">
+          <div class="band-head">
+            <h2 id="mission-heading"><Copy field="missionTitle" /></h2>
+            <p><Copy field="missionBody" /></p>
           </div>
+          <CommunityArtwork kind="player" />
+        </div>
+        <div class="community-column">
+          <div class="band-head">
+            <h2><Copy field="communityTitle" /></h2>
+            <p>
+              <Copy field="communityBody" />{' '}<Copy field="communityDiscordBody" />{' '}
+              <a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}><Copy field="communityBugLink" /></a>.{' '}
+              <Copy field="communityCodeBody" />
+            </p>
+            <div class="community-actions">
+              <a class="btn community-discord" href={DISCORD_URL}>
+                <Icon name="simple-icons:discord" aria-hidden="true" /><Copy field="communityDiscordLink" />
+              </a>
+              <a class="btn community-github" href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}>
+                <Icon name="simple-icons:github" aria-hidden="true" /><Copy field="communityCodeLink" />
+              </a>
+            </div>
+          </div>
+          <CommunityArtwork kind="requests" />
         </div>
       </div>
     </section>
