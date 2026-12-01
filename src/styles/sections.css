@@ -1,4 +1,4 @@
-:root { --divider-subtle: 3px dotted var(--rule); }
+:root { --divider-subtle: 2px dotted var(--rule); }
 
 /* The frame aligns sections and chrome. Reading and board layouts keep their own measure. */
 :where(.section-frame) {
