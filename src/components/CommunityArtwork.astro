@@ -21,7 +21,7 @@ const requests = [
         <div><strong>Plozz Player</strong><small>Apple TV · iPhone · iPad</small></div>
         <span class="price">Free</span>
       </div>
-      <Shot name="plozz-demo-tv-player" alt="" sizes="(max-width: 560px) min(calc(100vw - 40px), 440px), (max-width: 700px) 440px, min(calc(46vw - 48px), 440px)" class="still" defer="viewport" />
+      <Shot name="plozz-demo-tv-store-library" alt="" sizes="(max-width: 560px) min(calc(100vw - 40px), 440px), (max-width: 700px) 440px, min(calc(46vw - 48px), 440px)" class="still" defer="viewport" />
     </div>
   </div>
 ) : (
@@ -60,8 +60,8 @@ const requests = [
   .app-icon { border-radius: 10px; outline: 1px solid #ffffff20; outline-offset: -1px; }
   .price { margin-left: auto; font-size: .82rem; color: #d7dfdb; }
   .player-art .sheet { display: grid; grid-template-rows: auto minmax(146px, 1fr); overflow: hidden; }
-  .player-art :global(picture) { position: relative; }
-  .player-art :global(.still) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+  .player-art :global(picture) { display: block; position: relative; }
+  .player-art :global(.still) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
   .requests-art .sheet { padding-bottom: 10px; }
   .sheet-head :global(svg) { width: 22px; height: 22px; flex: none; }
   .slash { margin-inline: 3px; color: #7e7e88; }

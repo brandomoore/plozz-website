@@ -7,8 +7,7 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
-import Shot from "../components/Shot.astro";
-import { FIGURE } from "../data/imageSizes";
+import SubtitleStyles from '../components/SubtitleStyles.astro';
 import { DOCS_URL } from '../data/site';
 
 const title = "Jellyfin client for Apple TV, iPhone and iPad — Plozz";
@@ -79,12 +78,7 @@ const compatibility = [
       detail="Style two simultaneous tracks, adjust position in 0.5% steps, or search and download a missing subtitle. A File match badge appears when Jellyfin confirms a match to the video."
       flip
     >
-      <Shot
-        name="plozz-demo-tv-subtitles"
-        alt="Plozz's subtitle style panel during Wing It!"
-        sizes={FIGURE}
-        class="shot"
-      />
+      <SubtitleStyles />
     </Showcase>
 
     <Showcase

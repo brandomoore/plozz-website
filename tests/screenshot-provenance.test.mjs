@@ -84,6 +84,22 @@ test('licensed capture imports require reviewed, hashed credits for every refere
   };
   saveEvidence();
   assert.doesNotThrow(() => validateMasters(root, source));
+  const image = record.screenshots[0];
+  Object.assign(image, {
+    method: 'published-store-display', sourceUrl: 'https://is1-ssl.mzstatic.com/image/panel.png',
+    sourceSha256: hash('store panel'), storeVersion: '1.0', retrievedAt: '2026-11-30',
+    displayBounds: [10, 20, 1930, 1100],
+  });
+  delete image.request;
+  saveEvidence();
+  assert.doesNotThrow(() => validateMasters(root, source));
+  image.displayBounds[2]--; saveEvidence();
+  assert.throws(() => validateMasters(root, source), /crop dimensions differ/);
+  image.displayBounds[2]++;
+  image.sha256 = '96e9b81d2f5485be6bc234cbbbc356da407e881af9150e1b85c370628e50e841';
+  saveEvidence();
+  assert.throws(() => validateMasters(root, source), /Retired Wing It!/);
+  image.sha256 = hash(png);
   media.reviewed = false; saveEvidence();
   assert.throws(() => validateMasters(root, source), /requires rights review/);
   media.reviewed = true; media.rights = 'CC BY-NC-ND 4.0'; saveEvidence();

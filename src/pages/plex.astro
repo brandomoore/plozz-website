@@ -7,8 +7,7 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
-import Shot from "../components/Shot.astro";
-import { FIGURE } from "../data/imageSizes";
+import SubtitleStyles from '../components/SubtitleStyles.astro';
 import { DOCS_URL } from '../data/site';
 
 const title = "Plex client for Apple TV, iPhone and iPad — Plozz";
@@ -78,12 +77,7 @@ const compatibility = [
       detail="Pick a font, adjust position in 0.5% steps or display two tracks at once. Subtitle search stays in the player."
       flip
     >
-      <Shot
-        name="plozz-demo-tv-subtitles"
-        alt="Plozz's subtitle style panel during Wing It!"
-        sizes={FIGURE}
-        class="shot"
-      />
+      <SubtitleStyles />
     </Showcase>
 
     <Showcase

@@ -253,68 +253,6 @@
       }
     ]
   },
-  "plozz-demo-tv-player": {
-    "width": 1920,
-    "height": 1080,
-    "rungs": [
-      {
-        "w": 360,
-        "avif": "plozz-demo-tv-player-360.f4a73611.avif",
-        "webp": "plozz-demo-tv-player-360.97c72bff.webp",
-        "avifSha256": "d8dc38162c0659007244fb5df6b825a7136a962e1b44732298a01267dff96237",
-        "webpSha256": "274e401ec3af171ecc6fbeaf5068b172072eef647e80829cec0a3bce22d2baaa"
-      },
-      {
-        "w": 480,
-        "avif": "plozz-demo-tv-player-480.b6b4c01b.avif",
-        "webp": "plozz-demo-tv-player-480.348ff919.webp",
-        "avifSha256": "a22929e7519f00213ee4714cd7ad500ffbfce53b065155bddd6f73f5119c8c8c",
-        "webpSha256": "906ab81e32b5ab41138a879c39fc7e60daa4ebaa970198a305001a35d5646324"
-      },
-      {
-        "w": 560,
-        "avif": "plozz-demo-tv-player-560.8b6c8fc0.avif",
-        "webp": "plozz-demo-tv-player-560.df258ecc.webp",
-        "avifSha256": "2b467a4503bbf7a33fecf66b9286870214937d2d85fb021d34508bb641b0a8f5",
-        "webpSha256": "f4e39853066277274519cf2e64066bbe87420b3948548dce049f9b27256cefe3"
-      },
-      {
-        "w": 800,
-        "avif": "plozz-demo-tv-player-800.8258a704.avif",
-        "webp": "plozz-demo-tv-player-800.67315524.webp",
-        "avifSha256": "ff37d08c0e448097df846bbe25f085d0fc9f161c1e0ab010258ece2d1fea9137",
-        "webpSha256": "3bf7bac39befbd8d89d9ad293abe3e32f79d8fdb777342b82692b092b96bb1a5"
-      },
-      {
-        "w": 1152,
-        "avif": "plozz-demo-tv-player-1152.587daf17.avif",
-        "webp": "plozz-demo-tv-player-1152.2011af80.webp",
-        "avifSha256": "a9146ae28a83909d25515b23c3f83d241fa1580c5384cee4ea7d3fe454393b18",
-        "webpSha256": "60f794cb04a87e8b3b606b813decd4be5f6df67afbeaba394aaf9f3203e1ce59"
-      },
-      {
-        "w": 1300,
-        "avif": "plozz-demo-tv-player-1300.6f71f6bc.avif",
-        "webp": "plozz-demo-tv-player-1300.9f033c84.webp",
-        "avifSha256": "0b651a9709298b531516420487ef4f14da90a9b9b6ff189d02deb6d7a8ad14b3",
-        "webpSha256": "7e820c0fb62be6ede1b8b5f8e8c3acd6731ae4a7b9fa1a1199a03c291fdabfdd"
-      },
-      {
-        "w": 1660,
-        "avif": "plozz-demo-tv-player-1660.72e0d033.avif",
-        "webp": "plozz-demo-tv-player-1660.32e9d8d3.webp",
-        "avifSha256": "528d830582d4493154e34aaa016d737571f279a243a86a769a1862e73013d489",
-        "webpSha256": "494d629ed06e3c6a8c7b154ae93f2607c53f9da94f99b48456970eac06ee4270"
-      },
-      {
-        "w": 1920,
-        "avif": "plozz-demo-tv-player-1920.c0a44f63.avif",
-        "webp": "plozz-demo-tv-player-1920.9b387278.webp",
-        "avifSha256": "f7292639aefb9d2f5ea7d106260459eac375f59f3ffab88609a6d0998bfd3f63",
-        "webpSha256": "9c63be97024d6960dd9f18511d75267bf0365fe3f1e351d3e1edcf2701a454d5"
-      }
-    ]
-  },
   "plozz-demo-tv-resume": {
     "width": 1920,
     "height": 1080,
@@ -377,65 +315,113 @@
       }
     ]
   },
-  "plozz-demo-tv-subtitles": {
-    "width": 1600,
-    "height": 900,
+  "plozz-demo-tv-store-library": {
+    "width": 1516,
+    "height": 853,
     "rungs": [
       {
         "w": 360,
-        "avif": "plozz-demo-tv-subtitles-360.91420dfa.avif",
-        "webp": "plozz-demo-tv-subtitles-360.33e577b3.webp",
-        "avifSha256": "525e7660be5c087835796ceba1b93616539dbd27615151cf2504314c508dc75e",
-        "webpSha256": "761f1016fd33cc2933802f89ec3e638d57ff7b7d019205b3e8cd110ef5203146"
+        "avif": "plozz-demo-tv-store-library-360.5196e6cd.avif",
+        "webp": "plozz-demo-tv-store-library-360.0d33f61e.webp",
+        "avifSha256": "47c76624e0a5da6cdc53d96ed85412d192abb9f863fdbecf52ed0d982d12cd97",
+        "webpSha256": "eedd2e1d50de59f090585336640f8b560216a9b77bac8329f25da2dbde305787"
       },
       {
         "w": 480,
-        "avif": "plozz-demo-tv-subtitles-480.8b1f8cd2.avif",
-        "webp": "plozz-demo-tv-subtitles-480.610baf47.webp",
-        "avifSha256": "036518e46fe8447bd322b80caf2569590fc324a9a433648300312b0399078ea1",
-        "webpSha256": "32e521e8b85694a35d81e9d228da276555b156b9420570b8697a436baec7fc25"
+        "avif": "plozz-demo-tv-store-library-480.9d2edfbc.avif",
+        "webp": "plozz-demo-tv-store-library-480.5533a910.webp",
+        "avifSha256": "07977a9c76133aa56186c5b6de0570b22a86b0b924c82e240ef6ead946d89b94",
+        "webpSha256": "54ef0258bfa5b28aca7838f46c686e693bb1278212b5a72b7d738005c22b930c"
       },
       {
         "w": 560,
-        "avif": "plozz-demo-tv-subtitles-560.12087808.avif",
-        "webp": "plozz-demo-tv-subtitles-560.87528445.webp",
-        "avifSha256": "480cf020c72f4e1c657789cad77b7c2ce3ecc15fb5182413734c9d9de4cf2cd2",
-        "webpSha256": "d392868ff4f009d225a2ad9d72c8122f4237e60636029d5cfadccc07f436854c"
+        "avif": "plozz-demo-tv-store-library-560.5b521a81.avif",
+        "webp": "plozz-demo-tv-store-library-560.66cfe30a.webp",
+        "avifSha256": "67e3667a7a603f30f47da93fdeb838c947bbfcf854f0d740e6375993aee947d2",
+        "webpSha256": "27a3cdafae3183cd9bfe307ac6fdaa972188cecefc2fc3061e9b1af37e394376"
       },
       {
         "w": 700,
-        "avif": "plozz-demo-tv-subtitles-700.fae86efb.avif",
-        "webp": "plozz-demo-tv-subtitles-700.65084110.webp",
-        "avifSha256": "5d67b157079fbd47720f58c7e04ca00fd105794a859bb773c2cbd147f360806a",
-        "webpSha256": "8efb93baab372d6503cbef7739ee26f3b8b7c4583b4b488ef7d1b78955edbfe8"
+        "avif": "plozz-demo-tv-store-library-700.9bc1a591.avif",
+        "webp": "plozz-demo-tv-store-library-700.32764009.webp",
+        "avifSha256": "a2a0cdb7f34cd64bebc6b962a31fba2c79a06b3fc670f233904fae1a9b188dd7",
+        "webpSha256": "36f680e9e7ba77235be50246620d644770bc992682df57899d8f097591810658"
       },
       {
         "w": 800,
-        "avif": "plozz-demo-tv-subtitles-800.696c913f.avif",
-        "webp": "plozz-demo-tv-subtitles-800.f64b3cce.webp",
-        "avifSha256": "d2fd40b89a138833f0af6eb46c9de4091c4e4b77a19a6b3977959593e4d13138",
-        "webpSha256": "641558b9c0d08c29dc2bb4f30c31e97befe942f45a7ef7ae957d80043834bf58"
+        "avif": "plozz-demo-tv-store-library-800.58c3c13e.avif",
+        "webp": "plozz-demo-tv-store-library-800.4bd09f2c.webp",
+        "avifSha256": "933f868de2797ef1acf70fb11e4c3d15ab2f1af092af76a1b076fc6c80d3646e",
+        "webpSha256": "25834a1aaa1d2171499fe4e302bcfab5cf57049df3fc38f696ad5d5f506fd4fd"
       },
       {
         "w": 1080,
-        "avif": "plozz-demo-tv-subtitles-1080.b233003f.avif",
-        "webp": "plozz-demo-tv-subtitles-1080.ff2ecfd3.webp",
-        "avifSha256": "fd718d1aefb8b4963b61c0f35f720cfef6f59c7f45487e63f61c2b4f10d39e30",
-        "webpSha256": "b0bf8ea7619d59cc1d3edb62eea62d30df19e47befd11c7dd82cb5f01299078f"
+        "avif": "plozz-demo-tv-store-library-1080.2420e684.avif",
+        "webp": "plozz-demo-tv-store-library-1080.216bed9a.webp",
+        "avifSha256": "267dfefbf19c4491d637e857a00ce0e4c0528902b218b66675bf3617afcfa687",
+        "webpSha256": "d01c7622ccb19c1b59645aa6e3017b02228710ed9f48c9f822bbfa40784478d3"
       },
       {
         "w": 1300,
-        "avif": "plozz-demo-tv-subtitles-1300.2c7ca04c.avif",
-        "webp": "plozz-demo-tv-subtitles-1300.3d4d6a74.webp",
-        "avifSha256": "c599308e76d5ebcb5e69457dffd57154d4924d7f7dad255b4563731a0985fe7d",
-        "webpSha256": "e54e8848b7cb8a181a0be7765d5ba7a2280eb861f0f52a20c6fd2fb17d84e04c"
+        "avif": "plozz-demo-tv-store-library-1300.972b5ce7.avif",
+        "webp": "plozz-demo-tv-store-library-1300.bca4fcab.webp",
+        "avifSha256": "f17a88eecdb7f2d8cbacb2beb753cf54f0d5ae920ce0e2591c2459568500dd75",
+        "webpSha256": "b041a493ace4f18d2ebd1a81bade14571a171b36681c709194d3d82156fb4eac"
       },
       {
-        "w": 1600,
-        "avif": "plozz-demo-tv-subtitles-1600.d86b3289.avif",
-        "webp": "plozz-demo-tv-subtitles-1600.3994a2dc.webp",
-        "avifSha256": "8098ab2085005310f7122b4c58dfda9ca3aec98c8a5e00c221bb24f8a59334ab",
-        "webpSha256": "fd4054745f2479e3554a53efc96be08a775649a8a326bd18a04b234ee4604e6c"
+        "w": 1516,
+        "avif": "plozz-demo-tv-store-library-1516.0f8d0ded.avif",
+        "webp": "plozz-demo-tv-store-library-1516.d6b54074.webp",
+        "avifSha256": "7e4dd0a0a06ca65eb919f206a00cc71ae126592b1274f030bdd8466eb497d8d9",
+        "webpSha256": "610688a49bbcffc61cc34c5183d1a59747cdc2d3a7adcc759aec79658e549e5c"
+      }
+    ]
+  },
+  "plozz-demo-tv-store-spring": {
+    "width": 1102,
+    "height": 620,
+    "rungs": [
+      {
+        "w": 360,
+        "avif": "plozz-demo-tv-store-spring-360.0a07ab7a.avif",
+        "webp": "plozz-demo-tv-store-spring-360.6fd73e27.webp",
+        "avifSha256": "f8cbfa4cd506890ac96a4b7e09e6f41a291ec09ebac90f135ead0ba905aad74c",
+        "webpSha256": "ab9b16dd2544505d4d24104aa4d36f2778a87ecf226fc9083b5cdd85366bd441"
+      },
+      {
+        "w": 480,
+        "avif": "plozz-demo-tv-store-spring-480.a86cfa65.avif",
+        "webp": "plozz-demo-tv-store-spring-480.9dbd0e35.webp",
+        "avifSha256": "631fb1ddbb814578abcf5512107c3f747953712271a0824d0433694e13e1ee2b",
+        "webpSha256": "298840046de50bada6f59cea023c97632f6067606ae1cf39820ae589da6599ee"
+      },
+      {
+        "w": 560,
+        "avif": "plozz-demo-tv-store-spring-560.9a0a3bb6.avif",
+        "webp": "plozz-demo-tv-store-spring-560.a8a26b5f.webp",
+        "avifSha256": "8693955503b9a029d812f8823aaca1d70e5bd71e6d5ba007192d91017154fc36",
+        "webpSha256": "e28dbe809eb55c5b2a1bc85c27047ea85bc97c18c020e32c89f84a7d15beb810"
+      },
+      {
+        "w": 700,
+        "avif": "plozz-demo-tv-store-spring-700.d1df6382.avif",
+        "webp": "plozz-demo-tv-store-spring-700.87407848.webp",
+        "avifSha256": "e2bd55a9f3f22cdd6f7ec9c786207c2d149953fb52dc707c2e1c09ff4181b8ca",
+        "webpSha256": "a88f60007efc3435657702cb9a2f49440cab7a7b133ae86e1df6c2babf54fc31"
+      },
+      {
+        "w": 800,
+        "avif": "plozz-demo-tv-store-spring-800.8d89388b.avif",
+        "webp": "plozz-demo-tv-store-spring-800.039caba5.webp",
+        "avifSha256": "80d6254f8b48df32d74561d3cdd065de2cde2c620aac026cae65689eeaea19b2",
+        "webpSha256": "35e2386c09c4ecf2d10ee4362c2471c72bb1d574501d14a27b61b291e026646c"
+      },
+      {
+        "w": 1102,
+        "avif": "plozz-demo-tv-store-spring-1102.09e80398.avif",
+        "webp": "plozz-demo-tv-store-spring-1102.25bee609.webp",
+        "avifSha256": "8331197c313c8126ee9602c3fce9114a0974e51e23d5b0cec3e2d286f3663d62",
+        "webpSha256": "fb866bb33095f2a7b0bf72953982e8a72889c59ffcd36d2467aed0cb5c2667a4"
       }
     ]
   }

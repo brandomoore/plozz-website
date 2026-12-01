@@ -107,32 +107,34 @@
       "catalogSha256": "c29dd609fbea7ab6b036fe71f15f04b5fb8ff96d5503ca5030d9bf5704b1c37a"
     },
     {
-      "name": "plozz-demo-tv-player",
-      "width": 1920,
-      "height": 1080,
+      "name": "plozz-demo-tv-store-library",
+      "width": 1516,
+      "height": 853,
       "platform": "tvOS",
-      "method": "simctl-framebuffer",
-      "request": "play?title=Wing%20It%21&at=66.625&pause=1&subs=0",
-      "sha256": "96e9b81d2f5485be6bc234cbbbc356da407e881af9150e1b85c370628e50e841",
+      "method": "published-store-display",
+      "storeVersion": "2026.11.23",
+      "retrievedAt": "2026-11-30",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/bb/e2/37bbe20e-1777-744e-edbd-c5997b955136/03-library-tv-1920x1080.png/1920x1080bb.png",
+      "sourceSha256": "5839bf425a2ccd908a9e93e7ce0a4ef4e05da10ebb77f0be753461d51bf624e0",
+      "displayBounds": [202, 192, 1718, 1045],
+      "sha256": "bac8ef1e700329809c9c60d7ee632b8d65213730cb0ab7aa04577238551d391a",
       "reviewed": true,
-      "mediaIds": [
-        "wing-it"
-      ],
-      "catalogSha256": "c29dd609fbea7ab6b036fe71f15f04b5fb8ff96d5503ca5030d9bf5704b1c37a"
+      "mediaIds": ["netflix-sol-levante", "charge", "tears-of-steel"]
     },
     {
-      "name": "plozz-demo-tv-subtitles",
-      "width": 1920,
-      "height": 1080,
+      "name": "plozz-demo-tv-store-spring",
+      "width": 1102,
+      "height": 620,
       "platform": "tvOS",
-      "method": "simctl-framebuffer",
-      "request": "play?title=Wing%20It%21&at=66.625&pause=1&subs=1&panel=subtitleStyle",
-      "sha256": "a7ae03ca39eb766af1468f189cb8359eee153a0b66b6aa85166238fccb6b2cb8",
+      "method": "published-store-display",
+      "storeVersion": "2026.11.23",
+      "retrievedAt": "2026-11-30",
+      "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/13/0a/06/130a069b-5195-0b7a-e625-f33c587d273e/05-sync-tv-1920x1080.png/1920x1080bb.png",
+      "sourceSha256": "2e01579e78645f65dd46cdc3193fb13cb8563752728551368fa2a4ea57d01d20",
+      "displayBounds": [61, 329, 1163, 949],
+      "sha256": "c41fb3aea16a2efdb72f4ec9bd0b5fd29eadc298a9c0fad8471b86b3f2157c9c",
       "reviewed": true,
-      "mediaIds": [
-        "wing-it"
-      ],
-      "catalogSha256": "c29dd609fbea7ab6b036fe71f15f04b5fb8ff96d5503ca5030d9bf5704b1c37a"
+      "mediaIds": ["spring", "netflix-sol-levante", "charge", "coffee-run"]
     },
     {
       "name": "plozz-demo-iphone-home",

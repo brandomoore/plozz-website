@@ -9,8 +9,7 @@ import Showcase from '../components/Showcase.astro';
 import DensityLab from '../components/DensityLab.astro';
 import SpoilerLab from '../components/SpoilerLab.astro';
 import FactSection from '../components/FactSection.astro';
-import Shot from "../components/Shot.astro";
-import { FIGURE } from "../data/imageSizes";
+import SubtitleStyles from '../components/SubtitleStyles.astro';
 
 const title = 'Plozz features — the questions people actually ask';
 const description =
@@ -83,12 +82,7 @@ const description =
       detail="Choose a font, size, weight, colour, background, shadow and HDR brightness from the player. Adjust position in 0.5% steps and decide whether extra lines grow above, around or below it. You can display two subtitle tracks at once."
       flip
     >
-      <Shot
-        name="plozz-demo-tv-subtitles"
-        alt="Plozz's subtitle style panel during Wing It!"
-        sizes={FIGURE}
-        class="shot"
-      />
+      <SubtitleStyles />
     </Showcase>
 
     <Showcase

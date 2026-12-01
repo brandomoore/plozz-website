@@ -95,9 +95,9 @@ const LADDERS = {
 const USAGE = {
   'plozz-demo-tv-home': ['hero', 'marquee'],
   'plozz-demo-tv-resume': ['hero', 'marquee', 'thumb'],
-  'plozz-demo-tv-player': ['hero', 'figure', 'marquee'],
+  'plozz-demo-tv-store-spring': ['figure', 'marquee'],
   'plozz-demo-tv-library': ['hero', 'marquee'],
-  'plozz-demo-tv-subtitles': ['marquee', 'figure'],
+  'plozz-demo-tv-store-library': ['figure', 'marquee'],
   'plozz-demo-ipad-home': ['marquee', 'frame'],
   'plozz-demo-iphone-home': ['marqueePortrait'],
   'plozz-demo-iphone-library': ['marqueePortrait', 'frame'],

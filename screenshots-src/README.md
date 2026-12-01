@@ -1,6 +1,9 @@
 # Reviewed screenshot originals
 
-These are real Plozz simulator framebuffer captures. The demonstration library
+These are real Plozz simulator captures and display crops from Plozz's published
+App Store artwork. Prefer recent reviewed artwork that shows the feature in question.
+Do not reuse the “Wing It!” playback frame, including its subtitle-panel variant.
+The demonstration library
 contains real films, with licensed contemporary film frames and historical
 public-domain artwork. Posters and backdrops are cropped full-bleed, not padded
 with black bars. No controls, film titles or ratings are painted into captures.
@@ -16,6 +19,12 @@ These records do not guarantee worldwide clearance or App Store approval.
 `provenance.json` records the app revision, inventory and capture-bootstrap
 hashes, native dimensions, capture requests and reviewed image hashes.
 `media-credits.json` records source-frame and prepared-artwork hashes.
+For `published-store-display` entries, the source is the recorded Apple CDN panel,
+not the older simulator revision or fixture. The store version identifies the
+listing, not the build used to capture the art. Verify the source PNG's SHA-256,
+crop to `displayBounds` (left, top, exclusive right and bottom) and save as RGB
+PNG without resizing. Keep original media credits even after retiring a capture
+if other library artwork still uses that film.
 The bootstrap configures an owned loopback fixture through the normal media
 provider path. It does not recreate or repaint the app and is not shipped.
 

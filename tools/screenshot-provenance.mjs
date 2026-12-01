@@ -10,6 +10,10 @@ const read = (root, path) => readFileSync(resolve(root, path));
 const json = (root, path) => JSON.parse(read(root, path));
 const imageName = /^plozz-demo-[a-z0-9-]+$/;
 const digest = /^[a-f0-9]{64}$/;
+const retiredCaptures = new Set([
+  '96e9b81d2f5485be6bc234cbbbc356da407e881af9150e1b85c370628e50e841',
+  'a7ae03ca39eb766af1468f189cb8359eee153a0b66b6aa85166238fccb6b2cb8',
+]);
 
 export function validateMasters(root = ROOT, source = resolve(root, 'screenshots-src')) {
   const record = json(source, 'provenance.json');
@@ -58,14 +62,26 @@ export function validateMasters(root = ROOT, source = resolve(root, 'screenshots
     assert(!names.has(image.name), `Duplicate screenshot: ${image.name}`);
     names.add(image.name);
     assert(['tvOS', 'iOS', 'iPadOS'].includes(image.platform));
-    assert.equal(image.method, 'simctl-framebuffer');
+    if (image.method === 'published-store-display') {
+      assert.equal(record.schemaVersion, 2, 'Store artwork requires licensed-media evidence');
+      const source = new URL(image.sourceUrl);
+      assert(source.protocol === 'https:' && source.hostname.endsWith('.mzstatic.com'), 'Expected an Apple-hosted store panel');
+      assert.match(image.sourceSha256, digest);
+      assert(image.storeVersion && Number.isFinite(Date.parse(image.retrievedAt)), 'Missing store panel edition');
+      assert(Array.isArray(image.displayBounds) && image.displayBounds.length === 4 && image.displayBounds.every(n => Number.isInteger(n) && n >= 0));
+      const [left, top, right, bottom] = image.displayBounds;
+      assert(right - left === image.width && bottom - top === image.height, 'Store display crop dimensions differ');
+    } else {
+      assert.equal(image.method, 'simctl-framebuffer');
+      assert(typeof image.request === 'string' && image.request.length > 0);
+    }
     assert.equal(image.reviewed, true, `Screenshot requires visual review: ${image.name}`);
-    assert(typeof image.request === 'string' && image.request.length > 0);
     if (mediaIds) {
       assert(Array.isArray(image.mediaIds) && image.mediaIds.length, `Missing screenshot media references: ${image.name}`);
       for (const id of image.mediaIds) assert(mediaIds.has(id), `Uncredited screenshot media: ${id}`);
     }
     assert.match(image.sha256, digest);
+    assert(!retiredCaptures.has(image.sha256), `Retired Wing It! screenshot: ${image.name}`);
     const bytes = read(source, `${image.name}.png`);
     assert.equal(hash(bytes), image.sha256, `Unreviewed screenshot bytes: ${image.name}`);
     assert(bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), `Not PNG: ${image.name}`);
