@@ -302,7 +302,11 @@ const faqLd = {
         </div>
         <div class="band-head">
           <h2><Copy field="communityTitle" /></h2>
-          <p><Copy field="communityBody" />{' '}<Copy field="communityDiscordBody" />{' '}<Copy field="communityCodeBody" /></p>
+          <p>
+            <Copy field="communityBody" />{' '}<Copy field="communityDiscordBody" />{' '}
+            <a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}><Copy field="communityBugLink" /></a>.{' '}
+            <Copy field="communityCodeBody" />
+          </p>
           <div class="community-actions">
             <a class="btn community-discord" href={DISCORD_URL}>
               <Icon name="simple-icons:discord" aria-hidden="true" /><Copy field="communityDiscordLink" />
@@ -311,9 +315,6 @@ const faqLd = {
               <Icon name="simple-icons:github" aria-hidden="true" /><Copy field="communityCodeLink" />
             </a>
           </div>
-          <a class="control-link community-bug" href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}>
-            <Icon name="ph:bug" aria-hidden="true" /><Copy field="communityBugLink" />
-          </a>
         </div>
       </div>
     </section>

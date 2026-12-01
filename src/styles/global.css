@@ -2975,8 +2975,6 @@ a.cell:hover .cell-arrow {
 .community-discord:hover { background: #5963d7; }
 .community-github { background: #24292f; border-color: #474e57; }
 .community-github:hover { background: #343b44; }
-.community-band .community-bug { min-height: 44px; margin-top: 4px; color: var(--text-muted); }
-.community-bug svg { width: 17px; height: 17px; }
 .feature-grid .included-band li.cell {
   background: var(--tile); border-radius: var(--r-md); padding: var(--inset);
 }
