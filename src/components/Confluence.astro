@@ -139,7 +139,7 @@ const LAYOUTS = [
               <g stroke={s.beam} style={`--d:${s.delay}s`}>
                 {TRAIL.map(({ length, width, opacity }) => (
                   <use class="source-beam" href={`#${cls}-route-${i}`} stroke-width={width}
-                    stroke-opacity={opacity} style={`--length:${length}`} />
+                    stroke-opacity={opacity} style={`--length:${length}px`} />
                 ))}
               </g>
             ))}

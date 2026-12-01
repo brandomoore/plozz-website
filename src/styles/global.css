@@ -2364,7 +2364,7 @@ a.cell:hover .cell-arrow {
 .confluence-wires .wire { stroke-width: 1.75; opacity: .9; }
 .luminous-word { isolation: isolate; }
 .source-beam, .ink-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
-.source-beam { stroke-dasharray: var(--length) 200; }
+.source-beam { stroke-dasharray: var(--length) 200px; }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .source-beam {
@@ -2383,8 +2383,8 @@ a.cell:hover .cell-arrow {
 @keyframes prism-arrival {
   0% { opacity: 0; stroke-dashoffset: var(--length); }
   2%, 35% { opacity: 1; }
-  /* The head reaches 100 at 30% of the cycle. Keep going until the tail has entered. */
-  39%, 100% { opacity: 0; stroke-dashoffset: calc(var(--length) - 130); }
+  /* Firefox needs a length-valued calc(). pathLength normalizes the route to 100. */
+  39%, 100% { opacity: 0; stroke-dashoffset: calc(var(--length) - 130px); }
 }
 @keyframes prism-through {
   0% { opacity: 0; transform: translateX(0); }
