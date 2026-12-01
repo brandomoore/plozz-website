@@ -29,6 +29,8 @@ The whole site uses the same layout system, including the utility pages:
 
 - `public/design.css` owns the color, type, radius and spacing tokens. `--chapter-space`
   separates sections; `--heading-gap` keeps a heading attached to its content.
+- Use `--divider-subtle` for dotted dividers within a group, on either axis.
+  It uses the same color as the solid section rules.
 - Use `PageSection` for editorial sections. `stack` puts content below its
   introduction, `index` pairs a heading with reference material, `pair` groups
   copy with actions, and `showcase` puts an introduction beside a demonstration.
