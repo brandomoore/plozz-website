@@ -32,10 +32,10 @@ const structured = (html) => [...html.matchAll(/<script\b[^>]*type="application\
 test('privacy paragraphs retain spaces around inline links and emphasis', () => {
   const content = plain(built('privacy/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
   for (const phrase of [
-    'Our app code and website code are public.',
+    'The app code and website code are public.',
     'choose Share Diagnostics or Don’t Share.',
     'With sharing enabled, “Send to Developer” sends filtered technical details',
-    'Sentry processes and stores reports for us',
+    'Sentry processes and stores reports for Plozz',
     'a pre-filled GitHub issue with app, device',
     'under GitHub’s privacy policy. For private feedback, email feedback@plozz.app.',
     'Cloudflare hosts this website',

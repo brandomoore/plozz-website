@@ -38,7 +38,7 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   Immediately below the devices, show the supported servers once in the
   library diagram. Give NAS protocols and live TV their own linked surfaces.
   Keep the hero focused on downloading. Before the optional donation, explain
-  why Plozz is free and how feedback shapes it. Link Discord feature voting,
+  why the developer built Plozz and how feedback shapes it. Link Discord feature voting,
   bug reports and the contribution guide there; keep project links in the footer.
 - On the homepage, let the centered wordmark stand alone on arrival. Let its
   pastel bands and pearly highlights meander gently in two dimensions inside
@@ -93,8 +93,9 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   one land after a long one.
 - Use concise format labels rather than explaining every technical term in
   marketing copy.
-- The donate section speaks as Brandon, in first person, because a person is
-  doing the asking. Everywhere else addresses the reader as you.
+- Use “I” for the developer’s purpose or actions, never a team “we.” Use
+  “Plozz” for app behavior and “you” for the reader. A little dry humor fits
+  the mission; keep privacy disclosures and instructions straightforward.
 - Never justify the donation ask. Listing what the money pays for reads as an
   invoice, so stay vague about costs, keep the ask conditional, and always say
   the app is free either way. Brandon's own GitHub Sponsors wording is the
