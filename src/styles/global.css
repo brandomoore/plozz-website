@@ -2621,13 +2621,6 @@ a.cell:hover .cell-arrow {
   color: var(--text); font: .9rem/1.5 var(--font-mono);
 }
 .mission-signature::before { content: ""; width: 1.75em; border-top: 1px solid var(--text-dim); }
-.community-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.community-actions .btn { min-height: 46px; gap: 10px; padding: 10px 18px; color: #fff; }
-.community-actions svg { flex: none; width: 21px; height: 21px; }
-.community-discord { background: #505acb; border-color: #727bee; }
-.community-discord:hover { background: #5963d7; }
-.community-github { background: #24292f; border-color: #474e57; }
-.community-github:hover { background: #343b44; }
 .feature-grid .included-band li.cell {
   background: var(--tile); border-radius: var(--r-md); padding: var(--tile-padding);
 }

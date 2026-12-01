@@ -17,7 +17,6 @@ import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
-import FeatureRequests from "../components/FeatureRequests.astro";
 import SyncCloud from "../icons/sync-cloud.svg";
 import SyncTVBox from "../icons/sync-tv-box.svg";
 import SyncPhone from "../icons/sync-phone.svg";
@@ -303,24 +302,23 @@ const faqLd = {
       </div>
     </PageSection>
 
-    <PageSection id="community" headingId="community-heading" layout="index">
+    <PageSection id="community" headingId="community-heading" layout="showcase">
       <Copy slot="title" field="communityTitle" />
-      <Fragment slot="intro">
-        <p>
-          <Copy field="communityBody" />{' '}<Copy field="communityDiscordBody" />{' '}
-          <a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}><Copy field="communityBugLink" /></a>.{' '}
-          <Copy field="communityCodeBody" />
-        </p>
-        <div class="community-actions">
-          <a class="btn community-discord" href={DISCORD_URL}>
-            <Icon name="simple-icons:discord" aria-hidden="true" /><Copy field="communityDiscordLink" />
-          </a>
-          <a class="btn community-github" href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}>
-            <Icon name="simple-icons:github" aria-hidden="true" /><Copy field="communityCodeLink" />
-          </a>
-        </div>
-      </Fragment>
-      <FeatureRequests />
+      <Copy slot="intro" field="communityBody" optionalTag="p" />
+      <div class="action-strip">
+        <a href={DISCORD_URL}>
+          <Icon name="ph:chats-circle-fill" aria-hidden="true" />
+          <span><Copy field="communityDiscordLink" /><span class="sr-only"> on Discord</span></span>
+        </a>
+        <a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}>
+          <Icon name="ph:bug-beetle-fill" aria-hidden="true" />
+          <span><Copy field="communityBugLink" /><span class="sr-only"> on GitHub</span></span>
+        </a>
+        <a href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}>
+          <Icon name="ph:git-pull-request-bold" aria-hidden="true" />
+          <span><Copy field="communityCodeLink" /><span class="sr-only"> on GitHub</span></span>
+        </a>
+      </div>
     </PageSection>
 
     <PageSection class="donate" id="donate" layout="pair" headingId="donate-heading">
