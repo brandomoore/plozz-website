@@ -6,11 +6,6 @@ import { GITHUB_URL } from '../data/site';
 
 interface Props { kind: 'mission' | 'requests' }
 const { kind } = Astro.props;
-const screens = [
-  { device: 'tv', label: 'Apple TV' },
-  { device: 'phone', label: 'iPhone' },
-  { device: 'tablet', label: 'iPad' },
-];
 const requests = [
   { number: 512, title: 'Movie collections for SMB shares' },
   { number: 493, title: 'Group home rows by server' },
@@ -19,19 +14,17 @@ const requests = [
 ---
 
 {kind === 'mission' ? (
-  <div class="artwork">
-    <figure class="sheet mission-print">
-      <figcaption><Copy field="missionCaption" /></figcaption>
-      <div class="screens">
-        {screens.map(({ device, label }) => (
-          <div class={`device ${device}`}>
-            <div class="display" aria-hidden="true">
-              <img src={WORDMARK_PATH} width="826" height="568" alt="" loading="lazy" />
-            </div>
-            <span>{label}</span>
-          </div>
-        ))}
+  <div class="artwork mission-art">
+    <figure class="ticket">
+      <div class="ticket-face">
+        <svg class="ticket-engraving" viewBox="0 0 200 140" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          {Array.from({ length: 22 }, (_, i) => (
+            <path d={`M${10+i*4} -2 C${150+i*2} 70, ${-50+i*3} 64, ${102+i*5} 142`} />
+          ))}
+        </svg>
+        <img src={WORDMARK_PATH} width="826" height="568" alt="Plozz" loading="lazy" />
       </div>
+      <figcaption class="ticket-stub"><span><Copy field="missionCaption" /></span><b>$0.00</b></figcaption>
     </figure>
   </div>
 ) : (
@@ -44,7 +37,6 @@ const requests = [
       <ul aria-label="Examples of community feature requests">
         {requests.map(({ number, title }) => (
           <li><a href={`${GITHUB_URL}/issues/${number}`}>
-            <Icon name="ph:chat-circle-dots" aria-hidden="true" />
             <span>{title}</span><small>#{number}</small>
           </a></li>
         ))}
@@ -67,28 +59,31 @@ const requests = [
   .sheet-head { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 12px 16px; }
   strong { display: block; font-size: .92rem; font-weight: var(--w-strong); }
   small { display: block; font-size: .74rem; color: var(--text-muted); }
-  .mission-print {
-    display: grid; align-content: center; gap: 24px; margin-block: 0; padding: 22px clamp(14px, 2vw, 28px);
-    text-align: center;
+  .mission-art { place-items: center; padding-bottom: 30px; }
+  .ticket {
+    display: grid; grid-template-columns: 62% 38%; width: min(94%, 370px); aspect-ratio: 2.65;
+    margin: 0; overflow: hidden; border-radius: 7px; transform: rotate(-3deg);
+    mask: radial-gradient(circle at 62% 0, transparent 6px, black 7px) top / 100% 51% no-repeat,
+          radial-gradient(circle at 62% 100%, transparent 6px, black 7px) bottom / 100% 51% no-repeat;
   }
-  figcaption { font-size: 1rem; font-weight: var(--w-strong); }
-  .screens { display: grid; grid-template-columns: 1.65fr .7fr 1fr; align-items: end; gap: clamp(8px, 1.5vw, 24px); }
-  .device { display: grid; justify-items: center; gap: 12px; color: var(--text-muted); font-size: .75rem; }
-  .display {
-    display: grid; place-items: center; background: #101013; border: 1px solid #686870;
-    border-radius: 5px; box-shadow: inset 0 0 0 2px #25252b;
+  .ticket-face {
+    position: relative; display: grid; align-items: center; padding-inline: 14%;
+    background: #262431; box-shadow: inset 0 0 0 1px #595363; border-radius: 7px 0 0 7px;
   }
-  .display img { width: 43%; height: auto; }
-  .tv .display { width: 100%; max-width: 144px; aspect-ratio: 16 / 9; }
-  .phone .display { width: 64%; max-width: 32px; aspect-ratio: 9 / 18; border-radius: 6px; }
-  .tablet .display { width: 88%; max-width: 62px; aspect-ratio: 3 / 4; }
+  .ticket-engraving { position: absolute; inset: 0 0 0 auto; width: 66%; height: 100%; stroke: #817791; stroke-width: .8; }
+  .ticket-face img { position: relative; width: 64%; height: auto; }
+  .ticket-stub {
+    display: grid; place-content: center; justify-items: center; gap: 6px; padding: 8px;
+    border-left: 1px dashed #756f80; background: #d7d1df; color: #24202c; text-align: center;
+  }
+  .ticket-stub > span { font: .69rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .ticket-stub b { font-size: clamp(1.4rem, 3.5vw, 2.15rem); line-height: 1; letter-spacing: -.05em; }
   .requests-art .sheet { padding-bottom: 10px; }
   .sheet-head :global(svg) { width: 22px; height: 22px; flex: none; }
   .slash { margin-inline: 3px; color: #7e7e88; }
   ul { list-style: none; margin: 0; padding: 0 8px; }
   li + li { border-top: 1px solid #ffffff0f; }
   a { display: flex; align-items: center; gap: 10px; padding: 9px 8px; min-height: 44px; font-size: .83rem; line-height: 1.35; }
-  a :global(svg) { width: 20px; height: 20px; flex: none; color: #c6b7e5; }
   a small { margin-left: auto; color: #acabb6; font-family: var(--font-mono); }
   a:hover span, a:focus-visible span { text-decoration: underline; text-underline-offset: .18em; }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 6px; }
