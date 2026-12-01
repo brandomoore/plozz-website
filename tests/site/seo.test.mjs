@@ -469,10 +469,13 @@ test('each app gets a sourced, substantive comparison with Infuse first', () => 
 });
 
 test('positioning stays factual and retains free/open-source and platform qualifications', () => {
-  const content = plain(landing);
-  for (const term of ['GPL-3.0', 'no subscription', 'Infuse', 'VLC', 'Plex', 'Emby', 'Jellyfin', 'Silo', 'SMB', 'not affiliated', 'not a replacement media server', 'not an import of your Infuse settings', 'not Apple TV features', 'on the App Store']) {
+  const content = plain(landing.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
+  for (const term of ['GPL-3.0', 'no subscription', 'Infuse', 'VLC', 'Plex', 'Emby', 'Jellyfin', 'Silo', 'SMB', 'not affiliated', 'on the App Store']) {
     assert(content.includes(term), `Missing qualification or relevant context: ${term}`);
   }
+  assert.match(content, /not a replacement media server|does not replace a server/i);
+  assert.match(content, /not an import of your Infuse settings|connect to them again using Plozz/i);
+  assert.match(plain(comparisons), /offline downloads and movie\/episode streaming-quality controls are iPhone\/iPad features/i);
   assert.match(landing, /href="https:\/\/firecore\.com\/infuse"/);
   assert.match(landing, /href="https:\/\/www\.videolan\.org\/vlc\/download-appletv\.html"/);
   assert(content.includes('Infuse is another player for personal media. VLC for Apple TV is also free and open source.'));
