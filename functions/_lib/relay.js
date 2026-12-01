@@ -36,16 +36,16 @@ export function generateCodeVerifier() {
 const accountProviders = new Map([
   ["mal", { url: MAL_LOGO, name: "MyAnimeList" }],
   ["anilist", { url: ANILIST_LOGO, name: "AniList" }],
-  ["publicmetadb", { url: "/publicmetadb.svg", name: "" }], // The adjacent heading names this provider.
+  ["publicmetadb", { url: "/publicmetadb.svg", name: "PublicMetaDB" }],
 ]);
 
 export function accountMarks(service) {
   const provider = accountProviders.get(service);
-  return `<div class="account-marks">
+  return `<span class="account-marks">
     ${provider ? `<img src="${provider.url}" alt="${provider.name}" width="60" height="60">
     <span class="connector" aria-hidden="true"><span class="dot"></span><span class="line"></span><span class="dot"></span></span>` : ""}
     <img src="${PLOZZ_LOGO}" alt="Plozz" width="60" height="60">
-  </div>`;
+  </span>`;
 }
 
 // Success page HTML

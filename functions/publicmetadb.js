@@ -16,8 +16,7 @@ export function onRequestGet() {
 </head>
 <body>
   <main class="account-panel">
-    ${accountMarks("publicmetadb")}
-    <h1>PublicMetaDB</h1>
+    <h1 aria-label="Connect PublicMetaDB to Plozz">${accountMarks("publicmetadb")}</h1>
     <form id="code-form">
       <label for="code">Pairing code</label>
       <input id="code" name="code" inputmode="text" autocomplete="off" autocapitalize="characters"

@@ -8,13 +8,14 @@ body {
   width: min(100%, 30rem); padding: var(--tile-padding);
   background: var(--tile); border: 1px solid var(--rule); border-radius: var(--r-md);
   container-type: inline-size;
+  text-align: center;
 }
 .account-panel h1 { font: var(--w-regular) var(--section-title)/1.125 var(--font); letter-spacing: var(--track-heading); }
 .account-panel p { color: var(--text-muted); }
-.relay { display: grid; gap: var(--heading-gap); text-align: center; }
+.relay { display: grid; gap: var(--heading-gap); }
 .relay :is(h1, p) { margin: 0; }
 .account-marks, .account-marks .connector, .relay .code { display: flex; align-items: center; }
-.relay .account-marks, .relay .code { justify-content: center; }
+.account-marks, .relay .code { justify-content: center; }
 .account-marks { gap: var(--gutter); }
 .account-marks img { object-fit: contain; }
 .account-marks .connector { gap: 4px; }
