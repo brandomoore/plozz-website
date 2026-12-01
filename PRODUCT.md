@@ -53,8 +53,9 @@ The whole site uses the same layout system, including the utility pages:
   Immediately below the devices, show the supported servers once in the
   library diagram. Give NAS protocols and live TV their own linked surfaces.
   Keep the hero focused on downloading. Before the optional donation, explain
-  why the developer built Plozz and how feedback shapes it. Link Discord feature voting,
-  bug reports and the contribution guide there; keep project links in the footer.
+  why the developer built Plozz in a short signed note. Follow it with community
+  actions and real feature requests as linked rows on the section grid. Link
+  Discord feature voting, bug reports and the contribution guide there; keep project links in the footer.
 - On the homepage, let the centered wordmark stand alone on arrival. Let its
   pastel bands and pearly highlights meander gently in two dimensions inside
   the fixed letters. Keep some pastel and some pearl visible throughout the drift.

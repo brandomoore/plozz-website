@@ -2606,23 +2606,21 @@ a.cell:hover .cell-arrow {
   .control-grid .playback-drawing { width: 200px; margin-top: 8px; }
 }
 
-/* Keep the lower chapters on the same rails and text keyline as the feature bands. */
-.feature-grid .community-band { padding-top: 0; }
-.feature-grid .community-band > .section-frame {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 0;
+.mission-note {
+  display: grid; gap: var(--heading-gap); max-width: 48ch;
+  color: var(--text-muted); font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.6; text-wrap: pretty;
 }
-.community-column {
-  display: grid; grid-row: span 2; grid-template-rows: subgrid;
-  min-width: 0; padding-top: clamp(48px, 7vw, 96px);
+.mission-note p { margin: 0; }
+.mission-lead {
+  color: var(--text); font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.25; letter-spacing: var(--track-heading);
 }
-.community-column + .community-column { border-left: 1px solid var(--rule); }
-.feature-grid .community-band .band-head { margin: 0; padding-inline: var(--text-inset); }
-@media (max-width: 700px) {
-  .feature-grid .community-band > .section-frame { grid-template-columns: 1fr; }
-  .community-column + .community-column { border-left: 0; border-top: 1px solid var(--rule); }
+.mission-signature {
+  display: flex; align-items: center; gap: .75em;
+  color: var(--text); font: .9rem/1.5 var(--font-mono);
 }
+.mission-signature::before { content: ""; width: 1.75em; border-top: 1px solid var(--text-dim); }
 .community-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .community-actions .btn { min-height: 46px; gap: 10px; padding: 10px 18px; color: #fff; }
 .community-actions svg { flex: none; width: 21px; height: 21px; }
