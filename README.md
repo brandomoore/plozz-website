@@ -420,8 +420,8 @@ so exports don't depend on installed fonts or an external font service.
 
 `brand.ts` derives content hashes from the committed PNG and SVG artwork at build time.
 Open Graph, Twitter and the app's structured data use that same versioned image
-URL. Use `public/plozz-wordmark.svg` for the site signature and `public/logo.svg`
-for the square app icon (favicon and account-linking flows).
+URL. Use `public/plozz-wordmark.svg` for the site signature, favicon and
+account-linking flows. The former `/logo.svg` URL redirects to the wordmark.
 This gives changed artwork a new cache key; existing Discord messages
 may still retain their old unfurl until Discord refreshes it.
 
@@ -474,7 +474,7 @@ MIT — see [LICENSE](LICENSE).
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/brandomoore/Mozz" title="Mozz — Your music, wherever it lives"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/mozz-dark.svg" /><img src="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/mozz-light.svg" height="40" alt="Mozz" /></picture></a>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/brandomoore/Plozz" title="Plozz — Movies &amp; TV on Apple TV, iPhone &amp; iPad"><img src="public/logo.svg" height="40" alt="Plozz" /></a>
+  <a href="https://github.com/brandomoore/Plozz" title="Plozz — Movies &amp; TV on Apple TV, iPhone &amp; iPad"><img src="public/plozz-wordmark.svg" height="40" alt="Plozz" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/brandomoore/strozz" title="Strozz — Twitch on Apple TV, with real emotes"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/strozz-dark.svg" /><img src="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/strozz-light.svg" height="40" alt="Strozz" /></picture></a>
 </p>

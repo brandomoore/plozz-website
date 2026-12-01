@@ -7,7 +7,7 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 
-/logo.svg
+/plozz-wordmark.svg
   Cache-Control: public, max-age=86400
 
 /og-image.svg

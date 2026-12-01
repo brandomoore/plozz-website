@@ -8,7 +8,6 @@ function versionedAsset(name: string): string {
   return `/${name}?v=${revision}`;
 }
 
-export const LOGO_PATH = versionedAsset('logo.svg');
 export const WORDMARK_PATH = versionedAsset('plozz-wordmark.svg');
 export const SOCIAL_IMAGE_PATH = versionedAsset('og-image.png');
 export const SOCIAL_IMAGE_ALT =

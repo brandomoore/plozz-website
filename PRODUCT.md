@@ -16,8 +16,8 @@ Explain what Plozz supports, establish trust in the open-source project, and hel
 
 Dark, precise, and slightly dry. Plozz is a media player for people who care about
 settings, so the site should sound like it was written by the person who built it.
-The gradient Plozz wordmark identifies the site; the matching square app icon
-identifies the app in compact contexts.
+Use the gradient Plozz wordmark wherever the website identifies the app,
+including compact contexts. Do not use the former square logo.
 
 ## Anti-references
 
@@ -45,7 +45,7 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   the fixed letters. Keep some pastel and some pearl visible throughout the drift.
   Keep the original still artwork for reduced motion. Put a
   compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
-  navigation at the top; the app icon and favicon remain separate assets.
+  navigation at the top.
 - Use rich black, white, and neutral gray as the foundation.
 - In the server diagram, bring feathered white paths to one point. A faint
   white thread connects that point to the wordmark without crowding the letters.

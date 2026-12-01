@@ -161,16 +161,14 @@ test('social card embeds the same gradient wordmark as the site and bundled Manr
   }
 });
 
-test('every page uses the supplied wordmark for site identity and square app icon for its favicon', () => {
-  const logo = readFileSync(new URL('../../public/logo.svg', import.meta.url));
-  const revision = createHash('sha256').update(logo).digest('hex').slice(0, 16);
-  const path = `/logo.svg?v=${revision}`;
+test('every page uses the supplied wordmark for site identity and its favicon', () => {
   const wordmark = readFileSync(new URL('../../public/plozz-wordmark.svg', import.meta.url));
   const wordmarkPath = `/plozz-wordmark.svg?v=${createHash('sha256').update(wordmark).digest('hex').slice(0, 16)}`;
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter((file) => file.endsWith('.html'))) {
     const html = built(file);
     const icon = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag).find((tag) => tag.includes('rel="icon"'));
-    assert(icon?.includes(`href="${path}"`), file);
+    assert(icon?.includes(`href="${wordmarkPath}"`), file);
+    assert.doesNotMatch(html, /<img\b[^>]*src="\/logo\.svg/);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert(footer.includes(`src="${wordmarkPath}"`), `${file}: expected footer wordmark`);
     if (file === 'index.html') {
@@ -180,7 +178,6 @@ test('every page uses the supplied wordmark for site identity and square app ico
     const brand = html.match(/<a\b[^>]*class="(?:site-brand|legal-home)"[^>]*>[\s\S]*?<\/a>/)[0];
     assert(brand.includes(`src="${wordmarkPath}"`), `${file}: expected header wordmark`);
     assert(brand.includes('aria-label="Plozz home"'));
-    assert.doesNotMatch(html, /<img\b[^>]*src="\/logo\.svg/);
   }
 });
 
