@@ -4,7 +4,7 @@ import ReadingFrame from '../components/ReadingFrame.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import { GITHUB_URL } from '../data/site';
-import { WORDMARK_PATH } from '../data/brand';
+import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
 const CONTACT_EMAIL = 'feedback@plozz.app';
 const SENTRY_PRIVACY_URL = 'https://sentry.io/privacy/';
@@ -19,7 +19,7 @@ const LAST_UPDATED = 'December 1, 2026';
   <main class="legal">
     <ReadingFrame>
       <a class="legal-home" href="/" aria-label="Plozz home">
-        <img src={WORDMARK_PATH} alt="" width="826" height="568" />
+        <img src={WORDMARK_PATH} alt="" {...WORDMARK_SIZE} />
       </a>
 
       <h1>Privacy Policy</h1>

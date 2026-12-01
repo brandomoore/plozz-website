@@ -58,12 +58,11 @@ The whole site uses the same layout system, including the utility pages:
   why the developer built Plozz in a short signed note. Follow it with a short
   invitation to vote on ideas in Discord, report a bug, or contribute on GitHub.
   Don't feature hand-picked issues as project activity. Keep project links in the footer.
-- On the homepage, let the centered wordmark stand alone on arrival. Let its
+- Use the supplied filled wordmark at the upper left of the navbar. Let its homepage
   pastel bands and pearly highlights meander gently in two dimensions inside
   the fixed letters. Keep some pastel and some pearl visible throughout the drift.
-  Keep the original still artwork for reduced motion. Put a
-  compact Menu in the top corner, not a navbar between features. Interior pages keep their wordmark and
-  navigation at the top.
+  Keep the original still artwork for reduced motion. Show Features directly
+  and group the secondary pages under Resources.
 - Use rich black, white, and neutral gray as the foundation.
 - In the server diagram, bring feathered white paths to one point. A faint
   white thread connects that point to the wordmark without crowding the letters.

@@ -415,6 +415,7 @@ h3 {
 
 .site-brand {
   display: inline-flex;
+  flex: none;
   align-items: center;
   /* Negative inline margin keeps the lockup on the container edge while the
      padding gives it a 46px tap target. */
@@ -549,6 +550,14 @@ h3 {
 }
 @media (max-width: 600px) {
   .site-header .header-cta { padding-inline: 9px; }
+}
+@media (max-width: 380px) {
+  .site-header[data-auto-hide] .header-row { margin-inline: 12px; }
+  .site-header[data-auto-hide] .site-brand img { height: 28px; }
+  .site-header[data-auto-hide] .site-nav { gap: 4px; font-size: .85rem; }
+  .site-header[data-auto-hide] :is(.nav-link, summary) { padding-inline: 2px; }
+  .site-header[data-auto-hide] summary { gap: 5px; }
+  .site-header[data-auto-hide] .header-cta { padding-inline: 6px; }
 }
 
 /* ---------- Buttons ---------- */

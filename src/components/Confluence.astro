@@ -1,6 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
-import { WORDMARK_PATH } from "../data/brand";
+import { WORDMARK_PATH, WORDMARK_SIZE } from "../data/brand";
 
 // Match each source's hue to a pastel stop in public/plozz-wordmark.svg.
 const SOURCES = [
@@ -28,8 +28,8 @@ const NARROW: Layout = { h: 368, lockRight: 30 };
 const VB_W = 480;
 const JUNCTION_X = VB_W * .55;
 const CENTER_X = (JUNCTION_X + VB_W) / 2;
-const MARK_SCALE = 0.14;
-// In artwork coordinates the p begins at x=48; the full mark is 826 units wide.
+const MARK_SCALE = 0.13;
+// The p starts 48 units from the cropped viewBox's left edge.
 const ENTRY_X = 48;
 const CYCLE = 6;
 const FLOW_WIDTH = 2100;
@@ -67,8 +67,8 @@ const LAYOUTS = [
   { cls: "wires-narrow", L: NARROW },
 ].map(({ cls, L }) => ({
   cls, L, paths: wires(L),
-  markX: CENTER_X - 413 * MARK_SCALE,
-  markY: L.h / 2 - 284 * MARK_SCALE,
+  markX: CENTER_X - WORDMARK_SIZE.width / 2 * MARK_SCALE,
+  markY: L.h / 2 - WORDMARK_SIZE.height / 2 * MARK_SCALE,
 }));
 ---
 
@@ -101,8 +101,8 @@ const LAYOUTS = [
               <feGaussianBlur in="SourceGraphic" stdDeviation=".85" result="core" />
               <feMerge><feMergeNode in="bloom" /><feMergeNode in="core" /></feMerge>
             </filter>
-            <mask id={`${cls}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="826" height="568" style="mask-type:alpha">
-              <image href={WORDMARK_PATH} width="826" height="568" />
+            <mask id={`${cls}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" {...WORDMARK_SIZE} style="mask-type:alpha">
+              <image href={WORDMARK_PATH} {...WORDMARK_SIZE} />
             </mask>
             <filter id={`${cls}-filaments`} x="-18%" y="-8%" width="136%" height="116%">
               <feGaussianBlur stdDeviation="1.8" />
@@ -121,7 +121,7 @@ const LAYOUTS = [
                 <stop offset="1" stop-color={s.beam} stop-opacity="0" />
               </radialGradient>
             ))}
-            <filter id={`${cls}-ink-light`} filterUnits="userSpaceOnUse" x="-720" y="-480" width="2266" height="1528" color-interpolation-filters="sRGB">
+            <filter id={`${cls}-ink-light`} filterUnits="userSpaceOnUse" x="-720" y="-480" width={WORDMARK_SIZE.width + 1440} height={WORDMARK_SIZE.height + 960} color-interpolation-filters="sRGB">
               <feGaussianBlur in="SourceGraphic" stdDeviation="240 168" />
               <feComponentTransfer result="ambient"><feFuncA type="linear" slope=".28" /></feComponentTransfer>
               <feGaussianBlur in="SourceGraphic" stdDeviation="64 52" />
@@ -145,15 +145,15 @@ const LAYOUTS = [
             ))}
           </g>
           <g class="luminous-word" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} filter={`url(#${cls}-ink-light)`}>
-            <image href={WORDMARK_PATH} width="826" height="568" />
+            <image href={WORDMARK_PATH} {...WORDMARK_SIZE} />
             <g mask={`url(#${cls}-ink)`}>
-              <rect class="flowing-ink" x={-FLOW_WIDTH} width={826 + FLOW_WIDTH} height="568" fill={`url(#${cls}-color)`} />
+              <rect class="flowing-ink" x={-FLOW_WIDTH} width={WORDMARK_SIZE.width + FLOW_WIDTH} height={WORDMARK_SIZE.height} fill={`url(#${cls}-color)`} />
               {SOURCES.map((s, i) => (
-                <ellipse class="ink-pulse" cx={ENTRY_X} cy="284" rx="145" ry="210"
+                <ellipse class="ink-pulse" cx={ENTRY_X} cy={WORDMARK_SIZE.height / 2} rx="145" ry="210"
                   fill={`url(#${cls}-pulse-${i})`} style={`--d:${s.delay}s`} />
               ))}
             </g>
-            <image class="ink-sheen" href={WORDMARK_PATH} width="826" height="568" />
+            <image class="ink-sheen" href={WORDMARK_PATH} {...WORDMARK_SIZE} />
           </g>
         </svg>
       ))

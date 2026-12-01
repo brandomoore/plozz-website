@@ -1,7 +1,7 @@
 ---
 import SectionFrame from './SectionFrame.astro';
 import { APP_STORE_URL, FEATURES_LINK, RESOURCE_GROUPS } from '../data/site';
-import { WORDMARK_PATH } from '../data/brand';
+import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
 interface Props { wordmarkPaint?: string }
 const { wordmarkPaint } = Astro.props;
@@ -14,7 +14,7 @@ const current = (href: string) => path === href ? 'page' : undefined;
     <a class="site-brand" href="/" aria-label="Plozz home" aria-current={current('/')}>
       <span class:list={['brand-mark', { 'animated-mark': wordmarkPaint }]}
         style={wordmarkPaint && `--mark-mask:url('${WORDMARK_PATH}');--mark-paint:url("${wordmarkPaint}")`}>
-        <img src={WORDMARK_PATH} alt="" width="826" height="568" />
+        <img src={WORDMARK_PATH} alt="" {...WORDMARK_SIZE} />
       </span>
     </a>
     <nav class="site-nav" aria-label="Main navigation">
