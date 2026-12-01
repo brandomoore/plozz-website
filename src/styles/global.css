@@ -344,6 +344,11 @@ a {
   text-decoration: none;
 }
 
+:where(p, .proof li, .beta-copy li) a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 img,
 svg {
   display: block;
@@ -1368,10 +1373,6 @@ section {
   font-weight: var(--w-strong);
 }
 
-.faq details > p a:hover {
-  text-decoration: underline;
-}
-
 /* ---------- Open source CTA ---------- */
 .oss {
   text-align: center;
@@ -1594,7 +1595,7 @@ button.btn {
 /* ---------- Focus accessibility ---------- */
 .footer-nav a:focus-visible,
 .faq summary:focus-visible,
-.faq details > p a:focus-visible {
+:where(p, .proof li, .beta-copy li) a:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
