@@ -102,8 +102,14 @@ function enableEditor() {
         for (const { key, value } of sending) {
           originals.set(key, value);
           const pending = edits.get(key);
-          if (pending?.value === value) edits.delete(key);
-          else if (pending) pending.before = value;
+          if (pending?.value === value) {
+            edits.delete(key);
+            if (value === '') {
+              for (const el of fields) {
+                if (el.dataset.homeCopy === key && el.hasAttribute('data-copy-optional') && !el.textContent.trim()) el.remove();
+              }
+            }
+          } else if (pending) pending.before = value;
         }
       }
     } catch {
@@ -123,9 +129,12 @@ function enableEditor() {
     if (restored) el.textContent = restored.value;
     const optional = el.hasAttribute('data-copy-optional');
     if (optional) {
+      if (!restored && !el.textContent.trim()) {
+        el.remove();
+        continue;
+      }
       el.hidden = false;
-      el.toggleAttribute('data-copy-empty', !el.textContent.trim());
-      el.title = 'Clear to remove. Type to restore.';
+      el.title = 'Clear to remove.';
     }
     el.closest('a')?.removeAttribute('href');
     const faqRow = el.closest('.faq-list summary')?.closest('details');
@@ -152,7 +161,6 @@ function enableEditor() {
     el.addEventListener('input', () => {
       const before = edits.get(key)?.before ?? originals.get(key);
       const value = el.textContent.trim();
-      if (optional) el.toggleAttribute('data-copy-empty', !value);
       for (const other of fields) if (other !== el && other.dataset.homeCopy === key) other.textContent = value;
       if (value === originals.get(key) && !sending?.some(edit => edit.key === key)) edits.delete(key);
       else edits.set(key, { key, before, value });

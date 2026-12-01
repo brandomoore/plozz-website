@@ -1,9 +1,11 @@
 astro-dev-toolbar { display: none; }
-[data-home-copy][contenteditable] { cursor: text; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-home-copy][contenteditable] { cursor: text; border-radius: 2px; }
+:where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, summary, blockquote) > span[data-home-copy][contenteditable]:only-child {
+  display: inline-block; max-inline-size: 100%; vertical-align: top;
+}
 [data-home-copy][contenteditable]:hover { outline: 1px dashed var(--text-muted); outline-offset: 3px; }
 [data-home-copy][contenteditable]:focus { outline: 2px solid var(--brand); outline-offset: 3px; }
 [data-home-copy][contenteditable]:empty::before { content: "\00a0"; }
-[data-copy-optional][data-copy-empty][contenteditable]::before { content: "Add text"; color: var(--text-muted); font: italic 14px/1.5 var(--font); }
 .copy-tools {
   position: fixed; z-index: 100; bottom: max(14px, env(safe-area-inset-bottom)); right: 12px;
   max-width: calc(100vw - 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px;

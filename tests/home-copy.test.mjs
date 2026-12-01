@@ -84,7 +84,7 @@ test('clearing an optional homepage field saves an empty value and can be undone
   assert.equal((await save('nightTitle', '', 'Stale label')).status, 409);
 });
 
-test('removed page labels omit their wrapper in production but can be edited again after reload', () => {
+test('removed page labels have no production wrapper and start hidden in local markup', () => {
   const label = '<p class="page-hero-eyebrow">Apple &amp; TV</p>';
   const html = `<main>${label}<h1>Library</h1></main>`;
   const view = renderSiteCopy(html, '/features', {}, true);
