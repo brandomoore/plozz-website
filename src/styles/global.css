@@ -2994,14 +2994,8 @@ a.cell:hover .cell-arrow {
 .feature-grid .donate { border-block: 1px solid var(--rule); padding: 0; }
 .feature-grid .donate-body { border: 0; border-radius: 0; padding: clamp(24px, 3vw, 44px) 0; }
 .feature-grid .faq-section { padding-block: var(--chapter-space); }
-.feature-grid .faq-list { border: 0; }
-.feature-grid .faq-list details { border: 0; }
-.feature-grid .faq-list details + details {
-  background: radial-gradient(circle at 1px 1px, #696970 1px, transparent 1.25px) left top / 9px 2px repeat-x;
-}
-@media (forced-colors: active) {
-  .feature-grid .faq-list details + details { border-top: 1px dotted CanvasText; }
-}
+.feature-grid .faq-list { border-top: 0; }
+.feature-grid .faq-list details:last-child { border-bottom: 0; }
 .feature-grid .faq-list summary { padding-block: 14px; font-weight: var(--w-regular); }
 .feature-grid .faq-list details:first-child summary { padding-top: 4px; }
 .closer-download { padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--rule); }
