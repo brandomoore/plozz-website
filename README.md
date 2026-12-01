@@ -112,6 +112,8 @@ Do not reactivate the Pages domain or change DNS to resolve a stale Worker.
 it to `/api/publicmetadb/pairing`. The relay never receives the plaintext key.
 The website serves the encryption code and is still a trusted party.
 No history, playback consent or PublicMetaDB account creation is performed here.
+The [official PublicMetaDB icon](https://publicmetadb.com/favicon.svg) is used
+with permission and served locally so the pairing page makes no third-party image request.
 
 The non-public `plozz-publicmetadb-pairing` Worker owns the
 `PUBLICMETADB_PAIRING` Durable Object and its `publicmetadb-pairing-v1` SQLite

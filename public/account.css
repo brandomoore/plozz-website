@@ -13,12 +13,13 @@ body {
 .account-panel p { color: var(--text-muted); }
 .relay { display: grid; gap: var(--heading-gap); text-align: center; }
 .relay :is(h1, p) { margin: 0; }
-.relay .logos, .relay .connector, .relay .code { display: flex; align-items: center; justify-content: center; }
-.relay .logos { gap: var(--gutter); }
-.relay .logos img { width: 60px; height: 60px; object-fit: contain; }
-.relay .connector { gap: 4px; }
-.relay .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
-.relay .line { width: 28px; height: 1px; background: var(--text-muted); }
+.account-marks, .account-marks .connector, .relay .code { display: flex; align-items: center; }
+.relay .account-marks, .relay .code { justify-content: center; }
+.account-marks { gap: var(--gutter); }
+.account-marks img { object-fit: contain; }
+.account-marks .connector { gap: 4px; }
+.account-marks .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
+.account-marks .line { width: 28px; height: 1px; background: var(--text-muted); }
 .relay .code {
   gap: .1em; padding: 16px 0; border-radius: var(--r-sm); background: var(--bg);
   font: var(--w-strong) clamp(36px, 30cqi, 104px)/1 var(--font-mono);

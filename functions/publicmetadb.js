@@ -1,3 +1,5 @@
+import { accountMarks } from "./_lib/relay.js";
+
 export function onRequestGet() {
   return new Response(`<!doctype html>
 <html lang="en">
@@ -14,7 +16,7 @@ export function onRequestGet() {
 </head>
 <body>
   <main class="account-panel">
-    <img src="/plozz-wordmark.svg" width="70" height="48" alt="Plozz">
+    ${accountMarks("publicmetadb")}
     <h1>PublicMetaDB</h1>
     <form id="code-form">
       <label for="code">Pairing code</label>
