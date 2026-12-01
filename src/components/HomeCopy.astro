@@ -1,6 +1,9 @@
 ---
 import copy from '../data/home-copy.json';
-interface Props { field: keyof typeof copy }
-const { field } = Astro.props;
+interface Props { field: keyof typeof copy; optionalTag?: 'span' | 'p'; class?: string }
+const { field, optionalTag: Tag, class: className } = Astro.props;
+const dev = import.meta.env.DEV;
 ---
-{import.meta.env.DEV ? <span data-home-copy={field}>{copy[field]}</span> : copy[field]}
+{Tag ? (dev || copy[field]) && <Tag class={className} data-home-copy={dev ? field : undefined}
+  data-copy-optional={dev ? '' : undefined} hidden={!copy[field]}>{copy[field]}</Tag>
+  : dev ? <span data-home-copy={field}>{copy[field]}</span> : copy[field]}

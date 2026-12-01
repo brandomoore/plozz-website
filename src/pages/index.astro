@@ -139,20 +139,20 @@ const faqLd = {
       <div class="source-spread">
         <div class="source-intro">
           <h2 id="merge-heading"><Copy field="libraryTitle" /></h2>
-          <p><Copy field="libraryBody" /></p>
+          <Copy field="libraryBody" optionalTag="p" />
         </div>
         <div class="source-figure"><Confluence /></div>
         <a class="source-detail" href="/network-shares">
           <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
           <h3><Copy field="sharesTitle" /></h3>
-          <p><Copy field="sharesBody" /></p>
+          <Copy field="sharesBody" optionalTag="p" />
           <small>SMB · NFS · WebDAV · SFTP · FTP</small>
           <span class="source-link"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
         </a>
         <a class="source-detail" href="/live-tv">
           <img class="source-object" src="/art/broadcast-monitor.svg" alt="" width="216" height="180" loading="lazy" />
           <h3><Copy field="liveTitle" /></h3>
-          <p><Copy field="liveBody" /></p>
+          <Copy field="liveBody" optionalTag="p" />
           <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
         </a>
       </div>
@@ -166,7 +166,7 @@ const faqLd = {
         <div class="setup-spread">
           <article class="setup-panel profile-panel">
             <h3><Copy field="profilesTitle" /></h3>
-            <p><Copy field="profilesBody" /></p>
+            <Copy field="profilesBody" optionalTag="p" />
             <div class="profile-window">
               <Shot name="plozz-demo-tv-library" sizes={PROFILE_LIBRARY}
                 alt="Movie posters in the Plozz library on Apple TV" defer="viewport" />
@@ -174,7 +174,7 @@ const faqLd = {
           </article>
           <article class="setup-panel sync-panel">
             <h3><Copy field="syncSettingsTitle" /></h3>
-            <p><Copy field="syncSettingsBody" /></p>
+            <Copy field="syncSettingsBody" optionalTag="p" />
             <div class="sync-map" role="img" aria-label="iCloud sync between Apple TV, iPhone and iPad">
               <SyncCloud aria-hidden="true" />
               <svg class="sync-routes" viewBox="0 0 300 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -199,7 +199,7 @@ const faqLd = {
       <div class="container">
         <div class="band-head">
           <h2 id="household-heading"><Copy field="householdTitle" /></h2>
-          <p><Copy field="householdBody" /></p>
+          <Copy field="householdBody" optionalTag="p" />
           <a class="control-link" href="https://docs.plozz.app/apple-tv-profiles/"><Copy field="householdLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
         </div>
         <HouseholdPortraits />
@@ -216,19 +216,19 @@ const faqLd = {
         <div class="control-grid">
           <div class="cell">
             <h3><Copy field="qualityTitle" /></h3>
-            <p><Copy field="qualityBody" /></p>
+            <Copy field="qualityBody" optionalTag="p" />
             <a class="control-link" href="/features#can-i-use-less-data"><Copy field="qualityLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
             <PlaybackDrawing kind="quality" />
           </div>
           <div class="cell">
             <h3><Copy field="versionsTitle" /></h3>
-            <p><Copy field="versionsBody" /></p>
+            <Copy field="versionsBody" optionalTag="p" />
             <a class="control-link" href="/features#can-i-change-versions-mid-film"><Copy field="versionsLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
             <PlaybackDrawing kind="versions" />
           </div>
           <div class="cell">
             <h3><Copy field="historyTitle" /></h3>
-            <p><Copy field="historyBody" /></p>
+            <Copy field="historyBody" optionalTag="p" />
             <PlaybackDrawing kind="history" />
           </div>
         </div>
@@ -255,13 +255,13 @@ const faqLd = {
       </div>
     </section>
 
-    <section class="band" aria-labelledby="circadian-heading">
+    <section id="circadian" class="band" aria-labelledby="circadian-heading">
       <div class="container">
         <div class="slab sky-slab">
           <div class="band-head sky-caption">
-            <span class="sky-label"><Copy field="nightTitle" /></span>
+            <Copy field="nightTitle" optionalTag="span" class="sky-label" />
             <h2 id="circadian-heading"><Copy field="nightFeatureTitle" /></h2>
-            <p><Copy field="nightBody" /></p>
+            <Copy field="nightBody" optionalTag="p" />
             <CircadianDial />
           </div>
           <div class="cell sky-cell">
@@ -297,7 +297,7 @@ const faqLd = {
         <div class="community-column">
           <div class="band-head">
             <h2 id="mission-heading"><Copy field="missionTitle" /></h2>
-            <p><Copy field="missionBody" /></p>
+            <Copy field="missionBody" optionalTag="p" />
           </div>
           <CommunityArtwork kind="mission" />
         </div>

@@ -35,6 +35,9 @@ Click wording to edit it in place. Menu and footer labels are shared across page
 link destinations and navigation order stay fixed. Use the page picker to switch
 pages, **Preview** to open the current page without editing, and **⌘Z** or **Ctrl+Z**
 in the active field to undo. FAQ answers open automatically.
+Clear an optional label or description (such as “Circadian mode”) to remove it
+from the page. In `?edit`, click **Add text** in its place to bring it back.
+Headings, navigation labels, and other required fields cannot be left blank.
 
 Edits autosave to `src/data/home-copy.json` (homepage fields) or `src/data/site-copy.json`
 (wording overrides for the rest of the site, matched to the original text so a

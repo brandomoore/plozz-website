@@ -3,10 +3,12 @@ import { parseFragment } from 'parse5';
 
 // Only fields actually rendered by this dev server can be saved.
 export const siteDefaults = new Map();
+export const optionalCopyFields = new Set();
 const excluded = new Set(['script', 'style', 'svg', 'template', 'noscript', 'textarea', 'select', 'code']);
 const skipClasses = new Set(['sr-only', 'github-stars', 'denselab', 'spoillab', 'donate-amounts']);
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const escapeAttr = text => escapeText(text).replaceAll('"', '&quot;');
 const normalize = text => text.replace(/[ \t\r\n\f]+/g, ' ').trim();
 
 /** Apply wording to text runs, not elements: links, emphasis, icons and IDs stay intact. */
@@ -23,7 +25,12 @@ export function renderSiteCopy(html, path, overrides, dev = false) {
   function walk(node, scope, region, inFaq = false) {
     const tag = node.tagName;
     if (tag === 'script' && attr(node, 'type') === 'application/ld+json') schemas.push(node);
-    if (excluded.has(tag) || attr(node, 'aria-hidden') === 'true' || attr(node, 'data-home-copy') !== undefined) return;
+    if (excluded.has(tag) || attr(node, 'aria-hidden') === 'true') return;
+    const homeField = attr(node, 'data-home-copy');
+    if (homeField !== undefined) {
+      if (dev && attr(node, 'data-copy-optional') !== undefined) optionalCopyFields.add(homeField);
+      return;
+    }
     const classes = (attr(node, 'class') ?? '').split(/\s+/);
     if (classes.some(c => skipClasses.has(c)) || attr(node, 'role') === 'status') return;
 
@@ -52,6 +59,22 @@ export function renderSiteCopy(html, path, overrides, dev = false) {
       const edited = overrides[key];
       if (!dev && edited === undefined) return;
       const { startOffset: start, endOffset: end } = node.sourceCodeLocation;
+      const owner = node.parentNode;
+      const optional = owner.tagName === 'p' && owner.childNodes.length === 1 &&
+        (attr(owner, 'class') ?? '').split(/\s+/).some(c => c === 'page-hero-eyebrow' || c === 'page-hero-lead');
+      if (optional) {
+        if (dev) {
+          optionalCopyFields.add(key);
+          const insertAt = owner.sourceCodeLocation.startTag.endOffset - 1;
+          changes.push([insertAt, insertAt, ` data-home-copy="${escapeAttr(key)}" data-copy-optional="${escapeAttr(source)}"${edited === '' ? ' hidden' : ''}`]);
+          if (edited !== undefined) changes.push([start, end, escapeText(edited)]);
+        } else if (edited === '') {
+          changes.push([owner.sourceCodeLocation.startOffset, owner.sourceCodeLocation.endOffset, '']);
+        } else {
+          changes.push([start, end, escapeText(edited)]);
+        }
+        return;
+      }
       const raw = html.slice(start, end);
       const [, leading, inner, trailing] = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw);
       const text = edited === undefined ? inner : escapeText(edited);

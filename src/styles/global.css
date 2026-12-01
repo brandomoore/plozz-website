@@ -324,6 +324,8 @@ html {
   border: 0;
 }
 
+[data-copy-optional][hidden] { display: none !important; }
+
 body {
   font-family: var(--font);
   font-weight: var(--w-regular);

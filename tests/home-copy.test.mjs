@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { saveCopy } from '../tools/local-copy-save.mjs';
-import { renderSiteCopy, siteDefaults } from '../tools/site-copy.mjs';
+import { optionalCopyFields, renderSiteCopy, siteDefaults } from '../tools/site-copy.mjs';
 
 test('homepage editor saves local plain text without accepting stale, unknown or cross-origin edits', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'plozz-copy-'));
@@ -64,4 +64,33 @@ test('FAQ edits match the public schema without interpreting markup or changing 
   assert.equal(JSON.parse(published.match(/<script[^>]*>(.*?)<\/script>/)[1]).mainEntity[0].acceptedAnswer.text, value);
   assert.equal(renderSiteCopy(html, '/live-tv', { [key]: value }), html);
   assert.doesNotMatch(published, /plozz-copy/);
+});
+
+test('clearing an optional homepage field saves an empty value and can be undone without overwriting newer copy', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'plozz-optional-copy-'));
+  t.after(() => rm(dir, { recursive: true }));
+  const file = pathToFileURL(join(dir, 'copy.json'));
+  await writeFile(file, JSON.stringify({ nightTitle: 'Circadian mode', nightFeatureTitle: 'A quieter screen' }));
+  renderSiteCopy('<main><span data-home-copy="nightTitle" data-copy-optional>Circadian mode</span></main>', '/', {}, true);
+  const save = (key, before, value) => saveCopy(new Request('http://localhost/__home-copy', {
+    method: 'POST', headers: { origin: 'http://localhost', 'content-type': 'application/json' },
+    body: JSON.stringify([{ key, before, value }]),
+  }), '::1', file, undefined, optionalCopyFields);
+  assert.equal((await save('nightTitle', 'Circadian mode', '  ')).status, 200);
+  assert.equal((await save('nightTitle', 'Circadian mode', '')).status, 200, 'retrying a removal is idempotent');
+  assert.equal((await save('nightFeatureTitle', 'A quieter screen', '')).status, 400);
+  assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), { nightTitle: '', nightFeatureTitle: 'A quieter screen' });
+  assert.equal((await save('nightTitle', '', 'Evening mode')).status, 200);
+  assert.equal((await save('nightTitle', '', 'Stale label')).status, 409);
+});
+
+test('removed page labels omit their wrapper in production but can be edited again after reload', () => {
+  const label = '<p class="page-hero-eyebrow">Apple &amp; TV</p>';
+  const html = `<main>${label}<h1>Library</h1></main>`;
+  const view = renderSiteCopy(html, '/features', {}, true);
+  const key = view.match(/data-home-copy="([^"]+)"/)[1];
+  assert(optionalCopyFields.has(key));
+  assert.equal(renderSiteCopy(html, '/features', { [key]: '' }), '<main><h1>Library</h1></main>');
+  assert.match(renderSiteCopy(html, '/features', { [key]: '' }, true), /data-copy-optional="Apple &amp; TV" hidden><\/p>/);
+  assert.equal(renderSiteCopy(html, '/features', { [key]: 'TV & film' }), html.replace('Apple &amp; TV', 'TV &amp; film'));
 });

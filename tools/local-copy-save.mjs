@@ -4,7 +4,7 @@ const localHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
 const loopback = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const reply = (status, message) => new Response(message, { status, headers: { 'Cache-Control': 'no-store' } });
 
-export async function saveCopy(request, address, file, defaults) {
+export async function saveCopy(request, address, file, defaults, optionalFields) {
   const origin = URL.parse(request.headers.get('origin') ?? '');
   if (!origin || origin.origin !== new URL(request.url).origin || origin.protocol !== 'http:' ||
       !localHosts.has(origin.hostname) || !loopback.has(address) || request.headers.get('content-type') !== 'application/json') {
@@ -26,11 +26,12 @@ export async function saveCopy(request, address, file, defaults) {
   const copy = JSON.parse(readFileSync(file, 'utf8'));
   for (const edit of edits) {
     if (!edit || typeof edit.key !== 'string' || !(defaults ? defaults.has(edit.key) : Object.hasOwn(copy, edit.key)) ||
-        typeof edit.value !== 'string' || !edit.value.trim() || edit.value.length > 2000) {
-      return reply(400, 'Use an editable text field with 1–2,000 characters.');
+        typeof edit.value !== 'string' || edit.value.length > 2000) {
+      return reply(400, 'Use an editable text field with at most 2,000 characters.');
     }
     const current = copy[edit.key] ?? defaults?.get(edit.key);
     const value = edit.value.trim();
+    if (!value && !optionalFields?.has(edit.key)) return reply(400, 'This field needs text. Type a label or undo the deletion.');
     if (current !== edit.before && current !== value) {
       return reply(409, 'This text changed on disk. Copy your wording, then discard your draft and reload.');
     }

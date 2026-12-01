@@ -5,7 +5,10 @@ const editing = new URLSearchParams(location.search).has('edit') && ['127.0.0.1'
 // Update previews without reloading the editor or resetting its selection and undo history.
 if (import.meta.hot) import.meta.hot.accept('../src/data/home-copy.json', (updated) => {
   if (!editing && updated) {
-    for (const el of document.querySelectorAll('[data-home-copy]')) el.textContent = updated.default[el.dataset.homeCopy];
+    for (const el of document.querySelectorAll('[data-home-copy]:not([data-home-copy^="site:"])')) {
+      el.textContent = updated.default[el.dataset.homeCopy];
+      if (el.hasAttribute('data-copy-optional')) el.hidden = !el.textContent;
+    }
   }
 });
 if (import.meta.hot) import.meta.hot.accept('../src/data/site-copy.json', () => {
@@ -118,6 +121,12 @@ function enableEditor() {
     const key = el.dataset.homeCopy;
     const restored = edits.get(key);
     if (restored) el.textContent = restored.value;
+    const optional = el.hasAttribute('data-copy-optional');
+    if (optional) {
+      el.hidden = false;
+      el.toggleAttribute('data-copy-empty', !el.textContent.trim());
+      el.title = 'Clear to remove. Type to restore.';
+    }
     el.closest('a')?.removeAttribute('href');
     const faqRow = el.closest('.faq-list summary')?.closest('details');
     if (faqRow) {
@@ -130,7 +139,7 @@ function enableEditor() {
     });
     el.contentEditable = 'plaintext-only';
     el.setAttribute('role', 'textbox');
-    el.setAttribute('aria-label', `Edit ${key.startsWith('site:') ? originals.get(key).slice(0, 64) : key.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
+    el.setAttribute('aria-label', `Edit ${key.startsWith('site:') ? (el.dataset.copyOptional || originals.get(key)).slice(0, 64) : key.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
     el.addEventListener('compositionstart', () => { composing = true; });
     el.addEventListener('compositionend', () => { composing = false; schedule(); });
     el.addEventListener('blur', flushPending);
@@ -143,6 +152,7 @@ function enableEditor() {
     el.addEventListener('input', () => {
       const before = edits.get(key)?.before ?? originals.get(key);
       const value = el.textContent.trim();
+      if (optional) el.toggleAttribute('data-copy-empty', !value);
       for (const other of fields) if (other !== el && other.dataset.homeCopy === key) other.textContent = value;
       if (value === originals.get(key) && !sending?.some(edit => edit.key === key)) edits.delete(key);
       else edits.set(key, { key, before, value });
