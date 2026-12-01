@@ -7,14 +7,19 @@ export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/EKfReNMu';
 export const SITE = 'https://plozz.app';
 export const GITHUB_STARS_SEED = 26;
 
-export const NAV_LINKS = [
-  { href: '/features', label: 'Features' },
-  { href: '/live-tv', label: 'IPTV / Live TV' },
-  { href: '/formats', label: 'Formats' },
-  { href: '/network-shares', label: 'Network shares' },
-  { href: DOCS_URL, label: 'Docs' },
-  { href: '/roadmap', label: 'Roadmap' },
+export const FEATURES_LINK = { href: '/features', label: 'Features' };
+export const RESOURCE_GROUPS = [
+  { label: 'Playback', links: [
+    { href: '/live-tv', label: 'IPTV / Live TV' },
+    { href: '/formats', label: 'Formats' },
+    { href: '/network-shares', label: 'Network shares' },
+  ] },
+  { label: 'Project', links: [
+    { href: DOCS_URL, label: 'Docs' },
+    { href: '/roadmap', label: 'Roadmap' },
+  ] },
 ];
+export const NAV_LINKS = [FEATURES_LINK, ...RESOURCE_GROUPS.flatMap(group => group.links)];
 
 export const SERVER_LINKS = [
   { href: '/jellyfin', label: 'Jellyfin' },

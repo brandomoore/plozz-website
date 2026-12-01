@@ -34,7 +34,7 @@ test('a shared menu label saves once and renders in header and footer, not unrel
   t.after(() => rm(dir, { recursive: true }));
   const file = pathToFileURL(join(dir, 'site-copy.json'));
   await writeFile(file, '{}');
-  const header = '<header class="home-menu"><nav><a href="/features">Features</a></nav></header>';
+  const header = '<header class="site-header"><nav><a href="/features">Features</a></nav></header>';
   const footer = '<footer class="site-footer"><a href="/features">Features</a></footer>';
   const body = '<main><h1>Features</h1></main>';
   const editor = renderSiteCopy(header, '/', {}, true);

@@ -1,86 +1,55 @@
 ---
 import SectionFrame from './SectionFrame.astro';
-import { APP_STORE_URL, NAV_LINKS } from '../data/site';
+import { APP_STORE_URL, FEATURES_LINK, RESOURCE_GROUPS } from '../data/site';
 import { WORDMARK_PATH } from '../data/brand';
 
+interface Props { wordmarkPaint?: string }
+const { wordmarkPaint } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => path === href ? 'page' : undefined;
 ---
 
 <header class="site-header" data-auto-hide={path !== '/' || undefined}>
   <SectionFrame class="header-row">
-    <a class="site-brand" href="/" aria-label="Plozz home">
-      <img src={WORDMARK_PATH} alt="" width="826" height="568" />
+    <a class="site-brand" href="/" aria-label="Plozz home" aria-current={current('/')}>
+      <span class:list={['brand-mark', { 'animated-mark': wordmarkPaint }]}
+        style={wordmarkPaint && `--mark-mask:url('${WORDMARK_PATH}');--mark-paint:url("${wordmarkPaint}")`}>
+        <img src={WORDMARK_PATH} alt="" width="826" height="568" />
+      </span>
     </a>
-
     <nav class="site-nav" aria-label="Main navigation">
-      <div class="nav-links">
-        {NAV_LINKS.map((link) => (
-          <a class="nav-link" href={link.href} aria-current={path === link.href ? 'page' : undefined}>
-            {link.label}
-          </a>
-        ))}
-      </div>
-
-      {path !== '/' && (
-        <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">App Store</a>
-      )}
-
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-menu"
-        data-nav-toggle
-      >
-        <span class="sr-only">Menu</span>
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
-      </button>
+      <a class="nav-link" href={FEATURES_LINK.href} aria-current={current(FEATURES_LINK.href)}>{FEATURES_LINK.label}</a>
+      <details class="nav-resources">
+        <summary>Resources</summary>
+        <div class="resource-panel">
+          {RESOURCE_GROUPS.map(({ label, links }) => (
+            <div>
+              <p>{label}</p>
+              <ul aria-label={label}>
+                {links.map(({ href, label }) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+      {path !== '/' && <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">App Store</a>}
     </nav>
   </SectionFrame>
-
-  <div class="site-menu" id="site-menu" data-nav-menu hidden>
-    <SectionFrame class="header-row">
-      {NAV_LINKS.map((link) => (
-        <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>
-      ))}
-    </SectionFrame>
-  </div>
 </header>
 
 <script>
-  const toggle = document.querySelector('[data-nav-toggle]');
-  const menu = document.querySelector('[data-nav-menu]');
-  const header = document.querySelector('.site-header');
-
-  if (toggle && menu && header) {
-    const setOpen = (open) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      menu.hidden = !open;
-      header.classList.toggle('menu-open', open);
+  const resources = document.querySelector<HTMLDetailsElement>('.nav-resources');
+  if (resources) {
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && resources.open) {
+        resources.open = false;
+        resources.querySelector('summary')?.focus();
+      }
+    });
+    const dismissOutside = (event: Event) => {
+      if (resources.open && event.target instanceof Node && !resources.contains(event.target)) resources.open = false;
     };
-
-    toggle.addEventListener('click', (event) => {
-      event.stopPropagation();
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-
-    document.addEventListener('click', (event) => {
-      if (!header.contains(event.target) && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-      }
-    });
-
-    // Leaving the small layout must not strand an open panel.
-    const wide = window.matchMedia('(min-width: 961px)');
-    wide.addEventListener('change', (event) => {
-      if (event.matches) setOpen(false);
-    });
+    document.addEventListener('click', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
   }
 </script>

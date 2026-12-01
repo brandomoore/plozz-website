@@ -393,12 +393,12 @@ h3 {
   transform: translateY(-100%);
 }
 
-.site-header.menu-open.is-hidden {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+.site-header:not([data-auto-hide]) {
+  position: relative;
+  border-bottom: 0;
 }
 
+.site-header:has(.nav-resources[open]),
 .site-header:focus-within {
   opacity: 1;
   pointer-events: auto;
@@ -406,6 +406,7 @@ h3 {
 }
 
 .header-row {
+  position: relative;
   display: flex;
   height: 100%;
   align-items: center;
@@ -434,188 +435,77 @@ h3 {
   height: 48px;
 }
 
+.brand-mark { display: block; position: relative; }
+
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 30px;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.nav-links > a {
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  gap: clamp(8px, 2vw, 24px);
+  font-size: .9rem;
   white-space: nowrap;
-  transition: color 160ms ease;
 }
 
-.nav-links > a:hover {
+.site-nav .nav-link, .nav-resources summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 5px;
+  color: var(--text-muted);
+  font-weight: var(--w-strong);
+  border-radius: var(--r-sm);
+}
+
+.nav-resources { position: relative; }
+.nav-resources summary { gap: 9px; cursor: pointer; list-style: none; }
+.nav-resources summary::-webkit-details-marker { display: none; }
+.nav-resources summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.nav-resources[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.site-nav :is(a, summary):is(:hover, :focus-visible),
+.site-nav [aria-current='page'], .nav-resources[open] summary {
   color: var(--text);
 }
-
-/* Hidden until the row runs out of room. */
-.nav-toggle {
-  display: none;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: transparent;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-toggle:hover .nav-toggle-bars,
-.nav-toggle:hover .nav-toggle-bars::before,
-.nav-toggle:hover .nav-toggle-bars::after {
-  background: var(--text);
-}
-
-.nav-toggle .nav-toggle-bars,
-.nav-toggle .nav-toggle-bars::before,
-.nav-toggle .nav-toggle-bars::after {
-  background: var(--text-muted);
-}
-
-.nav-toggle:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -2px;
-}
-
-/* Three bars from one element: the middle is the box, the outer two are
-   pseudo-elements, so the cross on open is a two-part rotation. */
-.nav-toggle-bars {
-  position: relative;
-}
-
-.nav-toggle-bars,
-.nav-toggle-bars::before,
-.nav-toggle-bars::after {
-  display: block;
-  width: 17px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--text-muted);
-  transition: background 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-toggle-bars::before,
-.nav-toggle-bars::after {
-  content: '';
+.site-nav :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.resource-panel {
   position: absolute;
-}
-
-.nav-toggle-bars::before {
-  transform: translateY(-5.5px);
-}
-
-.nav-toggle-bars::after {
-  transform: translateY(5.5px);
-}
-
-.nav-toggle:hover .nav-toggle-bars,
-.nav-toggle:hover .nav-toggle-bars::before,
-.nav-toggle:hover .nav-toggle-bars::after {
-  background: var(--text);
-}
-
-/* Open: the middle bar goes, the outer two cross. The hover rule above is more
-   specific than a bare .menu-open selector, so this has to out-rank it or the
-   middle bar comes back under the cursor. */
-.menu-open .nav-toggle-bars,
-.menu-open .nav-toggle:hover .nav-toggle-bars {
-  background: transparent;
-}
-
-.menu-open .nav-toggle-bars::before,
-.menu-open .nav-toggle-bars::after {
-  background: var(--text);
-}
-
-.menu-open .nav-toggle-bars::before {
-  transform: rotate(45deg);
-}
-
-.menu-open .nav-toggle-bars::after {
-  transform: rotate(-45deg);
-}
-
-.site-menu {
-  border-top: 1px solid #242426;
-  background: #0b0b0c;
-}
-
-.site-menu .header-row {
+  inset: calc(100% + 4px) 0 auto auto;
   display: grid;
-  height: auto;
-  gap: 2px;
-  padding-block: 10px 16px;
+  grid-template-columns: 1.2fr 1fr;
+  width: 20rem;
+  padding: 12px;
+  border: 1px solid var(--border-bright);
+  border-radius: var(--r-md);
+  background: var(--bg-card);
+  box-shadow: 0 12px 32px #0006;
 }
-
-.site-menu a {
+.resource-panel > div + div { border-inline-start: 1px solid var(--border); padding-inline-start: 10px; }
+.resource-panel p { margin: 4px 10px; color: var(--text-muted); font-size: .76rem; }
+.resource-panel ul { list-style: none; margin: 0; padding: 0; }
+.resource-panel a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 2px;
-  color: var(--text-muted);
-  font-size: 1rem;
-  transition: color 160ms ease;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: var(--r-sm);
+  white-space: normal;
 }
-
-.site-menu a:hover,
-.site-menu a[aria-current='page'] {
-  color: var(--text);
-}
-
-.site-menu a svg {
-  width: 17px;
-  height: 17px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-toggle-bars,
-  .nav-toggle-bars::before,
-  .nav-toggle-bars::after {
-    transition: none;
+.resource-panel a:is(:hover, :focus-visible, [aria-current='page']) { background: var(--bg-elev); }
+@media (max-width: 600px) {
+  .header-row { margin-inline: var(--inset); padding-inline: 0; }
+  .site-brand img { height: 36px; }
+  .nav-resources { position: static; }
+  .resource-panel {
+    inset-block-start: calc(100% - 4px);
+    max-width: 100%;
+    max-height: calc(100dvh - var(--site-header-height));
+    overflow-y: auto;
   }
-}
-
-/* Keep the full navigation, including Docs, clear of the brand and CTA. */
-@media (max-width: 960px) {
-  .nav-links {
-    display: none;
-  }
-
-  .nav-toggle {
-    display: flex;
-  }
-
-  .site-nav {
-    gap: 12px;
-  }
-}
-
-@media (max-width: 960px) and (scripting: none) {
-  .site-header:not([data-auto-hide]) {
-    position: static;
-    height: auto;
-  }
-
-  .site-header:not([data-auto-hide]) .nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 12px 20px;
-    padding-block: 16px;
-  }
-
-  .site-header:not([data-auto-hide]) .nav-toggle { display: none; }
 }
 
 .github-link {
@@ -656,6 +546,9 @@ h3 {
   border-color: #6b6b70;
   color: var(--text);
   background: rgba(255, 255, 255, 0.06);
+}
+@media (max-width: 600px) {
+  .site-header .header-cta { padding-inline: 9px; }
 }
 
 /* ---------- Buttons ---------- */
@@ -775,21 +668,8 @@ h3 {
   padding: clamp(44px, 8svh, 96px) 0 clamp(32px, 4.5svh, 64px);
 }
 
-.hero-wordmark {
-  position: relative;
-  isolation: isolate;
-  width: clamp(116px, min(15vw, 17svh), 194px);
-  margin: 0 0 clamp(16px, 2svh, 24px);
-}
-
-.hero-wordmark img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .hero-wordmark::after {
+  .animated-mark::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -799,7 +679,7 @@ h3 {
     animation: hero-ink-x 10.7s ease-in-out -5.35s infinite alternate,
                hero-ink-y 7.9s ease-in-out -3.95s infinite alternate;
   }
-  .hero:has(.studio-motion[data-paused="true"]) .hero-wordmark::after {
+  body:has(.studio-motion[data-paused="true"]) .animated-mark::after {
     animation-play-state: paused;
   }
 }
@@ -816,18 +696,19 @@ h3 {
   margin-top: clamp(20px, 3svh, 32px);
 }
 
-.hero-intro p {
-  max-width: 48ch;
+.hero-intro h1 {
+  max-width: 25ch;
   margin: 0;
-  color: var(--text-muted);
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
-  line-height: 1.45;
+  color: var(--text);
+  font-size: clamp(1.9rem, 4vw, 3.75rem);
+  font-weight: var(--w-strong);
+  letter-spacing: var(--track-display);
+  line-height: 1.1;
   text-wrap: balance;
 }
 
 @media (max-height: 500px) {
   .hero-intro { padding-block: 20px 28px; }
-  .hero-wordmark { width: 100px; margin-bottom: 12px; }
   .hero-intro .btn { margin-top: 16px; }
 }
 
@@ -1576,10 +1457,6 @@ button.btn {
   white-space: nowrap;
 }
 
-
-.nav-link[aria-current='page'] {
-  color: var(--text);
-}
 
 /* ---------- Shared lab controls ---------- */
 .showcase-surface fieldset {

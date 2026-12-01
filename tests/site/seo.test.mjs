@@ -192,10 +192,6 @@ test('every page uses the supplied wordmark for site identity and its favicon', 
     assert.doesNotMatch(html, /<img\b[^>]*src="\/logo\.svg/);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert(footer.includes(`src="${wordmarkPath}"`), `${file}: expected footer wordmark`);
-    if (file === 'index.html') {
-      assert(html.match(/<h1\b[\s\S]*?<\/h1>/)[0].includes(`src="${wordmarkPath}"`));
-      continue;
-    }
     const brand = html.match(/<a\b[^>]*class="(?:site-brand|legal-home)"[^>]*>[\s\S]*?<\/a>/)[0];
     assert(brand.includes(`src="${wordmarkPath}"`), `${file}: expected header wordmark`);
     assert(brand.includes('aria-label="Plozz home"'));
@@ -252,16 +248,20 @@ test('IPTV is prominent in navigation, home sources, social metadata and its own
   }
 });
 
-test('source-checked docs are linked in desktop, mobile and footer navigation', () => {
+test('resource pages share one disclosure while Features stays directly reachable', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
-    for (const [tag, count] of [['header', file === 'index.html' ? 1 : 2], ['footer', 1]]) {
-      if (tag === 'header' && file === 'privacy/index.html') continue;
-      const region = html.match(new RegExp(`<${tag}\\b[\\s\\S]*?<\\/${tag}>`))[0];
-      const links = [...region.matchAll(/<a\b[^>]*href="https:\/\/docs\.plozz\.app"[^>]*>([\s\S]*?)<\/a>/g)];
-      assert.equal(links.length, count, `${file}: ${tag}`);
-      assert(links.every(([, label]) => plain(label) === 'Docs'), file);
-    }
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    assert.match(footer, /href="https:\/\/docs\.plozz\.app"[^>]*>\s*Docs\s*<\/a>/);
+    if (file === 'privacy/index.html') continue;
+    const nav = html.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const disclosure = nav.match(/<details\b[^>]*>[\s\S]*?<\/details>/)[0];
+    assert.match(disclosure, /<summary>\s*Resources\s*<\/summary>/);
+    assert.deepEqual([...disclosure.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href).sort(),
+      ['/formats', '/live-tv', '/network-shares', '/roadmap', 'https://docs.plozz.app']);
+    const direct = nav.replace(disclosure, '');
+    assert.match(direct, /href="\/features"/);
+    assert.equal([...direct.matchAll(/<a\b/g)].length, file === 'index.html' ? 1 : 2, file);
   }
 });
 
@@ -320,7 +320,7 @@ test('one source grid immediately follows the studio and distinguishes servers, 
 
 test('the hero introduces the player with three device home screens and one download action', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.match(hero, /<h1\b[^>]*>\s*<img\b[^>]*alt="Plozz"[^>]*>\s*<\/h1>/);
+  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), homeCopy.hero);
   assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
   assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
   const stage = hero.match(/<div\b[^>]*class="studio-stage"[^>]*>/)[0];

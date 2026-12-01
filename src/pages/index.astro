@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
-import HomeMenu from "../components/HomeMenu.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import Copy from "../components/HomeCopy.astro";
 import SectionFrame from "../components/SectionFrame.astro";
 import PageSection from "../components/PageSection.astro";
@@ -27,7 +27,7 @@ import { DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, DISCORD_URL, APP_STORE_URL, SITE } from "../data/site";
 import copy from "../data/home-copy.json";
 import { faqs } from "../data/faqs";
-import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
+import { SOCIAL_IMAGE_PATH } from "../data/brand";
 
 const included = [
   ['surround', 'ph:speaker-hifi'], ['airplay', 'ph:airplay'],
@@ -119,15 +119,12 @@ const faqLd = {
     imagesizes={poster.sizes}
     fetchpriority="high"
   />
-  <HomeMenu />
+  <SiteHeader {wordmarkPaint} />
   <main class="homepage-content">
     <section class="hero">
       <div class="container">
         <div class="hero-intro">
-          <h1 class="hero-wordmark" style={`--mark-mask:url('${WORDMARK_PATH}');--mark-paint:url("${wordmarkPaint}")`}>
-            <img src={WORDMARK_PATH} width="826" height="568" alt="Plozz" />
-          </h1>
-          <p><Copy field="hero" /></p>
+          <h1><Copy field="hero" /></h1>
           <DownloadButton />
         </div>
         <HeroDevices />

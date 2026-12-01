@@ -35,7 +35,7 @@ export function renderSiteCopy(html, path, overrides, dev = false) {
     if (classes.some(c => skipClasses.has(c)) || attr(node, 'role') === 'status') return;
 
     if (tag === 'main') region = 'page';
-    if (classes.includes('home-menu') || classes.includes('site-header')) region = scope = 'header';
+    if (classes.includes('site-header')) region = scope = 'header';
     if (classes.includes('site-footer')) region = scope = 'footer';
     if (classes.includes('closer')) region = scope = 'closer';
     if (region === 'page' && (attr(node, 'id') || attr(node, 'aria-labelledby'))) {
