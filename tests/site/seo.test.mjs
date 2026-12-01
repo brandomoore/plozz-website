@@ -102,6 +102,9 @@ test('privacy policy stays concise and distinguishes public code from private da
   assert.match(html, /href="https:\/\/github\.com\/brandomoore\/plozz-website"/);
   for (const phrase of [
     'This doesn’t make your media or private reports public',
+    'Crash reporting is optional. I’ll never sell your data.',
+    'Automatic crash reports omit your identity, IP address, server addresses and media titles.',
+    'You can send an in-app bug report anonymously.',
     'only to investigate problems, fix bugs and improve Plozz',
     'not for advertising, marketing, profiling users or selling their data',
   ]) assert(content.includes(phrase));
