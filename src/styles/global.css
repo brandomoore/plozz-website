@@ -2625,10 +2625,7 @@ a.cell:hover .cell-arrow {
 }
 .feature-grid .chapter-start { padding-top: var(--chapter-space); border-top: 1px solid var(--rule); }
 .feature-grid .band-head { margin: 0 0 clamp(24px, 3vw, 44px); padding-inline: var(--inset); }
-.feature-grid .band-title {
-  max-width: none; margin: 0; padding-bottom: var(--chapter-space); text-align: center;
-}
-.feature-grid .band-title h2 { max-width: 26ch; margin-inline: auto; }
+.feature-grid .group-heading { max-width: none; margin-bottom: clamp(16px, 2vw, 24px); padding-inline: var(--tile-padding); }
 .feature-grid :is(.band-head, .faq-section) h2 {
   font-size: clamp(1.625rem, calc(1.3rem + .9vw), 2rem);
   font-weight: var(--w-regular); letter-spacing: var(--track-ui); line-height: 1.125;
@@ -2908,13 +2905,14 @@ a.cell:hover .cell-arrow {
   .profile-window { aspect-ratio: 2.15; }
 }
 .feature-grid .playback-band > .container { padding-bottom: 0; }
-.playback-plate { border-block: 1px solid var(--rule); }
+.feature-grid .playback-band .band-head { margin: 0; }
+.playback-plate { border-bottom: 1px solid var(--rule); }
 .control-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: var(--rail);
 }
 .feature-grid .control-grid .cell {
   justify-content: start;
-  padding: var(--column-space) var(--text-inset);
+  padding: var(--tile-padding) var(--text-inset) var(--column-space);
 }
 .control-grid .cell + .cell { border-inline-start: 1px solid var(--rule); }
 .control-link {
@@ -3287,9 +3285,15 @@ a.cell:hover .cell-arrow {
 }
 
 .sky-slab {
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   align-items: stretch;
 }
+.feature-grid .sky-caption {
+  display: grid; align-content: center; column-gap: var(--tile-padding);
+  margin: 0; padding-inline: var(--inset);
+}
+.sky-label { display: block; margin-bottom: 8px; color: var(--text-muted); }
+.sky-caption .dial { margin: var(--tile-padding) 0 0; }
 
 .sky-cell {
   justify-content: center;
@@ -3311,10 +3315,16 @@ a.cell:hover .cell-arrow {
   .sky-slab {
     grid-template-columns: 1fr;
   }
-
-  .sky-cell {
-    grid-row: auto;
+  .feature-grid .sky-caption {
+    grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    padding-inline: calc(var(--text-inset) - var(--inset));
+    padding-bottom: 8px;
   }
+  .sky-caption .dial { grid-area: 1 / 2 / span 3; margin: 0; }
+}
+@media (max-width: 440px) {
+  .sky-caption .dial { grid-row: 1 / span 2; }
+  .sky-caption p { grid-column: 1 / -1; }
 }
 
 /* A screenshot used as a demo inside a cell. */

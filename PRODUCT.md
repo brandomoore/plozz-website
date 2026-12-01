@@ -62,9 +62,10 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
   rules. Leave space between rounded media and link surfaces; align plain
   text to the grid without drawing borders around it. Carry these same rails
   through the donation row, FAQ, download callout and footer.
-- Give a standalone homepage heading a centered band with equal space above
-  and below. Keep titles paired with prose left-aligned. Use regular-weight
-  type and put the larger gaps between sections, not between a label and its description.
+- Keep each heading closer to what it introduces than to the previous section.
+  Align group headings with the first column’s text. For a single demonstration,
+  put the title and explanation beside the visual, or directly above it on mobile.
+  Reserve the larger gaps for the boundaries between groups.
 - Pair a real library view with a device sync diagram. Give Apple TV profiles
   their own section with a mix of full-bleed photos and dimensional avatars.
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
