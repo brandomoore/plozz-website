@@ -85,8 +85,10 @@ or route settings. **Do not replace it with `wrangler deploy` or add route/domai
 declarations.** `/pair` and `/.well-known/apple-app-site-association` belong to
 the separate `plozz-pairing-links` Worker and must remain untouched.
 
+Before activation, check the candidate preview against the active version's
+release notes, including `/pmdb` (the short form of `/publicmetadb`).
 After activation, verify `https://plozz.app/`, `/silo/`, refreshed pages/assets,
-both hostnames, and the pairing page/association. Test OAuth only with missing
+both hostnames, both PublicMetaDB URLs, and the pairing page/association. Test OAuth only with missing
 inputs, unsupported methods and OPTIONS; don't complete a real authorization
 or redeem a user's code as a deployment check. Local tests use mocked KV.
 

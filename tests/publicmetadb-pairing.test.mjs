@@ -216,3 +216,10 @@ test("pairing page has no external scripts, credentials, framing or referrer lea
   assert(!html.includes(secret) && !html.includes(key));
   assert.equal((await send({}, "/publicmetadb", "POST", {})).status, 405);
 });
+
+test("the published /pmdb shortcut serves the pairing form without a redirect", async () => {
+  const shortcut = await send({}, "/pmdb/");
+  assert.equal(shortcut.status, 200);
+  assert.equal(await shortcut.text(), await (await send({}, "/publicmetadb")).text());
+  assert.equal((await send({}, "/pmdb", "POST", {})).status, 405);
+});

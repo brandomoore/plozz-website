@@ -17,6 +17,7 @@ const ROUTES = {
   "/api/store": store,
   "/api/redeem": redeem,
   "/publicmetadb": publicmetadb,
+  "/pmdb": publicmetadb,
 };
 
 const HANDLERS = {
