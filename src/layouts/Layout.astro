@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import FontPreview from '../components/FontPreview.astro';
 import { LOGO_PATH, SOCIAL_IMAGE_PATH, SOCIAL_IMAGE_ALT } from '../data/brand';
+import overrides from '../data/site-copy.json';
+import { renderSiteCopy } from '../../tools/site-copy.mjs';
 
 /** A build-time try-on rig for typefaces, off unless explicitly asked for.
     `npm run fonts` sets this; a normal build never renders the component, so
@@ -24,6 +26,8 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 const socialImage = new URL(SOCIAL_IMAGE_PATH, Astro.site).href;
+const editPages = import.meta.env.DEV && Object.keys(import.meta.glob('../pages/*.astro'))
+  .map(file => file.split('/').pop()!.replace('.astro', '')).sort();
 ---
 
 <!doctype html>
@@ -80,6 +84,7 @@ const socialImage = new URL(SOCIAL_IMAGE_PATH, Astro.site).href;
     {fontPreview && <FontPreview />}
   </head>
   <body>
-    <slot />
+    <Fragment set:html={renderSiteCopy(await Astro.slots.render('default'), Astro.routePattern, overrides, import.meta.env.DEV)} />
+    {import.meta.env.DEV && <script is:inline type="module" src="/tools/home-copy-editor.js" data-edit-pages={JSON.stringify(editPages)}></script>}
   </body>
 </html>

@@ -10,6 +10,7 @@ astro-dev-toolbar { display: none; }
   color: var(--text); font: 500 13px/1.4 var(--font); box-shadow: 0 4px 20px #0006;
 }
 .copy-tools span { padding: 0 6px; max-width: 240px; }
+.copy-tools select { max-width: 12em; min-height: 38px; padding-inline: 5px; background: var(--bg-card); color: inherit; border: 1px solid var(--border-bright); border-radius: 8px; font: inherit; }
 .copy-tools :is(button, a) { border: 0; border-radius: 8px; padding: 0 9px; display: inline-flex; align-items: center; min-height: 38px; color: inherit; background: transparent; font: inherit; text-decoration: none; cursor: pointer; }
 .copy-tools [hidden] { display: none; }
 .copy-tools :is(button, a):focus-visible { outline: 2px solid var(--brand); }

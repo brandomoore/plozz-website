@@ -30,15 +30,18 @@ npm install
 npm run dev      # astro dev — http://localhost:4321
 ```
 
-For visual copy editing, open [the local homepage editor](http://localhost:4321/?edit#sources)
-on the dev server's port. Click a feature heading, description or link label and
-type in place. Edits save to `src/data/home-copy.json` after a short pause;
-**Saved locally** means the file was written, not published. Use **⌘Z** (or
-**Ctrl+Z**) while editing to undo, or **Preview** to see the saved homepage.
-If saving fails, the draft stays in that tab and you can retry. The editor and
-its write route aren't part of the production build. In [Common questions](http://localhost:4321/?edit#faq),
-answers open automatically so you can edit questions, answers and link labels.
-Link destinations and site-wide navigation aren't editable.
+Add `?edit` to any page on the local dev server, e.g. [Features](http://localhost:4321/features/?edit).
+Click wording to edit it in place. Menu and footer labels are shared across pages;
+link destinations and navigation order stay fixed. Use the page picker to switch
+pages, **Preview** to open the current page without editing, and **⌘Z** or **Ctrl+Z**
+in the active field to undo. FAQ answers open automatically.
+
+Edits autosave to `src/data/home-copy.json` (homepage fields) or `src/data/site-copy.json`
+(wording overrides for the rest of the site, matched to the original text so a
+template change won't apply stale wording to a different phrase). **Saved locally** means written to
+disk, not published. Failed drafts stay in the tab for retry. The static build
+includes the saved wording, not the editor or its write routes. Live data such as
+GitHub roadmap cards and content on the separate docs site aren't edited here.
 
 ## Build
 
