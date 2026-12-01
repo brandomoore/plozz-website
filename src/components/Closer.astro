@@ -1,6 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
-import { GITHUB_URL, APP_STORE_URL, DOCS_URL } from "../data/site";
+import PageSection from "./PageSection.astro";
+import DownloadButton from "./DownloadButton.astro";
+import { GITHUB_URL, DOCS_URL } from "../data/site";
 
 export interface Props {
   /** The second button. Defaults to the GitHub source link. */
@@ -16,29 +18,19 @@ const github = secondaryHref.startsWith("https://github.com/");
 const docs = secondaryHref === DOCS_URL || secondaryHref.startsWith(`${DOCS_URL}/`);
 ---
 
-<section class:list={["closer", { "closer-download": downloadOnly }]} aria-labelledby="closer-heading">
-  <div class="container">
-    <h2 id="closer-heading">Free forever. {!downloadOnly && <br />}Open source.</h2>
-    <div class="closer-cta">
-      <a
-        class="btn btn-primary btn-lg btn-cta"
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noopener"
-      >
-        <Icon name="simple-icons:apple" />
-        Download on the App Store
-      </a>
-      {!downloadOnly && <a
-        class="btn btn-light btn-lg"
-        href={secondaryHref}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener" : undefined}
-      >
-        {github && <Icon name="simple-icons:github" />}
-        {docs && <Icon name="ph:book-open" />}
-        {secondaryLabel}
-      </a>}
-    </div>
+<PageSection class="closer" layout="pair" headingId="closer-heading">
+  <Fragment slot="title">Free forever. {!downloadOnly && <br />}Open source.</Fragment>
+  <div class="closer-cta">
+    <DownloadButton />
+    {!downloadOnly && <a
+      class="btn btn-light btn-lg"
+      href={secondaryHref}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener" : undefined}
+    >
+      {github && <Icon name="simple-icons:github" />}
+      {docs && <Icon name="ph:book-open" />}
+      {secondaryLabel}
+    </a>}
   </div>
-</section>
+</PageSection>

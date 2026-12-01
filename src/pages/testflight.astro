@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
+import PageSection from '../components/PageSection.astro';
 import PageHero from '../components/PageHero.astro';
 import { APP_STORE_URL, TESTFLIGHT_URL, GITHUB_URL, DISCORD_URL } from '../data/site';
 
@@ -33,56 +34,49 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
       </Fragment>
     </PageHero>
 
-    <div class="container beta-guide">
-      <section aria-labelledby="before-you-join">
-        <h2 id="before-you-join">A beta, not the usual release.</h2>
-        <div class="beta-copy">
-          <p>These are test builds. Expect bugs, unfinished changes, and occasional playback or settings problems. If you just want to watch, choose the <a href={APP_STORE_URL}>App Store release</a>.</p>
-          <p>The beta replaces the App Store copy on that device; they don't install side by side. Each TestFlight build expires after up to 90 days, so keep it updated.</p>
-        </div>
-      </section>
+    <PageSection class="reference-section" layout="index" headingId="before-you-join" title="A beta, not the usual release.">
+      <div class="beta-copy">
+        <p>These are test builds. Expect bugs, unfinished changes, and occasional playback or settings problems. If you just want to watch, choose the <a href={APP_STORE_URL}>App Store release</a>.</p>
+        <p>The beta replaces the App Store copy on that device; they don't install side by side. Each TestFlight build expires after up to 90 days, so keep it updated.</p>
+      </div>
+    </PageSection>
 
-      <section aria-labelledby="how-to-join">
-        <h2 id="how-to-join">Join on your device.</h2>
-        <div class="beta-copy">
-          <h3>iPhone and iPad</h3>
-          <ol>
-            <li>Install <a href={TESTFLIGHT_APP}>Apple's TestFlight app</a>.</li>
-            <li>Open the <a href={TESTFLIGHT_URL}>Plozz invitation</a> on that device, accept it, then install Plozz.</li>
-          </ol>
-          <h3>Apple TV</h3>
-          <ol>
-            <li>Install TestFlight on both your Apple TV and an iPhone or iPad. Use the same App Store account on both.</li>
-            <li>Open the <a href={TESTFLIGHT_URL}>Plozz invitation</a> on the iPhone or iPad and accept it.</li>
-            <li>Open TestFlight on Apple TV and install Plozz.</li>
-          </ol>
-          <p class="beta-secondary">Need more help? See <a href="https://testflight.apple.com/#installing-testing">Apple's TestFlight instructions</a>.</p>
-        </div>
-      </section>
+    <PageSection class="reference-section" layout="index" headingId="how-to-join" title="Join on your device.">
+      <div class="beta-copy">
+        <h3>iPhone and iPad</h3>
+        <ol>
+          <li>Install <a href={TESTFLIGHT_APP}>Apple's TestFlight app</a>.</li>
+          <li>Open the <a href={TESTFLIGHT_URL}>Plozz invitation</a> on that device, accept it, then install Plozz.</li>
+        </ol>
+        <h3>Apple TV</h3>
+        <ol>
+          <li>Install TestFlight on both your Apple TV and an iPhone or iPad. Use the same App Store account on both.</li>
+          <li>Open the <a href={TESTFLIGHT_URL}>Plozz invitation</a> on the iPhone or iPad and accept it.</li>
+          <li>Open TestFlight on Apple TV and install Plozz.</li>
+        </ol>
+        <p class="beta-secondary">Need more help? See <a href="https://testflight.apple.com/#installing-testing">Apple's TestFlight instructions</a>.</p>
+      </div>
+    </PageSection>
 
-      <section aria-labelledby="beta-availability">
-        <h2 id="beta-availability">Can't join yet?</h2>
-        <div class="beta-copy">
-          <p>The beta can fill up, and new builds may still be waiting for Apple's review. The invitation shows what's available for your device. You can use the <a href={APP_STORE_URL}>App Store release</a> in the meantime.</p>
-        </div>
-      </section>
+    <PageSection class="reference-section" layout="index" headingId="beta-availability" title="Can't join yet?">
+      <div class="beta-copy">
+        <p>The beta can fill up, and new builds may still be waiting for Apple's review. The invitation shows what's available for your device. You can use the <a href={APP_STORE_URL}>App Store release</a> in the meantime.</p>
+      </div>
+    </PageSection>
 
-      <section aria-labelledby="beta-feedback">
-        <h2 id="beta-feedback">Found something broken?</h2>
-        <div class="beta-copy">
-          <p>Send feedback through TestFlight, or report a bug on <a href={`${GITHUB_URL}/issues`}>GitHub</a> or in the <a href={DISCORD_URL}>Plozz Discord</a>. Include your device, Plozz version and build, what happened, and how to reproduce it.</p>
-          <p>Discord bug reports sync to public GitHub issues. Keep passwords, server credentials, and private information out of public posts and screenshots.</p>
-          <p>TestFlight also shares beta usage, crash information and submitted feedback with the developer. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple's TestFlight privacy information</a>.</p>
-        </div>
-      </section>
+    <PageSection class="reference-section" layout="index" headingId="beta-feedback" title="Found something broken?">
+      <div class="beta-copy">
+        <p>Send feedback through TestFlight, or report a bug on <a href={`${GITHUB_URL}/issues`}>GitHub</a> or in the <a href={DISCORD_URL}>Plozz Discord</a>. Include your device, Plozz version and build, what happened, and how to reproduce it.</p>
+        <p>Discord bug reports sync to public GitHub issues. Keep passwords, server credentials, and private information out of public posts and screenshots.</p>
+        <p>TestFlight also shares beta usage, crash information and submitted feedback with the developer. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple's TestFlight privacy information</a>.</p>
+      </div>
+    </PageSection>
 
-      <section aria-labelledby="leave-beta">
-        <h2 id="leave-beta">Prefer the released version?</h2>
-        <div class="beta-copy">
-          <p>Install <a href={APP_STORE_URL}>Plozz Player from the App Store</a> to return to the released version. To leave the beta program, open Plozz in TestFlight and choose <strong>Stop Testing</strong>.</p>
-        </div>
-      </section>
-    </div>
+    <PageSection class="reference-section" layout="index" headingId="leave-beta" title="Prefer the released version?">
+      <div class="beta-copy">
+        <p>Install <a href={APP_STORE_URL}>Plozz Player from the App Store</a> to return to the released version. To leave the beta program, open Plozz in TestFlight and choose <strong>Stop Testing</strong>.</p>
+      </div>
+    </PageSection>
   </main>
 
   <SiteFooter />
@@ -90,28 +84,6 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 </Layout>
 
 <style>
-  .beta-guide {
-    padding-bottom: clamp(48px, 8vw, 104px);
-  }
-
-  .beta-guide section {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(24px, 5vw, 80px);
-    border-top: 1px solid var(--border);
-    padding-block: clamp(28px, 4vw, 48px);
-  }
-
-  .beta-guide h2 {
-    max-width: 18ch;
-    margin: 0;
-    font-size: clamp(1.45rem, 2.4vw, 2rem);
-    font-weight: var(--w-strong);
-    line-height: 1.2;
-    letter-spacing: var(--track-ui);
-    text-wrap: balance;
-  }
-
   .beta-copy {
     max-width: 62ch;
     color: var(--text-muted);
@@ -162,14 +134,4 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
     font-size: 0.95rem;
   }
 
-  @media (max-width: 680px) {
-    .beta-guide section {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-    }
-
-    .beta-guide h2 {
-      max-width: none;
-    }
-  }
 </style>

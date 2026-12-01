@@ -1,0 +1,22 @@
+---
+import SectionFrame from './SectionFrame.astro';
+interface Props {
+  id?: string;
+  class?: string;
+  layout?: 'stack' | 'index' | 'pair' | 'showcase';
+  title?: string;
+  headingId?: string;
+}
+const { id, class: className, layout = 'stack', title, headingId } = Astro.props;
+---
+<section id={id} class:list={['page-section', className]} aria-labelledby={headingId}>
+  <SectionFrame class={`layout-${layout}`}>
+    {(title || Astro.slots.has('title')) && (
+      <div class="section-intro">
+        <h2 id={headingId}>{title ?? <slot name="title" />}</h2>
+        <slot name="intro" />
+      </div>
+    )}
+    <slot />
+  </SectionFrame>
+</section>

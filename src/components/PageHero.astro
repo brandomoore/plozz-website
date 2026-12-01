@@ -1,35 +1,32 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { APP_STORE_URL, GITHUB_URL } from '../data/site';
+import PageSection from './PageSection.astro';
+import DownloadButton from './DownloadButton.astro';
+import { GITHUB_URL } from '../data/site';
 
 export interface Props {
   eyebrow?: string;
   title: string;
-  lead: string;
+  lead?: string;
   cta?: boolean;
 }
 
 const { eyebrow, title, lead, cta = true } = Astro.props;
 ---
 
-<section class="page-hero">
-  <div class="container">
-    {eyebrow && <p class="page-hero-eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
-    <p class="page-hero-lead">{lead}</p>
-    {cta && (
-      <div class="page-hero-cta">
-        <slot name="actions">
-        <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
-          <Icon name="simple-icons:apple" />
-          Download on the App Store
-        </a>
+<PageSection class="page-hero">
+  {eyebrow && <p class="page-hero-eyebrow">{eyebrow}</p>}
+  <h1>{title}</h1>
+  {lead && <p class="page-hero-lead">{lead}</p>}
+  {cta && (
+    <div class="page-hero-cta">
+      <slot name="actions">
+        <DownloadButton />
         <a class="btn btn-light btn-lg" href={GITHUB_URL} target="_blank" rel="noopener">
           <Icon name="simple-icons:github" />
           Read the source
         </a>
-        </slot>
-      </div>
-    )}
-  </div>
-</section>
+      </slot>
+    </div>
+  )}
+</PageSection>

@@ -1,0 +1,11 @@
+---
+import PageSection from './PageSection.astro';
+interface Props { id?: string; title?: string; items?: { q: string; a: string }[] }
+const { id, title, items } = Astro.props;
+---
+<PageSection id={id} class="faq-section" layout="index" headingId="faq-heading" title={title}>
+  <slot name="title" slot="title" />
+  <div class="faq-list">
+    {items ? items.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>) : <slot />}
+  </div>
+</PageSection>

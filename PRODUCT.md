@@ -25,6 +25,21 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 
 ## Design Principles
 
+The whole site uses the same layout system, including the utility pages:
+
+- `public/design.css` owns the color, type, radius and spacing tokens. `--chapter-space`
+  separates sections; `--heading-gap` keeps a heading attached to its content.
+- Use `PageSection` for editorial sections. `stack` puts content below its
+  introduction, `index` pairs a heading with reference material, `pair` groups
+  copy with actions, and `showcase` puts an introduction beside a demonstration.
+  `PageHero`, `Showcase`, `FactSection`, `FaqSection` and `Closer` compose these
+  layouts. Use `DownloadButton` for the main App Store action.
+- `src/styles/sections.css` owns the rails, text edges, section title and responsive
+  stacking. The homepage's illustrated spreads use the same tokens. Privacy and
+  credits use `ReadingFrame` to limit line length. The roadmap keeps a board-sized
+  canvas; account-linking pages load the same tokens and `public/account.css`
+  without loading the marketing shell or client scripts.
+
 - Give each viewport one dominant idea.
 - Pair the gradient wordmark with a plain
   description of the free, open-source player and one App Store download button.

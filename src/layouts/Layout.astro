@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/sections.css';
 import FontPreview from '../components/FontPreview.astro';
 import { WORDMARK_PATH, SOCIAL_IMAGE_PATH, SOCIAL_IMAGE_ALT } from '../data/brand';
 import overrides from '../data/site-copy.json';
@@ -35,6 +36,7 @@ const editPages = import.meta.env.DEV && Object.keys(import.meta.glob('../pages/
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/design.css" />
     <link rel="icon" type="image/svg+xml" href={WORDMARK_PATH} />
     <title>{title}</title>
     <meta name="description" content={description} />

@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
+import PageSection from '../components/PageSection.astro';
+import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
 import Closer from '../components/Closer.astro';
 import { FORMAT_TABLE, FORMAT_CAVEATS } from '../data/site';
@@ -57,52 +59,32 @@ const faqLd = {
     />
 
     {FORMAT_TABLE.map((section) => (
-      <section class="fmt" aria-labelledby={section.group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
-        <div class="container">
-          <div class="fmt-body">
-            <h2 id={section.group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>{section.group}</h2>
-            <ul class="fmt-rows">
-              {section.rows.map((row) => (
-                <li>
-                  <span class="fmt-name">{row.name}</span>
-                  {row.note && <span class="fmt-note">{row.note}</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <PageSection class="reference-section" layout="index" headingId={section.group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+        <Fragment slot="title">{section.group}</Fragment>
+        <ul class="fmt-rows">
+          {section.rows.map((row) => (
+            <li>
+              <span class="fmt-name">{row.name}</span>
+              {row.note && <span class="fmt-note">{row.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </PageSection>
     ))}
 
-    <section class="fmt" aria-labelledby="caveats">
-      <div class="container">
-        <div class="fmt-body is-panel">
-          <h2 id="caveats">Worth knowing</h2>
-          <ul class="fmt-rows">
-            {FORMAT_CAVEATS.map((caveat) => (
-              <li>
-                <span class="fmt-name">{caveat.name}</span>
-                <span class="fmt-note">{caveat.note}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
+    <PageSection class="reference-section" layout="index" headingId="caveats">
+      <Fragment slot="title">Worth knowing</Fragment>
+      <ul class="fmt-rows">
+        {FORMAT_CAVEATS.map((caveat) => (
+          <li>
+            <span class="fmt-name">{caveat.name}</span>
+            <span class="fmt-note">{caveat.note}</span>
+          </li>
+        ))}
+      </ul>
+    </PageSection>
 
-    <section class="faq-section" aria-labelledby="faq-heading">
-      <div class="container">
-        <h2 id="faq-heading">Common questions</h2>
-        <div class="faq-list">
-          {faqs.map((faq) => (
-            <details>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <FaqSection title="Common questions" items={faqs} />
 
     <Closer secondaryHref="/features" secondaryLabel="The questions people ask" />
   </main>

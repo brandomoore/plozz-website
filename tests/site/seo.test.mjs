@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
+import { anilistImplicitPage, errorPage, successPage } from '../../functions/_lib/relay.js';
+import { onRequestGet as pairingPage } from '../../functions/publicmetadb.js';
 
 // This suite runs through test:site, after Astro has rendered the HTML.
 const built = (path) => readFileSync(new URL(`../../dist/${path}`, import.meta.url), 'utf8');
@@ -28,6 +30,22 @@ const metadata = (html, key) => {
 };
 const structured = (html) => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
+
+test('all pages, including standalone account screens, load the shared design stylesheet from the build', async () => {
+  const pages = readdirSync(new URL('../../dist/', import.meta.url), { recursive: true })
+    .filter((file) => file.endsWith('.html')).map((file) => [file, built(file)]);
+  const stylesheets = new Set();
+  for (const [name, html] of [
+    ...pages, ['pairing', await pairingPage().text()], ['connecting', anilistImplicitPage()],
+    ['connected', successPage('0123', 'mal')], ['error', errorPage('Expired')],
+  ]) {
+    const styles = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag)
+      .filter((tag) => tag.includes('rel="stylesheet"')).map((tag) => tag.match(/href="([^"]+)"/)[1]);
+    assert(styles.includes('/design.css'), name);
+    for (const href of styles.filter((href) => href.startsWith('/'))) stylesheets.add(href);
+  }
+  for (const href of stylesheets) assert(built(new URL(href, 'https://plozz.app').pathname.slice(1)).trim(), href);
+});
 
 test('privacy paragraphs retain spaces around inline links and emphasis', () => {
   const content = plain(built('privacy/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
@@ -201,7 +219,7 @@ test('visible FAQ answers and structured data stay identical on home and compari
   for (const html of [home, landing, comparisons, formats, liveTv]) {
     const faq = structured(html).find((item) => item['@type'] === 'FAQPage');
     assert(faq);
-    const region = html.match(/<section\b[^>]*class="faq-section"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const region = html.match(/<section\b[^>]*aria-labelledby="faq-heading"[^>]*>([\s\S]*?)<\/section>/)[1];
     const details = [...region.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)];
     assert.equal(faq.mainEntity.length, details.length);
     for (const [index, [, content]] of details.entries()) {
@@ -254,7 +272,7 @@ test('provider and source pages link readers to useful setup documentation', () 
     ['live-tv', 'live-tv', 'IPTV and Live TV guide'],
   ]) {
     const html = built(`${route}/index.html`);
-    const closer = html.match(/<section\b[^>]*class="closer"[\s\S]*?<\/section>/)[0];
+    const closer = html.match(/<section\b[^>]*aria-labelledby="closer-heading"[\s\S]*?<\/section>/)[0];
     assert(closer.includes(`href="https://docs.plozz.app/${destination}/"`), route);
     assert(plain(closer).includes(label), route);
     assert(closer.includes('ph:book-open'), `${route}: use the docs icon, not GitHub branding`);

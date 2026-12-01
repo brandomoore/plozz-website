@@ -2,7 +2,7 @@
   position: relative;
   max-width: 1640px;
   margin: 0 auto;
-  padding: 20px 24px 12px;
+  padding: var(--tile-padding) var(--text-inset) 12px;
   height: calc(100dvh - 76px);
   min-height: 480px;
   display: flex;
@@ -36,9 +36,9 @@
 .roadmap-heading, .roadmap-toolbar, .roadmap-state, .roadmap-mobile-stages, .roadmap-bottom { flex: none; }
 .roadmap-actions { display: flex; gap: 8px; align-items: center; }
 .roadmap-heading h1 {
-  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  font-size: var(--section-title);
   line-height: 1.15;
-  font-weight: var(--w-strong);
+  font-weight: var(--w-regular);
   letter-spacing: var(--track-display);
 }
 .roadmap-heading h1 span { color: var(--text-dim); }

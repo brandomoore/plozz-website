@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ReadingFrame from '../components/ReadingFrame.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import { GITHUB_URL } from '../data/site';
@@ -16,7 +17,7 @@ const LAST_UPDATED = 'November 30, 2026';
   description="What Plozz shares, why, and how you control it. Plain-language information about optional diagnostics, connected services and iCloud."
 >
   <main class="legal">
-    <div class="container">
+    <ReadingFrame>
       <a class="legal-home" href="/" aria-label="Plozz home">
         <img src={WORDMARK_PATH} alt="" width="826" height="568" />
       </a>
@@ -165,7 +166,7 @@ const LAST_UPDATED = 'November 30, 2026';
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         Policy updates will appear here with a revised date.
       </p>
-    </div>
+    </ReadingFrame>
   </main>
 
   <SiteFooter />
@@ -173,14 +174,6 @@ const LAST_UPDATED = 'November 30, 2026';
 </Layout>
 
 <style>
-  .legal {
-    padding: 64px 0 88px;
-  }
-
-  .legal .container {
-    max-width: 760px;
-  }
-
   .legal-home {
     display: inline-flex;
     align-items: center;
@@ -193,7 +186,6 @@ const LAST_UPDATED = 'November 30, 2026';
   }
 
   .legal h1 {
-    font-size: clamp(2rem, 5vw, 2.8rem);
     margin-bottom: 8px;
   }
 
@@ -205,8 +197,8 @@ const LAST_UPDATED = 'November 30, 2026';
   }
 
   .legal h2 {
-    font-size: 1.2rem;
-    margin-top: 36px;
+    font-size: var(--section-title);
+    margin-top: var(--column-space);
     margin-bottom: 10px;
   }
 

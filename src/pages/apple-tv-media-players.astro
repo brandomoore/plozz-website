@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
+import PageSection from '../components/PageSection.astro';
+import SectionFrame from '../components/SectionFrame.astro';
+import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
 import Closer from '../components/Closer.astro';
 
@@ -101,54 +104,42 @@ const faqLd = {
       lead="Comparing Infuse, VLC, Plex, Emby or Swiftfin? Here’s where Plozz fits: a completely free, open-source player for your own library, without a paid feature tier."
     />
 
-    <nav class="comparison-nav container" aria-label="Choose an app comparison">
-      {comparisons.map((app) => <a href={`#${app.id}`}>Plozz vs {app.name}</a>)}
-    </nav>
+    <SectionFrame class="reference-aside">
+      <nav class="comparison-nav" aria-label="Choose an app comparison">
+        {comparisons.map((app) => <a href={`#${app.id}`}>Plozz vs {app.name}</a>)}
+      </nav>
+    </SectionFrame>
 
     {comparisons.map((app) => (
-      <section class="fmt" id={app.id} aria-labelledby={`${app.id}-heading`}>
-        <div class="container">
-          <div class="fmt-body">
-            <h2 id={`${app.id}-heading`}>Plozz vs {app.name}</h2>
-            <div class="comparison-copy">
-              <dl>
-                <dt>When {app.name} fits</dt>
-                <dd>{app.fit}</dd>
-                <dt>Why try Plozz</dt>
-                <dd>{app.plozz}</dd>
-                <dt>Before switching</dt>
-                <dd>{app.caveat}</dd>
-              </dl>
-              <p><a href={app.more}>{app.label}</a></p>
-              <p class="comparison-source"><a href={app.source} target="_blank" rel="noopener">{app.name}’s official documentation</a></p>
-            </div>
-          </div>
+      <PageSection class="reference-section" layout="index" id={app.id} headingId={`${app.id}-heading`}>
+        <Fragment slot="title">Plozz vs {app.name}</Fragment>
+        <div class="comparison-copy">
+          <dl>
+            <dt>When {app.name} fits</dt>
+            <dd>{app.fit}</dd>
+            <dt>Why try Plozz</dt>
+            <dd>{app.plozz}</dd>
+            <dt>Before switching</dt>
+            <dd>{app.caveat}</dd>
+          </dl>
+          <p><a href={app.more}>{app.label}</a></p>
+          <p class="comparison-source"><a href={app.source} target="_blank" rel="noopener">{app.name}’s official documentation</a></p>
         </div>
-      </section>
+      </PageSection>
     ))}
 
-    <section class="faq-section" aria-labelledby="faq-heading">
-      <div class="container">
-        <h2 id="faq-heading">Choosing a player</h2>
-        <div class="faq-list">
-          {faqs.map((faq) => (
-            <details>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <FaqSection title="Choosing a player" items={faqs} />
 
-    <div class="container comparison-note">
-      <p>
-        This is Plozz’s perspective, not an independent ranking. App descriptions
-        were checked against the official sources linked above on <time datetime="2026-10-14">October 14, 2026</time>.
-        This comparison doesn’t cover prices or promise feature-for-feature parity.
-      </p>
-      <p>Plozz is not affiliated with Firecore, Infuse, VideoLAN, Plex, Emby or the Jellyfin and Swiftfin projects.</p>
-    </div>
+    <SectionFrame class="reference-aside">
+      <div class="comparison-note">
+        <p>
+          This is Plozz’s perspective, not an independent ranking. App descriptions
+          were checked against the official sources linked above on <time datetime="2026-10-14">October 14, 2026</time>.
+          This comparison doesn’t cover prices or promise feature-for-feature parity.
+        </p>
+        <p>Plozz is not affiliated with Firecore, Infuse, VideoLAN, Plex, Emby or the Jellyfin and Swiftfin projects.</p>
+      </div>
+    </SectionFrame>
     <Closer secondaryHref="/infuse-alternative" secondaryLabel="Looking for a free Infuse alternative?" />
   </main>
   <SiteFooter />
@@ -157,10 +148,6 @@ const faqLd = {
 </Layout>
 
 <style>
-  .fmt {
-    scroll-margin-top: 100px;
-  }
-
   .comparison-nav {
     display: flex;
     flex-wrap: wrap;

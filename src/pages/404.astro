@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageSection from '../components/PageSection.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
@@ -14,9 +15,8 @@ import { NAV_LINKS, SERVER_LINKS } from '../data/site';
   <SiteHeader />
 
   <main>
-    <section class="band">
-      <div class="container">
-        <div class="band-head">
+    <PageSection class="notfound">
+        <div class="section-intro">
           <h1>That page doesn’t exist.</h1>
         </div>
 
@@ -46,8 +46,7 @@ import { NAV_LINKS, SERVER_LINKS } from '../data/site';
             </ul>
           </div>
         </div>
-      </div>
-    </section>
+    </PageSection>
   </main>
 
   <SiteFooter />

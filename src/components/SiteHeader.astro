@@ -1,4 +1,5 @@
 ---
+import SectionFrame from './SectionFrame.astro';
 import { APP_STORE_URL, NAV_LINKS } from '../data/site';
 import { WORDMARK_PATH } from '../data/brand';
 
@@ -6,7 +7,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="site-header" data-auto-hide={path !== '/' || undefined}>
-  <div class="container">
+  <SectionFrame class="header-row">
     <a class="site-brand" href="/" aria-label="Plozz home">
       <img src={WORDMARK_PATH} alt="" width="826" height="568" />
     </a>
@@ -35,14 +36,14 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
     </nav>
-  </div>
+  </SectionFrame>
 
   <div class="site-menu" id="site-menu" data-nav-menu hidden>
-    <div class="container">
+    <SectionFrame class="header-row">
       {NAV_LINKS.map((link) => (
         <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>
       ))}
-    </div>
+    </SectionFrame>
   </div>
 </header>
 

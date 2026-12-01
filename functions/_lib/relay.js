@@ -48,67 +48,26 @@ export function successPage(code, service) {
   const svc = logos[service] || { url: "", name: "Service" };
   const codeDigits = String(code).split("").map((d) => `<span>${d}</span>`).join("");
   return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <link rel="icon" type="image/svg+xml" href="${PLOZZ_LOGO}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plozz — Connected!</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #1a1a2e; color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 100vh; padding: 24px;
-    }
-    .card {
-      background: #16213e; border-radius: 24px; padding: 40px 36px;
-      text-align: center; max-width: 460px; width: 100%;
-      box-shadow: 0 20px 60px rgba(0,0,0,.4);
-      container-type: inline-size;
-    }
-    .logos {
-      display: flex; align-items: center; justify-content: center;
-      gap: 14px; margin-bottom: 52px;
-    }
-    .logos img {
-      width: 60px; height: 60px; border-radius: 12px;
-      object-fit: contain;
-    }
-    .connector {
-      display: flex; align-items: center; gap: 4px;
-    }
-    .connector .dot {
-      width: 5px; height: 5px; border-radius: 50%; background: #fff;
-    }
-    .connector .line {
-      width: 28px; height: 2px; background: #fff;
-    }
-    .subtitle { color: #c8c8d4; font-size: 19px; font-weight: 600; margin-bottom: 30px; }
-    .code {
-      display: flex; justify-content: center; align-items: center; gap: 0.1em;
-      width: fit-content; max-width: 100%; margin: 0 auto; line-height: 1;
-      font-family: 'SF Mono', 'Menlo', 'Cascadia Code', 'Fira Code', monospace;
-      font-size: clamp(44px, 30cqi, 104px); font-weight: 700; color: #fff;
-      background: #0a2a4a; border-radius: 14px; padding: 20px 40px;
-      box-sizing: border-box;
-    }
-    .code span { flex: 0 0 auto; text-align: center; }
-    .hint { color: #85889a; font-size: 13px; margin-top: 20px; }
-  </style>
+  <link rel="stylesheet" href="/design.css">
+  <link rel="stylesheet" href="/account.css">
 </head>
 <body>
-  <div class="card">
+  <main class="account-panel relay">
     <div class="logos">
       <img src="${svc.url}" alt="${svc.name}">
       <div class="connector"><div class="dot"></div><div class="line"></div><div class="dot"></div></div>
       <img src="${PLOZZ_LOGO}" alt="Plozz">
     </div>
-    <p class="subtitle">Enter code on your Apple TV</p>
+    <h1 class="subtitle">Enter code on your Apple TV</h1>
     <div class="code">${codeDigits}</div>
     <p class="hint">Expires in 10 minutes</p>
-  </div>
+  </main>
 </body>
 </html>`;
 }
@@ -116,35 +75,21 @@ export function successPage(code, service) {
 // Error page HTML
 export function errorPage(message) {
   return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <link rel="icon" type="image/svg+xml" href="${PLOZZ_LOGO}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plozz — Error</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #1a1a2e; color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 100vh; padding: 24px;
-    }
-    .card {
-      background: #16213e; border-radius: 20px; padding: 48px;
-      text-align: center; max-width: 420px; width: 100%;
-    }
-    .icon { font-size: 64px; margin-bottom: 16px; }
-    h1 { font-size: 24px; margin-bottom: 12px; }
-    p { color: #a0a0b0; font-size: 16px; }
-  </style>
+  <link rel="stylesheet" href="/design.css">
+  <link rel="stylesheet" href="/account.css">
 </head>
 <body>
-  <div class="card">
-    <div class="icon">✗</div>
+  <main class="account-panel relay">
+    <div aria-hidden="true">✗</div>
     <h1>Something went wrong</h1>
     <p>${message}</p>
-  </div>
+  </main>
 </body>
 </html>`;
 }
@@ -153,67 +98,21 @@ export function errorPage(message) {
 // stores it via /api/store, and shows the redeem code.
 export function anilistImplicitPage() {
   return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <link rel="icon" type="image/svg+xml" href="${PLOZZ_LOGO}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plozz — Connecting to AniList...</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #1a1a2e; color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 100vh; padding: 24px;
-    }
-    .card {
-      background: #16213e; border-radius: 20px; padding: 48px;
-      text-align: center; max-width: 460px; width: 100%;
-      container-type: inline-size;
-    }
-    .logos {
-      display: flex; align-items: center; justify-content: center;
-      gap: 14px; margin-bottom: 52px;
-    }
-    .logos img {
-      width: 60px; height: 60px; border-radius: 12px;
-      object-fit: contain;
-    }
-    .connector {
-      display: flex; align-items: center; gap: 4px;
-    }
-    .connector .dot {
-      width: 6px; height: 6px; border-radius: 50%; background: #fff;
-    }
-    .connector .line {
-      width: 32px; height: 2px; background: #fff;
-    }
-    .subtitle { color: #c8c8d4; font-size: 19px; font-weight: 600; margin-bottom: 30px; }
-    .code {
-      display: flex; justify-content: center; align-items: center; gap: 0.1em;
-      width: fit-content; max-width: 100%; margin: 30px auto; line-height: 1;
-      font-family: 'SF Mono', 'Menlo', 'Cascadia Code', 'Fira Code', monospace;
-      font-size: clamp(44px, 30cqi, 104px); font-weight: 700; color: #fff;
-      background: #0a2a4a; border-radius: 14px; padding: 20px 40px;
-      box-sizing: border-box;
-    }
-    .code span { flex: 0 0 auto; text-align: center; }
-    .icon { font-size: 64px; margin-bottom: 16px; }
-    h1 { font-size: 22px; margin-bottom: 8px; }
-    p { color: #a0a0b0; font-size: 16px; }
-    .hint { color: #85889a; font-size: 13px; margin-top: 20px; }
-    .spinner { display: inline-block; width: 48px; height: 48px; border: 4px solid #0f3460; border-top-color: #4fc3f7; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 16px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .error { color: #ff6b6b; }
-  </style>
+  <link rel="stylesheet" href="/design.css">
+  <link rel="stylesheet" href="/account.css">
 </head>
 <body>
-  <div class="card" id="card">
+  <main class="account-panel relay" id="card">
     <div class="spinner"></div>
     <h1>Connecting to AniList...</h1>
     <p>Please wait a moment.</p>
-  </div>
+  </main>
   <script>
     (async () => {
       const card = document.getElementById('card');
@@ -231,9 +130,9 @@ export function anilistImplicitPage() {
         if (!storeResp.ok) throw new Error('Failed to store token');
         const { code } = await storeResp.json();
         const codeDigits = String(code).split('').map(function(d){ return '<span>' + d + '</span>'; }).join('');
-        card.innerHTML = '<div class="logos"><img src="${ANILIST_LOGO}" alt="AniList"><div class="connector"><div class="dot"></div><div class="line"></div><div class="dot"></div></div><img src="${PLOZZ_LOGO}" alt="Plozz"></div><p class="subtitle">Enter code on your Apple TV</p><div class="code">' + codeDigits + '</div><p class="hint">Expires in 10 minutes</p>';
+        card.innerHTML = '<div class="logos"><img src="${ANILIST_LOGO}" alt="AniList"><div class="connector"><div class="dot"></div><div class="line"></div><div class="dot"></div></div><img src="${PLOZZ_LOGO}" alt="Plozz"></div><h1 class="subtitle">Enter code on your Apple TV</h1><div class="code">' + codeDigits + '</div><p class="hint">Expires in 10 minutes</p>';
       } catch (e) {
-        card.innerHTML = '<div class="icon">✗</div><h1>Something went wrong</h1><p class="error">' + e.message + '</p>';
+        card.innerHTML = '<div aria-hidden="true">✗</div><h1>Something went wrong</h1><p class="error">' + e.message + '</p>';
       }
     })();
   </script>

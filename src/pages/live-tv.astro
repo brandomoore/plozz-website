@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
+import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import Closer from '../components/Closer.astro';
@@ -100,19 +101,7 @@ const faqLd = {
       </ul>
     </Showcase>
 
-    <section class="faq-section" aria-labelledby="faq-heading">
-      <div class="container">
-        <h2 id="faq-heading">Before you connect</h2>
-        <div class="faq-list">
-          {faqs.map(faq => (
-            <details>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <FaqSection title="Before you connect" items={faqs} />
     <Closer secondaryHref={`${DOCS_URL}/live-tv/`} secondaryLabel="IPTV and Live TV guide" />
   </main>
   <SiteFooter />

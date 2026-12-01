@@ -1,11 +1,12 @@
 ---
+import SectionFrame from './SectionFrame.astro';
 import { Icon } from 'astro-icon/components';
 import { GITHUB_URL, DONATE_URL, DISCORD_URL, SERVER_LINKS, NAV_LINKS, GITHUB_STARS_SEED } from '../data/site';
 import { WORDMARK_PATH } from '../data/brand';
 ---
 
 <footer class="site-footer">
-  <div class="container">
+  <SectionFrame>
     <div class="footer-top">
       <a class="footer-brand" href="/" aria-label="Plozz home">
         <img src={WORDMARK_PATH} alt="" width="826" height="568" />
@@ -62,7 +63,7 @@ import { WORDMARK_PATH } from '../data/brand';
       <span>© {new Date().getFullYear()} Plozz</span>
       <span>GPL-3.0</span>
     </div>
-  </div>
+  </SectionFrame>
 </footer>
 
 <style>

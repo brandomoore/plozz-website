@@ -3,6 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
 import HomeMenu from "../components/HomeMenu.astro";
 import Copy from "../components/HomeCopy.astro";
+import SectionFrame from "../components/SectionFrame.astro";
+import PageSection from "../components/PageSection.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import FaqSection from "../components/FaqSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
 import SiteScripts from "../components/SiteScripts.astro";
@@ -125,10 +129,7 @@ const faqLd = {
             <img src={WORDMARK_PATH} width="826" height="568" alt="Plozz" />
           </h1>
           <p><Copy field="hero" /></p>
-          <a class="btn btn-primary btn-lg btn-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
-            <Icon name="simple-icons:apple" aria-hidden="true" />
-            Download on the App Store
-          </a>
+          <DownloadButton />
         </div>
         <HeroDevices />
       </div>
@@ -136,7 +137,7 @@ const faqLd = {
 
     <div class="feature-grid">
     <section id="sources" class="source-grid" aria-labelledby="merge-heading">
-      <div class="source-spread">
+      <SectionFrame class="source-spread">
         <div class="source-intro">
           <h2 id="merge-heading"><Copy field="libraryTitle" /></h2>
           <Copy field="libraryBody" optionalTag="p" />
@@ -155,11 +156,11 @@ const faqLd = {
           <Copy field="liveBody" optionalTag="p" />
           <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
         </a>
-      </div>
+      </SectionFrame>
     </section>
 
     <section id="setup" class="band" aria-labelledby="setup-heading">
-      <div class="container">
+      <SectionFrame>
         <div class="band-head group-heading">
           <h2 id="setup-heading"><Copy field="syncTitle" /></h2>
         </div>
@@ -192,26 +193,26 @@ const faqLd = {
             </details>
           </article>
         </div>
-      </div>
+      </SectionFrame>
     </section>
 
     <section id="profiles" class="band chapter-start household-band" aria-labelledby="household-heading">
-      <div class="container">
+      <SectionFrame>
         <div class="band-head">
           <h2 id="household-heading"><Copy field="householdTitle" /></h2>
           <Copy field="householdBody" optionalTag="p" />
           <a class="control-link" href="https://docs.plozz.app/apple-tv-profiles/"><Copy field="householdLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
         </div>
         <HouseholdPortraits />
-      </div>
+      </SectionFrame>
     </section>
 
     <section id="playback" class="band chapter-start playback-band" aria-labelledby="watching-heading">
-      <div class="container">
+      <SectionFrame>
         <div class="band-head">
           <h2 id="watching-heading"><Copy field="watchTitle" /></h2>
         </div>
-      </div>
+      </SectionFrame>
       <div class="playback-plate">
         <div class="control-grid">
           <div class="cell">
@@ -236,7 +237,7 @@ const faqLd = {
     </section>
 
     <section id="format-support" class="band" aria-labelledby="plays-heading">
-      <div class="container">
+      <SectionFrame>
         <div class="format-index">
           <div class="band-head"><h2 id="plays-heading"><Copy field="formatsTitle" /></h2></div>
           <ul class="format-specs">
@@ -252,11 +253,11 @@ const faqLd = {
           <div><strong><Copy field="formatListTitle" /></strong><p><Copy field="formatListBody" /></p></div>
           <span class="guide-action"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
         </a>
-      </div>
+      </SectionFrame>
     </section>
 
     <section id="circadian" class="band" aria-labelledby="circadian-heading">
-      <div class="container">
+      <SectionFrame>
         <div class="slab sky-slab">
           <div class="band-head sky-caption">
             <Copy field="nightTitle" optionalTag="span" class="sky-label" />
@@ -268,11 +269,11 @@ const faqLd = {
             <CircadianLab />
           </div>
         </div>
-      </div>
+      </SectionFrame>
     </section>
 
     <section class="band included-band" id="included" aria-labelledby="nopay-heading">
-      <div class="container">
+      <SectionFrame>
         <div class="band-head group-heading">
           <h2 id="nopay-heading"><Copy field="includedTitle" /></h2>
         </div>
@@ -290,10 +291,10 @@ const faqLd = {
             ))
           }
         </ul>
-      </div>
+      </SectionFrame>
     </section>
     <section id="community" class="band chapter-start community-band" aria-labelledby="mission-heading">
-      <div class="container">
+      <SectionFrame>
         <div class="community-column">
           <div class="band-head">
             <h2 id="mission-heading"><Copy field="missionTitle" /></h2>
@@ -320,64 +321,41 @@ const faqLd = {
           </div>
           <CommunityArtwork kind="requests" />
         </div>
-      </div>
+      </SectionFrame>
     </section>
 
-    <section class="donate" id="donate" aria-labelledby="donate-heading">
-      <div class="container">
-        <div class="donate-body">
-          <div class="donate-copy">
-            <h2 id="donate-heading"><Copy field="donateTitle" /></h2>
-            <p><Copy field="donateBody" /></p>
-          </div>
-          <div class="donate-action">
-            <ul class="donate-amounts">
-              {
-                DONATION_AMOUNTS.map((amount) => (
-                  <li>
-                    <a
-                      href={`${DONATE_URL}?frequency=one-time&amount=${amount}`}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      <span class="sr-only">Sponsor </span>${amount}
-                    </a>
-                  </li>
-                ))
-              }
-              <li>
-                <a
-                  class="donate-go"
-                  href={DONATE_URL}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Donate<span class="sr-only"> another amount, or monthly</span>
-                  <Icon name="ph:arrow-up-right" />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageSection class="donate" id="donate" layout="pair" headingId="donate-heading">
+      <Copy slot="title" field="donateTitle" />
+      <p slot="intro"><Copy field="donateBody" /></p>
+      <ul class="donate-amounts">
+        {DONATION_AMOUNTS.map((amount) => (
+          <li>
+            <a href={`${DONATE_URL}?frequency=one-time&amount=${amount}`} target="_blank" rel="noopener">
+              <span class="sr-only">Sponsor </span>${amount}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="donate-go" href={DONATE_URL} target="_blank" rel="noopener">
+            Donate<span class="sr-only"> another amount, or monthly</span>
+            <Icon name="ph:arrow-up-right" />
+          </a>
+        </li>
+      </ul>
+    </PageSection>
 
-    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-      <div class="container">
-        <h2 id="faq-heading"><Copy field="faqTitle" /></h2>
-        <div class="faq-list">
-          {faqs.map((faq) => (
-            <details>
-              <summary><Copy field={faq.question} /></summary>
-              <p><Copy field={faq.answer} />{faq.links?.map(({ field, href }) => (
-                <Fragment>{' '}<a href={href} target={href.startsWith('https:') ? '_blank' : undefined}
-                  rel={href.startsWith('https:') ? 'noopener' : undefined}><Copy field={field} /></a></Fragment>
-              ))}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <FaqSection id="faq">
+      <Copy slot="title" field="faqTitle" />
+      {faqs.map((faq) => (
+        <details>
+          <summary><Copy field={faq.question} /></summary>
+          <p><Copy field={faq.answer} />{faq.links?.map(({ field, href }) => (
+            <Fragment>{' '}<a href={href} target={href.startsWith('https:') ? '_blank' : undefined}
+              rel={href.startsWith('https:') ? 'noopener' : undefined}><Copy field={field} /></a></Fragment>
+          ))}</p>
+        </details>
+      ))}
+    </FaqSection>
 
     <Closer downloadOnly />
     </div>

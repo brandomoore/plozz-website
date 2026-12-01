@@ -25,68 +25,18 @@
    ========================================================================== */
 
 :root {
-  --bg: #080809;
-  --bg-elev: #0e0e10;
-  --bg-card: #141416;
-  --border: #29292d;
-  --border-bright: #424248;
-  --text: #f2f2f3;
-  --text-muted: #b0b0b5;
-  --text-dim: #7e7e85;
-  --brand: #00a4dc;
   --brand-dark: #006c9c;
   --brand-darker: #004563;
   --brand-2: #aa5cc3;
   --brand-2-dark: #6d2f86;
   --brand-glow: rgba(0, 164, 220, 0.35);
   --brand-2-glow: rgba(170, 92, 195, 0.32);
-  --maxw: 1200px;
   --site-header-height: 76px;
-
-  /* Radius scale. Larger surfaces round harder so the whole site reads round. */
-  --r-xl: 56px;   /* full-width section panels */
-  --r-lg: 34px;   /* rails, media frames, inset panels */
-  --r-md: 22px;   /* small blocks and grouped rows */
-  --r-sm: 14px;   /* chips and compact controls */
-  --r-slab: 20px; /* subdivided containers: gentle, so corner cells sit right */
-  --r-pill: 999px;
 
   /* Panels pull outward by exactly their own inset, so text inside a panel
      lands on the same keyline as text outside one. */
   --panel-inset: 20px;
 
-  --font: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Three weights, and only three. Hierarchy is carried by size and space;
-     weight only says what *kind* of thing a piece of text is. A fourth step
-     would sit close enough to its neighbours to read as an accident rather
-     than a decision — the scale this replaced ran 500/560/570/600/620/640/650,
-     where 560 and 570 differ by about one percent of ink and nobody could tell
-     them apart, including the person choosing between them.
-
-     Use --w-regular for anything you read a sentence of.
-     Use --w-strong  for headings, labels, buttons — text that must land.
-     Use --w-bold    sparingly, where something has to outrank a heading:
-                     the wordmark, product names, a standalone numeral. */
-  --w-regular: 400;
-  --w-strong: 600;
-  --w-bold: 700;
-
-  /* Tracking, keyed to optical size. Unlike weight, this genuinely has to vary:
-     the larger type is set, the more the counters open up and the tighter it
-     wants to be. Five steps, each covering a size band, rather than the ten
-     one-off values this replaced — thirteen of which sat between -0.01 and
-     -0.02 on text that was all about a rem tall.
-
-     Tuned for Manrope, which needs less negative tracking than the system face
-     it replaced: it is already compactly spaced and has a tall x-height, so the
-     old -0.055em display setting closed the words up until they touched. */
-  --track-display: -0.03em;  /* 2.4rem and up — hero headlines */
-  --track-heading: -0.025em; /* 1.9–3.1rem — section headings */
-  --track-subhead: -0.02em;  /* 1.15–1.7rem */
-  --track-ui: -0.01em;       /* around 1rem — titles, labels, buttons */
-  --track-caps: 0.08em;      /* uppercase mono labels, which need to open up */
 
   /* Pixel-corner primitive controls (overridable per component) */
   --s: 3px;          /* one pixel "step" */
@@ -455,13 +405,11 @@ h3 {
   transform: translateY(0);
 }
 
-.site-header .container {
+.header-row {
   display: flex;
-  max-width: var(--maxw);
   height: 100%;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 24px;
 }
 
 .site-brand {
@@ -603,7 +551,7 @@ h3 {
   background: #0b0b0c;
 }
 
-.site-menu .container {
+.site-menu .header-row {
   display: grid;
   height: auto;
   gap: 2px;
@@ -927,8 +875,7 @@ h3 {
 
 /* Shared heading scale for every section below the hero. */
 .sources h2,
-.merge h2,
-.closer h2 {
+.merge h2 {
   margin: 0;
   font-family: var(--font);
   font-size: clamp(2.1rem, 3.6vw, 3.1rem);
@@ -940,8 +887,7 @@ h3 {
 }
 
 .sources p,
-.merge-copy p,
-.closer p {
+.merge-copy p {
   margin: 18px 0 0;
   max-width: 42ch;
   font-size: 1.02rem;
@@ -990,27 +936,10 @@ h3 {
 
 
 /* ---------- 5. Closer (open, type-led) ---------- */
-.closer {
-  padding: clamp(88px, 11vw, 148px) 0 clamp(80px, 9vw, 120px);
-}
-
-.closer > .container {
-  padding-inline: 24px;
-}
-
-.closer h2 {
-  font-size: clamp(2.4rem, 4.6vw, 4rem);
-}
-
-.closer p {
-  max-width: 46ch;
-}
-
 .closer-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: clamp(30px, 3.5vw, 40px);
 }
 
 /* ---------- Responsive ---------- */
@@ -1035,14 +964,6 @@ h3 {
 }
 
 @media (max-width: 560px) {
-  :root {
-    --r-xl: 30px;
-    --r-lg: 22px;
-    --r-md: 16px;
-    --r-sm: 12px;
-    --r-slab: 16px;
-  }
-
   .sources {
     padding-top: 72px;
   }
@@ -1419,15 +1340,10 @@ section {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  margin-top: clamp(40px, 6vw, 80px);
   padding: clamp(48px, 6vw, 72px) 0 40px;
   border-top: 1px solid var(--border);
   color: var(--text-dim);
   font-size: 0.9rem;
-}
-
-.site-footer .container {
-  padding-inline: 24px;
 }
 
 .footer-top {
@@ -1621,20 +1537,9 @@ button.btn {
    Same ledger vocabulary as the home page, at a calmer scale.
    ========================================================================== */
 
-.page-hero {
-  padding: clamp(104px, 12vw, 168px) 0 clamp(48px, 6vw, 76px);
-}
-
-.page-hero > .container {
-  padding-inline: 24px;
-}
-
 .page-hero-eyebrow {
   display: inline-block;
-  margin: 0 0 22px;
-  padding: 7px 15px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-pill);
+  margin: 0 0 var(--heading-gap);
   font-size: 0.84rem;
   color: var(--text-muted);
 }
@@ -1642,11 +1547,6 @@ button.btn {
 .page-hero h1 {
   max-width: 20ch;
   margin: 0;
-  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-display);
-  line-height: 1.0;
-  text-wrap: balance;
 }
 
 .page-hero-lead {
@@ -1665,19 +1565,6 @@ button.btn {
   margin-top: clamp(30px, 3.5vw, 40px);
 }
 
-/* ---------- Fact sections ---------- */
-/* A spec sheet, not paragraphs: a label, then either a short value or the real
-   option names as chips. */
-
-
-.fact-body.is-panel {
-  padding: clamp(48px, 6vw, 84px) var(--panel-inset);
-  border: 1px solid #2b2b2f;
-  border-radius: var(--r-xl);
-  background: #0e0e10;
-}
-
-
 /* Same chip as the settings tracks, so the vocabulary carries across pages. */
 .chip {
   padding: 5px 11px;
@@ -1694,70 +1581,14 @@ button.btn {
   color: var(--text);
 }
 
-@media (max-width: 860px) {
-  .fact-body {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .fact-intro p {
-    max-width: 52ch;
-  }
-}
-
-@media (max-width: 560px) {
-  .fact-body.is-panel {
-    padding-block: 40px;
-  }
-
-  .fact-rows > div {
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-
-  .page-hero {
-    padding-top: 84px;
-  }
-}
-
-
-/* ==========================================================================
-   Showcases
-   The settings are demonstrated, not listed. Each block asks the question a
-   person actually arrives with, answers it in a line, then shows the thing.
-   ========================================================================== */
-
-.showcase {
-  padding: clamp(28px, 3.5vw, 44px) 0;
-}
-
-
-.showcase-body.is-panel {
-  padding: clamp(48px, 6vw, 84px) var(--panel-inset);
-  border: 1px solid #2b2b2f;
-  border-radius: var(--r-xl);
-  background: #0e0e10;
-}
-
-/* Flipping the sides must flip the column widths too, or the demo lands in
-   the narrow one. */
-.showcase-body.is-flipped {
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-}
-
-.showcase-body.is-flipped .showcase-copy {
-  order: 2;
-}
-
-
 /* ---------- Shared lab controls ---------- */
-.showcase fieldset {
+.showcase-surface fieldset {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.showcase legend {
+.showcase-surface legend {
   padding: 0;
   margin-bottom: 10px;
   font-size: 0.82rem;
@@ -1960,26 +1791,7 @@ button.btn {
   }
 }
 
-@media (max-width: 900px) {
-  .showcase-body {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .showcase-body.is-flipped {
-    grid-template-columns: 1fr;
-  }
-
-  .showcase-body.is-flipped .showcase-copy {
-    order: 0;
-  }
-}
-
 @media (max-width: 560px) {
-  .showcase-body.is-panel {
-    padding-block: 40px;
-  }
-
   .sublab-option span {
     padding: 7px 12px;
     font-size: 0.79rem;
@@ -2137,39 +1949,6 @@ button.btn {
 /* ---------- Donate ---------- */
 /* Deliberately quiet. No cost breakdown, no justification, nothing that reads
    as a reason the reader owes anything. */
-.donate {
-  padding: clamp(20px, 2.6vw, 32px) 0;
-}
-
-.donate-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(26px, 4vw, 56px);
-  align-items: center;
-  padding: clamp(30px, 3.4vw, 44px) var(--panel-inset);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-}
-
-.donate-copy h2 {
-  margin: 0;
-  font-family: var(--font);
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-subhead);
-  line-height: 1.15;
-  color: var(--text);
-}
-
-.donate-copy p {
-  max-width: 58ch;
-  margin: 10px 0 0;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-  text-wrap: pretty;
-}
-
 .donate-amounts {
   list-style: none;
   display: flex;
@@ -2177,10 +1956,6 @@ button.btn {
   gap: 7px;
   margin: 0;
   padding: 0;
-}
-
-.donate-action {
-  display: flex;
 }
 
 .donate-amounts a {
@@ -2231,53 +2006,11 @@ button.btn {
 }
 
 
-@media (max-width: 760px) {
-  .donate-body {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-}
-
-
-@media (max-width: 560px) {
-  .donate-body {
-    padding-block: 26px;
-  }
-}
-
 /* ==========================================================================
    Formats page
    A reference table people arrive at from a search, so it stays scannable and
    the notes only appear where they change the answer.
    ========================================================================== */
-
-.fmt {
-  padding: clamp(14px, 1.8vw, 22px) 0;
-}
-
-.fmt-body {
-  display: grid;
-  grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: start;
-}
-
-.fmt-body.is-panel {
-  padding: clamp(34px, 4vw, 52px) var(--panel-inset);
-  border: 1px solid #2b2b2f;
-  border-radius: var(--r-xl);
-  background: #0e0e10;
-}
-
-.fmt-body h2 {
-  margin: 0;
-  font-family: var(--font);
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-subhead);
-  line-height: 1.1;
-  color: var(--text);
-}
 
 .fmt-rows {
   list-style: none;
@@ -2310,34 +2043,6 @@ button.btn {
 }
 
 /* ---------- FAQ ---------- */
-.faq-section {
-  padding-block: clamp(56px, 8vw, 128px);
-}
-
-.faq-section > .container {
-  display: grid;
-  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
-  gap: clamp(30px, 5vw, 90px);
-  align-items: start;
-  padding-inline: 24px;
-}
-
-.faq-section h2 {
-  max-width: 12ch;
-  margin: 0;
-  font-family: var(--font);
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-heading);
-  line-height: 1.04;
-  color: var(--text);
-  text-wrap: balance;
-}
-
-.faq-list {
-  border-top: 1px solid var(--border);
-}
-
 .faq-list details {
   border-bottom: 1px solid var(--border);
 }
@@ -2396,33 +2101,6 @@ button.btn {
   }
 }
 
-@media (max-width: 860px) {
-  .fmt-body {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .faq-section > .container {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .faq-section h2 {
-    max-width: none;
-  }
-}
-
-@media (max-width: 560px) {
-  .fmt-rows li {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .fmt-body.is-panel {
-    padding-block: 30px;
-  }
-}
-
 /* ==========================================================================
    Slab system
    One bordered container per section, subdivided by hairlines. Headings live
@@ -2434,26 +2112,11 @@ button.btn {
   padding-block: clamp(56px, 8vw, 128px);
 }
 
-.band > .container {
-  padding-inline: 24px;
-}
-
 /* A ch max-width here would resolve against the body font size, not the
    heading's, so this is absolute. */
 .band-head {
   max-width: 620px;
   margin-bottom: clamp(30px, 4vw, 52px);
-}
-
-.band-head h2 {
-  margin: 0;
-  font-family: var(--font);
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-heading);
-  line-height: 1.04;
-  color: var(--text);
-  text-wrap: balance;
 }
 
 .band-head p {
@@ -2595,43 +2258,17 @@ a.cell:hover .cell-arrow {
 }
 
 
-.homepage-content, .homepage-content + .site-footer {
-  --rail: max(4%, calc((100% - var(--maxw)) / 2));
-  --inset: clamp(12px, 1.6vw, 24px);
-  --text-inset: calc(2 * var(--inset));
-  --rule: #212124;
-}
 .feature-grid {
-  --gutter: clamp(12px, 1.3vw, 20px);
-  --tile-padding: clamp(20px, 2.4vw, 36px);
-  --chapter-space: clamp(56px, calc(24px + 7.5vw), 128px);
-  --column-space: clamp(24px, 3.75vw, 48px);
-  --tile: #111113;
   position: relative;
   border-block: 1px solid var(--rule);
 }
-/* The rails belong to the page, not to the cards. Chapter rules cross both rails. */
-.feature-grid::before, .homepage-content + .site-footer::before {
-  content: "";
-  position: absolute;
-  inset: 0 var(--rail);
-  border-inline: 1px solid var(--rule);
-  pointer-events: none;
-}
 .feature-grid .band, .source-grid { padding: 0; }
-.feature-grid .band > .container, .source-spread {
-  width: auto;
-  max-width: none;
-  margin-inline: var(--rail);
+.feature-grid .band > .section-frame, .source-spread {
   padding: 0 var(--inset) var(--chapter-space);
 }
 .feature-grid .chapter-start { padding-top: var(--chapter-space); border-top: 1px solid var(--rule); }
 .feature-grid .band-head { margin: 0 0 clamp(24px, 3vw, 44px); padding-inline: var(--inset); }
 .feature-grid .group-heading { max-width: none; margin-bottom: clamp(16px, 2vw, 24px); padding-inline: var(--tile-padding); }
-.feature-grid :is(.band-head, .faq-section) h2 {
-  font-size: clamp(2rem, calc(1.75rem + .8vw), 2.375rem);
-  font-weight: var(--w-regular); letter-spacing: var(--track-heading); line-height: 1.125;
-}
 .feature-grid .slab { gap: var(--gutter); overflow: visible; border: 0; border-radius: 0; background: none; }
 .feature-grid .cell {
   justify-content: center;
@@ -2718,8 +2355,6 @@ a.cell:hover .cell-arrow {
   .source-object { grid-area: auto / 1; width: 110px; }
 }
 @media (max-width: 560px) {
-  .homepage-content, .homepage-content + .site-footer { --rail: 0px; --inset: 16px; --text-inset: 20px; }
-  .feature-grid::before, .homepage-content + .site-footer::before { display: none; }
   .source-spread { grid-template-columns: 1fr; }
   .source-intro, .feature-grid .band-head { padding-inline: 4px; }
   .source-figure .confluence { max-width: 288px; }
@@ -2895,7 +2530,7 @@ a.cell:hover .cell-arrow {
 .sync-signin { border-top: 1px solid var(--border); }
 .sync-signin summary { padding-top: 12px; cursor: pointer; font-size: .85rem; }
 .sync-signin p { font-size: .85rem; }
-.feature-grid .household-band > .container {
+.feature-grid .household-band > .section-frame {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   gap: var(--tile-padding); align-items: center; padding-inline: var(--text-inset);
 }
@@ -2903,10 +2538,10 @@ a.cell:hover .cell-arrow {
 .household-band .band-head p { max-width: 43ch; }
 .household-band .control-link { margin-top: 12px; }
 @media (max-width: 740px) {
-  .setup-spread, .feature-grid .household-band > .container { grid-template-columns: 1fr; }
+  .setup-spread, .feature-grid .household-band > .section-frame { grid-template-columns: 1fr; }
   .profile-window { aspect-ratio: 2.15; }
 }
-.feature-grid .playback-band > .container { padding-bottom: 0; }
+.feature-grid .playback-band > .section-frame { padding-bottom: 0; }
 .feature-grid .playback-band .band-head { margin: 0; }
 .playback-plate { border-bottom: 1px solid var(--rule); }
 .control-grid {
@@ -2973,7 +2608,7 @@ a.cell:hover .cell-arrow {
 
 /* Keep the lower chapters on the same rails and text keyline as the feature bands. */
 .feature-grid .community-band { padding-top: 0; }
-.feature-grid .community-band > .container {
+.feature-grid .community-band > .section-frame {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 0;
@@ -2985,7 +2620,7 @@ a.cell:hover .cell-arrow {
 .community-column + .community-column { border-left: 1px solid var(--rule); }
 .feature-grid .community-band .band-head { margin: 0; padding-inline: var(--text-inset); }
 @media (max-width: 700px) {
-  .feature-grid .community-band > .container { grid-template-columns: 1fr; }
+  .feature-grid .community-band > .section-frame { grid-template-columns: 1fr; }
   .community-column + .community-column { border-left: 0; border-top: 1px solid var(--rule); }
 }
 .community-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
@@ -2998,72 +2633,18 @@ a.cell:hover .cell-arrow {
 .feature-grid .included-band li.cell {
   background: var(--tile); border-radius: var(--r-md); padding: var(--tile-padding);
 }
-.feature-grid :is(.donate, .faq-section, .closer-download) > .container,
-.homepage-content + .site-footer > .container {
-  width: auto; max-width: none; margin-inline: var(--rail); padding-inline: var(--text-inset);
-}
-.feature-grid .donate { border-block: 1px solid var(--rule); padding: 0; }
-.feature-grid .donate-body { border: 0; border-radius: 0; padding: var(--column-space) 0; }
-.feature-grid .faq-section { padding-block: var(--chapter-space); }
-.feature-grid .faq-list { border-top: 0; }
-.feature-grid .faq-list details:last-child { border-bottom: 0; }
-.feature-grid .faq-list summary {
+.faq-list details:last-child { border-bottom: 0; }
+.faq-list summary {
   min-height: 44px; padding-block: 14px; padding-inline-end: 4px; font-size: clamp(1rem, 1.5vw, 1.125rem);
   font-weight: var(--w-regular); letter-spacing: normal; line-height: 1.45;
 }
-.feature-grid .faq-list details:first-child summary { padding-top: 4px; }
-.closer-download { padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--rule); }
-.closer-download > .container {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-}
-.closer-download h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
-.closer-download .closer-cta { margin: 0; }
-.homepage-content + .site-footer { position: relative; margin: 0; border-top: 0; }
+.faq-list details:first-child summary { padding-top: 4px; }
 @media (max-width: 560px) {
   .feature-grid .included-band li.cell {
     display: grid; grid-template-columns: 30px 1fr; column-gap: 12px;
   }
   .included-band .cell-icon { grid-row: span 2; margin: 0; }
   .included-band .cell p { grid-column: 2; }
-}
-
-/* ---------- Showcase slab ---------- */
-.showcase-slab {
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-}
-
-/* Flipping the sides must flip the column widths too, or the demo lands in
-   the narrow one. */
-.showcase-slab.is-flipped {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-}
-
-.showcase-slab.is-flipped .showcase-demo {
-  order: 2;
-}
-
-.showcase-demo,
-.showcase-note {
-  justify-content: center;
-}
-
-.showcase-note p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-  text-wrap: pretty;
-}
-
-@media (max-width: 900px) {
-  .showcase-slab,
-  .showcase-slab.is-flipped {
-    grid-template-columns: 1fr;
-  }
-
-  .showcase-slab.is-flipped .showcase-demo {
-    order: 0;
-  }
 }
 
 /* ==========================================================================

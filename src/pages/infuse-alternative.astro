@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
+import PageSection from '../components/PageSection.astro';
+import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import Closer from '../components/Closer.astro';
@@ -81,45 +83,29 @@ const faqLd = {
       </ul>
     </Showcase>
 
-    <section class="fmt" aria-labelledby="other-players">
-      <div class="container">
-        <div class="fmt-body">
-          <h2 id="other-players">Infuse, VLC, Plex or Emby?</h2>
-          <div class="alternatives-copy">
-            <p>
-              If you’re choosing an Apple TV media app, start with the files and
-              servers you use. <a href="https://firecore.com/infuse" target="_blank" rel="noopener">Infuse</a> is another player for personal media. <a href="https://www.videolan.org/vlc/download-appletv.html" target="_blank" rel="noopener">VLC for Apple TV</a> is also free and open source. Plex and Emby have their own client
-              apps as well as server software.
-            </p>
-            <p>
-              Plozz is worth trying if you want a free, open-source client
-              that brings supported servers and network shares into one library.
-              There’s no need to change your server to try it, and no claim that
-              every app supports the same workflows.
-            </p>
-            <p>
-              Plozz is an independent project, not affiliated with Firecore,
-              Infuse, VideoLAN, Plex or Emby.
-            </p>
-            <p><a href="/apple-tv-media-players">Compare Plozz with Infuse, VLC, Plex, Emby and Swiftfin.</a></p>
-          </div>
-        </div>
+    <PageSection class="reference-section" layout="index" headingId="other-players">
+      <Fragment slot="title">Infuse, VLC, Plex or Emby?</Fragment>
+      <div class="alternatives-copy">
+        <p>
+          If you’re choosing an Apple TV media app, start with the files and
+          servers you use. <a href="https://firecore.com/infuse" target="_blank" rel="noopener">Infuse</a> is another player for personal media. <a href="https://www.videolan.org/vlc/download-appletv.html" target="_blank" rel="noopener">VLC for Apple TV</a> is also free and open source. Plex and Emby have their own client
+          apps as well as server software.
+        </p>
+        <p>
+          Plozz is worth trying if you want a free, open-source client
+          that brings supported servers and network shares into one library.
+          There’s no need to change your server to try it, and no claim that
+          every app supports the same workflows.
+        </p>
+        <p>
+          Plozz is an independent project, not affiliated with Firecore,
+          Infuse, VideoLAN, Plex or Emby.
+        </p>
+        <p><a href="/apple-tv-media-players">Compare Plozz with Infuse, VLC, Plex, Emby and Swiftfin.</a></p>
       </div>
-    </section>
+    </PageSection>
 
-    <section class="faq-section" aria-labelledby="faq-heading">
-      <div class="container">
-        <h2 id="faq-heading">Before you switch</h2>
-        <div class="faq-list">
-          {faqs.map((faq) => (
-            <details>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <FaqSection title="Before you switch" items={faqs} />
 
     <Closer secondaryHref="/features" secondaryLabel="Explore Plozz features" />
   </main>

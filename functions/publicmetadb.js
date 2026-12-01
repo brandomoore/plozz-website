@@ -7,11 +7,13 @@ export function onRequestGet() {
   <meta name="robots" content="noindex,nofollow">
   <title>Connect PublicMetaDB · Plozz</title>
   <link rel="icon" type="image/svg+xml" href="/plozz-wordmark.svg">
+  <link rel="stylesheet" href="/design.css">
+  <link rel="stylesheet" href="/account.css">
   <link rel="stylesheet" href="/publicmetadb-pair.css">
   <script type="module" src="/publicmetadb-pair.js"></script>
 </head>
 <body>
-  <main>
+  <main class="account-panel">
     <img src="/plozz-wordmark.svg" width="70" height="48" alt="Plozz">
     <h1>PublicMetaDB</h1>
     <form id="code-form">
