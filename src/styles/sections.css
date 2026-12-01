@@ -1,3 +1,5 @@
+:root { --divider-subtle: 3px dotted var(--rule); }
+
 /* The frame aligns sections and chrome. Reading and board layouts keep their own measure. */
 :where(.section-frame) {
   width: auto;
