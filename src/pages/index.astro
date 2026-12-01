@@ -302,14 +302,18 @@ const faqLd = {
         </div>
         <div class="band-head">
           <h2><Copy field="communityTitle" /></h2>
-          <p><Copy field="communityBody" />{' '}
-            <a href={DISCORD_URL}><Copy field="communityDiscordLink" /></a>{' '}
-            <Copy field="communityDiscordBody" />{' '}
-            <a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}><Copy field="communityBugLink" /></a>.
-          </p>
-          <p><Copy field="communityCodeBody" />{' '}
-            <a href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}><Copy field="communityCodeLink" /></a>.
-          </p>
+          <p><Copy field="communityBody" />{' '}<Copy field="communityDiscordBody" />{' '}<Copy field="communityCodeBody" /></p>
+          <div class="community-actions">
+            <a class="btn community-discord" href={DISCORD_URL}>
+              <Icon name="simple-icons:discord" aria-hidden="true" /><Copy field="communityDiscordLink" />
+            </a>
+            <a class="btn community-github" href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}>
+              <Icon name="simple-icons:github" aria-hidden="true" /><Copy field="communityCodeLink" />
+            </a>
+          </div>
+          <a class="control-link community-bug" href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}>
+            <Icon name="ph:bug" aria-hidden="true" /><Copy field="communityBugLink" />
+          </a>
         </div>
       </div>
     </section>

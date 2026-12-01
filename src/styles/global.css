@@ -2968,7 +2968,15 @@ a.cell:hover .cell-arrow {
   padding-inline: var(--text-inset);
 }
 .feature-grid .community-band .band-head { margin: 0; padding: 0; }
-.community-band a { color: var(--text); }
+.community-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.community-actions .btn { min-height: 46px; gap: 10px; padding: 10px 18px; color: #fff; }
+.community-actions svg { flex: none; width: 21px; height: 21px; }
+.community-discord { background: #505acb; border-color: #727bee; }
+.community-discord:hover { background: #5963d7; }
+.community-github { background: #24292f; border-color: #474e57; }
+.community-github:hover { background: #343b44; }
+.community-band .community-bug { min-height: 44px; margin-top: 4px; color: var(--text-muted); }
+.community-bug svg { width: 17px; height: 17px; }
 .feature-grid .included-band li.cell {
   background: var(--tile); border-radius: var(--r-md); padding: var(--inset);
 }
