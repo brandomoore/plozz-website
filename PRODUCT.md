@@ -65,7 +65,8 @@ Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colo
 - Keep each heading closer to what it introduces than to the previous section.
   Align group headings with the first column’s text. For a single demonstration,
   put the title and explanation beside the visual, or directly above it on mobile.
-  Reserve the larger gaps for the boundaries between groups.
+  Reserve the larger gaps for the boundaries between groups. Set section
+  titles at roughly twice the size of feature labels rather than shrinking body copy.
 - Pair a real library view with a device sync diagram. Give Apple TV profiles
   their own section with a mix of full-bleed photos and dimensional avatars.
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
