@@ -2961,6 +2961,14 @@ a.cell:hover .cell-arrow {
 }
 
 /* Keep the lower chapters on the same rails and text keyline as the feature bands. */
+.feature-grid .community-band > .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30ch), 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  padding-inline: var(--text-inset);
+}
+.feature-grid .community-band .band-head { margin: 0; padding: 0; }
+.community-band a { color: var(--text); }
 .feature-grid .included-band li.cell {
   background: var(--tile); border-radius: var(--r-md); padding: var(--inset);
 }

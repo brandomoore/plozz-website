@@ -20,7 +20,7 @@ import SyncTablet from "../icons/sync-tablet.svg";
 import { PROFILE_LIBRARY } from "../data/imageSizes";
 import { poster, wordmarkPaint } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
-import { GITHUB_URL, DONATE_URL, APP_STORE_URL, SITE } from "../data/site";
+import { GITHUB_URL, DONATE_URL, DISCORD_URL, APP_STORE_URL, SITE } from "../data/site";
 import copy from "../data/home-copy.json";
 import { faqs } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH, WORDMARK_PATH } from "../data/brand";
@@ -294,6 +294,26 @@ const faqLd = {
         </ul>
       </div>
     </section>
+    <section id="community" class="band chapter-start community-band" aria-labelledby="mission-heading">
+      <div class="container">
+        <div class="band-head">
+          <h2 id="mission-heading"><Copy field="missionTitle" /></h2>
+          <p><Copy field="missionBody" /></p>
+        </div>
+        <div class="band-head">
+          <h2><Copy field="communityTitle" /></h2>
+          <p><Copy field="communityBody" />{' '}
+            <a href={DISCORD_URL}><Copy field="communityDiscordLink" /></a>{' '}
+            <Copy field="communityDiscordBody" />{' '}
+            <a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}><Copy field="communityBugLink" /></a>.
+          </p>
+          <p><Copy field="communityCodeBody" />{' '}
+            <a href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}><Copy field="communityCodeLink" /></a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="donate" id="donate" aria-labelledby="donate-heading">
       <div class="container">
         <div class="donate-body">
