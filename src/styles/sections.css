@@ -55,7 +55,6 @@ main > .page-section:first-child { border-top: 0; }
 .cell-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 12px; }
 .action-strip {
   display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column;
-  border-block: 1px solid var(--border);
 }
 .action-strip > a {
   display: grid; align-content: start; justify-items: start;
