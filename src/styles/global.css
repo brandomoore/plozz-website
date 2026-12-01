@@ -1725,67 +1725,9 @@ button.btn {
   gap: 8px;
 }
 
-/* ---------- Spoiler lab ---------- */
-.spoillab-stage {
-  padding: clamp(20px, 3vw, 34px);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: #050506;
-}
-
-.spoillab-card {
-  max-width: 380px;
-  margin: 0 auto;
-}
-
-.spoillab-thumb {
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--r-md);
-  line-height: 0;
-}
-
-/* Crop to the artwork band so it reads as an episode still, not a screenshot. */
-.spoillab-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  transition: filter 260ms ease, transform 260ms ease;
-}
-
-.spoillab-card[data-hidden='true'] .spoillab-thumb img {
-  filter: blur(18px) saturate(0.7);
-  transform: scale(1.08);
-}
-
-.spoillab-title {
-  margin: 16px 0 0;
-  font-size: 1rem;
-  font-weight: var(--w-strong);
-  color: var(--text);
-}
-
-.spoillab-sub {
-  margin: 5px 0 0;
-  font-size: 0.86rem;
-  color: var(--text-dim);
-}
-
-.spoillab-controls {
-  margin-top: clamp(20px, 2.5vw, 28px);
-}
-
-.spoillab-options {
-  display: flex;
-  gap: 8px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sublab-caption,
   .warmlab-tint,
-  .spoillab-thumb img,
   .denselab-grid span {
     transition: none;
   }

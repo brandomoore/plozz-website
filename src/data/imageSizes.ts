@@ -52,12 +52,5 @@ export const MARQUEE = '(max-width: 947px) 360px, (max-width: 1421px) 38vw, 540p
  */
 export const MARQUEE_PORTRAIT = '(max-width: 947px) 95px, (max-width: 1421px) 10.2vw, 140px';
 
-/**
- * .spoillab-thumb inside .spoillab-card.
- *
- * measured  360:233  480:363  720+:410
- */
-export const THUMB = '(max-width: 480px) calc(100vw - 118px), 410px';
-
 /** Profile panel: 320:268, 560:508, 740:637, 741:411, 1280:716, 1440:722. */
 export const PROFILE_LIBRARY = '(max-width: 560px) calc(100vw - 52px), (max-width: 740px) calc(92vw - 44px), (max-width: 1304px) 56vw, 731px';

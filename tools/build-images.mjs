@@ -67,7 +67,7 @@ const WEBP = { quality: 94 };
  *   frame            the iPad mockup paints 463 CSS px, the iPhone one 136
  *   marquee          landscape tiles peak at 532 CSS px, so ~1080 at 2x
  *   marqueePortrait  tall tiles peak at 139 CSS px, so ~420 covers 3x
- *   thumb            the spoiler card's thumbnail peaks at 410 CSS px
+ *   thumb            retained smaller rungs for the published TV resume capture
  *
  * Deriving these from the stylesheet instead of measuring is how the iPad
  * mockup ended up at a third of the resolution it needed: it is scaled by

@@ -1,56 +1,100 @@
 ---
-/** Spoiler protection is a before/after, so it gets a before/after. */
-import Shot from './Shot.astro';
-import { THUMB } from '../data/imageSizes';
+import { Icon } from 'astro-icon/components';
+
+const episodes = [
+  { number: 3, watched: true, title: 'Last Crossing', still: 'ferry', minutes: 46, rating: '8.4',
+    summary: 'The last ferry leaves the island just before the fog rolls in.' },
+  { number: 4, watched: false, title: 'The Night Signal', still: 'beacon', minutes: 48, rating: '9.1',
+    summary: 'A light returns to the headland after thirty years of darkness.' },
+];
 ---
 
-<div class="spoillab" data-spoillab>
-  <div class="spoillab-stage">
-    <div class="spoillab-card" data-spoillab-card data-hidden="true">
-      <div class="spoillab-thumb">
-        <Shot
-          name="plozz-demo-tv-resume"
-          alt="A Plozz capture illustrating hidden artwork"
-          sizes={THUMB}
-          fetchpriority="low"
-          defer="viewport"
-        />
-      </div>
-      <p class="spoillab-title" data-spoillab-title>Episode 4</p>
-      <p class="spoillab-sub" data-spoillab-sub>Hidden until you’ve watched it</p>
-    </div>
-  </div>
-
-  <fieldset class="spoillab-controls">
+<div class="spoillab">
+  <div class="show-heading"><strong>North Sound</strong><span>Season 1</span></div>
+  <ol class="episodes" start="3" aria-label="North Sound, season 1 episodes">
+    {episodes.map(({ number, watched, title, still, minutes, rating, summary }) => (
+      <li class:list={['episode', { upcoming: !watched }]}>
+        <div class="still">
+          <img src={`/art/north-sound-${still}.svg`} width="400" height="240" alt="" loading="lazy" />
+          <span class="watch-state">
+            <Icon name={watched ? 'ph:check-bold' : 'ph:play-fill'} aria-hidden="true" />
+            {watched ? 'Watched' : 'Up next'}
+          </span>
+        </div>
+        <div class="details">
+          <div class="meta">
+            <span>E{number} · {minutes} min</span>
+            <span class="score reveal"><Icon name="ph:star-fill" aria-hidden="true" /><span class="sr-only">Rating: </span>{rating}</span>
+          </div>
+          <p class="episode-title swap">
+            <span class="reveal">{title}</span>
+            {!watched && <span class="mask">Episode {number}</span>}
+          </p>
+          <p class="summary swap">
+            <span class="reveal">{summary}</span>
+            {!watched && <span class="mask"><span class="sr-only">Description hidden</span><i aria-hidden="true"></i></span>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <fieldset>
     <legend>Spoiler protection</legend>
-    <div class="spoillab-options">
-      <label class="sublab-option">
-        <input type="radio" name="spoillab" value="true" checked data-spoillab-toggle />
-        <span>On</span>
-      </label>
-      <label class="sublab-option">
-        <input type="radio" name="spoillab" value="false" data-spoillab-toggle />
-        <span>Off</span>
-      </label>
+    <div class="options">
+      {['On', 'Off'].map((option) => (
+        <label class="sublab-option">
+          <input type="radio" name="spoillab" value={option.toLowerCase()} checked={option === 'On'} />
+          <span>{option}</span>
+        </label>
+      ))}
     </div>
   </fieldset>
 </div>
 
-<script>
-  document.querySelectorAll('[data-spoillab]').forEach((lab) => {
-    const card = lab.querySelector('[data-spoillab-card]');
-    const title = lab.querySelector('[data-spoillab-title]');
-    const sub = lab.querySelector('[data-spoillab-sub]');
-
-    const apply = () => {
-      const choice = lab.querySelector('[data-spoillab-toggle]:checked');
-      const hidden = !choice || choice.value === 'true';
-      card.dataset.hidden = String(hidden);
-      title.textContent = hidden ? 'Episode 4' : 'The Long View';
-      sub.textContent = hidden ? 'Hidden until you’ve watched it' : 'Shown once you’ve watched it';
-    };
-
-    lab.addEventListener('change', apply);
-    apply();
-  });
-</script>
+<style>
+  .spoillab { container-type: inline-size; display: grid; gap: var(--heading-gap); }
+  .show-heading, .meta, .watch-state, .score, .options { display: flex; align-items: center; }
+  .show-heading, .meta { justify-content: space-between; gap: 8px; }
+  .show-heading strong { font-size: clamp(1.35rem, 4.8cqi, 2rem); letter-spacing: var(--track-display); line-height: 1.15; }
+  .show-heading > span, .summary { color: var(--text-muted); font-size: .85rem; }
+  .episodes {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter);
+    list-style: none; margin: 0; padding: 0;
+  }
+  .still { position: relative; overflow: hidden; border-radius: var(--r-sm); }
+  .still img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+  .watch-state {
+    position: absolute; bottom: 8px; left: 8px; gap: 4px; padding: 4px 8px; border-radius: var(--r-pill);
+    font-size: .7rem; font-weight: var(--w-strong); line-height: 1.3; background: rgb(8 8 9 / .82); color: var(--text);
+  }
+  .details { min-width: 0; }
+  .meta { margin-top: 12px; font-size: .75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .score { gap: 4px; }
+  .score svg, .watch-state svg { width: .9em; height: .9em; }
+  .episode-title { margin: 4px 0; font-size: 1.05rem; font-weight: var(--w-strong); letter-spacing: var(--track-subhead); }
+  .summary { margin: 0; line-height: 1.45; }
+  /* Stack both states in the same footprint, without exposing masked text to assistive technology. */
+  .swap { display: grid; }
+  .swap > span { grid-area: 1 / 1; }
+  .upcoming .reveal { visibility: hidden; }
+  .upcoming .still img { filter: blur(9px); transform: scale(1.16); }
+  .summary .mask i::before, .summary .mask i::after {
+    content: ''; display: block; width: 89%; height: .5em; margin: .46em 0;
+    background: currentColor; border-radius: var(--r-pill); opacity: .44; filter: blur(2px);
+  }
+  .summary .mask i::after { width: 61%; }
+  .spoillab:has(input[value='off']:checked) .upcoming .still img { filter: none; transform: none; }
+  .spoillab:has(input[value='off']:checked) .upcoming .reveal { visibility: visible; }
+  .spoillab:has(input[value='off']:checked) .mask { visibility: hidden; }
+  .spoillab fieldset { min-width: 0; }
+  .spoillab legend { float: left; margin: 0; line-height: 44px; color: var(--text-muted); }
+  .options { justify-content: flex-end; gap: 8px; }
+  .options label > span { display: grid; place-items: center; min-height: 44px; min-width: 44px; }
+  @container (max-width: 410px) {
+    .episodes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .episode { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+    .still img { aspect-ratio: 4 / 3; }
+    .meta { margin: 0; }
+    .watch-state { bottom: 5px; left: 5px; }
+  }
+</style>
