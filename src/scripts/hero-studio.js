@@ -174,18 +174,19 @@ export async function build(stage, control, motion) {
   const remoteBounds=ground(remote);
   if(remoteBounds.min.x-boxBounds.max.x < .06)throw Error('Insufficient clearance between box and remote');
 
-  // Lift only the rim in two shallow swells; the surrounding spill stays on the floor.
+  const neutralYaw=radians(1);
+  // Align the oval with the camera; only the light along its rim should drift.
   const lightVertex=`uniform float swellPhase;varying vec2 uv0,ellipse;varying vec4 clipPos;
     void main(){
       uv0=uv;
       float x=(position.x+.09)/4.23;
       // Open the oval front to back without moving its left and right tips.
       float openArc=1.-smoothstep(.42,.95,abs(x));
-      ellipse=vec2(x,(-position.y-.48+.105*position.x)/mix(1.72,1.94,openArc));
+      ellipse=vec2(x,(-position.y-.48+${Math.tan(neutralYaw)}*position.x)/mix(1.72,1.94,openArc));
       float r=length(ellipse),offset=(r-1.)/.32;
       vec2 n=ellipse/max(r,.001);
       float wave=dot(vec2(n.x*n.x-n.y*n.y,2.*n.x*n.y),vec2(cos(swellPhase),sin(swellPhase)));
-      float rise=openArc*exp(-offset*offset)*(.090+.078*wave)*(1.-.65*smoothstep(.55,.95,n.y));
+      float rise=openArc*exp(-offset*offset)*(.052+.023*wave)*(1.-.65*smoothstep(.55,.95,n.y));
       clipPos=projectionMatrix*modelViewMatrix*vec4(position.xy,position.z+rise,1.);
       // Draw the near arc into the space below the remote, keeping its projected width.
       float foreground=clamp(ellipse.y,0.,1.2)*smoothstep(0.,.35,ellipse.y);
@@ -204,24 +205,19 @@ export async function build(stage, control, motion) {
       ${softFrame}
       void main(){
         vec2 p=vec2((uv0.x-.5)*10.8,(.5-uv0.y)*8.);
-        float u=clamp(.465+p.x/9.6+.105*tide.x,0.,1.);
-        vec3 hue=texture2D(spectrum,vec2(u,.5)).rgb;
         vec2 e=ellipse;
         float r=length(e), theta=atan(e.y,e.x);
-        float d=r-1.+.037*sin(2.*theta+.38)+dot(tide*vec2(.031,.039),e);
-        float wingL=exp(-dot((e-vec2(-.81,.38))*vec2(1.7,1.06),(e-vec2(-.81,.38))*vec2(1.7,1.06)));
-        float wingR=exp(-dot((e-vec2(.86,.12))*vec2(1.9,1.05),(e-vec2(.86,.12))*vec2(1.9,1.05)));
-        float glint=pow(max(0.,dot(e/max(r,.001),tide)),6.);
-        float lift=.91+.25*(wingL-wingR)*tide.y+1.12*glint+.42*(wingL*response.x+wingR*response.y);
-        float side=.28+.72*max(wingL,wingR);
-        float gap=(e.x-.03)/.49;
-        side*=1.-.22*smoothstep(.42,.93,e.y)*exp(-gap*gap);
-        float band=exp(-abs(d)*14.)*.22;
-        float caustic=exp(-abs(d)*mix(38.,80.,wingL))*.29;
-        float spill=exp(-d*d*13.)*.14;
+        float ripple=dot(vec2(cos(3.*theta),sin(3.*theta)),tide);
+        float d=r-1.;
+        float u=clamp(.465+p.x/9.6+.055*tide.x+.025*ripple,0.,1.);
+        vec3 hue=texture2D(spectrum,vec2(u,.5)).rgb;
+        float hover=dot(response,smoothstep(.35,.95,vec2(-e.x,e.x)));
+        float rim=.22*exp(-abs(d)*48.);
+        float ribbon=.12*exp(-abs(d+.032+.022*ripple)*18.)*(1.+.18*ripple+.22*hover);
+        float spill=.10*exp(-d*d*20.);
         float inner=exp(-dot(e*vec2(.85,1.02),e*vec2(.85,1.02))*1.6)*.056;
         float edge=(1.-smoothstep(.85,1.,abs(2.*uv0.x-1.)))*(1.-smoothstep(.84,1.,abs(2.*uv0.y-1.)))*frameFade();
-        float a=(side*(band+caustic+spill)*lift+inner)*edge;
+        float a=(rim+ribbon+spill+inner)*edge;
         if(a<.003)discard;
         vec3 lit=mix(vec3(dot(hue,vec3(.2126,.7152,.0722))),hue,1.32);
         gl_FragColor=vec4(clamp(lit,0.,1.),min(a,.83));
@@ -246,7 +242,7 @@ export async function build(stage, control, motion) {
   const phoneShadow=contact(phone.position.x,phone.position.z,1.25,.79,24,.56);
 
   const camera=new T.PerspectiveCamera(16.6, 1, .1, 60), focus=new T.Vector3(.025,1.93,.50);
-  const neutralPitch=radians(11),neutralYaw=radians(1),distance=18.5;
+  const neutralPitch=radians(11),distance=18.5;
   // Extend only the bottom of the original 1800 x 990 view for the floor glow.
   const renderWidth=1800,renderHeight=1125;
   camera.setViewOffset(renderWidth,990,0,0,renderWidth,renderHeight);
