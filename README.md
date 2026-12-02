@@ -413,14 +413,14 @@ history sync. The App Store is the primary download; the public TestFlight
 invitation remains available for beta testing without promising that the
 latest internal build has cleared external review.
 
-Social cards embed the gradient wordmark and bundled Manrope font:
+The 1280 × 640 social card embeds the gradient wordmark, cropped iPad home screen and bundled Manrope font:
 
 ```bash
 npm run og
 node tools/build-og.mjs --check
 ```
 
-Keep `COPY` in [`tools/build-og.mjs`](tools/build-og.mjs) aligned with the
+Keep the tagline in [`tools/build-og.mjs`](tools/build-og.mjs) aligned with the
 homepage and the image alternative in [`src/data/brand.ts`](src/data/brand.ts).
 Regenerate both SVG and PNG after changing it. Manrope is embedded in the SVG
 so exports don't depend on installed fonts or an external font service.

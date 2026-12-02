@@ -156,18 +156,25 @@ test('every page uses the current image revision for Open Graph and Twitter', ()
     assert.equal(metadata(html, 'og:image'), url, file);
     assert.equal(metadata(html, 'twitter:image'), url, file);
     assert.equal(metadata(html, 'og:image:type'), 'image/png');
-    assert.equal(metadata(html, 'og:image:width'), '1200');
-    assert.equal(metadata(html, 'og:image:height'), '630');
+    assert.equal(metadata(html, 'og:image:width'), String(png.readUInt32BE(16)));
+    assert.equal(metadata(html, 'og:image:height'), String(png.readUInt32BE(20)));
     assert.equal(metadata(html, 'og:image:alt'), metadata(html, 'twitter:image:alt'));
-    assert.match(metadata(html, 'og:image:alt'), /Free and open source\. Your movies, shows/);
+    assert(metadata(html, 'og:image:alt').includes(homeCopy.hero));
   }
   assert.equal(structured(home).find((item) => item['@type'] === 'SoftwareApplication').image, url);
 });
 
-test('social card embeds the same gradient wordmark as the site and bundled Manrope', () => {
+test('homepage search and share titles include every supported device', () => {
+  const title = plain(home.match(/<title>([\s\S]*?)<\/title>/)[1]);
+  assert.match(title, /Apple TV, iPhone and iPad/);
+  assert.equal(metadata(home, 'og:title'), title);
+  assert.equal(metadata(home, 'twitter:title'), title);
+});
+
+test('social card embeds the site wordmark, iPad home screen, Manrope and homepage tagline', () => {
   const png = readFileSync(new URL('../../public/og-image.png', import.meta.url));
-  assert.equal(png.readUInt32BE(16), 1200);
-  assert.equal(png.readUInt32BE(20), 630);
+  assert.equal(png.readUInt32BE(16), 1280);
+  assert.equal(png.readUInt32BE(20), 640);
   assert(png.length < 1_000_000);
   const svg = readFileSync(new URL('../../public/og-image.svg', import.meta.url), 'utf8');
   const logo = readFileSync(new URL('../../public/plozz-wordmark.svg', import.meta.url), 'utf8')
@@ -177,9 +184,9 @@ test('social card embeds the same gradient wordmark as the site and bundled Manr
   assert(svg.includes(`data:font/woff2;base64,${font}`));
   assert.match(svg, /font-family: Manrope/);
   assert.match(svg, /xmlns:xlink="http:\/\/www.w3.org\/1999\/xlink"/);
-  for (const text of ['Free and open source.', 'IPTV / Live TV', 'Apple TV', 'iPhone', 'iPad', 'Jellyfin', 'Plex', 'Emby', 'Silo', 'Network shares']) {
-    assert(svg.includes(text), `Missing social-card copy: ${text}`);
-  }
+  const ipad = readFileSync(new URL('../../src/assets/hero/ipad-home.webp', import.meta.url)).toString('base64');
+  assert(svg.includes(`data:image/webp;base64,${ipad}`));
+  assert.equal([...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(([, line]) => plain(line)).join(' '), homeCopy.hero);
 });
 
 test('every page uses the supplied wordmark for site identity and its favicon', () => {
@@ -231,12 +238,12 @@ test('visible FAQ answers and structured data stay identical on home and compari
 test('IPTV is prominent in navigation, home sources, social metadata and its own page', () => {
   for (const html of [home, landing, comparisons, formats, liveTv]) {
     assert.match(html.match(/<nav\b[^>]*aria-label="Main navigation"[\s\S]*?<\/nav>/)[0], /href="\/live-tv"/);
-    assert.match(metadata(html, 'og:image:alt'), /IPTV \/ Live TV/);
   }
   const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(sources, /href="\/live-tv"/);
   assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/live-tv"/);
   assert.match(metadata(home, 'description'), /IPTV \/ Live TV/);
+  assert.equal(metadata(home, 'og:description'), metadata(home, 'description'));
   assert.match(liveTv, /<link rel="canonical" href="https:\/\/plozz\.app\/live-tv\/"/);
   assert.equal(metadata(liveTv, 'og:title'), 'Free IPTV & Live TV player for Apple TV — Plozz');
   assert.equal(metadata(liveTv, 'og:description'), metadata(liveTv, 'description'));

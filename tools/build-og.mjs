@@ -3,8 +3,7 @@
  * Builds public/og-image.svg and public/og-image.png — the card every link
  * unfurl shows in Slack, iMessage, X, LinkedIn and Discord.
  *
- * Uses the site's current logo and bundled Manrope font. Both outputs are
- * self-contained: no remote artwork/font request, old pixel wordmark or glow.
+ * The wordmark, Manrope font and iPad screenshot are embedded for offline export.
  *
  * Usage:  node tools/build-og.mjs [--check]
  *
@@ -22,16 +21,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
 
-/**
- * Match the homepage's headline and supported devices/sources. The image's
- * text alternative lives in src/data/brand.ts.
- */
-const COPY = {
-  headline: 'Free and open source.',
-  media: 'Your movies, shows & IPTV / Live TV.',
-  platforms: 'Apple TV · iPhone · iPad',
-  sources: 'Jellyfin · Plex · Emby · Silo · Network shares',
-};
+const tagline = ['A free, open-source', 'media player for Apple TV,', 'iPhone and iPad.'];
 
 const escapeXml = (text) => text
   .replaceAll('&', '&amp;')
@@ -39,8 +29,8 @@ const escapeXml = (text) => text
   .replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;');
 
-const WIDTH = 1200;
-const HEIGHT = 630;
+const WIDTH = 1280;
+const HEIGHT = 640;
 
 /**
  * Pulls the drawing out of a source SVG so it can be nested inside the card
@@ -64,27 +54,38 @@ function extractArtwork(file) {
 
 const wordmark = extractArtwork('plozz-wordmark.svg');
 const font = readFileSync(join(PUBLIC, 'fonts/manrope-v20-latin.woff2')).toString('base64');
+const ipad = readFileSync(join(ROOT, 'src/assets/hero/ipad-home.webp')).toString('base64');
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Plozz — ${escapeXml(COPY.headline)}">
-  <title>Plozz — ${escapeXml(COPY.headline)}</title>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img">
+  <title>Plozz — ${escapeXml(tagline.join(' '))}</title>
   <style>
     @font-face {
       font-family: Manrope;
       font-style: normal;
-      font-weight: 400 700;
+      font-weight: 200 800;
       src: url(data:font/woff2;base64,${font}) format('woff2');
     }
     text { font-family: Manrope, sans-serif; }
   </style>
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="#09090b"/>
-  <rect x="24" y="24" width="1152" height="582" rx="32" fill="#0b0b0c" stroke="#27272a"/>
-  <svg x="74" y="56" width="151" height="104" viewBox="${wordmark.viewBox}" fill="none">${wordmark.body}</svg>
-  <text x="1120" y="112" text-anchor="end" fill="#a1a1aa" font-size="22" font-weight="500">plozz.app</text>
-  <text x="80" y="298" fill="#f4f4f5" font-size="64" font-weight="600" letter-spacing="-2">${escapeXml(COPY.headline)}</text>
-  <text x="80" y="355" fill="#e4e4e7" font-size="28" font-weight="500" letter-spacing="-0.5">${escapeXml(COPY.media)}</text>
-  <path d="M80 436H1120" stroke="#27272a"/>
-  <text x="80" y="499" fill="#e4e4e7" font-size="28" font-weight="500" letter-spacing="-0.5">${escapeXml(COPY.platforms)}</text>
-  <text x="80" y="546" fill="#a1a1aa" font-size="24" font-weight="400">${escapeXml(COPY.sources)}</text>
+  <defs>
+    <linearGradient id="slate" x1="0" x2=".28" y1="0" y2="1">
+      <stop stop-color="#0c0d0f"/><stop offset=".48" stop-color="#101115"/><stop offset="1" stop-color="#292a30"/>
+    </linearGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="1050" cy="410" r="655">
+      <stop stop-color="#a8bdc4" stop-opacity=".47"/><stop offset=".49" stop-color="#99adb6" stop-opacity=".26"/><stop offset="1" stop-color="#6b788d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" filterUnits="userSpaceOnUse" x="606" y="-20" width="820" height="900">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#slate)"/>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#light)"/>
+  <rect x="757" y="106" width="667" height="875" rx="40" fill="#06070a" opacity=".62" filter="url(#shadow)"/>
+  <image x="770" y="88" width="666" height="868.76" href="data:image/webp;base64,${ipad}"/>
+  <svg x="83.5" y="133.5" width="230" height="119.11" viewBox="${wordmark.viewBox}" fill="none">${wordmark.body}</svg>
+  <g font-size="44" font-weight="530" letter-spacing="-1.35" fill="#f3f2f4">
+    ${tagline.map((line, i) => `<text x="95" y="${434 + i * 53}">${escapeXml(line)}</text>`).join('\n    ')}
+  </g>
 </svg>
 `;
 
@@ -130,6 +131,7 @@ async function rasterise(svgMarkup, outPng) {
       '--headless',
       '--disable-gpu',
       '--hide-scrollbars',
+      '--mute-audio',
       '--no-first-run',
       '--no-default-browser-check',
       `--user-data-dir=${profile}`,

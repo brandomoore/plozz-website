@@ -12,4 +12,4 @@ export const WORDMARK_PATH = versionedAsset('plozz-wordmark.svg');
 export const WORDMARK_SIZE = { width: 896, height: 464 } as const;
 export const SOCIAL_IMAGE_PATH = versionedAsset('og-image.png');
 export const SOCIAL_IMAGE_ALT =
-  'Plozz. Free and open source. Your movies, shows and IPTV / Live TV. Apple TV, iPhone and iPad. Jellyfin, Plex, Emby, Silo and network shares.';
+  'Plozz. A free, open-source media player for Apple TV, iPhone and iPad. The Plozz home screen is shown on an iPad.';
