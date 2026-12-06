@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-23T11:22:39Z",
+  "generated_at": "2026-12-06T19:32:36Z",
   "source": {
     "repository": "brandomoore/Plozz",
-    "revision": "5351dc6c78a14198b02c73b52040e3372b384ba4",
-    "authority_revision": "54858354cb10314f843c1236d3cbab7a9f8f0f13",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/45164319163"
+    "revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
+    "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/47691652549"
   },
   "items": [
     {
@@ -81,32 +81,6 @@
       "severity_override": null
     },
     {
-      "number": 89,
-      "title": "[Bug] [smb] Video/Audio async",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/89",
-      "discord_urls": [],
-      "severity": "major",
-      "severity_override": null
-    },
-    {
-      "number": 93,
-      "title": "[Bug]: Manual edit tmbd ids",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/93",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1559199695967100999/1559199695967100999"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
       "number": 105,
       "title": "[Feature]: Collections on Detail Screen",
       "kind": "feature",
@@ -171,18 +145,6 @@
       "severity_override": null
     },
     {
-      "number": 164,
-      "title": "[Bug]: Jellyfin remote version returns HTTP 404 while opening playback",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/164",
-      "discord_urls": [],
-      "severity": "blocking",
-      "severity_override": null
-    },
-    {
       "number": 170,
       "title": "[Bug]: Continue watching and watch completed not synced from JF server",
       "kind": "bug",
@@ -222,20 +184,6 @@
         "https://discord.com/channels/1527028230106906704/1562058676720631888/1562058676720631888"
       ],
       "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 187,
-      "title": "[Bug]: Single-season TV show episode list jumps left / UI freezes after scrolling to details and back",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/187",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1562100415770660874/1562100415770660874"
-      ],
-      "severity": "major",
       "severity_override": null
     },
     {
@@ -474,20 +422,6 @@
       "severity_override": null
     },
     {
-      "number": 227,
-      "title": "[Bug]: Error while stream Content on Jellyfin server",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/227",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1563444389735436328/1563444389735436328"
-      ],
-      "severity": "blocking",
-      "severity_override": null
-    },
-    {
       "number": 228,
       "title": "[Bug]: Jellyfin playback fails opening in native player with CoreMedia -12889 on tvOS build 62",
       "kind": "bug",
@@ -655,20 +589,6 @@
         "https://discord.com/channels/1527028230106906704/1564322826503192576/1564322826503192576"
       ],
       "severity": "major",
-      "severity_override": null
-    },
-    {
-      "number": 257,
-      "title": "[Feature]: Log into seers using Jellyfin account",
-      "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/257",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1568239923625074769/1568239923625074769"
-      ],
-      "severity": "normal",
       "severity_override": null
     },
     {
@@ -931,9 +851,9 @@
       "number": 298,
       "title": "[Bug]: Bug with forced subtitles",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/298",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1564373285595254925/1564373285595254925"
@@ -942,26 +862,12 @@
       "severity_override": null
     },
     {
-      "number": 299,
-      "title": "[Bug]: Display bug in \"continue watching\"",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/299",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1564373939717935124/1564373939717935124"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
       "number": 301,
       "title": "[Feature]: Apple TV Siri button press should bring up search bar",
       "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/301",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1564634564872249364/1564634564872249364"
@@ -987,9 +893,9 @@
       "number": 303,
       "title": "[Feature]: Home Screen: Seerr Coming Soon Row",
       "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/303",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1564672972491325490/1564672972491325490"
@@ -1029,9 +935,9 @@
       "number": 307,
       "title": "[Bug]: Search doesn’t return tv shows",
       "kind": "bug",
-      "stage": "planned",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/307",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1565017419913896170/1565017419913896170"
@@ -1071,9 +977,9 @@
       "number": 312,
       "title": "[Bug]: Number of elements in the banner",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/312",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1565279801114234961/1565279801114234961"
@@ -1099,9 +1005,9 @@
       "number": 314,
       "title": "[Bug]: Bug with the default audio track",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/314",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1565292895286730842/1565292895286730842"
@@ -1160,7 +1066,8 @@
       "issue_state": "open",
       "github_url": "https://github.com/brandomoore/Plozz/issues/319",
       "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1565538499606614087/1565538499606614087"
+        "https://discord.com/channels/1527028230106906704/1565538499606614087/1565538499606614087",
+        "https://discord.com/channels/1527028230106906704/1578014956669116457/1578014956669116457"
       ],
       "severity": "normal",
       "severity_override": null
@@ -1253,9 +1160,9 @@
       "number": 329,
       "title": "[Bug]: \"Couldn't load versions - The service is asking us to slow down\" modal blocks player",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/329",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1566825395637190657/1566825395637190657"
@@ -1321,8 +1228,8 @@
     },
     {
       "number": 339,
-      "title": "[Bug]: Scrolling down to return to the homepage does not work",
-      "kind": "bug",
+      "title": "[Enhancement]: Pulling down on iOS to return to the homepage from the hero does not work",
+      "kind": "feature",
       "stage": "backlog",
       "automatic_stage": null,
       "issue_state": "open",
@@ -1330,7 +1237,7 @@
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1567119013056749600/1567119013056749600"
       ],
-      "severity": "unassessed",
+      "severity": "normal",
       "severity_override": null
     },
     {
@@ -1373,20 +1280,6 @@
         "https://discord.com/channels/1527028230106906704/1567140938441162792/1567140938441162792"
       ],
       "severity": "unassessed",
-      "severity_override": null
-    },
-    {
-      "number": 343,
-      "title": "[Bug]: Settings: UI freezes after changing artwork provider list and navigating back",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/343",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1567143479728148540/1567143479728148540"
-      ],
-      "severity": "major",
       "severity_override": null
     },
     {
@@ -1497,20 +1390,6 @@
         "https://discord.com/channels/1527028230106906704/1567328385603207178/1567328385603207178"
       ],
       "severity": "unassessed",
-      "severity_override": null
-    },
-    {
-      "number": 361,
-      "title": "[Feature]: Mark as unwatched",
-      "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/361",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1567334346614906880/1567334346614906880"
-      ],
-      "severity": "normal",
       "severity_override": null
     },
     {
@@ -1630,9 +1509,9 @@
       "number": 373,
       "title": "[Bug]: Native audio selection loses soundtrack identity when multiple tracks share a language",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/373",
       "discord_urls": [],
       "severity": "unassessed",
@@ -1642,9 +1521,9 @@
       "number": 374,
       "title": "[Bug]: Native playback diagnostics lack the active-audio refresh added for Plozzigen in #271",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/374",
       "discord_urls": [],
       "severity": "unassessed",
@@ -1654,9 +1533,9 @@
       "number": 375,
       "title": "[Bug]: Plex artwork paths with existing query parameters receive a malformed inner authentication URL",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/375",
       "discord_urls": [],
       "severity": "unassessed",
@@ -1821,20 +1700,6 @@
       "severity_override": null
     },
     {
-      "number": 400,
-      "title": "[Feature]: Increase volume and normalize media",
-      "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/400",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1568623354762756217/1568623354762756217"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
       "number": 404,
       "title": "[Bug]: Related movie cards are added one by one on iPhone, iPad and Apple TV",
       "kind": "feature",
@@ -1874,9 +1739,9 @@
       "number": 410,
       "title": "[Bug]: Related movie cards appear one by one on iPhone, iPad and Apple TV",
       "kind": "bug",
-      "stage": "in-progress",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/410",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1568812722832015491/1568812722832015491"
@@ -1968,8 +1833,8 @@
       "number": 424,
       "title": "[Bug]: Opening a Movies row from Home can hang on iOS 18",
       "kind": "bug",
-      "stage": "in-beta",
-      "automatic_stage": "in-beta",
+      "stage": "released",
+      "automatic_stage": "released",
       "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/424",
       "discord_urls": [],
@@ -2074,8 +1939,8 @@
       "number": 447,
       "title": "[Bug]: Inconsistent Play button localization on tvOS home screen (German)",
       "kind": "bug",
-      "stage": "in-beta",
-      "automatic_stage": "in-beta",
+      "stage": "released",
+      "automatic_stage": "released",
       "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/447",
       "discord_urls": [],
@@ -2100,28 +1965,14 @@
       "number": 451,
       "title": "[Bug]: Discovery hero can miss Play and ratings for titles already in Jellyfin",
       "kind": "bug",
-      "stage": "in-beta",
-      "automatic_stage": "in-beta",
+      "stage": "released",
+      "automatic_stage": "released",
       "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/451",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1571038098094035014/1571038098094035014"
       ],
       "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 452,
-      "title": "[Bug]: Paused videos from Plex won't resume sometimes",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/452",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1571008570760233202/1571008570760233202"
-      ],
-      "severity": "major",
       "severity_override": null
     },
     {
@@ -2142,8 +1993,8 @@
       "number": 454,
       "title": "[Bug]: Collection posters not fitting correctly",
       "kind": "bug",
-      "stage": "in-beta",
-      "automatic_stage": "in-beta",
+      "stage": "released",
+      "automatic_stage": "released",
       "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/454",
       "discord_urls": [
@@ -2167,39 +2018,11 @@
       "severity_override": null
     },
     {
-      "number": 459,
-      "title": "[Feature]: Audio Sync Adjustment",
-      "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/459",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1571966144636649662/1571966144636649662"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 460,
-      "title": "[Feature]: Upscaling vidéo",
-      "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/460",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1572046031867220128/1572046031867220128"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
       "number": 461,
       "title": "[Bug]: Subtitles with video sync issue / delay",
       "kind": "bug",
-      "stage": "in-beta",
-      "automatic_stage": "in-beta",
+      "stage": "released",
+      "automatic_stage": "released",
       "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/461",
       "discord_urls": [],
@@ -2210,25 +2033,11 @@
       "number": 462,
       "title": "[Feature]: Show MKV track names in audio and subtitle pickers",
       "kind": "feature",
-      "stage": "in-beta",
-      "automatic_stage": "in-beta",
-      "issue_state": "open",
+      "stage": "released",
+      "automatic_stage": "released",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/462",
       "discord_urls": [],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 465,
-      "title": "[Feature]: Optional streaming services tile on the home screen",
-      "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/465",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1572376356350595123/1572376356350595123"
-      ],
       "severity": "normal",
       "severity_override": null
     },
@@ -2264,8 +2073,8 @@
       "number": 470,
       "title": "[Bug]: Connecting to a Windows SMB share can close Plozz on iPhone",
       "kind": "bug",
-      "stage": "in-beta",
-      "automatic_stage": "in-beta",
+      "stage": "released",
+      "automatic_stage": "released",
       "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/470",
       "discord_urls": [],
@@ -2304,9 +2113,9 @@
       "number": 478,
       "title": "[Feature]: Spanish (from Spain) poster and better details",
       "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/478",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1573886046280876122/1573886046280876122"
@@ -2318,9 +2127,9 @@
       "number": 479,
       "title": "[Bug]: SMB 3.1.1 TREE_CONNECT sent unsigned after successful login; QNAP rejects both IPC$ and media share",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/479",
       "discord_urls": [],
       "severity": "blocking",
@@ -2341,24 +2150,12 @@
       "severity_override": null
     },
     {
-      "number": 482,
-      "title": "[Bug]: iPhone terminates during share catalog open-failure cleanup",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/482",
-      "discord_urls": [],
-      "severity": "unassessed",
-      "severity_override": null
-    },
-    {
       "number": 483,
       "title": "[Bug]: iPad app cannot launch on macOS 15 when UIKit lacks UIUpdateLink",
       "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
+      "stage": "released",
+      "automatic_stage": "released",
+      "issue_state": "closed",
       "github_url": "https://github.com/brandomoore/Plozz/issues/483",
       "discord_urls": [],
       "severity": "blocking",
@@ -2374,6 +2171,858 @@
       "github_url": "https://github.com/brandomoore/Plozz/issues/484",
       "discord_urls": [],
       "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 486,
+      "title": "[Bug]: Disabled IPTV-VOD content still appears in \"Related\" sections",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/486",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 487,
+      "title": "[Bug]: translation issue",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/487",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574456715896954880/1574456715896954880"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 488,
+      "title": "[Feature]: Change default video zoom mode",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/488",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574463538360099006/1574463538360099006"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 489,
+      "title": "[Feature]: Use Seerr with HD and 4K servers",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/489",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574465881654960319/1574465881654960319"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 490,
+      "title": "[Feature]: Display tags under media in metadata section",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/490",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574476604598386770/1574476604598386770"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 492,
+      "title": "[Feature]: Move director above cast",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/492",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574508185421877248/1574508185421877248"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 493,
+      "title": "[Feature]: Group Home rows by server",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/493",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 494,
+      "title": "[Bug]: Plex library doesn't show server thumbnails but pulls from metadata instead",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/494",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574669795633270825/1574669795633270825"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 496,
+      "title": "[Bug]: Match Server option on Home Rows doesn't work",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/496",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574806543805714694/1574806543805714694"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 497,
+      "title": "[Bug]: Plozz doesn't recognise multiple versions of TV shows / TV show seasons",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/497",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574808041461645322/1574808041461645322"
+      ],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 498,
+      "title": "[Bug]: Search doesn't always find the correct results",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/498",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574809156471361587/1574809156471361587"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 499,
+      "title": "[Bug]: Plozz watch status on a movie/show syncs slowly",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/499",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1574810517082603620/1574810517082603620"
+      ],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 500,
+      "title": "[Bug]: Transcoding results in broken playback",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/500",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1575043931039866900/1575043931039866900"
+      ],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 501,
+      "title": "[Bug]: New media results in \"unable to load media\"",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/501",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1575194972032995558/1575194972032995558"
+      ],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 503,
+      "title": "[Feature]: Chromecast Casting Ability",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/503",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1575330357216149707/1575330357216149707"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 505,
+      "title": "[Bug]: Background scrub-preview downloads most of the media file, causing problems for cloud/usenet backed libraries",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/505",
+      "discord_urls": [],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 509,
+      "title": "[Feature]: When using an external player like Native Player, use the movie name not the file name",
+      "kind": "feature",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/509",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 510,
+      "title": "[Bug]: Video controls don't work when watching IPTV sources",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/510",
+      "discord_urls": [],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 512,
+      "title": "[Feature]: Support movie collections for SMB network shares",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/512",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 513,
+      "title": "Suggestions for a more efficient and visually organized UI",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/513",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 514,
+      "title": "[Bug]: Scrubbing with touch control in AppleTV is in the wrong direction",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/514",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 515,
+      "title": "[Bug]: Upcoming section shows shows marked as \"dropped\" in MDBList",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/515",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1576446455693185174/1576446455693185174",
+        "https://discord.com/channels/1527028230106906704/1578405105504362756/1578405105504362756"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 516,
+      "title": "[Bug]: Apple TV: wasted space and wrong section order on show detail screen",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/516",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1576450379137163415/1576450379137163415"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 519,
+      "title": "[Feature]: Support Emby \"Mixed Content\" libraries in Libraries view (flatten items instead of Folder View)",
+      "kind": "feature",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/519",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 524,
+      "title": "[Bug]: Playback Info closes the app on Apple TV (main-thread stack overflow)",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/524",
+      "discord_urls": [],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 526,
+      "title": "[Feature]: Option to group items into collections inline in Browse view",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/526",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 527,
+      "title": "[Bug]: Apple TV: Watchlist unauthorized with a shared Plex server",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/527",
+      "discord_urls": [],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 528,
+      "title": "[Feature]: Rotate home rows setting",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/528",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577320007098966058/1577320007098966058"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 529,
+      "title": "[Bug]: Playback fails with \"NoCompatibleStream\" on Jellyfin",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/529",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577385055301406904/1577385055301406904"
+      ],
+      "severity": "blocking",
+      "severity_override": null
+    },
+    {
+      "number": 530,
+      "title": "[Feature]: Timeshift for live TV",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/530",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577401079228792872/1577401079228792872"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 532,
+      "title": "[Feature]: Toggle for TV Series Specials",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/532",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 533,
+      "title": "[Bug]: Sidebar Menu Selection Contrast on macOS",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/533",
+      "discord_urls": [],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 536,
+      "title": "[Feature]: Feature request: AI-powered natural language search",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/536",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577744067331104880/1577744067331104880"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 537,
+      "title": "[Bug]: Bug: Released episode shows in both Continue Watching and Upcoming",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/537",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577751370315079852/1577751370315079852",
+        "https://discord.com/channels/1527028230106906704/1577772278198960198/1577772278198960198"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 538,
+      "title": "[Bug]: Latest Emby beta breaks Plozz playback",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/538",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577753313590640811/1577753313590640811"
+      ],
+      "severity": "blocking",
+      "severity_override": null
+    },
+    {
+      "number": 539,
+      "title": "[Bug]: Next Up is inconsistent",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/539",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577768409687531633/1577768409687531633"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 540,
+      "title": "[Feature]: Track only with Tracking Service",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/540",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577783519919210627/1577783519919210627"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 541,
+      "title": "[Feature]: Add Emby intros",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/541",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577824496759472301/1577824496759472301"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 542,
+      "title": "[Bug]: Can’t load filters",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/542",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577862483652124682/1577862483652124682"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 543,
+      "title": "[Feature]: Circadian Mode: allow settings to be device specific",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/543",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577895379146383380/1577895379146383380"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 544,
+      "title": "[Feature]: Circadian Mode: add settings to the video player",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/544",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577900932828631172/1577900932828631172"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 545,
+      "title": "[Feature]: Sign in with Emby connect",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/545",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1577951002219384832/1577951002219384832"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 555,
+      "title": "[Bug]: Older iOS doesn’t display bottom tab bar properly",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/555",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578095659041554592/1578095659041554592"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 556,
+      "title": "[Feature]: Move playback speed to more button",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/556",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578187810236530708/1578187810236530708"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 559,
+      "title": "[Bug]: Every season gives Seerr error",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/559",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578329956998586449/1578329956998586449"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 560,
+      "title": "[Bug]: Duo: Brightness slider is misaligned",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/560",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578336017650294865/1578336017650294865"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 561,
+      "title": "[Bug]: Duo: next up placement is misaligned",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/561",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578340376312283167/1578340376312283167"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 562,
+      "title": "[Bug]: Shows stay in \"Upcoming\" after their episode has aired instead of moving to \"Continue Watching\"",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/562",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578411431827611851/1578411431827611851"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 563,
+      "title": "[Bug]: live tv and epg",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/563",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578520838695813151/1578520838695813151"
+      ],
+      "severity": "blocking",
+      "severity_override": null
+    },
+    {
+      "number": 565,
+      "title": "[Feature]: 2nd preferred audio/subtitle language + smart subtitle selection (embedded vs external)",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/565",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578602094854668390/1578602094854668390"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 566,
+      "title": "[Bug]: Subtitle sync issue (.ass, follow-up) + .ass subtitles render at lower resolution",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/566",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 567,
+      "title": "[Bug]: MKV crop flags ignored on 2160p DV/HDR and stretch the picture on 1080p SDR",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/567",
+      "discord_urls": [],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 568,
+      "title": "[Feature]: Choose the card layout for every Home row",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/568",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578744980523188325/1578744980523188325"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 569,
+      "title": "[Feature]: Actor filmography as one chronological timeline",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/569",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578815613172850759/1578815613172850759"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 570,
+      "title": "[Feature]: Upcoming should only show what I'm actually watching",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/570",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578860248519676014/1578860248519676014"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 571,
+      "title": "[Feature]: \"Discover\" Add to homepage",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/571",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578937079256195144/1578937079256195144"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 572,
+      "title": "[Feature]: AI optimisation",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/572",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1578946719914266784/1578946719914266784"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 573,
+      "title": "[Feature]: Ratings",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/573",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579082994470097067/1579082994470097067"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 574,
+      "title": "[Bug]: \"Discover\" Jerky",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/574",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579179052152127670/1579179052152127670"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 575,
+      "title": "[Feature]: Double-click to open search keyboard",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/575",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579203501723230240/1579203501723230240"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 576,
+      "title": "[Bug]: Updating Emby profile picture doesn’t update it on Plozz",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/576",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579204102200500464/1579204102200500464"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 577,
+      "title": "[Feature]: Search for cast/crew",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/577",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579206845468254259/1579206845468254259"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 578,
+      "title": "[Bug]: Search with discovery: visual glitches",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/578",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579208251327914074/1579208251327914074"
+      ],
+      "severity": "unassessed",
       "severity_override": null
     }
   ]
