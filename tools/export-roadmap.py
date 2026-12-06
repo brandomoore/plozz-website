@@ -11,7 +11,7 @@ import runpy
 import subprocess
 
 
-AUTHORITY_REVISION = "54858354cb10314f843c1236d3cbab7a9f8f0f13"
+AUTHORITY_REVISION = "c527a94fa43690873156e343e95a4f4a70f3b5e5"
 AUTHORITY_FILES = (
     "discord-roadmap.py", "discord-bridge.py", "testflight-resolutions.py",
     "testflight-discord.py", "release-notes.py", "format-triage-comments.py",

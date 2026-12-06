@@ -185,7 +185,7 @@ uses stage selectors instead of a horizontally scrolling desktop board.
 GitHub remains canonical. `tools/export-roadmap.py` calls the reviewed Plozz
 authority's receipt, commitment and delivery functions, not a second set of
 release heuristics. The executable dependency set is pinned to
-`54858354cb10314f843c1236d3cbab7a9f8f0f13`; verification runs against a full,
+`c527a94fa43690873156e343e95a4f4a70f3b5e5`; verification runs against a full,
 fresh checkout of Plozz `main` and its release tags. When updating that pin,
 review upstream changes and update the exporter, workflow and shared schema
 together. `roadmap: planned` and `roadmap: in progress` require the last label

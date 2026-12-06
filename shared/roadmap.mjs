@@ -1,4 +1,4 @@
-export const AUTHORITY_REVISION = "54858354cb10314f843c1236d3cbab7a9f8f0f13";
+export const AUTHORITY_REVISION = "c527a94fa43690873156e343e95a4f4a70f3b5e5";
 export const REPOSITORY = "brandomoore/Plozz";
 export const MAX_FEED_BYTES = 2_000_000;
 export const STALE_AFTER_MS = 60 * 60 * 1000;

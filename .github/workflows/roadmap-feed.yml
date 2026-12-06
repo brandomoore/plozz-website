@@ -36,7 +36,7 @@ jobs:
           node-version: "22"
       - name: Load the reviewed authority against current source history
         run: |
-          git -C app-source archive 54858354cb10314f843c1236d3cbab7a9f8f0f13 \
+          git -C app-source archive c527a94fa43690873156e343e95a4f4a70f3b5e5 \
             tools/discord-roadmap.py tools/discord-bridge.py tools/testflight-resolutions.py \
             tools/testflight-discord.py tools/release-notes.py tools/format-triage-comments.py \
             tools/testflight-discord-requirements.txt | tar -x -C app-source
