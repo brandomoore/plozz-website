@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-07T04:25:16Z",
+  "generated_at": "2026-12-07T04:28:08Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "993252dafffd0a8be0a92d4264d37c7165cfe3cc",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/47748872337"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/47749190616"
   },
   "items": [
     {
@@ -2995,34 +2995,6 @@
         "https://discord.com/channels/1527028230106906704/1579204102200500464/1579204102200500464"
       ],
       "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 577,
-      "title": "[Feature]: Search for cast/crew",
-      "kind": "feature",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/577",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1579206845468254259/1579206845468254259"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 578,
-      "title": "[Bug]: Search with discovery: visual glitches",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/578",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1579208251327914074/1579208251327914074"
-      ],
-      "severity": "unassessed",
       "severity_override": null
     }
   ]
