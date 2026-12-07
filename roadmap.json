@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-07T05:40:10Z",
+  "generated_at": "2026-12-07T05:42:48Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "ccf567dba9cc35c98f682af7b85546e54bb4058e",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/47757694069"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/47757949870"
   },
   "items": [
     {
@@ -116,44 +116,6 @@
       "github_url": "https://github.com/brandomoore/Plozz/issues/117",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1560458949193375796/1560458949193375796"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 134,
-      "title": "[Bug]: Sequential small WebDAV reads make UHD disc playback and seeking slow",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/134",
-      "discord_urls": [],
-      "severity": "major",
-      "severity_override": null
-    },
-    {
-      "number": 152,
-      "title": "[Bug]: Subtitles problem",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/152",
-      "discord_urls": [],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 170,
-      "title": "[Bug]: Continue watching and watch completed not synced from JF server",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/170",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1561502356053426176/1561502356053426176"
       ],
       "severity": "normal",
       "severity_override": null
