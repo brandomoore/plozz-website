@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-08T08:29:07Z",
+  "generated_at": "2026-12-08T08:51:57Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "e90e60ddebe15bc8b0dfd381cae25bbb92e020d4",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48019619696"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48023230718"
   },
   "items": [
     {
@@ -2905,6 +2905,34 @@
         "https://discord.com/channels/1527028230106906704/1579203501723230240/1579203501723230240"
       ],
       "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 582,
+      "title": "[Feature]: Add options to search",
+      "kind": "feature",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/582",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579718297274949652/1579718297274949652"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 583,
+      "title": "[Bug]: Show doesn’t load fully until scrolling",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/583",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579738290808946740/1579738290808946740"
+      ],
+      "severity": "unassessed",
       "severity_override": null
     }
   ]
