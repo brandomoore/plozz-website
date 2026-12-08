@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-08T03:48:03Z",
+  "generated_at": "2026-12-08T04:08:54Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "3de0d800514df28f11bfb445a543cc4367bd4ef4",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/47981301431"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/47983927920"
   },
   "items": [
     {
@@ -326,6 +326,20 @@
       "github_url": "https://github.com/brandomoore/Plozz/issues/224",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1563326488588066928/1563326488588066928"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 225,
+      "title": "[Bug]: Select the correct episode by clicking the \"information\" button in the carousel on the homepage.",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/225",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1563330852803452979/1563330852803452979"
       ],
       "severity": "normal",
       "severity_override": null
@@ -1980,6 +1994,20 @@
       "severity_override": null
     },
     {
+      "number": 467,
+      "title": "[Bug]: Strmfile Deeplinks Not Launching (Movies from iTunes library)",
+      "kind": "bug",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/467",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1572673920329449592/1572673920329449592"
+      ],
+      "severity": "major",
+      "severity_override": null
+    },
+    {
       "number": 470,
       "title": "[Bug]: Connecting to a Windows SMB share can close Plozz on iPhone",
       "kind": "bug",
@@ -2861,6 +2889,20 @@
       "github_url": "https://github.com/brandomoore/Plozz/issues/573",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1579082994470097067/1579082994470097067"
+      ],
+      "severity": "normal",
+      "severity_override": null
+    },
+    {
+      "number": 575,
+      "title": "[Feature]: Tap on search while search page is open to focus search input",
+      "kind": "feature",
+      "stage": "in-beta",
+      "automatic_stage": "in-beta",
+      "issue_state": "closed",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/575",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1579203501723230240/1579203501723230240"
       ],
       "severity": "normal",
       "severity_override": null
