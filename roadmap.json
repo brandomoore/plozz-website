@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-09T09:46:33Z",
+  "generated_at": "2026-12-09T09:49:41Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "c3aefe32560a3b7444c17e000fbdaf105b822313",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48273707020"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48274247160"
   },
   "items": [
     {
@@ -2650,20 +2650,6 @@
       "github_url": "https://github.com/brandomoore/Plozz/issues/560",
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1578336017650294865/1578336017650294865"
-      ],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 561,
-      "title": "[Bug]: Duo: next up placement is misaligned",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/561",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1578340376312283167/1578340376312283167"
       ],
       "severity": "normal",
       "severity_override": null
