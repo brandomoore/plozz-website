@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-09T08:19:18Z",
+  "generated_at": "2026-12-09T08:22:36Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "47e6514b449daff97b81698618943f131f0de140",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48259174473"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48259734907"
   },
   "items": [
     {
@@ -518,18 +518,6 @@
       "severity_override": null
     },
     {
-      "number": 258,
-      "title": "[Bug]:Dolby Vision FEL (experimental) ON, but P7 FEL files still play on the native 8.1 route",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/258",
-      "discord_urls": [],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
       "number": 260,
       "title": "[Bug]: Silo cursor pagination changes the page size and rejects later pages",
       "kind": "bug",
@@ -575,18 +563,6 @@
       "github_url": "https://github.com/brandomoore/Plozz/issues/263",
       "discord_urls": [],
       "severity": "unassessed",
-      "severity_override": null
-    },
-    {
-      "number": 264,
-      "title": "[Bug]: Extra subtitle probes and range reads delay ordinary WebDAV playback",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/264",
-      "discord_urls": [],
-      "severity": "major",
       "severity_override": null
     },
     {
