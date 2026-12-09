@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-09T08:34:24Z",
+  "generated_at": "2026-12-09T08:40:18Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "47e6514b449daff97b81698618943f131f0de140",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48261143808"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48262632734"
   },
   "items": [
     {
@@ -435,18 +435,6 @@
       "automatic_stage": null,
       "issue_state": "open",
       "github_url": "https://github.com/brandomoore/Plozz/issues/239",
-      "discord_urls": [],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 240,
-      "title": "[Bug]: Shows with similar names showing incorrect Artwork and Metadata",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/240",
       "discord_urls": [],
       "severity": "normal",
       "severity_override": null
