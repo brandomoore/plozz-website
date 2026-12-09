@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-09T05:48:30Z",
+  "generated_at": "2026-12-09T08:19:18Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "47e6514b449daff97b81698618943f131f0de140",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48238517178"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48259174473"
   },
   "items": [
     {
@@ -66,18 +66,6 @@
       "github_url": "https://github.com/brandomoore/Plozz/issues/69",
       "discord_urls": [],
       "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 87,
-      "title": "[Bug]: HEVC/H.265 transcoding preference is not respected",
-      "kind": "bug",
-      "stage": "in-progress",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/87",
-      "discord_urls": [],
-      "severity": "major",
       "severity_override": null
     },
     {
