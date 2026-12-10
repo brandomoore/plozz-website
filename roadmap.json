@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-10T07:57:52Z",
+  "generated_at": "2026-12-10T08:44:39Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "e09b6ba63608ac91543edb46f135b8532de2bde3",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48499830747"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48507080511"
   },
   "items": [
     {
@@ -2816,6 +2816,34 @@
         "https://discord.com/channels/1527028230106906704/1579910849274060800/1579910849274060800"
       ],
       "severity": "major",
+      "severity_override": null
+    },
+    {
+      "number": 590,
+      "title": "[Bug]: Can’t re-request deleted seasons",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/590",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1580409944858173564/1580409944858173564"
+      ],
+      "severity": "unassessed",
+      "severity_override": null
+    },
+    {
+      "number": 591,
+      "title": "[Bug]: The illustration shown on the \"details\" page is not the correct one",
+      "kind": "bug",
+      "stage": "backlog",
+      "automatic_stage": null,
+      "issue_state": "open",
+      "github_url": "https://github.com/brandomoore/Plozz/issues/591",
+      "discord_urls": [
+        "https://discord.com/channels/1527028230106906704/1580457844484870225/1580457844484870225"
+      ],
+      "severity": "unassessed",
       "severity_override": null
     }
   ]
