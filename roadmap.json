@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-11T08:41:32Z",
+  "generated_at": "2026-12-11T16:15:19Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "0fbc1be0f15a1430b1c5d5dfb2b3c222dc7a648b",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48746655334"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48822326752"
   },
   "items": [
     {
@@ -2879,20 +2879,6 @@
       "issue_state": "open",
       "github_url": "https://github.com/brandomoore/Plozz/issues/596",
       "discord_urls": [],
-      "severity": "normal",
-      "severity_override": null
-    },
-    {
-      "number": 597,
-      "title": "[Bug]: The back button does not work in the search tab.",
-      "kind": "bug",
-      "stage": "backlog",
-      "automatic_stage": null,
-      "issue_state": "open",
-      "github_url": "https://github.com/brandomoore/Plozz/issues/597",
-      "discord_urls": [
-        "https://discord.com/channels/1527028230106906704/1580509349158064158/1580509349158064158"
-      ],
       "severity": "normal",
       "severity_override": null
     }
