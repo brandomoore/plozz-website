@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-11T07:53:17Z",
+  "generated_at": "2026-12-11T08:02:01Z",
   "source": {
     "repository": "brandomoore/Plozz",
     "revision": "f1484499015509a8000df7aba79735880fdb8236",
     "authority_revision": "c527a94fa43690873156e343e95a4f4a70f3b5e5",
-    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48739561919"
+    "run_url": "https://github.com/brandomoore/plozz-website/actions/runs/48740734910"
   },
   "items": [
     {
@@ -2829,7 +2829,7 @@
       "discord_urls": [
         "https://discord.com/channels/1527028230106906704/1580409944858173564/1580409944858173564"
       ],
-      "severity": "unassessed",
+      "severity": "major",
       "severity_override": null
     },
     {
