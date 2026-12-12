@@ -290,11 +290,19 @@ test('provider and source pages link readers to useful setup documentation', () 
 });
 
 test('published pages and social artwork stay within the audio editorial scope', () => {
-  const excluded = /Dolby[\s-]*Vision|height[\s-]*(?:channels?|audio|rendering|positioning)|\bheights\b|overhead (?:audio|effects)|TrueHD[\s-]*Atmos|DTS[\s:-]*X\b|Apple Positional Audio|\bAPAC\b|Dolby MAT|object[\s-]*audio/iu;
+  const excluded = /height[\s-]*(?:channels?|audio|rendering|positioning)|\bheights\b|overhead (?:audio|effects)|TrueHD[\s-]*Atmos|DTS[\s:-]*X\b|Apple Positional Audio|\bAPAC\b|Dolby MAT|object[\s-]*audio/iu;
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true })
     .filter(file => /\.(?:html|json|xml|svg|txt)$/.test(file))) {
     assert.doesNotMatch(built(file), excluded, file);
   }
+});
+
+test('homepage distinguishes Dolby Vision playback from Profile 7 fallback and links the format guide', () => {
+  const section = home.match(/<section\b[^>]*id="format-support"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(section, /<h3>Dolby Vision<\/h3>/);
+  assert.match(plain(section), /Profile 7 plays in HDR10/);
+  assert.match(section, /href="\/formats"/);
+  assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
 });
 
 test('screenshots reference only the reviewed capture inventory', () => {

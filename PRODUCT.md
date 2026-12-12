@@ -175,7 +175,10 @@ other app lacks those features.
   eligible active-user/Plex Pass access. Ages are separate from review scores.
 - "Ratings with no API key." AniList scores are keyless; optional OMDb
   enrichment needs the user's own key.
-- Dolby Vision, height-channel rendering, TrueHD Atmos, DTS:X, Apple Positional Audio or
+- "Every Dolby Vision file plays in Dolby Vision." Follow the
+  [app's supported profiles and fallbacks](https://github.com/brandomoore/Plozz#supported-formats);
+  Profile 7 plays in HDR10, not Dolby Vision.
+- Height-channel rendering, TrueHD Atmos, DTS:X, Apple Positional Audio and
   Dolby MAT are outside the website's editorial scope. Do not mention these
   features, their settings or their availability in public copy or metadata,
   even if app or engine source still describes them. Do not add a notice about

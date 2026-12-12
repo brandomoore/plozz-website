@@ -29,12 +29,13 @@ export const SERVER_LINKS = [
 ];
 
 /**
- * Read from AetherEngine's format matrix and its documented limitations.
+ * Read from Plozz's supported formats and AetherEngine's format matrix.
+ * https://github.com/brandomoore/Plozz#supported-formats
  * https://github.com/superuser404notfound/AetherEngine/blob/main/docs/formats.md
  * Nothing here is claimed beyond what those docs support.
  */
 export const HEADLINE_BADGES = [
-  { label: 'HDR', value: 'HDR10 · HDR10+ · HLG' },
+  { label: 'HDR', value: 'Dolby Vision · HDR10 · HDR10+ · HLG' },
   { label: 'Video', value: 'HEVC · H.264 · AV1 · VP9' },
   { label: 'Lossless audio', value: 'TrueHD · DTS-HD MA' },
   { label: 'Discs', value: 'DVD · Blu-ray ISO' },
@@ -56,6 +57,9 @@ export const FORMAT_TABLE = [
   {
     group: 'High dynamic range',
     rows: [
+      { name: 'Dolby Vision', note: 'Profiles 5, 8.1, 8.4 and AV1 10.1 play in Dolby Vision on compatible devices and displays.' },
+      { name: 'Dolby Vision with hardware AV1 decoding', note: 'AV1 profiles 10.0 and 10.4 also play in Dolby Vision if the device has a hardware AV1 decoder. Without one, 10.4 plays in HLG and 10.0 won’t play correctly.' },
+      { name: 'Dolby Vision fallbacks', note: 'Profile 7 (MEL and FEL) plays in HDR10, not Dolby Vision. Profiles 8.2 and AV1 10.2 play in SDR.' },
       { name: 'HDR10', note: '' },
       { name: 'HDR10+', note: 'Per-frame ST 2094-40 metadata passed through' },
       { name: 'HLG', note: '' },
