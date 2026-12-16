@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import robotsParser from 'robots-parser';
-import { compare, inspect, observations, searchConsole, searchConsoleAPI, sheet, summarize } from '../tools/visibility.mjs';
+import { compare, githubSearch, inspect, observations, searchConsole, searchConsoleAPI, sheet, summarize } from '../tools/visibility.mjs';
 
 const query = 'free open source jellyfin client for apple tv';
 const header = sheet().split('\n')[0];
@@ -10,11 +10,26 @@ const capture = (engine, order, evidence, citations = '') =>
 
 test('blank worksheet covers the full neutral query matrix without implying any rank', () => {
   const lines = sheet().split('\n').slice(1);
-  assert.equal(new Set(lines).size, 48);
-  assert.equal(new Set(lines.map(line => line.split(',')[1])).size, 12);
+  assert.equal(new Set(lines).size, 64);
+  assert.equal(new Set(lines.map(line => line.split(',')[1])).size, 16);
+  assert.equal(lines.filter(line => line.includes(' client for mac,')).length, 16);
   assert.doesNotMatch(sheet(), /plozz/i);
   assert.deepEqual(observations(sheet()), []);
   assert(summarize([]).every(s => s.samples === 0 && s.first === null));
+});
+
+test('GitHub discovery uses neutral device names and counts only the exact app repository', () => {
+  const results = githubSearch(query => {
+    assert.doesNotMatch(query, /plozz/i);
+    const repositories = ['another/Plozz', 'brandomoore/plozz-website'];
+    if (query.startsWith('jellyfin "apple tv" ')) repositories.push('brandomoore/Plozz');
+    return { incomplete_results: false, total_count: repositories.length, repositories };
+  });
+  assert.equal(new Set(results.map(row => row.query)).size, 16);
+  assert(results.some(row => row.query.startsWith('silo mac ') && row.device === 'Mac'));
+  assert.deepEqual(results.filter(row => row.rank).map(row => row.rank), [3]);
+  assert(results.some(row => row.query.startsWith('plex iphone ') && row.rank === null && row.depth === 2));
+  assert.throws(() => githubSearch(() => ({ incomplete_results: true, total_count: 0, repositories: [] })), /Incomplete/);
 });
 
 test('rank, unordered mention, citation and observed absence are independent', () => {

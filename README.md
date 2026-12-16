@@ -448,7 +448,9 @@ npm run -s visibility -- --sheet > build/visibility/samples.csv
 ```
 
 For real results, use one worksheet per round. It covers Jellyfin, Plex, Emby
-and Silo on Apple TV, iPhone and iPad. Use the unchanged, unbranded queries in
+and Silo on Apple TV, iPhone, iPad and Mac. The benchmark includes Mac searches
+independently of the platforms advertised in the published server guides.
+Use the unchanged, unbranded queries in
 fresh conversations or searches. Record the date (`YYYY-MM-DD`), consistent
 context (country, language, product/model, search mode and trial number), and
 evidence (answer text for AI, capture reference for Google). Leave untested rows
@@ -483,6 +485,13 @@ recrawling. Snapshot comparisons match earlier observations by engine, query,
 context and Google depth. `--json` includes all matching queries, not just the
 25 most viewed. `--apple` separately checks the US Apple Search API by server
 name and app ID, not device-specific App Store results or web rankings.
+
+`npm run -s visibility -- --live --github --json > build/visibility/github.json`
+uses a signed-in [GitHub CLI](https://cli.github.com/) for 16 read-only repository
+searches. Each pairs a server and device name in repository names, descriptions
+and topics, excluding archived projects. The report retains up to 30 results in
+GitHub's best-match order; `null` means the app repository wasn't in that sample.
+These results measure GitHub discovery only, not Google or AI recommendations.
 
 ## Screenshots
 

@@ -5,7 +5,7 @@ import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
 interface Props { wordmarkPaint?: string }
 const { wordmarkPaint } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => path === href ? 'page' : undefined;
 ---
 

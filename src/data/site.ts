@@ -23,25 +23,25 @@ export const SOFTWARE_LD = {
   sameAs: [GITHUB_URL, APP_STORE_URL],
 };
 
-export const FEATURES_LINK = { href: '/features', label: 'Features' };
+export const FEATURES_LINK = { href: '/features/', label: 'Features' };
 export const RESOURCE_GROUPS = [
   { label: 'Playback', links: [
-    { href: '/live-tv', label: 'IPTV / Live TV' },
-    { href: '/formats', label: 'Formats' },
-    { href: '/network-shares', label: 'Network shares' },
+    { href: '/live-tv/', label: 'IPTV / Live TV' },
+    { href: '/formats/', label: 'Formats' },
+    { href: '/network-shares/', label: 'Network shares' },
   ] },
   { label: 'Project', links: [
     { href: DOCS_URL, label: 'Docs' },
-    { href: '/roadmap', label: 'Roadmap' },
+    { href: '/roadmap/', label: 'Roadmap' },
   ] },
 ];
 export const NAV_LINKS = [FEATURES_LINK, ...RESOURCE_GROUPS.flatMap(group => group.links)];
 
 export const SERVER_LINKS = [
-  { href: '/jellyfin', label: 'Jellyfin' },
-  { href: '/plex', label: 'Plex' },
-  { href: '/emby', label: 'Emby' },
-  { href: '/silo', label: 'Silo' },
+  { href: '/jellyfin/', label: 'Jellyfin' },
+  { href: '/plex/', label: 'Plex' },
+  { href: '/emby/', label: 'Emby' },
+  { href: '/silo/', label: 'Silo' },
 ];
 
 /**

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -7,7 +8,8 @@ import robotsParser from 'robots-parser';
 
 const site = 'https://plozz.app';
 const servers = ['Jellyfin', 'Plex', 'Emby', 'Silo'];
-const devices = ['Apple TV', 'iPhone', 'iPad'];
+const guideDevices = ['Apple TV', 'iPhone', 'iPad'];
+const devices = [...guideDevices, 'Mac'];
 const engines = ['Google', 'ChatGPT', 'Gemini', 'Claude'];
 const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot'];
 const normalize = s => s.toLowerCase().replace(/[\s-]+/g, ' ').trim();
@@ -52,7 +54,7 @@ export function inspect({ server, html, headers = '', robots, sitemap, homepageL
   const bodyLinks = links(main);
   const missing = [];
   if (!sitemap.has(url)) missing.push('sitemap entry');
-  if (!homepageLinks.some(link => link.replace(/\/?$/, '/') === url)) missing.push('homepage content link');
+  if (!homepageLinks.includes(url)) missing.push('direct homepage link to canonical URL');
   for (const bot of bots) if (!robots.isAllowed(url, bot)) missing.push(`${bot} robots.txt access`);
   if (/\b(noindex|none|nosnippet)\b|max-snippet:\s*0\b/i.test(directives)) missing.push(`index/snippet access (${directives})`);
   const canonical = elements(page, 'link').filter(n => attr(n, 'rel') === 'canonical');
@@ -67,7 +69,7 @@ export function inspect({ server, html, headers = '', robots, sitemap, homepageL
     const absent = identity.filter(word => !new RegExp(`\\b${word}\\b`, 'i').test(normalize(text)));
     if (absent.length) missing.push(`${label}: ${absent.join(', ')}`);
   }
-  const deviceGaps = devices.filter(device => !intro.includes(device) || !title.includes(device));
+  const deviceGaps = guideDevices.filter(device => !intro.includes(device) || !title.includes(device));
   return { url, title, description, intro, missing, deviceGaps };
 }
 
@@ -240,9 +242,30 @@ async function appleSearch() {
   return results;
 }
 
+function searchRepositories(query) {
+  return JSON.parse(execFileSync('gh', ['api', '-X', 'GET', 'search/repositories',
+    '-f', `q=${query}`, '-F', 'per_page=30', '--jq',
+    '{incomplete_results, total_count, repositories: [.items[].full_name]}'],
+  { encoding: 'utf8', timeout: 30000 }));
+}
+
+export function githubSearch(search = searchRepositories) {
+  return queries.map(({ server, device }) => {
+    const term = device.includes(' ') ? `"${device}"` : device;
+    const query = `${server.toLowerCase()} ${term.toLowerCase()} in:name,description,topics archived:false`;
+    const { incomplete_results, total_count, repositories } = search(query);
+    if (incomplete_results !== false || !Number.isInteger(total_count) ||
+        !Array.isArray(repositories) || repositories.length !== Math.min(30, total_count))
+      throw new Error(`Incomplete GitHub search: ${query}`);
+    const rank = repositories.findIndex(name => name.toLowerCase() === 'brandomoore/plozz') + 1 || null;
+    return { server, device, query, rank, depth: repositories.length, total: total_count,
+      leaders: repositories.slice(0, 3), repositories };
+  });
+}
+
 async function run() {
   const { values: args } = parseArgs({ options: {
-    live: { type: 'boolean' }, sheet: { type: 'boolean' }, apple: { type: 'boolean' },
+    live: { type: 'boolean' }, sheet: { type: 'boolean' }, apple: { type: 'boolean' }, github: { type: 'boolean' },
     gsc: { type: 'string' }, 'gsc-api': { type: 'string' }, baseline: { type: 'string' },
     observations: { type: 'string' }, json: { type: 'boolean' },
   } });
@@ -254,7 +277,8 @@ async function run() {
     googleSearchConsole: args.gsc ? searchConsole(await readFile(args.gsc, 'utf8')) :
       args['gsc-api'] ? await searchConsoleAPI(args['gsc-api']) : null,
     observations: args.observations ? observations(await readFile(args.observations, 'utf8')) : [],
-    appleUS: args.apple ? await appleSearch() : null };
+    appleUS: args.apple ? await appleSearch() : null,
+    github: args.github ? githubSearch() : null };
   report.summary = summarize(report.observations);
   if (args.baseline) report.comparison = compare(JSON.parse(await readFile(args.baseline, 'utf8')), report);
   if (args.json) return console.log(JSON.stringify(report, null, 2));
@@ -274,6 +298,10 @@ async function run() {
   if (report.appleUS) {
     console.log('US Apple Search API, server names only (not web rankings; null = not found within depth):');
     console.table(report.appleUS.map(({ url, ...row }) => row));
+  }
+  if (report.github) {
+    console.log('GitHub repository search by server and device (not web or AI rankings; null = not found within depth):');
+    console.table(report.github.map(({ server, device, rank, depth, leaders }) => ({ server, device, rank, depth, leaders })));
   }
 }
 

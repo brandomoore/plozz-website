@@ -144,7 +144,7 @@ test('screenshot media credits are public, linked and explicit about adaptations
   assert.equal([...credits.matchAll(/<h2\b/g)].length, 32);
   assert.doesNotMatch(content, /guaranteed clearance|copyright-free worldwide/i);
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
-    assert.match(built(file).match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="\/media-credits"/, file);
+    assert.match(built(file).match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="\/media-credits\/"/, file);
   }
 });
 
@@ -238,11 +238,11 @@ test('visible FAQ answers and structured data stay identical on home and compari
 
 test('IPTV is prominent in navigation, home sources, social metadata and its own page', () => {
   for (const html of [home, landing, comparisons, formats, liveTv]) {
-    assert.match(html.match(/<nav\b[^>]*aria-label="Main navigation"[\s\S]*?<\/nav>/)[0], /href="\/live-tv"/);
+    assert.match(html.match(/<nav\b[^>]*aria-label="Main navigation"[\s\S]*?<\/nav>/)[0], /href="\/live-tv\/"/);
   }
   const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.match(sources, /href="\/live-tv"/);
-  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/live-tv"/);
+  assert.match(sources, /href="\/live-tv\/"/);
+  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/live-tv\/"/);
   assert.match(metadata(home, 'description'), /IPTV \/ Live TV/);
   assert.equal(metadata(home, 'og:description'), metadata(home, 'description'));
   assert.match(liveTv, /<link rel="canonical" href="https:\/\/plozz\.app\/live-tv\/"/);
@@ -256,6 +256,21 @@ test('IPTV is prominent in navigation, home sources, social metadata and its own
   }
 });
 
+test('internal page links point directly to sitemap URLs, including links with fragments', () => {
+  const pages = new Set([...built('sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
+  for (const page of pages) {
+    const html = built(`${new URL(page).pathname.slice(1)}index.html`);
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const url = new URL(href, page);
+      const canonical = url.origin + url.pathname;
+      assert(!pages.has(`${canonical}/`), `${page} links to ${href} without its trailing slash`);
+    }
+    if (/^https:\/\/plozz\.app\/(features|formats|live-tv|network-shares|roadmap)\/$/.test(page)) {
+      assert(html.includes(`href="${new URL(page).pathname}" aria-current="page"`), page);
+    }
+  }
+});
+
 test('resource pages share one disclosure while Features stays directly reachable', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
@@ -266,9 +281,9 @@ test('resource pages share one disclosure while Features stays directly reachabl
     const disclosure = nav.match(/<details\b[^>]*>[\s\S]*?<\/details>/)[0];
     assert.match(disclosure, /<summary>\s*Resources\s*<\/summary>/);
     assert.deepEqual([...disclosure.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href).sort(),
-      ['/formats', '/live-tv', '/network-shares', '/roadmap', 'https://docs.plozz.app']);
+      ['/formats/', '/live-tv/', '/network-shares/', '/roadmap/', 'https://docs.plozz.app']);
     const direct = nav.replace(disclosure, '');
-    assert.match(direct, /href="\/features"/);
+    assert.match(direct, /href="\/features\/"/);
     assert.equal([...direct.matchAll(/<a\b/g)].length, file === 'index.html' ? 1 : 2, file);
   }
 });
@@ -302,7 +317,7 @@ test('homepage distinguishes Dolby Vision playback from Profile 7 fallback and l
   const section = home.match(/<section\b[^>]*id="format-support"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(section, /<h3>Dolby Vision<\/h3>/);
   assert.match(plain(section), /Profile 7 plays in HDR10/);
-  assert.match(section, /href="\/formats"/);
+  assert.match(section, /href="\/formats\/"/);
   assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
 });
 
@@ -326,9 +341,9 @@ test('one source grid immediately follows the studio and distinguishes servers, 
   for (const name of ['Silo', 'Shares', 'Live TV', 'SMB', 'NFS', 'WebDAV', 'SFTP', 'FTP']) {
     assert(plain(sources).includes(name), name);
   }
-  assert.match(sources, /href="\/network-shares"/);
+  assert.match(sources, /href="\/network-shares\/"/);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
-  for (const route of ['/network-shares', '/plex', '/jellyfin', '/emby', '/silo', '/live-tv']) {
+  for (const route of ['/network-shares/', '/plex/', '/jellyfin/', '/emby/', '/silo/', '/live-tv/']) {
     assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);
   }
   assert(plain(built('features/index.html')).includes('Movies, shows and music on Apple TV, iPhone and iPad.'));
@@ -340,11 +355,11 @@ test('server guides introduce the same free app on all devices and link from the
   const app = structured(home).find(item => item['@type'] === 'SoftwareApplication');
   assert.equal(app['@id'], 'https://plozz.app/#app');
   const sources = home.match(/<ul class="confluence-sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
-  for (const path of ['/network-shares', '/live-tv']) assert(sources.includes(`href="${path}"`));
+  for (const path of ['/network-shares/', '/live-tv/']) assert(sources.includes(`href="${path}"`));
   for (const page of await audit(false)) {
     const path = new URL(page.url).pathname;
     assert.deepEqual([...page.missing, ...page.deviceGaps], [], page.url);
-    assert(sources.includes(`href="${path.slice(0, -1)}"`));
+    assert(sources.includes(`href="${path}"`));
     const guide = structured(built(`${path.slice(1)}index.html`)).find(item => item['@id'] === app['@id']);
     assert.equal(guide.installUrl, app.installUrl);
     assert.equal(guide.isAccessibleForFree, true);
@@ -396,7 +411,7 @@ test('App Store stays primary except for the explicit beta-page invitation', () 
   assert(software.sameAs.includes(store));
   const install = [...home.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)]
     .map(([, row]) => row).find(row => plain(row.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/)[1]) === homeCopy.faqInstallQuestion);
-  assert(install?.includes(`href="${store}"`) && install.includes('href="/testflight"'),
+  assert(install?.includes(`href="${store}"`) && install.includes('href="/testflight/"'),
     'Keep the App Store and optional beta links in the editable install answer');
 });
 
@@ -419,7 +434,7 @@ test('TestFlight page explains the beta and provides verified device-specific jo
   assert.match(main, /href="https:\/\/github\.com\/brandomoore\/Plozz\/issues"/);
   assert(built('sitemap-0.xml').includes('<loc>https://plozz.app/testflight/</loc>'));
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
-    assert.match(built(file).match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="\/testflight"/);
+    assert.match(built(file).match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="\/testflight\/"/);
   }
 });
 
@@ -446,12 +461,12 @@ test('audio formats retain channel-based playback and output qualifications', ()
 });
 
 test('both comparison pages are connected through content links, footer and sitemap', () => {
-  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/infuse-alternative"/);
-  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players"/);
-  assert.match(built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players"/);
-  assert.match(built('silo/index.html').match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="\/apple-tv-media-players"/);
-  assert.match(landing.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players"/);
-  assert.match(comparisons.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/infuse-alternative"/);
+  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/infuse-alternative\/"/);
+  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/"/);
+  assert.match(built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/"/);
+  assert.match(built('silo/index.html').match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="\/apple-tv-media-players\/"/);
+  assert.match(landing.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/"/);
+  assert.match(comparisons.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/infuse-alternative\/"/);
   for (const path of ['infuse-alternative', 'apple-tv-media-players']) {
     assert(built('sitemap-0.xml').includes(`<loc>https://plozz.app/${path}/</loc>`));
   }
