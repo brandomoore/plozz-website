@@ -451,7 +451,8 @@ every 15 seconds, independently of the public roadmap export.
   GitHub changes and private order aren't a single transaction.
 - The reader separates the public issue-triage comment from human replies.
   Its possible cause, proposed change and regression check appear when available.
-  **Open in Copilot** prefills a desktop session for review, not automatic execution.
+  **Open in Copilot** uses `ghapp://` directly, without a GitHub launcher tab.
+  It requires the desktop app and prefills a session for review, not automatic execution.
 
 With explicit deployment approval, deploy `npx wrangler deploy --config wrangler.bugs.toml`
 first. This route-free Worker owns only issue IDs, order revisions and read

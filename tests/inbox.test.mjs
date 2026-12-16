@@ -113,10 +113,8 @@ test('rank changes preserve automatic severity, overrides restore it, waiting wo
   assert.deepEqual(priorities(moved, {}, Date.now()).map(b => b.number), [2, 1, 4, 3]);
 });
 
-test('desktop launcher uses an interactive, issue-only handoff with no report text', () => {
-  const launch = new URL(copilotLink(42));
-  assert.equal(launch.origin + launch.pathname, 'https://github.com/copilot/app/launch');
-  const target = new URL(launch.searchParams.get('open'));
+test('Copilot opens directly with an interactive, issue-only handoff and no web redirect', () => {
+  const target = new URL(copilotLink(42));
   assert.equal(target.protocol + '//' + target.host + target.pathname, 'ghapp://session/new');
   assert.equal(target.searchParams.get('repo'), 'brandomoore/Plozz');
   assert.equal(target.searchParams.get('mode'), 'interactive');

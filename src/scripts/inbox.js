@@ -22,7 +22,7 @@ function node(tag, text, style) {
 function link(label, href, style) {
   const el = node('a', label, style);
   el.href = href;
-  el.target = '_blank';
+  if (el.protocol === 'https:') el.target = '_blank';
   el.rel = 'noopener noreferrer';
   return el;
 }
