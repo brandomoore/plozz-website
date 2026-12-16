@@ -27,6 +27,18 @@ function link(label, href, style) {
   return el;
 }
 
+function icon(source) {
+  return $('inbox-icons').content.querySelector(`[data-source="${source}"]`).cloneNode(true);
+}
+
+function iconAction(action, name, source) {
+  action.classList.add('icon-action');
+  action.setAttribute('aria-label', name);
+  action.dataset.tip = name;
+  action.append(icon(source));
+  return action;
+}
+
 function error(message) {
   $('error').textContent = message;
   $('error').hidden = !message;
@@ -63,6 +75,8 @@ async function request(path, method = 'GET', body, headers = {}) {
 const bugs = () => ranked([...entries.values()].filter(item => item.bug), order);
 const dates = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const timestamp = at => dates.format(new Date(at));
+const day = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+const clock = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
 const unread = item => item.latest && item.latest.author !== 'brandomoore' && item.latest.at > (seen[item.number] || '');
 
 function rows() {
@@ -133,14 +147,23 @@ function render() {
     button.id = `issue-${item.number}`;
     button.onclick = () => open(item.number, false, item.reason);
     if (selected === item.number) button.setAttribute('aria-current', 'true');
+    const source = item.latest?.source || 'GitHub';
+    const origin = node('span', '', 'origin');
+    origin.title = source;
+    origin.append(icon(source), node('span', `${source} #${item.number}`, 'sr-only'));
+    if (unread(item)) origin.append(node('span', 'Unread', 'unread'));
+    button.append(origin, node('strong', item.title));
     const meta = node('span', '', 'meta');
-    if (unread(item)) meta.append(node('span', 'Unread', 'unread'));
-    meta.append(node('span', `#${item.number}`, 'number'));
-    if (item.bug) meta.append(label(item));
-    else meta.append(node('span', item.state === 'closed' ? `Closed ${item.kind.toLowerCase()}` : item.kind));
-    if (item.latest) meta.append(node('span', item.latest.source), node('time', timestamp(item.latest.at)));
-    button.append(meta, node('strong', item.title));
-    if (view !== 'bugs' && item.latest?.text) button.append(node('span', item.latest.text, 'snippet'));
+    if (item.conflict || (item.bug && view !== 'bugs')) meta.append(label(item));
+    else if (!item.bug) meta.append(node('span', item.state === 'closed' ? 'Closed' : item.kind));
+    if (item.latest) {
+      const date = new Date(item.latest.at);
+      const time = node('time', (date.toDateString() === new Date().toDateString() ? clock : day).format(date));
+      time.dateTime = item.latest.at;
+      time.title = timestamp(item.latest.at);
+      meta.append(time);
+    }
+    button.append(meta);
     row.append(button);
     fragment.append(row);
   }
@@ -169,14 +192,38 @@ function summary() {
     $('content').classList.remove('reading');
     return;
   }
-  const key = JSON.stringify([item, complete, bugs().map(other => [other.number, other.severity])]);
+  const key = JSON.stringify([item, view, complete, bugs().map(other => [other.number, other.severity])]);
   if (key === lastSummary) return;
   lastSummary = key;
   const focused = [...$('summary').querySelectorAll('select')].indexOf(document.activeElement);
-  const controls = node('div', '', 'choices');
-  const reference = link(`#${item.number} ↗`, `https://github.com/${REPOSITORY}/issues/${item.number}`, 'number');
-  controls.append(reference, node('span', item.state === 'closed' ? 'Closed' : item.triage || item.kind));
+  const header = node('div', '', 'choices');
+  const url = `https://github.com/${REPOSITORY}/issues/${item.number}`;
+  header.append(node('span', `#${item.number}`, 'number'));
+  if (item.state === 'closed') header.append(node('span', 'Closed'));
+  else if (item.triage) header.append(node('span', item.triage));
+  const sources = node('div', '', 'source-links');
+  if (item.latest?.source === 'Discord') sources.append(iconAction(link('', item.latest.url), 'Open in Discord', 'Discord'));
+  sources.append(iconAction(link('', url), 'Open in GitHub', 'GitHub'));
+  header.append(sources);
+  const title = node('h2', item.title);
+  title.id = 'subject';
+  const actions = node('div', '', 'choices');
+  actions.append(link('Open in Copilot', copilotLink(item.number), 'start'));
+  const controls = node('div', '', 'choices editor');
   if (item.bug && !item.conflict) {
+    controls.id = 'rank-editor';
+    if (view !== 'bugs') {
+      const toggle = iconAction(node('button'), 'Severity and rank', 'rank');
+      toggle.id = 'rank-toggle';
+      toggle.setAttribute('aria-controls', controls.id);
+      controls.hidden = $('subject')?.dataset.issue !== String(item.number) || $('rank-toggle')?.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(!controls.hidden));
+      toggle.onclick = () => {
+        controls.hidden = !controls.hidden;
+        toggle.setAttribute('aria-expanded', String(!controls.hidden));
+      };
+      actions.append(toggle);
+    }
     const siblings = bugs().filter(other => other.severity === item.severity);
     const others = siblings.filter(other => other.number !== item.number);
     controls.append(choice('GitHub severity', [
@@ -185,14 +232,10 @@ function summary() {
       (value || item.automatic) === item.severity ? siblings[siblings.indexOf(item) + 1]?.number : null)));
     controls.append(choice(`Rank in ${names[item.severity]}`, siblings.map((_, i) => [i, `Rank ${i + 1}`]),
       siblings.indexOf(item), index => change(item, item.severity_override, others[index]?.number)));
-  } else if (item.conflict) controls.append(label(item));
-  const title = node('h2', item.title);
-  title.id = 'subject';
-  const actions = node('div', '', 'choices');
-  actions.append(link('Open in Copilot ↗', copilotLink(item.number), 'start'));
-  if (item.latest?.source === 'Discord') actions.append(link('Discord ↗', item.latest.url));
-  actions.append(link('GitHub ↗', reference.href));
-  $('summary').replaceChildren(controls, title, actions);
+  } else if (item.conflict) actions.append(label(item));
+  title.dataset.issue = item.number;
+  $('summary').replaceChildren(header, title, actions);
+  if (controls.childElementCount) $('summary').append(controls);
   if (focused >= 0) controls.querySelectorAll('select')[focused]?.focus({ preventScroll: true });
 }
 
@@ -201,20 +244,18 @@ function investigation(brief, latest) {
   const meta = node('div', '', 'meta');
   const stale = Date.parse(latest?.at) > Date.parse(brief.at);
   meta.append(link('Automated assessment ↗', brief.url), node('time', timestamp(brief.at)));
-  panel.append(meta);
   if (stale) panel.append(node('strong', 'Newer feedback since this assessment.'));
+  const details = node('details');
+  details.append(node('summary', 'Investigation'), meta);
+  panel.append(node('h3', 'Next step'), node('p', brief.next), details);
   for (const [label, value] of [['Possible cause', brief.hypothesis], ['Approach', brief.change],
-    ['Check', brief.check], ['Next', brief.next]]) {
+    ['Check', brief.check], ['Impact', brief.impact]]) {
     if (!value) continue;
     const line = node('p');
     line.append(node('strong', `${label} `), value);
-    panel.append(line);
+    details.append(line);
   }
-  const details = node('details');
-  details.append(node('summary', 'Evidence'));
-  if (brief.impact) details.append(node('p', brief.impact));
   details.append(link(`Checked ${brief.sha.slice(0, 8)} ↗`, `https://github.com/${REPOSITORY}/commit/${brief.sha}`));
-  panel.append(details);
   return panel;
 }
 
@@ -244,7 +285,10 @@ async function open(number, auto = false, reason) {
     for (const message of messages) {
       const post = node('article');
       const meta = node('div', '', 'meta');
-      meta.append(link(`${message.author || message.source} ↗`, message.url), node('time', timestamp(message.at)));
+      const author = link(message.author, message.url);
+      if (message.author) author.prepend(icon(message.source));
+      else iconAction(author, `Open ${message.source} message`, message.source);
+      meta.append(author, node('time', timestamp(message.at)));
       post.append(meta, node('p', message.text.replace(/^### /gm, '').replace(/\n{3,}/g, '\n\n') || 'No message text.'));
       posts.append(post);
     }
@@ -416,7 +460,8 @@ async function refresh(full = false) {
     }
     complete = true;
     $('content').hidden = $('logout').hidden = false;
-    $('status').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    $('status').textContent = '';
+    $('refresh').dataset.tip = 'Refresh · Updated ' + clock.format(new Date());
     render();
     if (!entries.has(selected) || !$(`issue-${selected}`)) selectVisible();
     else if (previous?.updated !== entries.get(selected)?.updated || full) open(selected, true);
@@ -453,7 +498,7 @@ function filter() {
     reading++;
     summary();
     searchTimer = setTimeout(() => { if (!explicit) selectVisible(); }, 180);
-  }
+  } else summary();
 }
 
 $('views').onclick = event => {

@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -12,9 +13,18 @@ import '../styles/inbox.css';
       <h1>Inbox</h1>
       <span id="status" role="status">Connecting…</span>
       <button id="undo" hidden>Undo</button>
-      <button id="refresh">Refresh</button>
-      <button id="logout" hidden>Sign out</button>
+      <button id="refresh" class="icon-action" aria-label="Refresh" data-tip="Refresh">
+        <Icon name="ph:arrows-clockwise" aria-hidden="true" />
+      </button>
+      <button id="logout" class="icon-action" aria-label="Sign out" data-tip="Sign out" hidden>
+        <Icon name="ph:sign-out" aria-hidden="true" />
+      </button>
     </header>
+    <template id="inbox-icons">
+      <Icon name="simple-icons:github" is:inline data-source="GitHub" aria-hidden="true" focusable="false" />
+      <Icon name="simple-icons:discord" is:inline data-source="Discord" aria-hidden="true" focusable="false" />
+      <Icon name="ph:sliders-horizontal" is:inline data-source="rank" aria-hidden="true" focusable="false" />
+    </template>
     <p id="error" role="alert" hidden></p>
     <a id="login" href="https://plozz.app/auth/roadmap/login?return=inbox" hidden>Sign in with GitHub</a>
     <div id="content" hidden>
@@ -24,7 +34,10 @@ import '../styles/inbox.css';
           <button data-view="all" aria-pressed="false">Latest</button>
           <button data-view="bugs" aria-pressed="false">Bug queue</button>
         </div>
-        <input type="search" id="search" placeholder="Search feedback" aria-label="Search titles, issue numbers and recent feedback" />
+        <label class="search">
+          <Icon name="ph:magnifying-glass" aria-hidden="true" />
+          <input type="search" id="search" placeholder="Search" aria-label="Search titles, issue numbers and recent feedback" />
+        </label>
       </div>
       <div class="panes">
         <div id="list" tabindex="-1" aria-label="Conversations" role="region"></div>
