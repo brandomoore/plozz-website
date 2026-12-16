@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/inbox.css';
+---
+<Layout title="Inbox — Plozz" description="Private Plozz feedback and bug triage." noindex>
+  <a class="inbox-skip" href="#list">Skip to conversations</a>
+  <SiteHeader />
+  <main id="inbox">
+    <header>
+      <h1>Inbox</h1>
+      <span id="status" role="status">Connecting…</span>
+      <button id="undo" hidden>Undo</button>
+      <button id="refresh">Refresh</button>
+      <button id="logout" hidden>Sign out</button>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <a id="login" href="https://plozz.app/auth/roadmap/login?return=inbox" hidden>Sign in with GitHub</a>
+    <div id="content" hidden>
+      <div class="tools">
+        <div id="views" role="group" aria-label="Show conversations">
+          <button data-view="focus" aria-pressed="true">Priority</button>
+          <button data-view="all" aria-pressed="false">Latest</button>
+          <button data-view="bugs" aria-pressed="false">Bug queue</button>
+        </div>
+        <input type="search" id="search" placeholder="Search feedback" aria-label="Search titles, issue numbers and recent feedback" />
+      </div>
+      <div class="panes">
+        <div id="list" tabindex="-1" aria-label="Conversations" role="region"></div>
+        <section id="reader" aria-labelledby="subject" hidden>
+          <button id="back">← Inbox</button>
+          <div id="summary"></div>
+          <div id="messages"></div>
+        </section>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to open the inbox.</noscript>
+  </main>
+  <SiteFooter />
+  <script src="../scripts/inbox.js"></script>
+</Layout>

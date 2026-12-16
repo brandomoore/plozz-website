@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { handleRoadmapEditor } from "../worker/roadmap-editor.js";
 import { AUTHORITY_REVISION } from "../shared/roadmap.mjs";
 import { FEED_URL } from "../worker/roadmap.js";
+import { BugOrder } from "../worker/bug-order.js";
 
 const origin = "https://plozz.app";
 const now = Date.parse("2026-11-05T00:00:00Z");
@@ -62,6 +63,7 @@ function harness() {
       }
       assert.equal(options.headers.Authorization, `Bearer ${token}`);
       if (url === "https://api.github.com/user") return h.revoked ? new Response("", { status: 401 }) : Response.json(h.user);
+      if (url === "https://api.github.com/graphql") return Response.json(h.graph);
       if (url.endsWith("/issues/219")) return Response.json(h.issue);
       if (url.includes("/issues/219/events?")) {
         const page = Number(new URL(url).searchParams.get("page"));
@@ -94,8 +96,8 @@ function harness() {
         fetcher: h.fetcher, now: h.time,
       });
     },
-    async start() {
-      const response = await h.request("/auth/roadmap/login");
+    async start(query = "") {
+      const response = await h.request("/auth/roadmap/login" + query);
       assert.equal(response.status, 303);
       const target = new URL(response.headers.get("location"));
       assert.equal(target.origin, "https://github.com");
@@ -107,9 +109,10 @@ function harness() {
       assert.equal(values.size, 0, "Anonymous login must not allocate server-side storage");
       return response;
     },
-    async signIn() {
-      await h.start();
+    async signIn(query = "") {
+      await h.start(query);
       const response = await h.request(`/auth/roadmap/callback?state=${h.state}&code=test-code`, { headers: { Cookie: h.stateCookie } });
+      h.destination = response.headers.get("location");
       const sessionCookie = response.headers.getSetCookie().find(value => value.startsWith("__Host-roadmap-session="));
       assert.ok(sessionCookie);
       assert.match(sessionCookie, /HttpOnly; Secure; SameSite=Lax/);
@@ -131,6 +134,65 @@ function harness() {
   };
   return h;
 }
+
+test("inbox is owner-only, returns to a fixed path, and never accepts partial GitHub results", async () => {
+  const h = harness();
+  const path = "/api/roadmap/editor/inbox";
+  for (const route of [path, path + "/219"]) assert.equal((await h.request(route)).status, 401);
+  await h.signIn("?return=inbox");
+  assert.equal(h.destination, origin + "/inbox/");
+  const headers = { Cookie: h.cookie, "X-Inbox-Cursor": "cursor" };
+  h.graph = { data: { repository: { issues: { nodes: [], pageInfo: {} } } } };
+  const page = await h.request(path, { headers });
+  assert.equal(page.headers.get("cache-control"), "no-store");
+  assert.deepEqual((await page.json()).items, []);
+  h.graph.errors = [{ message: "Incomplete" }];
+  assert.equal((await h.request(path, { headers })).status, 502);
+  h.user.id++;
+  assert.equal((await h.request(path, { headers })).status, 403);
+});
+
+test("private rank revisions reject stale devices and reads only advance without changing rank", async () => {
+  const h = harness();
+  let state;
+  const store = new BugOrder({ storage: { transaction: fn => fn({
+    get: () => structuredClone(state), put: (_, next) => { state = structuredClone(next); },
+  }) } });
+  h.env.BUG_ORDER = { idFromName: name => name, get: () => ({ fetch: (url, init) => store.fetch(new Request(url, init)) }) };
+  await h.signIn();
+  const put = (path, body, csrf = h.csrf) => h.request("/api/roadmap/editor/" + path, {
+    method: "PUT", body: JSON.stringify(body),
+    headers: { Origin: origin, Cookie: h.cookie, "X-Roadmap-CSRF": csrf, "Content-Type": "application/json" },
+  });
+  const order = { revision: 0, order: [8, 2] };
+  assert.equal((await put("bugs/order", order, "wrong")).status, 403);
+  assert.equal((await put("bugs/order", { ...order, order: [8, 8] })).status, 400);
+  assert.equal((await put("bugs/order", order)).status, 200);
+  assert.equal((await put("bugs/order", order)).status, 409);
+  for (const at of ["2026-11-04T10:00:00Z", "2026-11-01T10:00:00Z"]) {
+    assert.equal((await put("inbox/read", { number: 8, at })).status, 200);
+  }
+  assert.deepEqual(state, { revision: 1, order: [8, 2], seen: { 8: "2026-11-04T10:00:00Z" } });
+});
+
+test("live bug editing only changes overrides and requires current triage without a roadmap export", async () => {
+  const h = harness();
+  await h.signIn();
+  const change = body => h.request("/api/roadmap/editor/bugs/219", {
+    method: "PATCH", body: JSON.stringify(body),
+    headers: { Origin: origin, Cookie: h.cookie, "X-Roadmap-CSRF": h.csrf, "Content-Type": "application/json" },
+  });
+  const edit = { expectedAutomatic: "major", expectedOverride: null, severityOverride: "blocking" };
+  assert.equal((await change({ stage: "planned", expectedStage: "backlog" })).status, 400);
+  assert.equal((await change(edit)).status, 409);
+  h.issue.title = "[Bug]: Navigation";
+  h.issue.labels = [{ name: "severity: major" }, { name: "custom" }];
+  assert.equal((await change({ ...edit, expectedAutomatic: "normal" })).status, 409);
+  assert.equal((await change(edit)).status, 200);
+  assert.deepEqual(h.issue.labels.map(l => l.name), ["severity: major", "custom", "severity override: blocking"]);
+  assert.equal((await change(edit)).status, 409);
+  assert(!h.calls.some(call => call.url.startsWith(FEED_URL)));
+});
 
 test("editor is explicitly unavailable without setup and refuses unknown routes and methods", async () => {
   const ctx = { waitUntil() {} };

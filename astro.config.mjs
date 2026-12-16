@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 // https://astro.build
 export default defineConfig({
   site: 'https://plozz.app',
-  integrations: [sitemap(), icon(), {
+  integrations: [sitemap({ filter: url => new URL(url).pathname !== '/inbox/' }), icon(), {
     name: 'local-copy-editor',
     hooks: {
       'astro:config:setup': ({ command, injectRoute }) => {

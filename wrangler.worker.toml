@@ -26,6 +26,11 @@ name = "PUBLICMETADB_PAIRING"
 class_name = "PublicMetaDBPairing"
 script_name = "plozz-publicmetadb-pairing"
 
+[[durable_objects.bindings]]
+name = "BUG_ORDER"
+class_name = "BugOrder"
+script_name = "plozz-bug-order"
+
 # Existing plain-text vars and MAL_CLIENT_SECRET remain managed in Cloudflare.
 # keep_vars retains dashboard values; version uploads retain existing secrets.
 # Do not copy credentials into this file or supply replacement values at deploy.

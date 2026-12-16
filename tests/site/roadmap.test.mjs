@@ -4,6 +4,15 @@ import { test } from "node:test";
 
 const page = readFileSync(new URL("../../dist/roadmap/index.html", import.meta.url), "utf8");
 
+test("the inbox ships only a noindex shell outside public navigation and the sitemap", () => {
+  const inbox = readFileSync(new URL("../../dist/inbox/index.html", import.meta.url), "utf8");
+  assert.match(inbox, /name="robots" content="noindex,/);
+  assert.match(inbox, /id="content" hidden/);
+  assert.doesNotMatch(inbox, /github.com\/brandomoore\/Plozz\/issues\/\d+|issuecomment-\d+|discord.com\/channels\//);
+  assert.doesNotMatch(page, /href="\/inbox\//);
+  assert.doesNotMatch(readFileSync(new URL("../../dist/sitemap-0.xml", import.meta.url), "utf8"), /\/inbox\//);
+});
+
 test("roadmap is discoverable, semantic and never ships a fabricated snapshot", () => {
   assert.match(page, /<title>Roadmap — Plozz<\/title>/);
   assert.match(page, /rel="canonical" href="https:\/\/plozz.app\/roadmap\/"/);

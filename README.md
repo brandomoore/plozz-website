@@ -432,6 +432,33 @@ account-linking flows. The former `/logo.svg` URL redirects to the wordmark.
 This gives changed artwork a new cache key; existing Discord messages
 may still retain their old unfurl until Discord refreshes it.
 
+### Maintainer inbox
+
+`/inbox/` is an unlisted, noindex shell. The roadmap GitHub App sign-in and
+owner check protect every data request. While visible, it checks GitHub directly
+every 15 seconds, independently of the public roadmap export.
+
+- **Priority** surfaces actionable major and blocking bugs, new replies after
+  closure, unassessed bugs and recent unread feedback. Work awaiting verification
+  or evidence is grouped separately. **Latest** includes open and closed issues.
+- Discord reports and replies appear only when mirrored to GitHub by the public
+  forum bridge. Dates come from the original Discord message ID, so mirror
+  maintenance and edits don't look like new posts. DMs, unmirrored channels,
+  pull requests and GitHub Discussions aren't included.
+- **Bug queue** supports dragging or selecting a rank. Order within a severity
+  and read timestamps sync privately across sessions. Changing severity writes
+  a public GitHub override; Auto removes it. A conflicting save reloads the queue.
+  GitHub changes and private order aren't a single transaction.
+- The reader separates the public issue-triage comment from human replies.
+  Its possible cause, proposed change and regression check appear when available.
+  **Open in Copilot** prefills a desktop session for review, not automatic execution.
+
+With explicit deployment approval, deploy `npx wrangler deploy --config wrangler.bugs.toml`
+first. This route-free Worker owns only issue IDs, order revisions and read
+timestamps. Then follow **Deploy** above for the inactive website upload, checking
+the external `BUG_ORDER` binding alongside existing bindings before activation.
+Verify the signed-out inbox API returns 401; the owner verifies sign-in.
+
 ## Search visibility
 
 `npm run visibility` checks the latest `dist/` build. `--live` checks the

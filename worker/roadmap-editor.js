@@ -1,6 +1,8 @@
 import { ACTIVE_STAGES, EDITABLE_STAGES, DELIVERY_STAGES, automaticStage, effectiveStage, allowedStages,
   SEVERITIES, SEVERITY_OVERRIDES, severityFromLabels } from "../shared/roadmap.mjs";
 import { handleRoadmap } from "./roadmap.js";
+import { isBug, bugItem } from "../shared/bug-queue.mjs";
+import { discussion, feedbackPage } from "./feedback.js";
 
 const ORIGIN = "https://plozz.app";
 const CALLBACK = `${ORIGIN}/auth/roadmap/callback`;
@@ -104,7 +106,7 @@ async function store(env, kind, id, value, seconds) {
   await env.ROADMAP_AUTH.put(key, await seal(env, value, key), { expirationTtl: seconds });
 }
 
-async function readBody(request) {
+async function readBody(request, limit = 1024) {
   if (!request.headers.get("Content-Type")?.toLowerCase().startsWith("application/json") || !request.body) {
     throw new EditorError(400, "invalid_body", "A JSON stage change is required.");
   }
@@ -117,7 +119,7 @@ async function readBody(request) {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 1024) throw new EditorError(413, "body_too_large", "The stage change is too large.");
+      if (size > limit) throw new EditorError(413, "body_too_large", "The change is too large.");
       text += decoder.decode(value, { stream: true });
     }
     text += decoder.decode();
@@ -129,6 +131,15 @@ async function readBody(request) {
   } catch {
     throw new EditorError(400, "invalid_json", "The stage change is not valid JSON.");
   }
+}
+
+async function privateOrder(env, update) {
+  const store = env.BUG_ORDER.get(env.BUG_ORDER.idFromName(`bugs:${OWNER_ID}`));
+  const response = await store.fetch("https://order.internal/", update
+    ? { method: "PUT", body: JSON.stringify(update) } : { method: "GET" });
+  if (response.status === 409) throw new EditorError(409, "stale_order", "Another device changed the order.");
+  if (!response.ok) throw new EditorError(503, "order_unavailable", "Private order is unavailable.");
+  return response.json();
 }
 
 function stageOf(issue) {
@@ -166,7 +177,13 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
   const sessionRoute = path === "/api/roadmap/editor/session";
   const logout = path === "/api/roadmap/editor/logout";
   const issueMatch = path.match(/^\/api\/roadmap\/editor\/issues\/([1-9]\d{0,9})$/);
-  const expectedMethod = login || callback || sessionRoute ? "GET" : logout ? "POST" : issueMatch ? "PATCH" : null;
+  const inbox = path === "/api/roadmap/editor/inbox";
+  const thread = path.match(/^\/api\/roadmap\/editor\/inbox\/([1-9]\d{0,9})$/);
+  const seen = path === "/api/roadmap/editor/inbox/read";
+  const order = path === "/api/roadmap/editor/bugs/order";
+  const bugMatch = path.match(/^\/api\/roadmap\/editor\/bugs\/([1-9]\d{0,9})$/);
+  const expectedMethod = login || callback || sessionRoute || inbox || thread ? "GET" : logout ? "POST"
+    : order || seen ? "PUT" : issueMatch || bugMatch ? "PATCH" : null;
   if (!expectedMethod) return json({ error: "not_found" }, 404);
   if (request.method !== expectedMethod) {
     const result = json({ error: "method_not_allowed" }, 405);
@@ -221,7 +238,9 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
     if (login) {
       const state = random();
       const verifier = random();
-      const pending = await seal(env, { state, verifier, expires: now + 600_000 }, "oauth-state");
+      const pending = await seal(env, {
+        state, verifier, expires: now + 600_000, inbox: url.searchParams.get("return") === "inbox",
+      }, "oauth-state");
       const authorization = new URL("https://github.com/login/oauth/authorize");
       for (const [key, value] of Object.entries({
         client_id: env.GITHUB_ROADMAP_CLIENT_ID, redirect_uri: CALLBACK, state,
@@ -266,7 +285,8 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
       }, seconds);
       const previous = readCookie(request, SESSION_COOKIE);
       if (previous) await env.ROADMAP_AUTH.delete(`session:${await digest(previous)}`);
-      return redirect(`${ORIGIN}/roadmap/?editor=ready`, [cookie(STATE_COOKIE, "", 0), cookie(SESSION_COOKIE, id, seconds)]);
+      return redirect(pending.inbox ? `${ORIGIN}/inbox/` : `${ORIGIN}/roadmap/?editor=ready`,
+        [cookie(STATE_COOKIE, "", 0), cookie(SESSION_COOKIE, id, seconds)]);
     }
 
     if (url.search || (request.headers.has("Origin") && request.headers.get("Origin") !== ORIGIN)) {
@@ -279,7 +299,7 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
       if (sessionRoute) return json({ configured: true, authenticated: false });
       throw new EditorError(401, "signed_out", "Sign in with GitHub to edit the board.");
     }
-    if (!sessionRoute && (request.headers.get("Origin") !== ORIGIN ||
+    if (expectedMethod !== "GET" && (request.headers.get("Origin") !== ORIGIN ||
         request.headers.get("X-Roadmap-CSRF") !== session.csrf)) {
       throw new EditorError(403, "csrf", "The editing request could not be verified. Reload the page.");
     }
@@ -289,6 +309,40 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
       if (!(logout && error instanceof EditorError && error.status === 401)) throw error;
     }
     if (sessionRoute) return json({ configured: true, authenticated: true, csrf: session.csrf, user: { login: "brandomoore" } });
+    if (inbox || thread) {
+      const query = async (query, variables) => {
+        const result = await github("/graphql", session.token, { method: "POST", body: JSON.stringify({ query, variables }) });
+        if (result.errors?.length || !result.data?.repository) {
+          throw new EditorError(502, "incomplete_feedback", "GitHub could not load the conversation list.");
+        }
+        return result.data.repository;
+      };
+      if (thread) return json(await discussion(query, Number(thread[1])));
+      const cursor = request.headers.get("X-Inbox-Cursor");
+      if (cursor !== null && !/^[\w+/=-]{1,512}$/.test(cursor)) throw new EditorError(400, "cursor", "Invalid page.");
+      const [page, state] = await Promise.all([
+        feedbackPage(query, cursor, request.headers.has("X-Inbox-Updates")), cursor ? null : privateOrder(env),
+      ]);
+      return json({ ...page, ...state, csrf: session.csrf });
+    }
+    if (seen) {
+      const body = await readBody(request);
+      const number = body?.number, at = body?.at;
+      if (!Number.isSafeInteger(number) || number <= 0 || typeof at !== "string" ||
+          !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at) || !(Date.parse(at) <= now + 60_000)) {
+        throw new EditorError(400, "invalid_read", "Invalid conversation timestamp.");
+      }
+      return json(await privateOrder(env, { read: { number, at } }));
+    }
+    if (order) {
+      const body = await readBody(request, 32_768);
+      if (!Number.isSafeInteger(body?.revision) || body.revision < 0 || !Array.isArray(body.order) ||
+          body.order.length > 2000 || new Set(body.order).size !== body.order.length ||
+          body.order.some(id => !Number.isSafeInteger(id) || id <= 0 || id > 9999999999)) {
+        throw new EditorError(400, "invalid_order", "Invalid issue order.");
+      }
+      return json(await privateOrder(env, { revision: body.revision, order: body.order }));
+    }
     if (logout) {
       const revoked = await fetcher(`https://api.github.com/applications/${env.GITHUB_ROADMAP_CLIENT_ID}/token`, {
         method: "DELETE", redirect: "manual", signal,
@@ -307,33 +361,39 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
     }
 
     const body = await readBody(request);
-    const severityEdit = body && Object.keys(body).sort().join(",") === "expectedOverride,severityOverride";
+    const severityEdit = body && Object.keys(body).sort().join(",") === (bugMatch
+      ? "expectedAutomatic,expectedOverride,severityOverride" : "expectedOverride,severityOverride");
     if (severityEdit) {
-      if (![null, ...SEVERITIES].includes(body.severityOverride) || ![null, ...SEVERITIES].includes(body.expectedOverride)) {
+      if (![null, ...SEVERITIES].includes(body.severityOverride) || ![null, ...SEVERITIES].includes(body.expectedOverride) ||
+          (bugMatch && ![...SEVERITIES, "unassessed"].includes(body.expectedAutomatic))) {
         throw new EditorError(400, "invalid_severity", "Choose Automatic, Blocking, Major, or No badge.");
       }
-    } else if (!body || Object.keys(body).sort().join(",") !== "expectedStage,stage" ||
+    } else if (bugMatch || !body || Object.keys(body).sort().join(",") !== "expectedStage,stage" ||
         !EDITABLE_STAGES.includes(body.stage) || !EDITABLE_STAGES.includes(body.expectedStage)) {
       throw new EditorError(400, "invalid_stage", "Choose a roadmap column.");
     }
-    const number = Number(issueMatch[1]);
-    const snapshot = await handleRoadmap(new Request(`${ORIGIN}/api/roadmap`), ctx, {
-      fetcher: (url, options) => fetcher(url, { ...options, signal }), now,
-    });
-    if (!snapshot.ok) throw new EditorError(503, "feed_unavailable", "The verified board is unavailable. Try again after it recovers.");
-    const snapshotFeed = (await snapshot.json()).feed;
-    const item = snapshotFeed.items.find(item => item.number === number);
-    if (!item || (severityEdit && !ACTIVE_STAGES.includes(item.stage))) {
-      throw new EditorError(409, "protected_stage", "This item is not available for that edit.");
+    const number = Number((bugMatch || issueMatch)[1]);
+    let snapshotFeed, item;
+    if (!bugMatch) {
+      const snapshot = await handleRoadmap(new Request(`${ORIGIN}/api/roadmap`), ctx, {
+        fetcher: (url, options) => fetcher(url, { ...options, signal }), now,
+      });
+      if (!snapshot.ok) throw new EditorError(503, "feed_unavailable", "The verified board is unavailable. Try again after it recovers.");
+      snapshotFeed = (await snapshot.json()).feed;
+      item = snapshotFeed.items.find(item => item.number === number);
+      if (!item || (severityEdit && !ACTIVE_STAGES.includes(item.stage))) {
+        throw new EditorError(409, "protected_stage", "This item is not available for that edit.");
+      }
     }
     const issuePath = `${REPO}/issues/${number}`;
     const issue = await github(issuePath, session.token);
-    if (issue.pull_request || (severityEdit && issue.state !== "open") || issue.labels.some(label => label.name === "duplicate") ||
+    if (bugMatch ? !isBug(issue) || issue.number !== number || bugItem(issue).automatic !== body.expectedAutomatic
+        : issue.pull_request || (severityEdit && issue.state !== "open") || issue.labels.some(label => label.name === "duplicate") ||
         !issue.labels.some(label => ["bug", "enhancement"].includes(label.name))) {
-      throw new EditorError(409, "ineligible_issue", "This issue is no longer an open roadmap item.");
+      throw new EditorError(409, "ineligible_issue", "This issue changed on GitHub. Refresh before editing.");
     }
     const events = severityEdit ? [] : await issueEvents(issuePath, session.token);
-    const automatic = automaticStage(item);
+    const automatic = severityEdit ? null : automaticStage(item);
     if (!severityEdit && automatic && events.some(event => event.event === "reopened" &&
         Date.parse(event.created_at) >= Date.parse(snapshotFeed.generated_at))) {
       throw new EditorError(409, "stale_delivery", "This issue was reopened. Wait for the roadmap to sync before confirming delivery.");
@@ -380,6 +440,9 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
       }
     }
     const verified = await github(issuePath, session.token);
+    if (bugMatch && (!isBug(verified) || verified.number !== number)) {
+      throw new EditorError(409, "save_conflict", "This bug changed while saving. Check it on GitHub.");
+    }
     const verifiedEvents = severityEdit ? [] : await issueEvents(issuePath, session.token);
     if (!severityEdit && (!allowedStages({ ...item, issue_state: verified.state }).includes(target) ||
         (automatic && verifiedEvents.some(event => event.event === "reopened" &&
@@ -391,6 +454,7 @@ export async function handleRoadmapEditor(request, env, ctx, { fetcher = fetch, 
     if (verifiedValue !== target) {
       throw new EditorError(409, "save_conflict", "The saved setting changed. Check the labels on GitHub before trying again.");
     }
+    if (bugMatch) return json(bugItem(verified));
     if (severityEdit) return json({ number, ...severityOf(verified), saved_at: new Date(now).toISOString() });
     return json({ number, stage: body.stage, saved_at: new Date(now).toISOString() });
   } catch (error) {

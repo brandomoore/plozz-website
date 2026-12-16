@@ -1,0 +1,14 @@
+name = "plozz-bug-order"
+account_id = "471672cb7947a45f5e43023a1f02d2f5"
+main = "worker/bug-order.js"
+compatibility_date = "2026-08-18"
+workers_dev = false
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "BUG_ORDER"
+class_name = "BugOrder"
+
+[[migrations]]
+tag = "bug-order-v1"
+new_sqlite_classes = ["BugOrder"]
