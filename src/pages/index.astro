@@ -24,7 +24,7 @@ import SyncTablet from "../icons/sync-tablet.svg";
 import { PROFILE_LIBRARY } from "../data/imageSizes";
 import { poster, wordmarkPaint } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
-import { GITHUB_URL, DONATE_URL, DISCORD_URL, APP_STORE_URL, SITE } from "../data/site";
+import { GITHUB_URL, DONATE_URL, DISCORD_URL, SITE, SOFTWARE_LD } from "../data/site";
 import copy from "../data/home-copy.json";
 import { faqs } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH } from "../data/brand";
@@ -40,11 +40,7 @@ const formatIndex = [
 ] as const;
 
 const softwareLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Plozz",
-  applicationCategory: "MultimediaApplication",
-  operatingSystem: "tvOS, iOS, iPadOS",
+  ...SOFTWARE_LD,
   description:
     "Plozz is a free, open source media and IPTV player for Apple TV, iPhone and iPad. Bring your own M3U playlist or Xtream account, authorized Live TV channels, Jellyfin, Plex, Emby, native Silo or network shares.",
   featureList: [
@@ -59,19 +55,12 @@ const softwareLd = {
     "Live TV guide, search, favorites, recently watched channels and up to four-channel Multiview",
     "Music playback where supported by the source",
   ],
-  url: SITE,
-  downloadUrl: APP_STORE_URL,
-  installUrl: APP_STORE_URL,
   image: `${SITE}${SOCIAL_IMAGE_PATH}`,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  license: "https://www.gnu.org/licenses/gpl-3.0.html",
-  isAccessibleForFree: true,
   author: {
     "@type": "Person",
     name: "Brandon Moore",
     url: "https://github.com/brandomoore",
   },
-  sameAs: [GITHUB_URL, APP_STORE_URL],
 };
 
 /**

@@ -4,16 +4,17 @@ import { WORDMARK_PATH, WORDMARK_SIZE } from "../data/brand";
 
 // Match each source's hue to a pastel stop in public/plozz-wordmark.svg.
 const SOURCES = [
-  { name: "Plex", src: "/providers/plex.svg", color: "#FFE3A9", beam: "#FFD087", delay: -2.4 },
-  { name: "Jellyfin", src: "/providers/jellyfin.svg", color: "#D9ADEE", beam: "#D59BFA", delay: 0 },
-  { name: "Emby", src: "/providers/emby.png", color: "#B8E6CE", beam: "#86E8B6", delay: -4.8 },
-  { name: "Silo", mark: "/providers/silo.svg", color: "#AEB8F2", beam: "#99ACFF", delay: -1.2 },
-  { name: "Shares", icon: "ph:folders", color: "#A2DFEC", beam: "#83E3F8", delay: -3.6 },
+  { name: "Plex", href: "/plex", src: "/providers/plex.svg", color: "#FFE3A9", beam: "#FFD087", delay: -2 },
+  { name: "Jellyfin", href: "/jellyfin", src: "/providers/jellyfin.svg", color: "#D9ADEE", beam: "#D59BFA", delay: 0 },
+  { name: "Emby", href: "/emby", src: "/providers/emby.png", color: "#B8E6CE", beam: "#86E8B6", delay: -4 },
+  { name: "Silo", href: "/silo", mark: "/providers/silo.svg", color: "#AEB8F2", beam: "#99ACFF", delay: -1 },
+  { name: "Shares", href: "/network-shares", icon: "ph:folders", color: "#A2DFEC", beam: "#83E3F8", delay: -3 },
+  { name: "Live TV", href: "/live-tv", icon: "ph:broadcast", color: "#F0B0CC", beam: "#FF99C6", delay: -5 },
 ];
 
 /* Vertical position of each source, as a percentage of the stage height. Shared
    by both layouts and by the CSS, so rows and wire ends always agree. */
-const ROW_PCT = [8, 29, 50, 71, 92];
+const ROW_PCT = SOURCES.map((_, i) => 8 + 84 * i / (SOURCES.length - 1));
 
 type Layout = {
   /* viewBox height; width is always 480 so one unit means the same in both. */
@@ -22,8 +23,8 @@ type Layout = {
   lockRight: number;
 };
 
-const WIDE: Layout = { h: 380, lockRight: 28 };
-const NARROW: Layout = { h: 368, lockRight: 30 };
+const WIDE: Layout = { h: 380, lockRight: 34 };
+const NARROW: Layout = { h: 368, lockRight: 38 };
 
 const VB_W = 480;
 const JUNCTION_X = VB_W * .55;
@@ -76,7 +77,7 @@ const LAYOUTS = [
   class="confluence"
   style={`--lock-right-wide:${WIDE.lockRight}%;--lock-right-narrow:${NARROW.lockRight}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h};--cycle:${CYCLE}s;--flow-width:${FLOW_WIDTH}px;--arrival:${CYCLE * .3}s`}
 >
-  <div class="confluence-stage" aria-hidden="true">
+  <div class="confluence-stage">
     {
       LAYOUTS.map(({ cls, L, paths, markX, markY }) => (
         <svg
@@ -159,19 +160,21 @@ const LAYOUTS = [
       ))
     }
 
-    <ul class="confluence-sources">
+    <ul class="confluence-sources" aria-label="Sources Plozz brings together">
       {
         SOURCES.map((s, i) => (
-          <li class="source-node" style={`--row:${ROW_PCT[i]}%`}>
-            {s.src ? (
-              <img src={s.src} alt="" />
-            ) : (
-              <span class:list={["source-shares", { "silo-lockup": s.mark }]}>
-                {s.mark && <img src={s.mark} alt="" />}
-                {s.icon && <Icon name={s.icon} style={`color:${s.color}`} />}
-                <span>{s.name}</span>
-              </span>
-            )}
+          <li class="source-node" style={`--row:${ROW_PCT[i]}%;--source-glow:${s.beam}`}>
+            <a href={s.href}>
+              {s.src ? (
+                <img src={s.src} alt={s.name} />
+              ) : (
+                <span class:list={["source-shares", { "silo-lockup": s.mark }]}>
+                  {s.mark && <img src={s.mark} alt="" />}
+                  {s.icon && <Icon name={s.icon} aria-hidden="true" style={`color:${s.color}`} />}
+                  <span>{s.name}</span>
+                </span>
+              )}
+            </a>
           </li>
         ))
       }
@@ -179,7 +182,4 @@ const LAYOUTS = [
 
   </div>
 
-  <span class="sr-only">
-    Plozz brings Plex, Jellyfin, Emby, Silo and network shares into one library.
-  </span>
 </div>

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
+import { audit } from '../../tools/visibility.mjs';
 import { anilistImplicitPage, errorPage, successPage } from '../../functions/_lib/relay.js';
 import { onRequestGet as pairingPage } from '../../functions/publicmetadb.js';
 
@@ -320,7 +321,9 @@ test('one source grid immediately follows the studio and distinguishes servers, 
   assert.match(sections[1], /id="sources"/);
   assert.doesNotMatch(home, /hero-sources|data-home-copy|home-copy-editor|__home-copy/);
   const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
-  for (const name of ['Plex', 'Jellyfin', 'Emby', 'Silo', 'SMB', 'NFS', 'WebDAV', 'SFTP', 'FTP']) {
+  assert.equal(plain(sources.match(/<div class="source-intro">[\s\S]*?<p>(.*?)<\/p>/)[1]), homeCopy.libraryBody);
+  for (const name of ['Plex', 'Jellyfin', 'Emby']) assert(sources.includes(`alt="${name}"`), name);
+  for (const name of ['Silo', 'Shares', 'Live TV', 'SMB', 'NFS', 'WebDAV', 'SFTP', 'FTP']) {
     assert(plain(sources).includes(name), name);
   }
   assert.match(sources, /href="\/network-shares"/);
@@ -331,6 +334,22 @@ test('one source grid immediately follows the studio and distinguishes servers, 
   assert(plain(built('features/index.html')).includes('Movies, shows and music on Apple TV, iPhone and iPad.'));
   const faq = structured(home).find((item) => item['@type'] === 'FAQPage');
   assert(faq.mainEntity.some((item) => item.name === homeCopy.faqInfuseQuestion));
+});
+
+test('server guides introduce the same free app on all devices and link from the sources section', async () => {
+  const app = structured(home).find(item => item['@type'] === 'SoftwareApplication');
+  assert.equal(app['@id'], 'https://plozz.app/#app');
+  const sources = home.match(/<ul class="confluence-sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  for (const path of ['/network-shares', '/live-tv']) assert(sources.includes(`href="${path}"`));
+  for (const page of await audit(false)) {
+    const path = new URL(page.url).pathname;
+    assert.deepEqual([...page.missing, ...page.deviceGaps], [], page.url);
+    assert(sources.includes(`href="${path.slice(0, -1)}"`));
+    const guide = structured(built(`${path.slice(1)}index.html`)).find(item => item['@id'] === app['@id']);
+    assert.equal(guide.installUrl, app.installUrl);
+    assert.equal(guide.isAccessibleForFree, true);
+    assert.deepEqual(guide.sameAs, app.sameAs);
+  }
 });
 
 test('the hero introduces the player with three device home screens and one download action', () => {

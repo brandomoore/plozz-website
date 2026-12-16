@@ -3,24 +3,29 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Closer from '../components/Closer.astro';
-import { DOCS_URL } from '../data/site';
+import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
 
-const title = 'Silo client for Apple TV, iPhone and iPad — Plozz';
-const description = 'Native Silo v2 libraries, profiles, playback, watchlists and subtitle search in Plozz. Streaming-quality controls and offline downloads on iPhone and iPad.';
+const title = 'Free Silo client for Apple TV, iPhone and iPad — Plozz';
+const description = 'Plozz is a free, open-source Silo client for Apple TV, iPhone and iPad. Use Silo v2 profiles, watchlists and playback without Jellyfin compatibility mode.';
 ---
 
 <Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
   <main>
-    <PageHero eyebrow="Silo" title="Silo, without compatibility mode." />
+    <PageHero
+      eyebrow="Silo"
+      title="Silo, without compatibility mode."
+      lead="Plozz is a free, open-source Silo client for Apple TV, iPhone and iPad. Approve your device in a browser, then choose your Silo profile."
+    />
 
     <Showcase
       question="Does it use the native API?"
-      detail="Yes. Plozz connects to Silo’s native v2 API on Apple TV, iPhone and iPad, not its Jellyfin compatibility listener. Use your Silo web address and approve the device in the browser."
+      detail="Yes. Enter your Silo web address. Plozz connects to Silo’s native v2 API, not its Jellyfin compatibility listener."
     >
       <ul class="proof">
         <li><span>Libraries</span><span>Browse Silo on its own or alongside your other servers</span></li>

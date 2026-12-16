@@ -738,6 +738,8 @@ h3 {
 .source-node .silo-lockup img {
   width: 32px;
   height: 32px;
+  /* The mark occupies only the middle 224 of the SVG's 720 units. */
+  margin-inline: -11px;
 }
 
 @media (max-width: 560px) {
@@ -2193,7 +2195,7 @@ a.cell:hover .cell-arrow {
 }
 
 /* ---------- Merge confluence ----------
-   Five streams feed the wordmark. Geometry is authored in a 480-wide
+   Source streams feed the wordmark. Geometry is authored in a 480-wide
    viewBox and the stage is locked to that aspect, so the percentage-placed
    lockups land exactly on the wire ends. The outer element is the query
    container; the stage inside it is the size container the art scales against,
@@ -2303,14 +2305,36 @@ a.cell:hover .cell-arrow {
   transform: translateY(-50%);
 }
 
+.source-node a {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+@media (forced-colors: none) {
+  .source-node a:is(:hover, :focus-visible, :active) > * {
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--source-glow) 45%, transparent))
+            drop-shadow(0 0 12px color-mix(in srgb, var(--source-glow) 28%, transparent));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .source-node a > * { transition: filter 180ms ease-out; }
+}
+
+@media (forced-colors: active) {
+  .source-node a:hover { outline: 1px solid LinkText; outline-offset: 3px; }
+}
+
+.source-node a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
 .source-node img {
   display: block;
   width: auto;
   height: var(--logo-h);
 }
 
-/* Network shares are a category rather than a product, so there is no logo to
-   use. Icon plus word, set to the wordmarks' optical weight. */
+/* Set icon-and-text labels to the wordmarks' optical weight. */
 .source-shares {
   display: flex;
   align-items: center;
@@ -2324,6 +2348,7 @@ a.cell:hover .cell-arrow {
 }
 
 .source-shares span {
+  white-space: nowrap;
   font-size: calc(var(--logo-h) * 0.66);
   font-weight: var(--w-bold);
   letter-spacing: var(--track-ui);

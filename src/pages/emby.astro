@@ -8,10 +8,10 @@ import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
 import SubtitleStyles from '../components/SubtitleStyles.astro';
-import { DOCS_URL } from '../data/site';
+import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
-const title = "Emby client for Apple TV, iPhone and iPad — Plozz";
-const description = "A free Emby client for Apple TV, iPhone and iPad. Native libraries and playback, mobile streaming quality and downloads, version switching and subtitle search.";
+const title = "Free Emby client for Apple TV, iPhone and iPad — Plozz";
+const description = "Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Search for subtitles while watching or download films on iPhone and iPad.";
 
 const compatibility = [
   {
@@ -54,12 +54,14 @@ const compatibility = [
 ---
 
 <Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
 
   <main>
     <PageHero
       eyebrow={"Emby"}
       title={"Emby, not an afterthought."}
+      lead="Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Sign in directly to your server or use Emby Connect."
     />
 
     <Showcase

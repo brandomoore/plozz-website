@@ -432,6 +432,58 @@ account-linking flows. The former `/logo.svg` URL redirects to the wordmark.
 This gives changed artwork a new cache key; existing Discord messages
 may still retain their old unfurl until Discord refreshes it.
 
+## Search visibility
+
+`npm run visibility` checks the latest `dist/` build. `--live` checks the
+published guides instead, including HTTP robots directives. These checks cover
+the visible introduction, title, description, canonical, crawler access, sitemap
+and links. They do **not** measure indexing or recommendations.
+
+```bash
+mkdir -p build/visibility
+npm run -s visibility -- --live --json > build/visibility/live.json
+npm run build
+npm run visibility -- --baseline build/visibility/live.json
+npm run -s visibility -- --sheet > build/visibility/samples.csv
+```
+
+For real results, use one worksheet per round. It covers Jellyfin, Plex, Emby
+and Silo on Apple TV, iPhone and iPad. Use the unchanged, unbranded queries in
+fresh conversations or searches. Record the date (`YYYY-MM-DD`), consistent
+context (country, language, product/model, search mode and trial number), and
+evidence (answer text for AI, capture reference for Google). Leave untested rows
+blank. Keep private captures, exports and reports under ignored `build/`.
+
+- **Google:** enter the actual organic destination URLs in `ordered_results`,
+  separated by `|`, starting at position one. Exclude ads and AI summaries.
+  `rank` matches the website, app repository or App Store listing; `siteRank`
+  counts only Plozz web properties. A missing match applies only to the recorded depth.
+- **ChatGPT, Gemini and Claude:** use `|` between explicitly ranked app names,
+  `unranked` for options without a preference or `none` for no recommendation.
+  Use `Plozz` or `Plozz Player` for this app. Record citation URLs separately
+  with `|`. A mention or a citation alone is not a recommendation.
+- **Search Console:** export the English `Queries.csv` from the [Performance
+  report](https://search.google.com/search-console/performance/search-analytics).
+  Alternatively, replace `--gsc <file>` with `--gsc-api YYYY-MM-DD:YYYY-MM-DD`
+  using a locally configured read-only `GSC_ACCESS_TOKEN` and `GSC_PROPERTY`
+  (default `sc-domain:plozz.app`). Dates are inclusive, Pacific time. Results
+  include non-brand server queries; `exact` ignores case, spaces and hyphens.
+  CTR is a fraction and position is impression-weighted, not a snapshot rank.
+  Google may omit low-volume queries. Missing data means unknown.
+
+```bash
+npm run -s visibility -- --live --observations build/visibility/samples.csv \
+  --gsc build/visibility/Queries.csv --json > build/visibility/round1.json
+npm run visibility -- --live --observations build/visibility/next.csv \
+  --gsc build/visibility/next/Queries.csv --baseline build/visibility/round1.json
+```
+
+All inputs are optional. Compare equal Search Console windows and filters after
+recrawling. Snapshot comparisons match earlier observations by engine, query,
+context and Google depth. `--json` includes all matching queries, not just the
+25 most viewed. `--apple` separately checks the US Apple Search API by server
+name and app ID, not device-specific App Store results or web rankings.
+
 ## Screenshots
 
 Public credits for the real-film demonstration imagery used on the website and

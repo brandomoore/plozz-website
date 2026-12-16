@@ -8,10 +8,10 @@ import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
 import SubtitleStyles from '../components/SubtitleStyles.astro';
-import { DOCS_URL } from '../data/site';
+import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
-const title = "Jellyfin client for Apple TV, iPhone and iPad — Plozz";
-const description = "A free Jellyfin client for Apple TV, iPhone and iPad. Original-file playback, mobile streaming-quality controls, offline downloads, dual subtitles and combined libraries.";
+const title = "Free Jellyfin client for Apple TV, iPhone and iPad — Plozz";
+const description = "Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Play original files, skip marked intros and download episodes on mobile.";
 
 const compatibility = [
   {
@@ -54,12 +54,14 @@ const compatibility = [
 ---
 
 <Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
 
   <main>
     <PageHero
       eyebrow={"Jellyfin"}
       title={"Your Jellyfin library, on every screen."}
+      lead="Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Choose your server and sign in with Quick Connect or your password."
     />
 
     <Showcase

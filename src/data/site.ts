@@ -7,6 +7,22 @@ export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/EKfReNMu';
 export const SITE = 'https://plozz.app';
 export const GITHUB_STARS_SEED = 26;
 
+export const SOFTWARE_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${SITE}/#app`,
+  name: 'Plozz',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'tvOS, iOS, iPadOS',
+  url: SITE,
+  downloadUrl: APP_STORE_URL,
+  installUrl: APP_STORE_URL,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+  isAccessibleForFree: true,
+  sameAs: [GITHUB_URL, APP_STORE_URL],
+};
+
 export const FEATURES_LINK = { href: '/features', label: 'Features' };
 export const RESOURCE_GROUPS = [
   { label: 'Playback', links: [

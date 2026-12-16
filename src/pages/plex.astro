@@ -8,10 +8,10 @@ import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
 import SubtitleStyles from '../components/SubtitleStyles.astro';
-import { DOCS_URL } from '../data/site';
+import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
-const title = "Plex client for Apple TV, iPhone and iPad — Plozz";
-const description = "A free Plex client for Apple TV, iPhone and iPad. Version switching, mobile streaming quality and downloads, dual subtitles and Plex Common Sense Media guidance.";
+const title = "Free Plex client for Apple TV, iPhone and iPad — Plozz";
+const description = "Plozz is a free, open-source Plex client for Apple TV, iPhone and iPad. Watch from shared libraries, switch editions and display two subtitle tracks at once.";
 
 const compatibility = [
   {
@@ -53,12 +53,14 @@ const compatibility = [
 ---
 
 <Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
 
   <main>
     <PageHero
       eyebrow={"Plex"}
       title={"Your Plex library. Your player."}
+      lead="Plozz is a free, open-source Plex client for Apple TV, iPhone and iPad. Link your Plex account and choose your own servers or ones shared with you."
     />
 
     <Showcase
