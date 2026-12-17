@@ -1,5 +1,5 @@
 import { REPOSITORY, SEVERITIES } from '../../shared/roadmap.mjs';
-import { groups, ranked, move, priorities, copilotLink } from '../../shared/bug-queue.mjs';
+import { groups, ranked, move, priorities, copilotLink, issuePrompt } from '../../shared/bug-queue.mjs';
 
 const $ = id => document.getElementById(id);
 const api = '/api/roadmap/editor/';
@@ -208,7 +208,22 @@ function summary() {
   const title = node('h2', item.title);
   title.id = 'subject';
   const actions = node('div', '', 'choices');
-  actions.append(link('Open in Copilot', copilotLink(item.number), 'start'));
+  const copy = node('button', 'Copy prompt', 'start');
+  copy.setAttribute('aria-live', 'polite');
+  let reset;
+  copy.onclick = async () => {
+    const prompt = issuePrompt(item);
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(prompt);
+      copy.textContent = 'Copied';
+      reset = setTimeout(() => { copy.textContent = 'Copy prompt'; }, 1800);
+    } catch {
+      copy.textContent = 'Copy prompt';
+      if (copy.isConnected) window.prompt('Clipboard unavailable. Copy this prompt manually:', prompt);
+    }
+  };
+  actions.append(copy, link('Open in Copilot', copilotLink(item.number)));
   const controls = node('div', '', 'choices editor');
   if (item.bug && !item.conflict) {
     controls.id = 'rank-editor';

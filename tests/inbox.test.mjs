@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bugItem, conversation, copilotLink, isBug, message, move, priorities, ranked } from '../shared/bug-queue.mjs';
+import { bugItem, conversation, copilotLink, isBug, issuePrompt, message, move, priorities, ranked } from '../shared/bug-queue.mjs';
 import { discussion, feedbackPage } from '../worker/feedback.js';
 
 const at = '2026-12-01T00:00:00Z';
@@ -111,6 +111,13 @@ test('rank changes preserve automatic severity, overrides restore it, waiting wo
   assert.equal(promoted[0].automatic, 'major');
   assert.deepEqual(move(promoted, 2, null, 1), moved);
   assert.deepEqual(priorities(moved, {}, Date.now()).map(b => b.number), [2, 1, 4, 3]);
+});
+
+test('copy prompt uses only the selected issue reference and quoted subject', () => {
+  const item = conversation({ ...issue, title: '[Bug]: Missing "More"\n\u202Etab', comments: { nodes: [reply] } });
+  assert.equal(issuePrompt(item),
+    'Investigate brandomoore/Plozz#42: "Missing \\"More\\" tab". Read the thread, then fix and verify if actionable.');
+  assert.throws(() => issuePrompt({ ...item, number: '42 and 43' }));
 });
 
 test('Copilot opens directly with an interactive, issue-only handoff and no web redirect', () => {
