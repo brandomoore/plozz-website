@@ -13,7 +13,7 @@ import SubtitleStyles from '../components/SubtitleStyles.astro';
 
 const title = 'Plozz features — the questions people actually ask';
 const description =
-  'Explore Plozz’s combined libraries, IPTV / Live TV, dual subtitles and mobile downloads. Free and open source for Apple TV, iPhone and iPad.';
+  'Free, open-source player for Apple TV, iPhone and iPad with combined libraries, IPTV and mobile downloads. Coming soon: movie trailers before playback.';
 ---
 
 <Layout title={title} description={description}>
@@ -25,6 +25,18 @@ const description =
       title="The questions people actually ask."
       lead="Movies, shows and music on Apple TV, iPhone and iPad. IPTV and Live TV from your own sources, too."
     />
+
+    <Showcase
+      question="Trailers before playback"
+      detail="Coming soon: play skippable trailers before movies or TV episodes. When you resume, go straight back to the show."
+      flip
+    >
+      <ul class="proof">
+        <li><span>Automatic</span><span>Use server pre-rolls first, then let Plozz pick trailers if none are available</span></li>
+        <li><span>Plozz picks</span><span>Choose from your Plex, Jellyfin, Emby, Silo and network share libraries</span></li>
+        <li><span>Server only</span><span>Play just your server’s previews. Plex provides them for movies only.</span></li>
+      </ul>
+    </Showcase>
 
     <Showcase
       question="Does everything need transcoding?"
