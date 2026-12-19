@@ -11,7 +11,6 @@ import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
 import SiteScripts from "../components/SiteScripts.astro";
 import Confluence from "../components/Confluence.astro";
-import PlaybackDrawing from "../components/PlaybackDrawing.astro";
 import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
@@ -48,6 +47,7 @@ const softwareLd = {
     "SMB, NFS, WebDAV, SFTP and FTP network shares",
     "Combined libraries, watchlists and optional watch-history sync",
     "Dolby Vision playback on compatible devices and displays",
+    "Experimental lossless HDMI audio passthrough for Dolby TrueHD and DTS-HD MA on Apple TV with a compatible AV receiver",
     "In-player file and edition switching on the active server",
     "Offline downloads and movie/episode streaming-quality controls on iPhone and iPad",
     "Dual subtitles, themes, per-profile settings and circadian mode",
@@ -193,36 +193,15 @@ const faqLd = {
       </SectionFrame>
     </section>
 
-    <section id="playback" class="band chapter-start playback-band" aria-labelledby="watching-heading">
-      <SectionFrame>
-        <div class="band-head">
-          <h2 id="watching-heading"><Copy field="watchTitle" /></h2>
-        </div>
-      </SectionFrame>
-      <div class="playback-plate">
-        <div class="control-grid">
-          <div class="cell">
-            <h3><Copy field="qualityTitle" /></h3>
-            <Copy field="qualityBody" optionalTag="p" />
-            <a class="control-link" href="/features/#can-i-use-less-data"><Copy field="qualityLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
-            <PlaybackDrawing kind="quality" />
-          </div>
-          <div class="cell">
-            <h3><Copy field="versionsTitle" /></h3>
-            <Copy field="versionsBody" optionalTag="p" />
-            <a class="control-link" href="/features/#can-i-change-versions-mid-film"><Copy field="versionsLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
-            <PlaybackDrawing kind="versions" />
-          </div>
-          <div class="cell">
-            <h3><Copy field="historyTitle" /></h3>
-            <Copy field="historyBody" optionalTag="p" />
-            <PlaybackDrawing kind="history" />
-          </div>
-        </div>
+    <PageSection id="playback" layout="index" headingId="lossless-audio-passthrough">
+      <Fragment slot="title"><Copy field="passthroughTitle" /></Fragment>
+      <div class="passthrough-copy">
+        <p><Copy field="passthroughBody" /></p>
+        <a class="control-link" href="/apple-tv-audio-passthrough/"><Copy field="passthroughLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
       </div>
-    </section>
+    </PageSection>
 
-    <section id="format-support" class="band" aria-labelledby="plays-heading">
+    <section id="format-support" class="band chapter-start" aria-labelledby="plays-heading">
       <SectionFrame>
         <div class="format-index">
           <div class="band-head"><h2 id="plays-heading"><Copy field="formatsTitle" /></h2></div>

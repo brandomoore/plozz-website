@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteScripts from '../components/SiteScripts.astro';
+import PageHero from '../components/PageHero.astro';
+import PageSection from '../components/PageSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Closer from '../components/Closer.astro';
+import { SOFTWARE_LD } from '../data/site';
+
+const title = 'Apple TV audio passthrough: TrueHD and DTS-HD MA — Plozz';
+const description = 'Set up experimental lossless audio passthrough on Apple TV with Plozz, a free, open-source player. Check HDMI receiver support for Dolby TrueHD and DTS-HD MA.';
+const faqs = [
+  {
+    q: 'How do I know if my receiver is getting lossless audio?',
+    a: 'Check the input format on your receiver. In Plozz, Passthrough means the app is sending a bitstream. Source quality describes the original track. Neither confirms what the receiver decoded. A DTS-HD MA track can fall back to its lossy DTS core.',
+  },
+  {
+    q: 'Is “Prefer lossless audio” the same as HDMI passthrough?',
+    a: 'No. Passthrough sends the encoded track to your receiver for decoding. Prefer lossless audio applies when Plozz needs to convert a track instead. You can still get lossless audio as FLAC or PCM without passthrough.',
+  },
+  {
+    q: 'Can I use passthrough with Plex, Jellyfin or a network share?',
+    a: 'Yes, if Plozz receives the original track and playback supports passthrough. If your server converts the audio, choose a version with the original soundtrack or play the file directly from a network share.',
+  },
+  {
+    q: 'Why is there no sound?',
+    a: 'Keep the receiver volume low. It can take a few seconds to recognize the signal after you start, seek or resume. If you hear static or still have no sound, stop playback, set HDMI audio passthrough to Off and reopen the video.',
+  },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
+  <SiteHeader />
+  <main>
+    <PageHero
+      title="Lossless audio passthrough on Apple TV"
+      lead="Plozz is a free, open-source player with experimental HDMI passthrough. Send Dolby TrueHD and DTS-HD Master Audio soundtracks to a compatible AV receiver for decoding."
+      cta={false}
+    />
+
+    <PageSection class="reference-section" layout="index" headingId="setup" title="Set up HDMI passthrough">
+      <p slot="intro">Lower the volume on your receiver first. Incompatible equipment can produce loud static or no sound.</p>
+      <ol class="setup-steps">
+        <li>Connect Apple TV directly to a receiver that supports the soundtrack’s format. Use HDMI as the only audio output.</li>
+        <li>On Apple TV, open <strong>Settings → Video and Audio → Audio Format</strong> and turn off <strong>Continuous Audio Connection</strong>.</li>
+        <li>In Plozz, go to <strong>Settings → Playback → Audio → HDMI audio passthrough</strong>. Choose <strong>Standard + lossless</strong> and confirm.</li>
+        <li>Start a movie or episode at normal speed with audio effects off. Select the original audio track and check your receiver’s input display.</li>
+      </ol>
+    </PageSection>
+
+    <PageSection class="reference-section" layout="index" headingId="formats" title="Which formats pass through?">
+      <p slot="intro">This setting applies to on-demand playback on this Apple TV. It doesn’t apply to Live TV or previews.</p>
+      <ul class="proof">
+        <li><span>Off (default)</span><span>Plozz uses its usual audio playback.</span></li>
+        <li><span>Standard</span><span>Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3) and DTS core</span></li>
+        <li><span>Standard + lossless</span><span>Adds Dolby TrueHD and DTS-HD, including DTS-HD Master Audio (DTS-HD MA), on compatible setups</span></li>
+      </ul>
+    </PageSection>
+
+    <FaqSection title="Common questions" items={faqs} />
+    <Closer secondaryHref="/formats/" secondaryLabel="All supported formats" />
+  </main>
+  <SiteFooter />
+  <SiteScripts />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Layout>
+
+<style>
+  .setup-steps { margin: 0; padding-inline-start: 1.5em; color: var(--text-muted); line-height: 1.6; }
+  .setup-steps li + li { margin-top: 1em; }
+  .setup-steps li::marker, .setup-steps strong { color: var(--text); font-weight: var(--w-strong); }
+</style>

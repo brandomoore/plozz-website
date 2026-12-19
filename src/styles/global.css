@@ -2396,27 +2396,18 @@ a.cell:hover .cell-arrow {
   .setup-spread, .feature-grid .household-band > .section-frame { grid-template-columns: 1fr; }
   .profile-window { aspect-ratio: 2.15; }
 }
-.feature-grid .playback-band > .section-frame { padding-bottom: 0; }
-.feature-grid .playback-band .band-head { margin: 0; }
-.playback-plate { border-bottom: 1px solid var(--rule); }
-.control-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: var(--rail);
+.passthrough-copy p {
+  margin: 0; max-width: 56ch; color: var(--text-muted); line-height: 1.55; text-wrap: pretty;
 }
-.feature-grid .control-grid .cell {
-  justify-content: start;
-  padding: var(--tile-padding) var(--text-inset) var(--column-space);
-}
-.control-grid .cell + .cell { border-inline-start: 1px solid var(--rule); }
 .control-link {
   display: inline-flex; align-items: center; align-self: flex-start; gap: 8px;
   margin-top: 6px; min-height: 36px; font-size: .85rem;
   color: var(--text); text-decoration: none;
 }
 .control-link:hover, .control-link:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
-.control-grid .playback-drawing { box-sizing: content-box; padding-top: var(--column-space); }
 .format-index {
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr);
-  gap: var(--tile-padding); padding: var(--chapter-space) var(--inset) 0;
+  gap: var(--tile-padding); padding-inline: var(--inset);
 }
 .feature-grid .format-index .band-head { padding: 0; margin: 0; max-width: none; }
 .format-specs {
@@ -2442,23 +2433,10 @@ a.cell:hover .cell-arrow {
 @media (max-width: 900px) {
   .format-index { grid-template-columns: 1fr; }
 }
-@media (max-width: 800px) {
-  .control-grid { grid-template-columns: 1fr; }
-  .feature-grid .control-grid .cell {
-    display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 0 18px; align-content: center;
-  }
-  .control-grid .cell + .cell { border-inline: 0; border-top: 1px solid var(--rule); }
-  .control-grid .cell > :not(svg) { grid-column: 1; }
-  .control-grid .playback-drawing { grid-area: 1 / 2 / span 3; align-self: center; padding: 0; margin: auto; }
-}
 @media (max-width: 560px) {
   .format-specs { grid-template-columns: 1fr; gap: 20px; }
   .format-guide { display: grid; grid-template-columns: 24px 1fr; gap: 10px 12px; }
   .guide-action { grid-column: 2; justify-self: start; margin: 0; }
-}
-@media (max-width: 440px) {
-  .feature-grid .control-grid .cell { display: flex; padding-inline: var(--tile-padding); }
-  .control-grid .playback-drawing { width: 200px; margin-top: 8px; }
 }
 
 .mission-note {

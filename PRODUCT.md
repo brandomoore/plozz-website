@@ -88,9 +88,9 @@ The whole site uses the same layout system, including the utility pages:
   their own section with a small row of full-bleed profile photos on the page background.
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
   opt into reopening their last-used Plozz profile; this is not an iCloud
-  setting or a permanent server-user assignment. Use three
-  illustrated columns for playback controls and a compact index for formats;
-  keep compatibility notes visible alongside the format names.
+  setting or a permanent server-user assignment. Follow with a short introduction
+  to lossless audio passthrough and a compact index for formats. Keep
+  compatibility notes visible alongside the format names.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Demonstrate a setting, do not list it. A page of option names is raw data, not
   design. Lead with the question a person arrives with, answer it in one line,
@@ -191,6 +191,9 @@ other app lacks those features.
 - "A format badge proves HDMI output." Current-stream facts, original metadata
   and selected quality limits are distinct. HDR conversions may fail or change
   HDR/audio, and throughput is not stream bitrate.
+- "Guaranteed lossless output." [Experimental HDMI passthrough](https://github.com/brandomoore/Plozz/blob/c99b5a772721ca01b9fc43b3daad4f4898df997c/docs/playback-engines.md#experimental-hdmi-audio-passthrough)
+  is opt-in for Apple TV on-demand playback. Keep receiver requirements, the
+  low-volume warning and DTS core fallback in `/apple-tv-audio-passthrough/`.
 - "The latest build is available to all testers." Keep the public invitation;
   external availability depends on Apple's beta review.
 

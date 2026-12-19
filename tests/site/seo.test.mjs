@@ -472,6 +472,28 @@ test('audio formats retain channel-based playback and output qualifications', ()
   assert.match(surround?.acceptedAnswer.text ?? '', /native playback.*JOC metadata.*Software playback decodes it to PCM.*channel-based audio/);
 });
 
+test('Apple TV passthrough links to indexed setup instructions and qualifies lossless output', () => {
+  const path = '/apple-tv-audio-passthrough/';
+  const section = home.match(/<section\b[^>]*id="playback"[^>]*>([\s\S]*?)<\/section>/)[1];
+  for (const term of ['Lossless audio passthrough on Apple TV', 'TrueHD', 'DTS-HD Master Audio', 'compatible AV receiver', 'experimental']) {
+    assert(plain(section).toLowerCase().includes(term.toLowerCase()), term);
+  }
+  for (const html of [section, formats, built('features/index.html')]) {
+    assert(html.includes(`href="${path}"`));
+  }
+  assert(built('sitemap-0.xml').includes(`<loc>https://plozz.app${path}</loc>`));
+  const guide = built('apple-tv-audio-passthrough/index.html');
+  const content = plain(guide.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
+  assert.match(content, /Lower the volume.*loud static.*Continuous Audio Connection.*Standard \+ lossless/);
+  assert.match(content, /Off \(default\)/);
+  assert.match(content, /lossy DTS core/);
+  assert.doesNotMatch(plain(section) + content, /TestFlight/i);
+  const faq = structured(guide).find(item => item['@type'] === 'FAQPage');
+  for (const question of faq.mainEntity) {
+    assert(content.includes(question.name) && content.includes(question.acceptedAnswer.text));
+  }
+});
+
 test('both comparison pages are connected through content links, footer and sitemap', () => {
   assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/infuse-alternative\/"/);
   assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/"/);

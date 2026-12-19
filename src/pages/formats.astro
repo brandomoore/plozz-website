@@ -11,7 +11,7 @@ import { FORMAT_TABLE, FORMAT_CAVEATS } from '../data/site';
 
 const title = 'Supported formats — Plozz for Apple TV, iPhone and iPad';
 const description =
-  'Plozz’s supported video, audio, subtitle and disc formats for Apple TV, iPhone and iPad, with device and playback-path requirements.';
+  'Video, audio, subtitle and disc formats for Apple TV, iPhone and iPad, including experimental TrueHD and DTS-HD passthrough on Apple TV.';
 
 /** Answers the "does it play X" queries people actually type. */
 const faqs = [
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'How does Plozz play surround sound?',
-    a: 'Compatible native playback can keep the original Dolby Digital Plus stream, including JOC metadata. Software playback decodes it to PCM. TrueHD and DTS-HD MA play as channel-based audio; the surround output depends on your equipment.',
+    a: 'Compatible native playback can keep the original Dolby Digital Plus stream, including JOC metadata. Software playback decodes it to PCM. By default, TrueHD and DTS-HD MA play as channel-based audio. On Apple TV, experimental HDMI passthrough lets a compatible receiver decode supported tracks instead.',
   },
   {
     q: 'Does it cost anything?',
@@ -61,6 +61,9 @@ const faqLd = {
     {FORMAT_TABLE.map((section) => (
       <PageSection class="reference-section" layout="index" headingId={section.group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
         <Fragment slot="title">{section.group}</Fragment>
+        {section.group === 'Audio' && (
+          <p slot="intro">For TrueHD and DTS-HD MA, see how to <a href="/apple-tv-audio-passthrough/">set up experimental lossless audio passthrough on Apple TV</a>.</p>
+        )}
         <ul class="fmt-rows">
           {section.rows.map((row) => (
             <li>
