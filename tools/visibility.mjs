@@ -12,6 +12,14 @@ const guideDevices = ['Apple TV', 'iPhone', 'iPad'];
 const devices = [...guideDevices, 'Mac'];
 const engines = ['Google', 'ChatGPT', 'Gemini', 'Claude'];
 const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot'];
+const aiPrompts = [
+  'free open source jellyfin client for apple tv',
+  'What free Jellyfin player would you use for 4K MKV remuxes on Apple TV?',
+  'What iPhone app lets me download movies from my Plex server to watch offline on a flight?',
+  'Which Apple TV app can browse my Emby movies and shows by folder?',
+  'What iPad player works with Silo without Jellyfin compatibility mode?',
+  'Which Apple TV app combines Plex and Jellyfin libraries with SMB shares and IPTV?',
+];
 const normalize = s => s.toLowerCase().replace(/[\s-]+/g, ' ').trim();
 const queries = servers.flatMap(server => devices.map(device => ({
   server, device, query: normalize(`free open source ${server} client for ${device}`),
@@ -55,7 +63,9 @@ export function inspect({ server, html, headers = '', robots, sitemap, homepageL
   const missing = [];
   if (!sitemap.has(url)) missing.push('sitemap entry');
   if (!homepageLinks.includes(url)) missing.push('direct homepage link to canonical URL');
-  for (const bot of bots) if (!robots.isAllowed(url, bot)) missing.push(`${bot} robots.txt access`);
+  for (const bot of [...bots, 'Claude-User']) if (!robots.isAllowed(url, bot)) missing.push(`${bot} robots.txt access`);
+  // Google-Extended controls non-Search grounding and training together, not Google Search ranking.
+  const googleExtended = robots.isAllowed(url, 'Google-Extended');
   if (/\b(noindex|none|nosnippet)\b|max-snippet:\s*0\b/i.test(directives)) missing.push(`index/snippet access (${directives})`);
   const canonical = elements(page, 'link').filter(n => attr(n, 'rel') === 'canonical');
   if (canonical.length !== 1 || attr(canonical[0], 'href') !== url) missing.push('self-canonical URL');
@@ -70,7 +80,7 @@ export function inspect({ server, html, headers = '', robots, sitemap, homepageL
     if (absent.length) missing.push(`${label}: ${absent.join(', ')}`);
   }
   const deviceGaps = guideDevices.filter(device => !intro.includes(device) || !title.includes(device));
-  return { url, title, description, intro, missing, deviceGaps };
+  return { url, title, description, intro, missing, deviceGaps, googleExtended };
 }
 
 async function request(url, options) {
@@ -161,6 +171,18 @@ export function sheet() {
     engines.map(engine => `${engine},${query},,,,,`))].join('\n');
 }
 
+export function aiSheet() {
+  const lines = [[...fields, 'trial'].join(',')];
+  for (let trial = 1; trial <= 3; trial++) {
+    for (const prompt of aiPrompts) {
+      for (const engine of engines.filter(name => name !== 'Google')) {
+        lines.push(`${engine},"${prompt.replaceAll('"', '""')}",,,,,,${trial}`);
+      }
+    }
+  }
+  return lines.join('\n');
+}
+
 function ownedURL(value) {
   const url = new URL(value);
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Expected an HTTP(S) result or citation');
@@ -176,27 +198,45 @@ export function observations(text) {
   for (const row of rows(text, fields)) {
     const { engine, date, context, ordered_results: order, evidence, citations } = row;
     const query = normalize(row.query);
-    if (!engines.includes(engine) || !queries.some(q => q.query === query))
+    const google = engine === 'Google';
+    const trial = row.trial ?? '1';
+    if (!engines.includes(engine) || (!queries.some(q => q.query === query) &&
+        (google || !aiPrompts.some(prompt => normalize(prompt) === query))))
       throw new Error(`Unknown engine or query: ${engine} / ${query}`);
     if (!order && !evidence && !citations && !date && !context) continue;
-    if (!order || !context.trim() || !evidence.trim() || !isDate(date))
+    if (!order || !context.trim() || !evidence.trim() || !isDate(date) || !/^[1-9]\d*$/.test(trial))
       throw new Error(`Incomplete observation: ${engine} / ${query}`);
-    const google = engine === 'Google';
-    if (results.some(s => s.engine === engine && s.query === query && s.context === context && s.date === date))
+    if (results.some(s => s.engine === engine && s.query === query && s.context === context && s.date === date && s.trial === trial))
       throw new Error(`Duplicate observation: ${engine} / ${query} / ${context} / ${date}`);
-    const list = ['none', 'unranked'].includes(order) ? [] : split(order);
+    const unordered = !google && order.startsWith('unranked:');
+    const list = ['none', 'unranked'].includes(order) ? [] : split(unordered ? order.slice('unranked:'.length) : order);
     if (list.includes('') || (google && !list.length)) throw new Error(`Invalid ordered results: ${order}`);
     const matches = google ? list.map(ownedURL) : list.map(name => /^plozz(?: player)?$/i.test(name));
-    const rank = matches.findIndex(Boolean) + 1 || null;
+    const rank = unordered ? null : matches.findIndex(Boolean) + 1 || null;
     const mentioned = /\bplozz\b/i.test(evidence.replace(/https?:\/\/\S+/gi, ''));
-    if (rank && !google && !mentioned) throw new Error('Recommendation not found in answer evidence');
+    if (!google && matches.some(Boolean) && !mentioned) throw new Error('Recommendation not found in answer evidence');
     const sources = citations ? split(citations) : [];
-    results.push({ engine, query, date, context, first: list[0] ?? null, rank,
+    results.push({ engine, query, date, context, trial, first: unordered ? null : list[0] ?? null, rank,
       ...(google ? { siteRank: matches.indexOf('site') + 1 || null, depth: list.length } :
         { mentioned, cited: sources.map(ownedURL).some(Boolean), sources,
-          order: list.length ? 'ranked' : order }) });
+          recommended: order === 'unranked' && mentioned ? null : matches.some(Boolean),
+          order: unordered ? 'unranked' : list.length ? 'ranked' : order }) });
   }
   return results;
+}
+
+export function aiVisibility(samples) {
+  const groups = Map.groupBy(samples.filter(s => s.engine !== 'Google'),
+    s => JSON.stringify([s.engine, s.query, s.context]));
+  return Array.from(groups.values(), group => {
+    const { engine, query, context } = group[0];
+    const scored = group.filter(s => s.recommended != null);
+    const recommendations = scored.filter(s => s.recommended).length;
+    return { engine, query, context, samples: group.length, scored: scored.length, recommendations,
+      recommendationRate: scored.length ? recommendations / scored.length : null,
+      first: group.filter(s => s.rank === 1).length, mentions: group.filter(s => s.mentioned).length,
+      citations: group.filter(s => s.cited).length };
+  });
 }
 
 export function summarize(samples) {
@@ -219,11 +259,12 @@ export function compare(previous, current) {
   });
   const observations = current.observations.flatMap(sample => {
     const { engine, query, context, date } = sample;
-    const earlier = previous.observations.filter(s => s.engine === engine && s.query === query &&
+    const earlier = previous.observations.filter(s => s.engine === engine && s.query === query && (s.trial ?? '1') === sample.trial &&
       s.context === context && s.date < date && s.depth === sample.depth);
     if (!earlier.length) return [];
     const latest = earlier.sort((a, b) => b.date.localeCompare(a.date))[0];
-    return [{ engine, query, context, from: latest.date, to: date, before: latest.rank, after: sample.rank }];
+    return [{ engine, query, context, trial: sample.trial, from: latest.date, to: date, before: latest.rank, after: sample.rank,
+      ...(engine === 'Google' ? {} : { beforeRecommended: latest.recommended ?? null, afterRecommended: sample.recommended }) }];
   });
   const prior = new Map(previous.googleSearchConsole?.map(row => [row.query, row.avgPosition]));
   const positions = current.googleSearchConsole?.filter(row => prior.has(row.query))
@@ -265,11 +306,12 @@ export function githubSearch(search = searchRepositories) {
 
 async function run() {
   const { values: args } = parseArgs({ options: {
-    live: { type: 'boolean' }, sheet: { type: 'boolean' }, apple: { type: 'boolean' }, github: { type: 'boolean' },
+    live: { type: 'boolean' }, sheet: { type: 'boolean' }, 'ai-sheet': { type: 'boolean' }, apple: { type: 'boolean' }, github: { type: 'boolean' },
     gsc: { type: 'string' }, 'gsc-api': { type: 'string' }, baseline: { type: 'string' },
     observations: { type: 'string' }, json: { type: 'boolean' },
   } });
-  if (args.sheet) return console.log(sheet());
+  if (args.sheet && args['ai-sheet']) throw new Error('Choose either --sheet or --ai-sheet');
+  if (args.sheet || args['ai-sheet']) return console.log(args.sheet ? sheet() : aiSheet());
   if (args.gsc && args['gsc-api']) throw new Error('Choose either --gsc or --gsc-api');
   const report = { timestamp: new Date().toISOString(), target: args.live ? site : 'dist',
     pages: await audit(args.live), queries: queries.map(q => q.query),
@@ -280,16 +322,22 @@ async function run() {
     appleUS: args.apple ? await appleSearch() : null,
     github: args.github ? githubSearch() : null };
   report.summary = summarize(report.observations);
+  report.aiVisibility = aiVisibility(report.observations);
   if (args.baseline) report.comparison = compare(JSON.parse(await readFile(args.baseline, 'utf8')), report);
   if (args.json) return console.log(JSON.stringify(report, null, 2));
   console.log(`${report.target} — page checks, not rankings`);
-  for (const { url, missing, deviceGaps } of report.pages)
-    console.log(url, [...missing, ...deviceGaps].join('; ') || 'no gaps detected');
+  for (const { url, missing, deviceGaps, googleExtended } of report.pages)
+    console.log(url, [...missing, ...deviceGaps].join('; ') || 'no gaps detected',
+      `| Google-Extended (non-Search grounding and training): ${googleExtended ? 'allowed' : 'restricted'}`);
   console.log('Search Console (non-brand queries, average position):');
   if (report.googleSearchConsole) console.table(report.googleSearchConsole.slice(0, 25));
   else console.log('Not measured. Supply --gsc Queries.csv');
   console.log('Observed results (counts; zero samples means unknown, not absent):');
   console.table(report.summary);
+  if (report.aiVisibility.length) {
+    console.log('AI recommendations by prompt and context (rate = recommendations / scored answers):');
+    console.table(report.aiVisibility);
+  }
   if (report.observations.length) console.table(report.observations);
   if (report.comparison) {
     console.log('Page changes, matched observations and matched Search Console average positions:');

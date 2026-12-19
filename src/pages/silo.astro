@@ -20,16 +20,16 @@ const description = 'Plozz is a free, open-source Silo client for Apple TV, iPho
     <PageHero
       eyebrow="Silo"
       title="Silo, without compatibility mode."
-      lead="Plozz is a free, open-source Silo client for Apple TV, iPhone and iPad. Approve your device in a browser, then choose your Silo profile."
+      lead="Plozz is a free, open-source Silo client for Apple TV, iPhone and iPad. Use your Silo watchlist and resume movies and shows through Silo’s native v2 API."
     />
 
     <Showcase
-      question="Does it use the native API?"
-      detail="Yes. Enter your Silo web address. Plozz connects to Silo’s native v2 API, not its Jellyfin compatibility listener."
+      question="Do I need Jellyfin compatibility mode?"
+      detail="No. Enter your Silo web address, approve the device in a browser and choose your Silo profile. Plozz connects directly to Silo."
     >
       <ul class="proof">
         <li><span>Libraries</span><span>Browse Silo on its own or alongside your other servers</span></li>
-        <li><span>Playback</span><span>Native sessions, progress and resume</span></li>
+        <li><span>Progress</span><span>Choose <a href={`${DOCS_URL}/appearance/#read-watch-indicators`}>watch indicators</a> on posters without changing your history</span></li>
         <li><span>Watchlist</span><span>Read and update your Silo watchlist</span></li>
         <li><span>Subtitles</span><span>Search, download and load subtitles for the playing file</span></li>
       </ul>
@@ -54,7 +54,7 @@ const description = 'Plozz is a free, open-source Silo client for Apple TV, iPho
     >
       <ul class="proof">
         <li><span>Native height limits</span><span>480p, 720p, 1080p and 2160p / 4K</span></li>
-        <li><span>Conversion</span><span>H.264 with stereo AAC, subject to server capabilities</span></li>
+        <li><span>Conversion</span><span>H.264 with mono or stereo AAC, subject to <a href={`${DOCS_URL}/streaming-quality/#change-one-video`}>Silo’s conversion limits</a></span></li>
         <li><span>Not currently offered</span><span>240p, 1440p or HEVC conversion through Silo’s native API</span></li>
         <li><span>Original HEVC files</span><span>Still playable; conversion support is a separate question</span></li>
         <li><span>HDR</span><span>Conversion may change the format; not every HDR conversion will play</span></li>
@@ -64,7 +64,7 @@ const description = 'Plozz is a free, open-source Silo client for Apple TV, iPho
     <FactSection
       title="Worth knowing"
       facts={[
-        { name: 'Offline on iPhone and iPad', value: 'Native download authorization and device registration. Completed copies play offline; Original preserves embedded tracks, while reduced copies use server-selected audio.' },
+        { name: 'Offline on iPhone and iPad', value: 'Silo must allow downloads. Original keeps embedded tracks intact. New smaller copies can keep multiple audio languages, but conversion can change the audio format.' },
         { name: 'Version selection', value: 'Switch files from the player on every platform, keeping position and settings on the active Silo account. Different editions may have different timelines.' },
         { name: 'Alphabet navigation', value: 'Jump through name-sorted Silo and combined libraries. Deep jumps resolve on demand and can be cancelled.' },
         { name: 'Subtitle sources', value: 'Search needs an available, configured source on the Silo server. Results belong to the playing file and session.' },

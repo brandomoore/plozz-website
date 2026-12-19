@@ -7,7 +7,7 @@ import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import Closer from '../components/Closer.astro';
-import { DOCS_URL } from '../data/site';
+import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = 'Free IPTV & Live TV player for Apple TV — Plozz';
 const description = 'Bring your IPTV to Apple TV, iPhone and iPad. M3U playlists, Xtream accounts, XMLTV guides, favorites and four-channel Multiview in a free, open-source player.';
@@ -29,8 +29,8 @@ const faqs = [
     a: 'Yes. Plozz channels can build a lineup from accessible Plex, Jellyfin and Emby movie and TV libraries. Automatic lineups use your real library metadata; custom channels are also available. This is your own media arranged as a schedule, not a supplied TV service.',
   },
   {
-    q: 'Does Live TV include catch-up or recording management?',
-    a: 'No. Catch-up and recording management are not part of the current Live TV implementation. Stream and guide compatibility depend on your source. The source-setup introduction includes an Experimental note on Apple TV, iPhone and iPad.',
+    q: 'Can I rewind live TV or replay an earlier program?',
+    a: 'On supported channels, Plozz keeps up to 30 minutes of video while you watch full screen. To replay an earlier program from the guide, you need IPTV catch-up and matching listings from your provider. Neither option saves a recording. Plozz doesn’t manage DVR recordings. Live TV is marked Experimental during setup.',
   },
 ];
 const faqLd = {
@@ -45,6 +45,7 @@ const faqLd = {
 ---
 
 <Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
   <main>
     <PageHero
@@ -74,7 +75,7 @@ const faqLd = {
         <li><span>Guide and search</span><span>Browse programs, search and filter by category</span></li>
         <li><span>Favorites and recents</span><span>Shortcuts that belong to your Plozz profile</span></li>
         <li><span>Home shortcuts</span><span>Recently watched channels and a favorites-first Live TV row, controlled by your Home settings</span></li>
-        <li><span>Every screen</span><span>Remote-focused navigation on Apple TV; native browsing on iPhone and iPad</span></li>
+        <li><span>Missed a show?</span><span><a href={`${DOCS_URL}/live-tv-replay/#replay-a-program`}>Replay from the guide</a> with compatible IPTV sources, not Plex, Emby, Jellyfin or library channels</span></li>
       </ul>
     </Showcase>
 

@@ -481,7 +481,7 @@ and Silo on Apple TV, iPhone, iPad and Mac. The benchmark includes Mac searches
 independently of the platforms advertised in the published server guides.
 Use the unchanged, unbranded queries in
 fresh conversations or searches. Record the date (`YYYY-MM-DD`), consistent
-context (country, language, product/model, search mode and trial number), and
+context (country, language, product/model and search mode), and
 evidence (answer text for AI, capture reference for Google). Leave untested rows
 blank. Keep private captures, exports and reports under ignored `build/`.
 
@@ -489,10 +489,12 @@ blank. Keep private captures, exports and reports under ignored `build/`.
   separated by `|`, starting at position one. Exclude ads and AI summaries.
   `rank` matches the website, app repository or App Store listing; `siteRank`
   counts only Plozz web properties. A missing match applies only to the recorded depth.
-- **ChatGPT, Gemini and Claude:** use `|` between explicitly ranked app names,
-  `unranked` for options without a preference or `none` for no recommendation.
-  Use `Plozz` or `Plozz Player` for this app. Record citation URLs separately
-  with `|`. A mention or a citation alone is not a recommendation.
+- **ChatGPT, Gemini and Claude:** use `|` between explicitly ranked app names.
+  For equally recommended options use `unranked:App A|App B` (no rank). Use
+  `none` for no recommendation, including answers that only discuss or rule out
+  apps. Use `Plozz` or `Plozz Player` for this app. Record direct citation URLs
+  separately with `|`, not all related links. A mention or link isn't a vote.
+  Legacy `unranked` with a Plozz mention leaves its recommendation unknown.
 - **Search Console:** export the English `Queries.csv` from the [Performance
   report](https://search.google.com/search-console/performance/search-analytics).
   Alternatively, replace `--gsc <file>` with `--gsc-api YYYY-MM-DD:YYYY-MM-DD`
@@ -501,6 +503,29 @@ blank. Keep private captures, exports and reports under ignored `build/`.
   include non-brand server queries; `exact` ignores case, spaces and hyphens.
   CTR is a fraction and position is impression-weighted, not a snapshot rank.
   Google may omit low-volume queries. Missing data means unknown.
+
+For a smaller repeated AI pilot, generate a separate worksheet:
+
+```bash
+npm run -s visibility -- --ai-sheet > build/visibility/ai-round1.csv
+npm run visibility -- --live --observations build/visibility/ai-round1.csv
+```
+
+This samples six unbranded prompts, including playback, offline and mixed-source
+decisions, three times per assistant. Keep `context` fixed across fresh trials;
+the optional `trial` column distinguishes repeated observations (default `1`).
+Keep failed requests blank. Use a new file each round. `aiVisibility` reports
+recommendations / scored answers per prompt, assistant and context, separately
+from first choices, mentions and links to Plozz properties. Three trials are a
+pilot, not a stable rank. Don't pool API outputs with consumer answers or Google
+AI Mode with Gemini. [Repeated recommendations vary](https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/).
+
+The [Google-Extended](https://developers.google.com/crawling/docs/google-extended)
+robots preference covers both non-Search grounding and training. It is reported
+separately from Search eligibility. Google's [generative AI report](https://support.google.com/webmasters/answer/16984139)
+covers Search AI Mode and AI Overviews, not the Gemini app. Don't import it as
+organic `Queries.csv` or as a recommendation. Robots permission alone doesn't
+verify successful crawler requests or indexing.
 
 ```bash
 npm run -s visibility -- --live --observations build/visibility/samples.csv \
@@ -511,7 +536,7 @@ npm run visibility -- --live --observations build/visibility/next.csv \
 
 All inputs are optional. Compare equal Search Console windows and filters after
 recrawling. Snapshot comparisons match earlier observations by engine, query,
-context and Google depth. `--json` includes all matching queries, not just the
+context, trial and Google depth. `--json` includes all matching queries, not just the
 25 most viewed. `--apple` separately checks the US Apple Search API by server
 name and app ID, not device-specific App Store results or web rankings.
 

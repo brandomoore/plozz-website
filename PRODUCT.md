@@ -85,7 +85,7 @@ The whole site uses the same layout system, including the utility pages:
   Reserve the larger gaps for the boundaries between groups. Set section
   titles at roughly twice the size of feature labels rather than shrinking body copy.
 - Pair a real library view with a device sync diagram. Give Apple TV profiles
-  their own section with a mix of full-bleed photos and dimensional avatars.
+  their own section with a small row of full-bleed profile photos on the page background.
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
   opt into reopening their last-used Plozz profile; this is not an iCloud
   setting or a permanent server-user assignment. Use three
@@ -219,8 +219,11 @@ the sources section below the hero and social artwork, not in extra hero paragra
 `/live-tv` owns the details. Current capabilities were checked against
 [`docs/live-tv-prototype.md` at e95ccd6](https://github.com/brandomoore/Plozz/blob/e95ccd6c907cfbac64b3c3ee8aca902a266c7428/docs/live-tv-prototype.md)
 on October 17, 2026: up to four-channel Multiview, guide/search, favorites,
-recents, Home channel shortcuts and generated library channels. Catch-up and
-recording management are not supported. Imported M3U files and saved Multiview
+recents, Home channel shortcuts and generated library channels. [Build 77.0](https://github.com/brandomoore/Plozz/releases/tag/release/077.0)
+adds [local rewind and IPTV replay](https://docs.plozz.app/live-tv-replay/).
+Distinguish up to 30 minutes of temporary full-screen history from provider
+catch-up with matching listings. Neither is DVR recording management.
+Imported M3U files and saved Multiview
 compositions stay device-local. Provider limits and permissions still apply.
 
 ## Accessibility & Inclusion

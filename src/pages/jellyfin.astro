@@ -11,7 +11,7 @@ import SubtitleStyles from '../components/SubtitleStyles.astro';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = "Free Jellyfin client for Apple TV, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Play original files, skip marked intros and download episodes on mobile.";
+const description = "Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Play MKV remuxes, use dual subtitles and download episodes on mobile.";
 
 const compatibility = [
   {
@@ -61,17 +61,18 @@ const compatibility = [
     <PageHero
       eyebrow={"Jellyfin"}
       title={"Your Jellyfin library, on every screen."}
-      lead="Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Choose your server and sign in with Quick Connect or your password."
+      lead="Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Watch with two subtitle tracks or save episodes on your phone or tablet."
     />
 
     <Showcase
-      question={"Does it play the original?"}
-      detail="Plozz plays a broad range of original files on the device. Choose a lower streaming-quality limit on iPhone or iPad when you need the server to convert instead."
+      question="Can I play a Jellyfin remux on Apple TV?"
+      detail="Plozz can play compatible MKV remuxes directly from Jellyfin. The tracks inside the file, your device and your display determine what you see and hear."
     >
       <ul class="proof">
         <li><span>Dolby Digital Plus</span><span>Original E-AC-3 JOC stream on compatible native paths</span></li>
         <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround or lossless FLAC</span></li>
-        <li><span>Your server</span><span>Original delivery when possible; conversion when required</span></li>
+        <li><span>Dolby Vision</span><span>Profile 7 plays in HDR10. Check <a href="/formats/#high-dynamic-range">other profiles and fallbacks</a>.</span></li>
+        <li><span>Direct play</span><span>Incompatible streams may still need server conversion</span></li>
       </ul>
     </Showcase>
 
@@ -85,13 +86,12 @@ const compatibility = [
 
     <Showcase
       question={"Does it skip intros?"}
-      detail="When your Jellyfin server provides intro and credit markers."
+      detail="Yes. Plozz uses Jellyfin’s markers and can check community databases for missing intros and credits. Coverage varies by title."
     >
       <ul class="proof">
-        <li><span>Off</span><span>Never touch it</span></li>
-        <li><span>On</span><span>Show a Skip button</span></li>
-        <li><span>Auto (delay)</span><span>Skip after five seconds, cancellable</span></li>
-        <li><span>Auto (instant)</span><span>Gone before you notice</span></li>
+        <li><span>Manual</span><span>Show a Skip button or leave skipping off</span></li>
+        <li><span>Automatic</span><span>Skip instantly or after 1 to 30 seconds</span></li>
+        <li><span>Server markers only</span><span>Turn off <a href={`${DOCS_URL}/playback/#autoplay-and-skipping`}>Use community markers</a> in playback settings</span></li>
       </ul>
     </Showcase>
 
@@ -100,10 +100,10 @@ const compatibility = [
       facts={[
         { name: 'Mobile quality', value: 'iPhone/iPad movies and episodes get per-network presets or Custom resolution and total bitrate. Local and remote networks default to Maximum; cellular starts at 720p / 2 Mbps.' },
         { name: 'Conversion choices', value: 'Automatic, Prefer HEVC or Prefer H.264 where supported. Server configuration, encoder support and permissions apply; HDR conversion isn’t guaranteed.' },
-        { name: 'Offline downloads', value: 'Save films and episodes on iPhone and iPad. Download quality is separate from streaming quality.' },
+        { name: 'Offline downloads', value: 'On iPhone and iPad, choose Original to keep all embedded audio tracks. A smaller Jellyfin download may keep just one.' },
         { name: 'Versions in the player', value: 'Change files or editions on the active Jellyfin account, keeping position, pause state, speed, quality and matching tracks. Different cuts may have different timelines.' },
         { name: 'Find your place', value: 'A–Z navigation in name-sorted libraries, collections, extras and a combined watchlist.' },
-        { name: 'Your server user', value: 'Jellyfin owns permissions and watch history. Plozz profiles separately control presentation and which libraries appear.' },
+        { name: 'Your server user', value: 'Sign in with Quick Connect or your password. Your Jellyfin user controls access and watch history. Your Plozz profile chooses which libraries appear.' },
       ]}
     />
 

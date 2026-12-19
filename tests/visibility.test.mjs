@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import robotsParser from 'robots-parser';
-import { compare, githubSearch, inspect, observations, searchConsole, searchConsoleAPI, sheet, summarize } from '../tools/visibility.mjs';
+import { aiSheet, aiVisibility, compare, githubSearch, inspect, observations, searchConsole, searchConsoleAPI, sheet, summarize } from '../tools/visibility.mjs';
 
 const query = 'free open source jellyfin client for apple tv';
 const header = sheet().split('\n')[0];
@@ -46,6 +46,28 @@ test('rank, unordered mention, citation and observed absence are independent', (
   ]);
   assert.equal(summarize(samples).find(s => s.engine === 'Gemini').first, 1);
   assert.equal(summarize(samples).find(s => s.engine === 'ChatGPT').top3, 1);
+});
+
+test('AI pilot repeats neutral prompts without counting blanks or mixing contexts and ranks', () => {
+  assert.doesNotMatch(aiSheet(), /plozz/i);
+  assert.deepEqual(observations(aiSheet()), []);
+  const [columns, ...lines] = aiSheet().split('\n');
+  const trials = lines.filter(s => s.startsWith('Gemini,') && s.includes('remuxes'));
+  const answers = ['unranked:Plozz|Other,Plozz and Other both fit,', 'none,Plozz is not a fit,https://plozz.app/',
+    'unranked,Plozz appears in the text,'];
+  const recorded = trials.map((s, i) => s.replace(',,,,,,', `,2026-12-16,US-en,${answers[i]},`));
+  const input = [columns, ...recorded, recorded[0].replace('US-en', 'UK-en')].join('\n');
+  const samples = observations(input);
+  assert(samples.every(s => s.first === null && s.rank === null));
+  assert.deepEqual(aiVisibility(samples).map(s => [s.samples, s.scored, s.recommendationRate, s.mentions, s.citations]),
+    [[3, 2, 0.5, 3, 1], [1, 1, 1, 1, 0]]);
+  assert.equal(aiVisibility([samples[2]])[0].recommendationRate, null);
+  const diff = compare({ pages: [], observations: samples }, { pages: [],
+    observations: observations(input.replaceAll('12-16', '12-17')) });
+  assert.deepEqual(diff.observations.map(s => s.beforeRecommended), [true, false, null, true]);
+  assert.throws(() => observations(input.replace('unranked:Plozz|Other', 'unranked:')), /Invalid ordered/);
+  assert.throws(() => observations(input.replace('Plozz and Other both fit', 'Only Other fits')), /evidence/);
+  assert.throws(() => observations(input + '\n' + recorded[1]), /Duplicate/);
 });
 
 test('Google matches exact app identities and separates the site from other listings', () => {
@@ -114,11 +136,14 @@ test('only earlier observations from the same context and depth are comparable',
 test('closing copy and hidden text cannot answer the intro; report crawler and response restrictions', () => {
   const identity = 'Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad';
   const page = inspect({ server: 'Jellyfin', sitemap: new Set(), homepageLinks: [],
-    robots: robotsParser('https://plozz.app/robots.txt', 'User-agent: OAI-SearchBot\nDisallow: /jellyfin/'),
+    robots: robotsParser('https://plozz.app/robots.txt', 'User-agent: OAI-SearchBot\nUser-agent: Claude-User\nUser-agent: Google-Extended\nDisallow: /jellyfin/'),
     html: `<main><section class="page-hero"><h1>Jellyfin</h1><span hidden>${identity}</span>
       <script>${identity}</script></section><section>${identity}</section></main>`, headers: 'noindex' });
   assert(page.missing.some(gap => gap.startsWith('introduction:')));
   assert(page.missing.includes('OAI-SearchBot robots.txt access'));
+  assert(page.missing.includes('Claude-User robots.txt access'));
+  assert.equal(page.googleExtended, false);
+  assert(!page.missing.some(gap => gap.startsWith('Google')));
   assert(page.missing.some(gap => gap.includes('noindex')));
   assert.equal(page.deviceGaps.length, 3);
 });

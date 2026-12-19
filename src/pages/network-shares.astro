@@ -8,37 +8,27 @@ import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
 import SubtitleStyles from '../components/SubtitleStyles.astro';
-import { DOCS_URL } from '../data/site';
+import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = "Network shares on Apple TV, iPhone and iPad — Plozz";
-const description = "Plozz plays video straight off a network share on Apple TV, iPhone and iPad. SMB3, NFS, WebDAV, SFTP with key auth, FTP over TLS. No media server needed.";
+const description = "Plozz is a free, open-source NAS player for Apple TV, iPhone and iPad. Play files over SMB, NFS, WebDAV, SFTP or FTP without a media server.";
 
 const compatibility = [
   {
     "name": "SMB",
-    "value": "SMB3 only. Plozz refuses SMB1 and SMB2 rather than quietly falling back."
+    "value": "Use SMB3 to connect to a shared folder on your NAS or Windows PC."
   },
   {
     "name": "SFTP",
-    "chips": [
-      "Password",
-      "OpenSSH key",
-      "PEM key"
-    ]
+    "value": "Sign in with a username and password, not an SSH key."
   },
   {
-    "name": "FTP",
-    "chips": [
-      "Anonymous",
-      "Named",
-      "Explicit TLS",
-      "Implicit TLS",
-      "Cert pinning"
-    ]
+    "name": "FTP and FTPS",
+    "value": "Use ftps:// for implicit TLS. Plain FTP is unencrypted."
   },
   {
     "name": "NFS",
-    "value": "Mount an export and browse it."
+    "value": "Browse an NFSv3 export using its access rules."
   },
   {
     "name": "WebDAV",
@@ -48,22 +38,24 @@ const compatibility = [
 ---
 
 <Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
 
   <main>
     <PageHero
       eyebrow={"Network shares"}
       title={"A folder of films is a perfectly good library."}
+      lead="Plozz is a free, open-source player for Apple TV, iPhone and iPad. Watch directly from your NAS over SMB, WebDAV, NFS, SFTP or FTP."
     />
 
     <Showcase
       question={"Do I need a media server?"}
     >
       <ul class="proof">
-        <li><span>No media server</span><span>No Plex, Jellyfin, Emby or Silo required</span></li>
+        <li><span>No media server</span><span><a href={`${DOCS_URL}/network-shares/#connect-a-folder`}>Connect a folder</a> without installing Plex, Jellyfin, Emby or Silo</span></li>
         <li><span>Folders or a library</span><span>Browse files directly or let Plozz scan and match them</span></li>
         <li><span>Nothing to transcode</span><span>No middleman to re-encode</span></li>
-        <li><span>Merged in</span><span>Sits beside your servers, if you have any</span></li>
+        <li><span>Mixed sources</span><span>Keep your shares, media servers and <a href="/live-tv/">IPTV channels</a> in one app</span></li>
       </ul>
     </Showcase>
 
@@ -94,7 +86,7 @@ const compatibility = [
         <li><span>Sidecar subtitles</span><span>SRT, ASS, SSA and VTT</span></li>
         <li><span>Where it looks</span><span>The same folder, and a Subs folder beside it</span></li>
         <li><span>Up Next lead time</span><span>15, 20, 30, 45 or 60 seconds</span></li>
-        <li><span>Resume</span><span>Plozz keeps playback progress for recognized share titles</span></li>
+        <li><span>Resume</span><span><a href={`${DOCS_URL}/network-shares/#keep-your-place`}>Watch history for shares</a> stays on this device, separate from iCloud Sync</span></li>
       </ul>
     </Showcase>
 

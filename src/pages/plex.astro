@@ -60,7 +60,7 @@ const compatibility = [
     <PageHero
       eyebrow={"Plex"}
       title={"Your Plex library. Your player."}
-      lead="Plozz is a free, open-source Plex client for Apple TV, iPhone and iPad. Link your Plex account and choose your own servers or ones shared with you."
+      lead="Plozz is a free, open-source Plex client for Apple TV, iPhone and iPad. Browse your own and shared Plex libraries alongside Jellyfin and NAS folders."
     />
 
     <Showcase
@@ -83,13 +83,14 @@ const compatibility = [
     </Showcase>
 
     <Showcase
-      question={"What you get with Plex"}
+      question="What if I have the same movie on Plex and Jellyfin?"
+      detail="All Libraries can group matching copies on one card without moving either file. Some titles may still appear twice."
     >
       <ul class="proof">
-        <li><span>Subtitle search</span><span>Find and load one from inside the player</span></li>
-        <li><span>Subtitle styling</span><span>Always yours, never the server’s</span></li>
-        <li><span>Skip intros</span><span>Reads the markers your server provides</span></li>
-        <li><span>Plex Home</span><span>Server users keep their own history and restrictions, separate from Plozz profiles</span></li>
+        <li><span>Before playback</span><span>Open More actions and choose <a href={`${DOCS_URL}/combined-libraries/#choose-among-copies`}>Server or Version</a> when available</span></li>
+        <li><span>During playback</span><span>Switch versions on the same account, not between servers</span></li>
+        <li><span>Watch history</span><span>Turn off <a href={`${DOCS_URL}/profiles-and-sync/#keep-watch-history-separate`}>Sync across servers</a> before watching to keep progress separate</span></li>
+        <li><span>Plex Home</span><span><a href={`${DOCS_URL}/downloads/#browse-only-your-downloads`}>Offline Mode</a> shows only the current user’s completed downloads</span></li>
       </ul>
     </Showcase>
 
@@ -111,8 +112,8 @@ const compatibility = [
       facts={[
         { name: 'Quality on iPhone and iPad', value: 'Movie and episode presets or Custom resolution and total-bitrate limits, saved per Plozz profile for local, remote Wi-Fi/Ethernet and cellular connections.' },
         { name: 'Original or converted', value: 'Keep the original when it fits. Automatic and codec preferences use supported server conversion; hardware transcoding generally needs Plex Pass. HDR and audio can change.' },
-        { name: 'Offline on mobile', value: 'Download films and episodes on iPhone and iPad, subject to the server’s permissions and capabilities.' },
-        { name: 'Change versions', value: 'Choose another file or edition on the active account in the TV or mobile player. Position and playback settings carry over, but different cuts needn’t share the same timeline.' },
+        { name: 'Offline on mobile', value: 'Download films and episodes on iPhone and iPad if your server allows it. Sign in as the right Plex Home user before going offline.' },
+        { name: 'Editions and intros', value: 'Plozz keeps your position when you change editions, but different cuts can have different timelines. Skip intros when Plex supplies markers.' },
         { name: 'Libraries and extras', value: 'Collections, bonus videos and A–Z jumps in name-sorted individual or combined libraries.' },
         { name: 'Current stream info', value: 'See measured conversion dimensions, codecs and audio when known, separately from original-file metadata and selected quality limits.' },
       ]}

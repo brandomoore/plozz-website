@@ -11,7 +11,7 @@ import SubtitleStyles from '../components/SubtitleStyles.astro';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = "Free Emby client for Apple TV, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Search for subtitles while watching or download films on iPhone and iPad.";
+const description = "Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Browse mixed libraries by title or folder and watch offline on mobile.";
 
 const compatibility = [
   {
@@ -61,7 +61,7 @@ const compatibility = [
     <PageHero
       eyebrow={"Emby"}
       title={"Emby, not an afterthought."}
-      lead="Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Sign in directly to your server or use Emby Connect."
+      lead="Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Browse movies and shows together or open the folders you organized on your server."
     />
 
     <Showcase
@@ -84,13 +84,14 @@ const compatibility = [
     </Showcase>
 
     <Showcase
-      question={"What stays with Emby?"}
+      question="Can I keep my Emby folder layout?"
+      detail="Yes. Both views in a Mixed Content library leave your files in place."
     >
       <ul class="proof">
-        <li><span>History</span><span>Playback progress and watched state go back to your server</span></li>
-        <li><span>Libraries</span><span>Movies, shows and music, with collections and extras</span></li>
-        <li><span>Skip markers</span><span>Intros and credits where the server provides them</span></li>
-        <li><span>Permissions</span><span>Your Emby user’s access rules still apply</span></li>
+        <li><span>Browse</span><span>See movies and shows together, including titles inside folders</span></li>
+        <li><span>Folders</span><span>Follow your <a href={`${DOCS_URL}/library/#browse-an-emby-mixed-content-library`}>original folder structure</a></span></li>
+        <li><span>History</span><span>Progress and watched status go back to your Emby user</span></li>
+        <li><span>Access</span><span>Sign in directly or use <a href={`${DOCS_URL}/servers/#use-emby-connect`}>Emby Connect</a>. Your server permissions still apply.</span></li>
       </ul>
     </Showcase>
 
@@ -101,7 +102,7 @@ const compatibility = [
         { name: 'Conversion limits', value: 'Automatic, Prefer HEVC or Prefer H.264 where supported. Emby’s encoder settings and entitlements apply; HDR tone mapping may require Premiere, and conversion success isn’t guaranteed.' },
         { name: 'Offline downloads', value: 'Save films and episodes on iPhone and iPad. These use their own download controls, not the current streaming-quality limit.' },
         { name: 'Files and editions', value: 'Switch on the active Emby account from the TV or mobile player, keeping position and settings. Different cuts can have different timelines.' },
-        { name: 'Library navigation', value: 'Jump to a letter in name-sorted individual and combined libraries, with remote-focused navigation on Apple TV.' },
+        { name: 'Library navigation', value: 'Browse music, collections and extras. On Apple TV, jump to a letter in name-sorted libraries. Skip intros and credits when Emby supplies markers.' },
         { name: 'Clear playback facts', value: 'Current converted-stream formats are separate from the original file. Unknown output never inherits the original’s HDR or Atmos badge.' },
       ]}
     />

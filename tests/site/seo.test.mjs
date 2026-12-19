@@ -251,7 +251,7 @@ test('IPTV is prominent in navigation, home sources, social metadata and its own
   assert.equal(metadata(liveTv, 'twitter:title'), metadata(liveTv, 'og:title'));
   assert.match(built('sitemap-0.xml'), /<loc>https:\/\/plozz\.app\/live-tv\/<\/loc>/);
   const content = plain(liveTv);
-  for (const term of ['M3U', 'Xtream', 'XMLTV', 'Multiview', 'four channels', 'Plex', 'Jellyfin', 'Emby', 'Experimental', 'iPhone and iPad', 'does not provide a channel catalog', 'not part of the current Live TV implementation', 'Imported playlist files remain on the importing device']) {
+  for (const term of ['M3U', 'Xtream', 'XMLTV', 'Multiview', 'four channels', 'Plex', 'Jellyfin', 'Emby', 'Experimental', 'iPhone and iPad', 'does not provide a channel catalog', 'up to 30 minutes', 'IPTV catch-up and matching listings', 'Neither option saves a recording', 'Imported playlist files remain on the importing device']) {
     assert(content.includes(term), `Missing IPTV capability or boundary: ${term}`);
   }
 });
@@ -321,6 +321,15 @@ test('homepage distinguishes Dolby Vision playback from Profile 7 fallback and l
   assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
 });
 
+test('share setup matches the app’s sign-in options, not underlying transport capabilities', () => {
+  const shares = built('network-shares/index.html');
+  const text = plain(shares);
+  assert.match(text, /username and password, not an SSH key/);
+  assert.match(text, /ftps:\/\/ for implicit TLS/);
+  assert.match(text, /NFSv3/);
+  assert.doesNotMatch(text + metadata(shares, 'description'), /OpenSSH key|PEM key|explicit TLS|SFTP with key auth/i);
+});
+
 test('screenshots reference only the reviewed capture inventory', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
@@ -351,16 +360,19 @@ test('one source grid immediately follows the studio and distinguishes servers, 
   assert(faq.mainEntity.some((item) => item.name === homeCopy.faqInfuseQuestion));
 });
 
-test('server guides introduce the same free app on all devices and link from the sources section', async () => {
+test('all six source guides identify the same free app and link to relevant instructions', async () => {
   const app = structured(home).find(item => item['@type'] === 'SoftwareApplication');
   assert.equal(app['@id'], 'https://plozz.app/#app');
   const sources = home.match(/<ul class="confluence-sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
-  for (const path of ['/network-shares/', '/live-tv/']) assert(sources.includes(`href="${path}"`));
-  for (const page of await audit(false)) {
-    const path = new URL(page.url).pathname;
+  const servers = await audit(false);
+  for (const page of servers) {
     assert.deepEqual([...page.missing, ...page.deviceGaps], [], page.url);
+  }
+  for (const path of [...servers.map(page => new URL(page.url).pathname), '/network-shares/', '/live-tv/']) {
     assert(sources.includes(`href="${path}"`));
-    const guide = structured(built(`${path.slice(1)}index.html`)).find(item => item['@id'] === app['@id']);
+    const html = built(`${path.slice(1)}index.html`);
+    const guide = structured(html).find(item => item['@id'] === app['@id']);
+    assert.match(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="https:\/\/docs\.plozz\.app\/[^"]+\/#[^"]+"/, path);
     assert.equal(guide.installUrl, app.installUrl);
     assert.equal(guide.isAccessibleForFree, true);
     assert.deepEqual(guide.sameAs, app.sameAs);
