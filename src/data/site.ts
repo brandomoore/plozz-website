@@ -108,7 +108,7 @@ export const FORMAT_TABLE = [
   {
     group: 'Containers and sources',
     rows: [
-      { name: 'MKV', note: '' },
+      { name: 'MKV', note: 'Including 4K Blu-ray remuxes with multiple audio and subtitle tracks' },
       { name: 'MP4 and MOV', note: '' },
       { name: 'WebM, AVI, OGG, FLV', note: '' },
       { name: 'MPEG-TS', note: 'Including live broadcast' },

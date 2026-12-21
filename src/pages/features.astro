@@ -25,7 +25,7 @@ import '../styles/features.css';
 
 const title = 'Plozz features — Free native media player for Apple TV, iPhone and iPad';
 const description =
-  'One free, open-source player for Plex, Jellyfin, Emby, Silo, NAS and IPTV. Get 4K playback with AetherEngine, pre-roll trailers, dual subtitles and downloads.';
+  'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. One free, open-source player for Plex, Jellyfin, Emby, Silo, NAS and IPTV.';
 const playback = [
   { id: 'picture', title: '4K direct play', detail: 'Play MKV in Dolby Vision, HDR10+ or HLG on compatible displays.' },
   { id: 'audio', title: 'HDMI audio', detail: 'Experimental passthrough in the Apple TV beta sends TrueHD or DTS-HD MA to a compatible receiver.' },
@@ -44,8 +44,8 @@ const playback = [
       <FilmPreview mode="cinema" {...clips.cinema} />
     </PageHero>
 
-    <PageSection id="playback" layout="demo" headingId="does-everything-need-transcoding" title="Powered by AetherEngine">
-      <p slot="intro">Play a full 4K Blu-ray remux straight from your NAS. <a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes it on your device.</p>
+    <PageSection id="playback" layout="demo" headingId="does-everything-need-transcoding" title="Built for 4K Blu-ray remuxes">
+      <p slot="intro">Your NAS serves the file. <a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes the original video on your Apple TV, iPhone or iPad.</p>
       <PreviewSelector name="engine" label="Explore playback features" views={playback}>
         <EngineArt slot="picture" view="picture" />
         <EngineArt slot="audio" view="audio" />

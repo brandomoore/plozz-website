@@ -71,7 +71,9 @@ The whole site uses the same layout system, including the utility pages:
   color outward in a broad, faint glow; no separate drifting shapes. Use
   neutral surfaces for the drive and broadcast monitor illustrations. Leave
   screens and provider marks untinted.
-- Distinguish media-server support from direct network-share support.
+- Distinguish media-server support from direct network-share support. For NAS
+  owners, lead with 4K Blu-ray remux playback without a media server. Show the
+  share path and filenames as readable text beside the artwork, not on it.
 - Use authentic provider assets without altering their artwork.
 - Make every visible word earn its place; prefer short labels over explanatory copy.
 - Vary section treatment by importance instead of repeating the same container pattern.
