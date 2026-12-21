@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 366" fill="none">
+ <title>Four-bay desktop network storage</title>
+ <defs>
+  <linearGradient id="shell" x1=".2" y1="0" x2=".85" y2="1">
+   <stop stop-color="#989da3"/><stop offset=".07" stop-color="#616568"/><stop offset=".37" stop-color="#464b50"/><stop offset=".75" stop-color="#34383b"/><stop offset="1" stop-color="#23272b"/>
+  </linearGradient>
+  <linearGradient id="lid" x1="0" y1=".5" x2="1" y2=".58">
+   <stop stop-color="#878785"/><stop offset=".36" stop-color="#555b61"/><stop offset=".8" stop-color="#404750"/><stop offset="1" stop-color="#536471"/>
+  </linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2=".54" y2="1">
+   <stop stop-color="#556673"/><stop offset=".15" stop-color="#2a343d"/><stop offset=".6" stop-color="#141a22"/><stop offset="1" stop-color="#0d1014"/>
+  </linearGradient>
+  <linearGradient id="edge"><stop stop-color="#606975"/><stop offset=".24" stop-color="#85929e"/><stop offset=".5" stop-color="#4b545d"/><stop offset="1" stop-color="#171d23"/></linearGradient>
+  <linearGradient id="tray" x1="0" y1="0" x2=".34" y2="1">
+   <stop stop-color="#56595d"/><stop offset=".09" stop-color="#414448"/><stop offset=".58" stop-color="#26292d"/><stop offset=".89" stop-color="#212428"/><stop offset="1" stop-color="#181a1e"/>
+  </linearGradient>
+  <linearGradient id="handle" x2="0" y2="1">
+   <stop stop-color="#83878a"/><stop offset=".07" stop-color="#515456"/><stop offset=".32" stop-color="#333639"/><stop offset=".8" stop-color="#1b1e20"/><stop offset="1" stop-color="#0d0f12"/>
+  </linearGradient>
+  <linearGradient id="polish" x1=".25" y1="0" x2=".75" y2="1">
+   <stop stop-color="#f6f4e6"/><stop offset=".45" stop-color="#37393b"/><stop offset=".7" stop-color="#0e1114"/><stop offset="1" stop-color="#a5adba"/>
+  </linearGradient>
+  <radialGradient id="light"><stop stop-color="#8bfff1" stop-opacity=".8"/><stop offset=".4" stop-color="#5afcca" stop-opacity=".25"/><stop offset="1" stop-color="#24ffbb" stop-opacity="0"/></radialGradient>
+  <pattern id="vents" width="6" height="6" patternUnits="userSpaceOnUse">
+   <circle cx="3" cy="3.6" r="1.85" fill="#ffffff26"/><circle cx="3" cy="3" r="1.85" fill="#06080c"/>
+  </pattern>
+  <g id="sled">
+   <rect x="1" y="1" width="62" height="235" rx="5" fill="#0a0b0c" stroke="#060709" stroke-width="2"/>
+   <rect x="2" y="3" width="60" height="229" rx="4" fill="url(#tray)"/>
+   <path d="M3 206V8Q3 4 7 4H57Q61 4 61 8" stroke="#b5b6b6" stroke-opacity=".55"/>
+   <path d="M60 7V225" stroke="#101215" stroke-width="2"/>
+   <rect x="10" y="13" width="44" height="17" rx="3" fill="url(#vents)"/>
+   <path d="M6 42H58V199Q58 204 53 204H11Q6 204 6 199Z" fill="#0f1114" stroke="#080a0b"/>
+   <rect x="7" y="40" width="50" height="155" rx="3" fill="url(#tray)" stroke="#424548"/>
+   <path d="M8 43V187" stroke="#858989" stroke-opacity=".45"/>
+   <rect x="7" y="177" width="50" height="21" rx="3" fill="url(#handle)"/>
+   <path d="M10 178H54" stroke="#888b8e" stroke-width=".6"/>
+   <circle cx="32" cy="151" r="9.5" fill="url(#polish)"/><circle cx="32" cy="151" r="8.2" fill="#080a0b"/>
+   <circle cx="32" cy="151" r="5.6" fill="url(#handle)" stroke="#6d7072" stroke-width=".8"/>
+   <path d="M32 147V155" stroke="#050608" stroke-width="2.7" stroke-linecap="round"/>
+   <rect x="11" y="211" width="42" height="14" fill="url(#vents)"/>
+  </g>
+  <g id="led">
+   <rect x="-8" y="-3" width="16" height="6" rx="3" fill="#101418" stroke="#595e60"/>
+   <ellipse rx="15" ry="10" fill="url(#light)"/><rect x="-6" y="-1.6" width="12" height="3.2" rx="1.6" fill="#baffdd"/>
+  </g>
+ </defs>
+ <path d="M37 314H84V334H40Q37 333 37 329ZM290 325H335V347H294Q290 346 290 342ZM425 280H458V301H425Z" fill="#13161b" stroke="#363a3d"/>
+ <path d="M21 51L144 14Q148 13 157 13L451 23Q467 24 468 38V282Q468 292 459 296L344 339L18 303Z" fill="url(#lid)" stroke="#82888b" stroke-width="1.1"/>
+ <path d="M345 62L463 28Q469 34 468 46V282Q468 292 459 296L344 339Z" fill="url(#wall)"/>
+ <path d="M339 61L454 26Q462 24 466 34" stroke="#b3d5ed" stroke-opacity=".56"/>
+ <path d="M341 62Q355 63 355 79V320Q355 336 341 340Z" fill="url(#edge)"/>
+ <g transform="matrix(1 -.345 0 1 369 118)">
+  <rect width="84" height="122" rx="7" fill="url(#vents)"/>
+ </g>
+ <g transform="matrix(1 .04 0 1 12 50)">
+  <rect width="341" height="277" rx="13" fill="url(#shell)" stroke="#666b70"/>
+  <path d="M1 259V15Q1 1 15 1H326Q340 1 340 16" stroke="#eef0ed" stroke-opacity=".62" stroke-width="1.4"/>
+  <path d="M3 264Q3 274 15 274H325Q338 274 338 260" stroke="#0c0e11" stroke-width="3"/>
+  <rect x="12" y="12" width="279" height="253" rx="8" fill="#101316" stroke="#a5a9ae" stroke-width="1.4"/>
+  <rect x="13" y="13" width="277" height="251" rx="7" fill="#080a0d" stroke="#000" stroke-width="2"/>
+  <path d="M14 258L22 250H282L289 258V260H14Z" fill="#292d31"/>
+  <use href="#sled" x="20" y="19"/><use href="#sled" x="86" y="19"/><use href="#sled" x="152" y="19"/><use href="#sled" x="218" y="19"/>
+  <path d="M299 1V275" stroke="#0006"/>
+  <use href="#led" x="319" y="34"/><use href="#led" x="319" y="63"/><use href="#led" x="319" y="81"/><use href="#led" x="319" y="99"/><use href="#led" x="319" y="117"/>
+  <rect x="309" y="191" width="20" height="10" rx="2" fill="#0b0e12" stroke="#777e85"/>
+  <path d="M312 197H326" stroke="#58789a" stroke-width="2.5"/>
+  <circle cx="319" cy="238" r="13" fill="#0b0d10" stroke="url(#polish)" stroke-width="2"/>
+  <circle cx="319" cy="238" r="10.5" fill="url(#handle)"/>
+  <path d="M319 231V238M315 233.7a6 6 0 1 0 8 0" stroke="#b8e7ff" stroke-width="1.7" stroke-linecap="round"/>
+ </g>
+</svg>

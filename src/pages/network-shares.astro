@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Closer from '../components/Closer.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
 import PageSection from '../components/PageSection.astro';
 import FilmPreview from '../components/FilmPreview.astro';
 import CaptionSample from '../components/CaptionSample.astro';
@@ -49,19 +50,14 @@ const compatibility = [
   <main class="shares">
     <PageHero
       title="Stream straight from your NAS."
-      lead="Play 4K Blu-ray remuxes without a media server. Plozz is free on Apple TV, Mac, iPhone and iPad."
+      lead="Play 4K Blu-ray remuxes over SMB, NFS or WebDAV without a media server."
     >
-      <ShareLibrary />
-    </PageHero>
-
-    <PageSection id="trailers-before-playback" layout="showcase" class="showcase showcase-reverse"
-      headingId="do-i-need-a-media-server" title="Pre-roll trailers from your NAS">
-      <Fragment slot="intro">
-        <p>Play local trailers before movies and episodes. Plozz finds matching files beside the movie or in a Trailers folder. No media server needed.</p>
-        <p>Browse <a href={`${DOCS_URL}/network-shares/#connect-a-folder`}>shared folders</a> alongside your other libraries and <a href="/live-tv/">IPTV channels</a>.</p>
+      <Fragment slot="actions">
+        <DownloadButton />
+        <span class="availability">Free on Apple TV, Mac, iPhone and iPad.</span>
       </Fragment>
-      <FilmPreview mode="preroll" {...clips.sintel} movie={clips.helheim} />
-    </PageSection>
+      <ShareLibrary slot="artwork" />
+    </PageHero>
 
     <Showcase
       title="Browse your NAS by folder or poster"
@@ -76,6 +72,15 @@ const compatibility = [
         <li><span>Library scans</span><span>Scan changed folders while Plozz is open, with a daily deep scan.</span></li>
       </ul>
     </Showcase>
+
+    <PageSection id="trailers-before-playback" layout="showcase" class="showcase showcase-reverse"
+      headingId="do-i-need-a-media-server" title="Pre-roll trailers from your NAS">
+      <Fragment slot="intro">
+        <p>Play local trailers before movies and episodes. Plozz finds matching files beside the movie or in a Trailers folder. No media server needed.</p>
+        <p>Browse <a href={`${DOCS_URL}/network-shares/#connect-a-folder`}>shared folders</a> alongside your other libraries and <a href="/live-tv/">IPTV channels</a>.</p>
+      </Fragment>
+      <FilmPreview mode="preroll" {...clips.sintel} movie={clips.helheim} />
+    </PageSection>
 
     <Showcase
       title="Dual subtitles from your own files"
@@ -104,23 +109,13 @@ const compatibility = [
 </Layout>
 
 <style>
-  .shares :global(.page-hero) { padding-block: 0 var(--guide-inset); }
-  .shares :global(.page-hero .section-frame) {
-    position: relative; isolation: isolate;
-    display: grid; grid-template-rows: 1fr auto; align-items: center;
-    min-height: clamp(500px, 46vw, 600px);
-  }
-  .shares :global(.hero-copy) { padding-block: var(--guide-hero-space); max-width: 45%; }
-  .shares :global(h1) { font-size: clamp(2.75rem, 4.6vw, 3.75rem); line-height: 1.07; max-width: 16ch; }
-  .shares :global(.page-hero-lead) { max-width: 24rem; color: #e2e4e6; }
-  @media (48rem <= width < 58rem) {
-    .shares :global(.hero-copy) { padding-block: var(--guide-group); max-width: 48%; }
-    .shares :global(h1) { font-size: 2.25rem; }
-  }
-  @media (width < 48rem) {
-    .shares :global(.page-hero .section-frame) { min-height: 0; }
-    .shares :global(.hero-copy) { padding-block: var(--guide-group) 16px; max-width: none; }
-    .shares :global(h1) { font-size: clamp(2.25rem, 6vw, 2.75rem); }
+  .shares :global(.page-hero) { padding-block: var(--guide-group); }
+  .shares :global(h1) { font-size: clamp(2.25rem, 4.1vw, 3.5rem); line-height: 1.07; max-width: 15ch; }
+  .shares :global(.page-hero-lead) { max-width: 36ch; }
+  .shares :global(.page-hero-cta) { flex-direction: column; align-items: start; gap: 12px; }
+  .availability { color: var(--text-muted); font-size: .875rem; }
+  @media (768px <= width < 1024px) {
+    .shares :global(.page-hero .section-frame) { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
   }
   #what-about-subtitles-and-up-next { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (width < 768px) {

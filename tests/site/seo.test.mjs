@@ -366,23 +366,13 @@ test('homepage distinguishes Dolby Vision playback from Profile 7 fallback and l
   assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
 });
 
-test('each sample NAS movie selects its own film still without loading a video in the hero', () => {
-  const hero = built('network-shares/index.html').match(/<section\b[^>]*\bpage-hero\b[\s\S]*?<\/section>/)[0];
-  assert.doesNotMatch(hero, /<video\b/);
-  const choices = [...hero.matchAll(/<label\b[^>]*>(.*?)<\/label>/gs)].map(([, contents]) => contents);
-  assert(choices.length > 1);
-  assert.equal(choices.filter(option => option.includes(' checked')).length, 1);
-  const films = new Set();
-  for (const option of choices) {
-    const name = option.match(/name="nas-movie" value="([^"]+)"/)[1];
-    assert.equal(plain(option), `${name}.mkv`);
-    const images = [...option.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(([, url]) => url);
-    const still = `/films/${name.toLowerCase()}.webp`;
-    assert.deepEqual(images, [still, still]);
-    assert(readFileSync(new URL(`../../dist${still}`, import.meta.url)).length);
-    films.add(still);
-  }
-  assert.equal(films.size, choices.length);
+test('the NAS hero shows the Plozz library and leads into folder browsing, not a film picker', () => {
+  const shares = built('network-shares/index.html');
+  const hero = shares.match(/<section\b[^>]*\bpage-hero\b[\s\S]*?<\/section>/)[0];
+  assert.match(hero, /<img\b[^>]*src="\/screenshots\/plozz-demo-tv-store-library-/);
+  assert.match(hero, /href="https:\/\/apps\.apple\.com\//);
+  assert.doesNotMatch(hero, /<video\b|\/films\/|\.mkv/i);
+  assert.match(shares, /id="can-a-folder-look-like-a-library"[\s\S]*id="trailers-before-playback"/);
 });
 
 test('share setup matches the app’s sign-in options, not underlying transport capabilities', () => {

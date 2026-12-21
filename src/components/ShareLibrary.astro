@@ -1,108 +1,63 @@
 ---
-import { Icon } from 'astro-icon/components';
-
-const movies = [
-  { name: 'Spring', still: '/films/spring.webp' },
-  { name: 'Charge', still: '/films/charge.webp' },
-  { name: 'Nocturne', still: '/films/nocturne.webp' },
-];
+import Shot from './Shot.astro';
+import nas from '../assets/hero/nas.svg';
+import kit from '../assets/hero/studio-hardware.webp';
+import '../styles/tv-frame.css';
 ---
 
-<fieldset class="share-library">
-  <legend class="sr-only">Preview a movie from the sample NAS</legend>
-  <div class="files">
-    <div class="path">
-      <Icon name="ph:hard-drives" aria-hidden="true" />
-      NAS <span>/</span> Movies
-    </div>
-    {movies.map(({ name, still }, index) => (
-      <label>
-        <input class="sr-only" type="radio" name="nas-movie" value={name} checked={index === 0} />
-        <span class="file">
-          <img src={still} alt="" fetchpriority={index === 0 ? 'high' : 'low'} />
-          <code>{name}.mkv</code>
-        </span>
-        <span class="backdrop" aria-hidden="true">
-          <img src={still} alt="" fetchpriority={index === 0 ? 'high' : 'low'} />
-        </span>
-      </label>
-    ))}
+<figure class="tv-stage" data-frame="tv">
+  <div class="device">
+    <Shot
+      name="plozz-demo-tv-store-library"
+      alt="Plozz on Apple TV showing the library and Continue Watching row"
+      sizes="(max-width: 639px) calc(88vw - 35px), (max-width: 767px) calc(88vw - 113px), (max-width: 1023px) calc(49vw - 77px), min(51vw - 80px, 563px)"
+      loading="eager" fetchpriority="high"
+    />
   </div>
-</fieldset>
+  <img class="nas" src={nas.src} width={nas.width} height={nas.height} alt="Four-bay NAS" />
+  <img class="kit" src={kit.src} width={kit.width} height={kit.height} alt="Apple TV and remote" />
+</figure>
 
 <style>
-  .share-library { min-width: 0; border: 0; }
-  .files, .path, .file { display: flex; align-items: center; gap: 12px; }
-  .files { gap: var(--guide-inset); font-size: .9375rem; }
-  .path { margin-right: auto; }
-  .path svg { width: 24px; height: 24px; }
-  .path span { color: var(--text-dim); }
-  .file {
-    position: relative; min-height: 44px; padding-block: 8px 12px;
-    color: var(--text-muted); cursor: pointer;
+  .tv-stage {
+    position: relative; isolation: isolate; container-type: inline-size;
+    width: 100%; max-width: 640px; aspect-ratio: 1.4; margin: 0; justify-self: center;
+    background: radial-gradient(ellipse 48% 15% at 52% 84%, #94aaba36, transparent);
   }
-  .file::after {
-    content: ""; position: absolute; inset: auto 0 0; height: 2px;
-    background: var(--border-bright);
+  .tv-stage::before {
+    content: ""; position: absolute; inset: 5% 5% 22% 15%; z-index: -1;
+    background: #416f8970; filter: blur(64px);
   }
-  .file img { width: clamp(60px, 6.5vw, 84px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; opacity: .7; }
-  code { font: inherit; overflow-wrap: anywhere; }
-  label:hover .file, :checked + .file { color: var(--text); }
-  label:hover .file img, :checked + .file img { opacity: 1; }
-  :checked + .file::after { background: currentColor; }
-  :focus-visible + .file { outline: 2px solid currentColor; outline-offset: 4px; }
-
-  /* The whole stage changes with the file, but only its label is a hit target. */
-  .backdrop {
-    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
-    opacity: 0; mask-image: linear-gradient(to top, transparent 7%, black 34%);
+  .tv-stage[data-frame=tv] > .device {
+    position: absolute; width: 88%; right: 2%; top: 3%;
+    --edge: 1px; --radius: .65cqw;
+    background: linear-gradient(125deg, #bec4cd, #41444a 18%, #16191d 49%, #717982 94%, #cacccf);
+    box-shadow: 0 1.8cqw 3cqw #0009;
   }
-  .backdrop img {
-    width: 100%; height: 100%; object-fit: cover; object-position: 66% 56%;
-    mask-image: linear-gradient(to right, transparent, #0002 27%, black 61%);
+  .device :global(picture) {
+    display: block; padding: .6cqw;
+    border-radius: inherit; position: relative; background: #08090b;
   }
-  label + label .backdrop img {
-    width: 76%; margin-left: auto; object-position: 32% 36%;
-    mask-image: linear-gradient(to right, transparent, #0003 22%, black 55%);
+  .device :global(img) { display: block; width: 100%; height: auto; }
+  .device :global(picture)::after {
+    content: ""; position: absolute; inset: .6cqw;
+    background: linear-gradient(115deg, #edf7ff20, transparent 29% 54%, #e8f3ff08 54.3%, #fff1 68%, transparent 68.3%),
+      radial-gradient(ellipse at 95% -12%, #e1f3ff24, transparent 52%);
+    mask-image: linear-gradient(black, transparent 92%);
   }
-  :checked ~ .backdrop { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) {
-    .backdrop { transition: opacity .5s ease; }
-    .backdrop img { transition: scale .8s ease-out; }
-    input:not(:checked) ~ .backdrop img { scale: 1.025; }
+  .tv-stage[data-frame=tv] > .device::before {
+    width: 15%; height: 10%; clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+    background: linear-gradient(#000e, transparent 60%, #0005),
+      linear-gradient(90deg, #8c9096, #33383f 3%, #535860 12%, #252831 67%, #13161c 94%, #777c82);
   }
-  @media (48rem <= width < 58rem) {
-    .files { gap: 16px; font-size: .875rem; }
-    .file, .path { gap: 8px; }
+  .tv-stage[data-frame=tv] > .device::after {
+    width: 39%; height: 5.7%; transform: none; border-radius: 0;
+    clip-path: polygon(12% 0, 88% 0, 100% 75%, 100% 92%, 99% 100%, 1% 100%, 0 92%, 0 75%);
+    background: linear-gradient(transparent 69%, #c1c8ce 73%, #575e67 78%, #14161b 95%, #050608),
+      radial-gradient(ellipse at 50% 0%, #06080ce0, transparent 50%),
+      linear-gradient(112deg, #a5a7ab, #61656a 15%, #383c45 61%, #23262b 84%, #55595e);
   }
-  @media (width < 48rem) {
-    .share-library {
-      --bleed: var(--text-inset);
-      position: relative; container-type: inline-size; margin-inline: calc(-1 * var(--bleed));
-      padding: 0 var(--bleed);
-    }
-    .share-library::before { content: ""; display: block; aspect-ratio: 2 / 1; margin-inline: calc(-1 * var(--bleed)); }
-    .backdrop {
-      bottom: auto; aspect-ratio: 2 / 1;
-      mask-image: linear-gradient(transparent, black 22% 77%, transparent);
-    }
-    label .backdrop img, label + label .backdrop img { width: 100%; mask-image: none; }
-    .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap); }
-    .path { grid-column: 1 / -1; margin-top: 12px; }
-    .file { flex-direction: column; gap: 8px; font-size: clamp(.875rem, 3.7vw, 1rem); }
-    .file img { width: 100%; }
-  }
-  @media (width < 640px) {
-    .share-library { --bleed: var(--guide-rail); }
-  }
-  @container (width < 19.5rem) {
-    .files { grid-template-columns: minmax(0, 1fr); }
-    .file { flex-direction: row; gap: 12px; font-size: .9375rem; }
-    .file img { width: 72px; }
-  }
-  @media (forced-colors: active) {
-    .backdrop { display: none; }
-    .share-library::before { display: none; }
-    :checked + .file { text-decoration: underline; }
-  }
+  .nas, .kit { position: absolute; height: auto; filter: drop-shadow(0 1cqw 1.2cqw #000b); }
+  .nas { width: 29%; bottom: 0; left: 0; }
+  .kit { width: 36%; bottom: 0; right: 5%; }
 </style>
