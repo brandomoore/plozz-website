@@ -73,7 +73,8 @@ The whole site uses the same layout system, including the utility pages:
   screens and provider marks untinted.
 - Distinguish media-server support from direct network-share support. For NAS
   owners, lead with 4K Blu-ray remux playback without a media server. Show the
-  share path and filenames as readable text beside the artwork, not on it.
+  share path and filenames as upright, readable controls. Let the selected
+  film fill the hero, with a separate crop below the copy on small screens.
 - Use authentic provider assets without altering their artwork.
 - Make every visible word earn its place; prefer short labels over explanatory copy.
 - Vary section treatment by importance instead of repeating the same container pattern.

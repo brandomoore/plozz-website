@@ -392,9 +392,9 @@ from [`src/data/previewClips.ts`](src/data/previewClips.ts). Distinguish server
 pre-rolls from trailers Plozz picks across libraries, including Silo and shares.
 Keep the film credits and adaptation notes on `/media-credits/`.
 
-On [`/network-shares/`](src/pages/network-shares.astro), `ShareLibrary` pairs
-a reviewed Apple TV capture with the same film’s example movie, trailer and
-subtitle filenames. The subtitle demo uses the actual WebVTT filenames as
+On [`/network-shares/`](src/pages/network-shares.astro), `ShareLibrary` lets
+visitors select a sample MKV to preview a credited film still. The thumbnail
+and backdrop share one image URL. The subtitle demo uses the actual WebVTT filenames as
 switch labels so visitors can try either track or both together.
 
 [`src/pages/infuse-alternative.astro`](src/pages/infuse-alternative.astro) is the

@@ -1,115 +1,108 @@
 ---
 import { Icon } from 'astro-icon/components';
-import Shot from './Shot.astro';
-import { spectrum } from '../data/heroDevices';
 
-const folderLip = 'M3 35Q2 27 10 27H37C44 27 45 23 52 23H90Q98 23 97 31';
-const files = [
-  { icon: 'ph:film-strip', name: 'Sol Levante.mkv' },
-  { icon: 'ph:film-slate', name: 'Sol Levante-trailer.mp4' },
-  { icon: 'ph:subtitles', name: 'Sol Levante.en.srt' },
+const movies = [
+  { name: 'Spring', still: '/films/spring.webp' },
+  { name: 'Charge', still: '/films/charge.webp' },
+  { name: 'Nocturne', still: '/films/nocturne.webp' },
 ];
 ---
 
-<figure class="product-art share-library" aria-label="A movie and its companion files on a network share">
-  <Shot name="plozz-demo-tv-home" class="library-screen"
-    alt="Sol Levante on the Plozz Home screen on Apple TV" loading="eager" fetchpriority="high"
-    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 767px) min(100vw - 128px, 620px), (max-width: 1023px) 620px, min(58.33vw - 91px, 620px)" />
-  <figcaption>
-    <div class="share">
-      <svg class="folder" viewBox="0 0 100 78" fill="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="share-light">
-            {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
-          </linearGradient>
-          <linearGradient id="folder-face" x2=".1" y2="1">
-            <stop stop-color="#545b6c" />
-            <stop offset=".38" stop-color="#343a48" />
-            <stop offset="1" stop-color="#181a21" />
-          </linearGradient>
-        </defs>
-        <path d="M6 11Q6 3 14 3H34C42 3 42 11 50 11H86Q94 11 94 19V62H6Z"
-          fill="url(#folder-face)" stroke="#848998" />
-        <rect x="12" y="15" width="76" height="36" rx="4" fill="#d1dbed" />
-        <rect x="9" y="20" width="82" height="36" rx="4" fill="#8895a6" />
-        <path d={`${folderLip}L93 67Q92 74 85 74H15Q8 74 7 67Z`}
-          fill="url(#folder-face)" stroke="#656b79" />
-        <path d={folderLip} stroke="url(#share-light)" stroke-width="2" />
-        <g stroke="currentColor" stroke-width="2">
-          <rect x="46" y="38" width="8" height="6" rx="1.5" />
-          <rect x="37" y="54" width="8" height="6" rx="1.5" />
-          <rect x="55" y="54" width="8" height="6" rx="1.5" />
-          <path d="M50 44V49M41 54V49H59V54" />
-        </g>
-      </svg>
-      <code><span>smb://nas/</span>Movies</code>
+<fieldset class="share-library">
+  <legend class="sr-only">Preview a movie from the sample NAS</legend>
+  <div class="files">
+    <div class="path">
+      <Icon name="ph:hard-drives" aria-hidden="true" />
+      NAS <span>/</span> Movies
     </div>
-    <svg class="paths" viewBox="0 0 140 80" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="share-wire" href="#share-light" gradientUnits="userSpaceOnUse" x2="140" />
-        <g id="share-branches">
-          {[0, 40, 80].map(y => <path pathLength="100" vector-effect="non-scaling-stroke" d={`M0 40C80 40 64 ${y} 140 ${y}`} />)}
-        </g>
-      </defs>
-      <use href="#share-branches" stroke="url(#share-wire)" stroke-opacity=".65" />
-      <use href="#share-branches" class="read" stroke="white" stroke-width="1.5" />
-    </svg>
-    <ul>
-      {files.map(({ icon, name }) => <li><Icon name={icon} aria-hidden="true" /><code>{name}</code></li>)}
-    </ul>
-  </figcaption>
-</figure>
+    {movies.map(({ name, still }, index) => (
+      <label>
+        <input class="sr-only" type="radio" name="nas-movie" value={name} checked={index === 0} />
+        <span class="file">
+          <img src={still} alt="" fetchpriority={index === 0 ? 'high' : 'low'} />
+          <code>{name}.mkv</code>
+        </span>
+        <span class="backdrop" aria-hidden="true">
+          <img src={still} alt="" fetchpriority={index === 0 ? 'high' : 'low'} />
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>
 
 <style>
-  .share-library { width: 100%; container-type: inline-size; }
-  .share-library :global(.library-screen) {
-    width: 100%; height: auto; border-radius: var(--guide-radius);
-    outline: 1px solid var(--border); outline-offset: -1px;
+  .share-library { min-width: 0; border: 0; }
+  .files, .path, .file { display: flex; align-items: center; gap: 12px; }
+  .files { gap: var(--guide-inset); font-size: .9375rem; }
+  .path { margin-right: auto; }
+  .path svg { width: 24px; height: 24px; }
+  .path span { color: var(--text-dim); }
+  .file {
+    position: relative; min-height: 44px; padding-block: 8px 12px;
+    color: var(--text-muted); cursor: pointer;
   }
-  figcaption {
-    --row: 2.5rem;
-    display: grid; align-items: center;
-    grid-template-columns: auto minmax(0, 1fr) max-content; gap: 20px;
-    max-width: 33rem; margin: var(--guide-inset) auto 0;
-    font-size: 1.0625rem; line-height: 1.4;
+  .file::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 2px;
+    background: var(--border-bright);
   }
-  .share { display: grid; justify-items: center; gap: 8px; }
-  .folder { width: 6rem; height: auto; }
-  code { overflow-wrap: anywhere; }
-  .share code { font: 1rem/1.4 var(--font-mono); }
-  .share span, li + li { color: var(--text-muted); }
-  .paths { width: 100%; height: calc(2 * var(--row)); overflow: visible; }
-  .read { opacity: 0; stroke-dasharray: 16 100; }
-  li { display: flex; align-items: center; gap: 12px; min-height: var(--row); }
-  li:first-child { font-weight: var(--w-strong); }
-  li code { font: inherit; }
-  li svg { width: 1.3em; height: 1.3em; flex: none; }
-  @container (width < 30rem) {
-    figcaption { width: fit-content; max-width: 100%; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 1rem; }
-    .paths { display: none; }
-    .share { display: flex; align-items: center; gap: 12px; }
-    .folder { width: 2.75rem; flex: none; }
-    ul { margin-inline-start: 1.375rem; }
-    li { position: relative; padding-inline-start: 2rem; }
-    li::before, li:not(:last-child)::after {
-      content: ""; position: absolute; inset: 0 auto 0 0;
-      border-left: 1px solid var(--text-dim);
+  .file img { width: clamp(60px, 6.5vw, 84px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; opacity: .7; }
+  code { font: inherit; overflow-wrap: anywhere; }
+  label:hover .file, :checked + .file { color: var(--text); }
+  label:hover .file img, :checked + .file img { opacity: 1; }
+  :checked + .file::after { background: currentColor; }
+  :focus-visible + .file { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  /* The whole stage changes with the file, but only its label is a hit target. */
+  .backdrop {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
+    opacity: 0; mask-image: linear-gradient(to top, transparent 7%, black 34%);
+  }
+  .backdrop img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 66% 56%;
+    mask-image: linear-gradient(to right, transparent, #0002 27%, black 61%);
+  }
+  label + label .backdrop img {
+    width: 76%; margin-left: auto; object-position: 32% 36%;
+    mask-image: linear-gradient(to right, transparent, #0003 22%, black 55%);
+  }
+  :checked ~ .backdrop { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .backdrop { transition: opacity .5s ease; }
+    .backdrop img { transition: scale .8s ease-out; }
+    input:not(:checked) ~ .backdrop img { scale: 1.025; }
+  }
+  @media (48rem <= width < 58rem) {
+    .files { gap: 16px; font-size: .875rem; }
+    .file, .path { gap: 8px; }
+  }
+  @media (width < 48rem) {
+    .share-library {
+      --bleed: var(--text-inset);
+      position: relative; container-type: inline-size; margin-inline: calc(-1 * var(--bleed));
+      padding: 0 var(--bleed);
     }
-    li::before {
-      bottom: 50%; width: 1.25rem; border-bottom: 1px solid var(--text-dim);
-      border-bottom-left-radius: 8px;
+    .share-library::before { content: ""; display: block; aspect-ratio: 2 / 1; margin-inline: calc(-1 * var(--bleed)); }
+    .backdrop {
+      bottom: auto; aspect-ratio: 2 / 1;
+      mask-image: linear-gradient(transparent, black 22% 77%, transparent);
     }
+    label .backdrop img, label + label .backdrop img { width: 100%; mask-image: none; }
+    .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap); }
+    .path { grid-column: 1 / -1; margin-top: 12px; }
+    .file { flex-direction: column; gap: 8px; font-size: clamp(.875rem, 3.7vw, 1rem); }
+    .file img { width: 100%; }
   }
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .read { animation: read-share 1.2s ease-out; }
+  @media (width < 640px) {
+    .share-library { --bleed: var(--guide-rail); }
   }
-  @keyframes read-share {
-    from { stroke-dashoffset: 16; }
-    30%, 70% { opacity: 1; }
-    to { stroke-dashoffset: -100; }
+  @container (width < 19.5rem) {
+    .files { grid-template-columns: minmax(0, 1fr); }
+    .file { flex-direction: row; gap: 12px; font-size: .9375rem; }
+    .file img { width: 72px; }
   }
   @media (forced-colors: active) {
-    .folder { forced-color-adjust: none; }
-    .paths use { stroke: CanvasText; }
+    .backdrop { display: none; }
+    .share-library::before { display: none; }
+    :checked + .file { text-decoration: underline; }
   }
 </style>

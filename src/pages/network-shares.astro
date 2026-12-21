@@ -46,12 +46,12 @@ const compatibility = [
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
 
-  <main>
+  <main class="shares">
     <PageHero
       title="Stream straight from your NAS."
       lead="Play 4K Blu-ray remuxes without a media server. Plozz is free on Apple TV, iPhone and iPad."
     >
-      <ShareLibrary slot="artwork" />
+      <ShareLibrary />
     </PageHero>
 
     <PageSection id="trailers-before-playback" layout="showcase" class="showcase showcase-reverse"
@@ -104,6 +104,24 @@ const compatibility = [
 </Layout>
 
 <style>
+  .shares :global(.page-hero) { padding-block: 0 var(--guide-inset); }
+  .shares :global(.page-hero .section-frame) {
+    position: relative; isolation: isolate;
+    display: grid; grid-template-rows: 1fr auto; align-items: center;
+    min-height: clamp(500px, 46vw, 600px);
+  }
+  .shares :global(.hero-copy) { padding-block: var(--guide-hero-space); max-width: 45%; }
+  .shares :global(h1) { font-size: clamp(2.75rem, 4.6vw, 3.75rem); line-height: 1.07; max-width: 16ch; }
+  .shares :global(.page-hero-lead) { max-width: 24rem; color: #e2e4e6; }
+  @media (48rem <= width < 58rem) {
+    .shares :global(.hero-copy) { padding-block: var(--guide-group); max-width: 48%; }
+    .shares :global(h1) { font-size: 2.25rem; }
+  }
+  @media (width < 48rem) {
+    .shares :global(.page-hero .section-frame) { min-height: 0; }
+    .shares :global(.hero-copy) { padding-block: var(--guide-group) 16px; max-width: none; }
+    .shares :global(h1) { font-size: clamp(2.25rem, 6vw, 2.75rem); }
+  }
   #what-about-subtitles-and-up-next { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (width < 768px) {
     #what-about-subtitles-and-up-next { grid-template-columns: 1fr; }
