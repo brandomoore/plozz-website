@@ -50,7 +50,7 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
           <li>Install <a href={TESTFLIGHT_APP}>Apple's TestFlight app</a>.</li>
           <li>Open the <a href={TESTFLIGHT_URL}>Plozz invitation</a> on that device, accept it, then install Plozz.</li>
         </ol>
-        <h3>Apple TV</h3>
+        <h3 id="apple-tv">Apple TV</h3>
         <ol>
           <li>Install TestFlight on both your Apple TV and an iPhone or iPad. Use the same App Store account on both.</li>
           <li>Open the <a href={TESTFLIGHT_URL}>Plozz invitation</a> on the iPhone or iPad and accept it.</li>
@@ -86,7 +86,7 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 </Layout>
 
 <style>
-  #mac { scroll-margin-top: calc(var(--site-header-height) + 24px); }
+  #mac, #apple-tv { scroll-margin-top: calc(var(--site-header-height) + 24px); }
   .beta-copy {
     max-width: 62ch;
     color: var(--text-muted);

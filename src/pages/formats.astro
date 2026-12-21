@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: 'How does Plozz play surround sound?',
-    a: 'Compatible native playback can keep the original Dolby Digital Plus stream, including JOC metadata. Software playback decodes it to PCM. By default, TrueHD and DTS-HD MA play as channel-based audio. In the Apple TV beta, experimental HDMI passthrough lets a compatible receiver decode supported tracks instead.',
+    a: 'Compatible native playback can keep the original Dolby Digital Plus stream, including JOC metadata. Software playback decodes it to PCM. By default, TrueHD and DTS-HD MA play as channel-based audio. With experimental HDMI passthrough in the Apple TV beta, you choose which formats your receiver decodes.',
   },
   {
     q: 'Does it cost anything?',
@@ -64,7 +64,7 @@ const faqLd = {
       <PageSection class="reference-section" layout="index" headingId={section.id}>
         <Fragment slot="title">{section.group}</Fragment>
         {section.group === 'Audio' && (
-          <p slot="intro">For TrueHD and DTS-HD MA, see how to <a href="/apple-tv-audio-passthrough/">set up experimental lossless audio passthrough on Apple TV</a>.</p>
+          <p slot="intro"><a href="/apple-tv-audio-passthrough/">Test HDMI passthrough on Apple TV</a> for AC-3, E-AC-3, DTS core, DTS-HD and TrueHD. Enable each format independently in the beta.</p>
         )}
         <ul class="fmt-rows">
           {section.rows.map((row) => (

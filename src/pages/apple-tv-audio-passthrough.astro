@@ -10,23 +10,27 @@ import Closer from '../components/Closer.astro';
 import { SOFTWARE_LD } from '../data/site';
 
 const title = 'Apple TV audio passthrough: TrueHD and DTS-HD MA — Plozz';
-const description = 'Set up experimental lossless audio passthrough on Apple TV with Plozz, a free, open-source player. Check HDMI receiver support for Dolby TrueHD and DTS-HD MA.';
+const description = 'Send Dolby TrueHD and DTS-HD MA to your receiver over HDMI. Test five formats individually with Plozz’s built-in 5.1 samples. Free in the Apple TV beta (experimental).';
 const faqs = [
   {
     q: 'How do I know if my receiver is getting lossless audio?',
-    a: 'Check the input format on your receiver. In Plozz, Passthrough means the app is sending a bitstream. Source quality describes the original track. Neither confirms what the receiver decoded. A DTS-HD MA track can fall back to its lossy DTS core.',
+    a: 'Check your receiver’s input display for TrueHD or DTS-HD Master Audio. In Playback Diagnostics, Passthrough means Plozz is sending a bitstream. Source quality describes the original track. Neither confirms what your receiver decoded. A DTS-HD MA track can fall back to its lossy DTS core.',
+  },
+  {
+    q: 'What do the speaker lights show?',
+    a: 'Each light follows a channel in the test track. Listen for the sound from the matching speaker. The lights show what the track contains, not which speakers actually played. The separate 7.1 LPCM test checks uncompressed audio without changing your passthrough settings.',
   },
   {
     q: 'Is “Prefer lossless audio” the same as HDMI passthrough?',
     a: 'No. Passthrough sends the encoded track to your receiver for decoding. Prefer lossless audio applies when Plozz needs to convert a track instead. You can still get lossless audio as FLAC or PCM without passthrough.',
   },
   {
-    q: 'Can I use passthrough with Plex, Jellyfin or a network share?',
-    a: 'Yes, if Plozz receives the original track and playback supports passthrough. If your server converts the audio, choose a version with the original soundtrack or play the file directly from a network share.',
+    q: 'When does Plozz use HDMI passthrough?',
+    a: 'Open a movie or episode with the original audio track from your media server or network share. Play at normal speed with audio effects off and HDMI as the only output. Reopen the video after changing your format choices. Live TV and previews use regular playback.',
   },
   {
-    q: 'Why is there no sound?',
-    a: 'Keep the receiver volume low. It can take a few seconds to recognize the signal after you start, seek or resume. If you hear static or still have no sound, stop playback, set HDMI audio passthrough to Off and reopen the video.',
+    q: 'What if I hear static or no sound?',
+    a: 'Stop immediately if you hear static. Keep the volume low. If you hear nothing, your receiver may need a few seconds after you start, seek or resume. If silence continues, stop playback. Disable the affected format or choose More options → Turn all off, then reopen the video.',
   },
 ];
 const faqLd = {
@@ -47,26 +51,30 @@ const faqLd = {
     <PageHero
       art="audio"
       title="Lossless audio passthrough on Apple TV"
-      lead="Send Dolby TrueHD and DTS-HD Master Audio straight to a compatible AV receiver. Experimental HDMI passthrough is included free in the Plozz Apple TV beta."
-      cta={false}
-    />
+      lead="Let your AV receiver decode the original Dolby TrueHD or DTS-HD Master Audio soundtrack over HDMI. Test five formats in Plozz, speaker by speaker."
+    >
+      <p slot="actions">Experimental · <a href="/testflight/#apple-tv">Get the free Apple TV beta</a></p>
+    </PageHero>
 
     <PageSection class="reference-section" layout="index" headingId="setup" title="Set up HDMI passthrough">
-      <p slot="intro">Lower the volume on your receiver first. Incompatible equipment can produce loud static or no sound.</p>
+      <p slot="intro">Lower the volume on your receiver or soundbar before testing. Incompatible equipment can produce loud static or no sound. Stop immediately if you hear static.</p>
       <ol class="setup-steps">
-        <li>Connect Apple TV directly to a receiver that supports the soundtrack’s format. Use HDMI as the only audio output.</li>
-        <li>On Apple TV, open <strong>Settings → Video and Audio → Audio Format</strong> and turn off <strong>Continuous Audio Connection</strong>.</li>
-        <li>In Plozz, go to <strong>Settings → Playback → Audio → HDMI audio passthrough</strong>. Choose <strong>Standard + lossless</strong> and confirm.</li>
-        <li>Start a movie or episode at normal speed with audio effects off. Select the original audio track and check your receiver’s input display.</li>
+        <li>Connect Apple TV directly to a compatible AV receiver or soundbar. Use HDMI as the only audio output.</li>
+        <li>On Apple TV, open <strong>Settings → Video and Audio</strong>. Turn off <strong>Enhance Dialogue</strong> and <strong>Reduce Loud Sounds</strong>. Under <strong>Audio Format</strong>, turn off <strong>Continuous Audio Connection</strong>.</li>
+        <li>In Plozz, open <strong>Settings → Playback → Audio → HDMI audio passthrough</strong>. Choose <strong>Troubleshooting</strong> to check the remaining settings for your Apple TV.</li>
+        <li>Highlight a format and press Play/Pause on the remote. With the receiver volume low, choose <strong>Start test</strong> to hear a 20-second 5.1 sample.</li>
+        <li>Check your receiver’s input display and listen for each speaker. Choose <strong>Enable</strong> only if the format matches and the sound is clear. Repeat for any other formats you want.</li>
       </ol>
     </PageSection>
 
-    <PageSection class="reference-section" layout="index" headingId="formats" title="Which formats pass through?">
-      <p slot="intro">This setting applies to on-demand playback on this Apple TV. It doesn’t apply to Live TV or previews.</p>
+    <PageSection class="reference-section" layout="index" headingId="formats" title="Choose what your receiver decodes">
+      <p slot="intro">All five formats are off by default. Enable any combination on this Apple TV. Running a test alone doesn’t change your settings.</p>
       <ul class="proof">
-        <li><span>Off (default)</span><span>Plozz uses its usual audio playback.</span></li>
-        <li><span>Standard</span><span>Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3) and DTS core</span></li>
-        <li><span>Standard + lossless</span><span>Adds Dolby TrueHD and DTS-HD, including DTS-HD Master Audio (DTS-HD MA), on compatible setups</span></li>
+        <li><span>AC-3</span><span>Dolby Digital</span></li>
+        <li><span>E-AC-3</span><span>Dolby Digital Plus</span></li>
+        <li><span>DTS core</span><span>Regular DTS and the core track in compatible DTS-HD files</span></li>
+        <li><span>DTS-HD</span><span>Includes DTS-HD Master Audio (DTS-HD MA). Enable DTS core separately for regular DTS.</span></li>
+        <li><span>TrueHD</span><span>Dolby TrueHD</span></li>
       </ul>
     </PageSection>
 

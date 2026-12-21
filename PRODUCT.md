@@ -196,9 +196,11 @@ table. Mentioning an alternative is not a claim that it lacks those features.
 - "A format badge proves HDMI output." Current-stream facts, original metadata
   and selected quality limits are distinct. HDR conversions may fail or change
   HDR/audio, and throughput is not stream bitrate.
-- "Guaranteed lossless output." [Experimental HDMI passthrough](https://github.com/brandomoore/Plozz/blob/c99b5a772721ca01b9fc43b3daad4f4898df997c/docs/playback-engines.md#experimental-hdmi-audio-passthrough)
-  is opt-in for Apple TV on-demand playback. Keep receiver requirements, the
-  low-volume warning and DTS core fallback in `/apple-tv-audio-passthrough/`.
+- "Guaranteed lossless output." [Experimental HDMI passthrough](https://github.com/brandomoore/Plozz/blob/75760e49022c50e8cfafb7c3f55b912c473ba415/docs/playback-engines.md#experimental-hdmi-audio-passthrough)
+  is opt-in for on-demand playback in the Apple TV beta. Lead with receiver
+  decoding and the five independent format tests, not the retired presets.
+  Keep the low-volume warning, receiver input check and DTS core fallback
+  in `/apple-tv-audio-passthrough/`. The 7.1 LPCM reference is not passthrough.
 - "The latest build is available to all testers." Keep the public invitation;
   external availability depends on Apple's beta review.
 

@@ -722,8 +722,16 @@ test('Apple TV passthrough links to indexed setup instructions and qualifies los
   assert(built('sitemap-0.xml').includes(`<loc>https://plozz.app${path}</loc>`));
   const guide = built('apple-tv-audio-passthrough/index.html');
   const content = plain(guide.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
-  assert.match(content, /Lower the volume.*loud static.*Continuous Audio Connection.*Standard \+ lossless/);
-  assert.match(content, /Off \(default\)/);
+  assert.match(content, /Lower the volume.*loud static.*Enhance Dialogue.*Reduce Loud Sounds.*Continuous Audio Connection.*Troubleshooting.*Start test/);
+  assert.match(content, /5\.1 sample.*input display.*Enable.*off by default.*any combination/);
+  assert.doesNotMatch(content, /Standard \+ lossless/);
+  const formatsList = guide.match(/<ul class="proof"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const switches = [...formatsList.matchAll(/<li\b[^>]*>\s*<span\b[^>]*>([^<]+)<\/span>/g)];
+  assert.deepEqual(switches.map(match => match[1]), ['AC-3', 'E-AC-3', 'DTS core', 'DTS-HD', 'TrueHD']);
+  assert.match(content, /7\.1 LPCM.*without changing your passthrough settings/);
+  assert.match(content, /Turn all off/);
+  assert.match(guide, /href="\/testflight\/#apple-tv"/);
+  assert.match(built('testflight/index.html'), /id="apple-tv"/);
   assert.match(content, /lossy DTS core/);
   assert.doesNotMatch(plain(section) + content, /TestFlight/i);
   const faq = structured(guide).find(item => item['@type'] === 'FAQPage');
@@ -800,7 +808,7 @@ test('each comparison selects a Plozz workflow in place and keeps external sourc
 
 test('the Native Player comparison describes Plozz beta audio without speculating about other players', () => {
   const section = comparisons.split('id="native-player"')[1].split('</section>')[0];
-  assert.match(plain(section), /free Native Player alternative.*Apple TV beta.*experimental HDMI passthrough.*compatible receiver/i);
+  assert.match(plain(section), /free Native Player alternative.*compatible receiver.*Apple TV beta.*experimental HDMI passthrough/i);
   assert.match(plain(comparisons), /Native Player is a free download with in-app purchases/i);
   assert.doesNotMatch(plain(comparisons), /on-device audio decoding|patented|unlicensed|Native Player is (?:a )?paid/i);
 });
