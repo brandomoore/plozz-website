@@ -2299,7 +2299,7 @@ a.cell:hover .cell-arrow {
 }
 .sync-map > svg:first-child { width: 44px; height: 34px; color: #d7dbe4; }
 .sync-map .sync-routes { width: 100%; height: 50px; }
-.sync-endpoints { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.sync-endpoints { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
 .sync-endpoints span { display: grid; justify-items: center; gap: 6px; font-size: .79rem; color: var(--text-muted); }
 .sync-endpoints svg { width: 40px; height: 32px; color: var(--text); }
 .sync-signin { border-top: 1px solid var(--border); }
@@ -2316,7 +2316,7 @@ a.cell:hover .cell-arrow {
   .setup-spread, .feature-grid .household-band > .section-frame { grid-template-columns: 1fr; }
   .profile-window { aspect-ratio: 2.15; }
 }
-.passthrough-copy p {
+.passthrough-copy p, .music-copy p {
   margin: 0; max-width: 56ch; color: var(--text-muted); line-height: 1.55; text-wrap: pretty;
 }
 .control-link {

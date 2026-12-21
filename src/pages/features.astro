@@ -25,7 +25,7 @@ import '../styles/features.css';
 
 const title = 'Plozz features — Free native media player for Apple TV, Mac, iPhone and iPad';
 const description =
-  'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. One free, open-source player for Plex, Jellyfin, Emby, Silo, NAS and IPTV.';
+  'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. Stream music from Plex, Jellyfin or Emby. Free on Apple TV, Mac, iPhone and iPad.';
 const playback = [
   { id: 'picture', title: '4K direct play', detail: 'Play MKV in Dolby Vision, HDR10+ or HLG on compatible displays.' },
   { id: 'audio', title: 'HDMI passthrough', detail: 'Let your receiver decode TrueHD and DTS-HD MA. Test each format in the Apple TV beta (experimental).' },
@@ -121,8 +121,8 @@ const playback = [
     <PageSection id="can-i-watch-on-a-plane" layout="showcase" class="showcase"
       title="Take your movies offline" headingId="can-i-use-less-data">
       <Fragment slot="intro">
-        <p>Save movies and episodes on iPhone and iPad with their artwork and subtitles. Watch offline, switch to Picture in Picture or send a film to your TV with AirPlay.</p>
-        <p id="what-am-i-actually-streaming">Set your own limits for Wi-Fi and cellular. Check the resolution, codec and audio as you watch.</p>
+        <p>Download movies and episodes from supported sources on Mac, iPhone and iPad. Watch without an internet connection.</p>
+        <p id="what-am-i-actually-streaming">Check the resolution, codec and audio as you watch. On iPhone and iPad, set separate limits for Wi-Fi and cellular, switch to Picture in Picture or use AirPlay.</p>
         <a class="feature-link" href={`${DOCS_URL}/streaming-quality/`}>Streaming quality</a>
       </Fragment>
       <TravelPreview />
@@ -144,8 +144,9 @@ const playback = [
         </div>
         <div id="what-else-can-i-watch-or-listen-to">
           <MediaArt type="music" />
-          <h3>Music and extras</h3>
-          <p>Queue an album from Plex, Jellyfin or Emby. Browse bonus features or go straight to your home videos.</p>
+          <h3 id="music">A dedicated music player</h3>
+          <p>Browse artists, albums and playlists from Plex, Jellyfin or Emby. Queue a track, shuffle an album or keep listening in the background. On iPhone and iPad, music is in the beta.</p>
+          <a class="feature-link" href="/mac/#music">Music and lyrics on Mac</a>
         </div>
       </div>
     </PageSection>
@@ -155,7 +156,7 @@ const playback = [
       <Fragment slot="intro">
         <p>Arrange Home on your iPhone and open it on Apple TV. iCloud Sync brings your profiles, preferences, server details and watchlist along.</p>
         <p>Keep supported sign-ins in iCloud Keychain on iPhone and iPad. <a href="/privacy/#diagnostics">You control diagnostics.</a></p>
-        <a class="feature-link" href="/testflight/#mac">Explore the free native macOS beta</a>
+        <a class="feature-link" href="/mac/">Explore the native Mac app</a>
       </Fragment>
       <div class="sync-preview">
         <img src={tablet.src} width={tablet.width} height={tablet.height} alt="Plozz Home on iPad" loading="lazy" />

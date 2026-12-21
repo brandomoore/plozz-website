@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-People evaluating Plozz as a free media and IPTV player for Apple TV, Mac, iPhone, and iPad. They may use Jellyfin, Plex, Emby, Silo, direct network storage, or their own IPTV accounts and playlists. Distinguish the native macOS beta from the App Store iPad app on Apple silicon Macs.
+People evaluating Plozz as a free media, music and IPTV player for Apple TV, Mac, iPhone and iPad. They may use Jellyfin, Plex, Emby, Silo, direct network storage, or their own IPTV accounts and playlists. Include Mac as a native platform. Explain the installation channels where people download the app; don't present the iPad listing as native macOS.
 
 ## Product Purpose
 
@@ -164,8 +164,9 @@ table. Mentioning an alternative is not a claim that it lacks those features.
 
 - "Never transcodes." Mobile movie/episode quality limits can request server
   conversion. Originals play when they fit; capabilities and entitlements apply.
-- "The same features on every platform/provider." Offline downloads and
-  streaming-quality controls are iPhone/iPad features. Quality controls do not
+- "The same features on every platform/provider." Offline video downloads
+  include [native Mac](https://github.com/brandomoore/Plozz/releases/tag/release/080),
+  iPhone and iPad. Cellular streaming controls are mobile features. Quality controls do not
   apply to Apple TV, music, Live TV, downloads or network shares.
 - "Silo uses Jellyfin compatibility." It uses the native v2 API. Current native
   conversion supports 480p, 720p, 1080p and 2160p with H.264, not 240p, 1440p or

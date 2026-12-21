@@ -813,10 +813,18 @@ test('the Native Player comparison describes Plozz beta audio without speculatin
   assert.doesNotMatch(plain(comparisons), /on-device audio decoding|patented|unlicensed|Native Player is (?:a )?paid/i);
 });
 
-test('device FAQs distinguish the free native macOS beta from the App Store iPad app', () => {
+test('native Mac features are discoverable without mislabeling the App Store download', () => {
+  const mac = built('mac/index.html');
+  assert.match(built('sitemap-0.xml'), /<loc>https:\/\/plozz\.app\/mac\/<\/loc>/);
+  assert.match(mac, /href="\/testflight\/#mac"/);
+  assert.match(plain(mac), /Command-O.*native macOS.*Apple silicon.*macOS 15.*iPad app.*App Store.*synced lyrics.*Offline downloads/i);
+  assert.match(home, /href="\/mac\/"/);
+  assert.match(home, /href="\/features\/#music"/);
+  assert.match(home, /aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad"/);
   for (const html of [home, comparisons, landing]) {
     const faq = structured(html).find(item => item['@type'] === 'FAQPage');
-    assert(faq.mainEntity.some(item => /free native macOS beta.*iPad app.*App Store.*Apple silicon Macs.*macOS 15/i.test(item.acceptedAnswer.text)));
+    assert(faq.mainEntity.some(item => /native Mac app/i.test(item.acceptedAnswer.text)));
+    assert(faq.mainEntity.some(item => /Apple silicon.*iPad app.*App Store/i.test(item.acceptedAnswer.text)));
     const app = structured(html).find(item => item['@type'] === 'SoftwareApplication');
     assert.equal(app.offers.price, '0');
     assert.match(app.operatingSystem, /\bmacOS\b/);
@@ -832,7 +840,7 @@ test('positioning stays factual and retains free/open-source and platform qualif
   const note = plain(landing.match(/<section\b[^>]*aria-labelledby="other-players"[^>]*>([\s\S]*?)<\/section>/)[1]);
   assert.match(note, /I’d use Infuse for.*I think the interface looks better.*I help develop AetherEngine.*Brandon, Plozz developer/);
   assert.match(content, /Both players support 4K MKV.*iCloud sync.*Trakt.*dual subtitles.*Multiview/);
-  assert.match(plain(comparisons), /offline on iPhone and iPad.*streaming quality limits/i);
+  assert.match(plain(comparisons), /offline on Mac, iPhone and iPad.*streaming quality limits/i);
   assert.doesNotMatch(landing, /href="https:\/\/(?:firecore\.com|www\.videolan\.org)|Infuse set the bar|Infuse.*also supports cloud drives/);
   assert.doesNotMatch(content, /Plozz is the only free|better than Infuse|Infuse Pro|\$\d/i);
   assert.equal(structured(landing).some((item) => item.aggregateRating || item.review), false);

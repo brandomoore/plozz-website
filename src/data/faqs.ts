@@ -17,7 +17,8 @@ export const faqs: Faq[] = [
   { question: 'faqServerQuestion', answer: 'faqServerAnswer' },
   { question: 'faqPrivacyQuestion', answer: 'faqPrivacyAnswer', links: [{ field: 'faqPrivacyLink', href: '/privacy/' }] },
   { question: 'faqInstallQuestion', answer: 'faqInstallAnswer', links: [
-    { field: 'faqStoreLink', href: APP_STORE_URL }, { field: 'faqBetaLink', href: '/testflight/' },
+    { field: 'faqStoreLink', href: APP_STORE_URL }, { field: 'faqMacLink', href: '/mac/' },
+    { field: 'faqBetaLink', href: '/testflight/' },
   ] },
   { question: 'faqDevicesQuestion', answer: 'faqDevicesAnswer' },
   { question: 'faqSiloQuestion', answer: 'faqSiloAnswer', links: [{ field: 'faqSiloLink', href: '/silo/' }] },

@@ -58,11 +58,12 @@ const softwareLd = {
     "Skippable pre-roll trailers from Plex, Jellyfin, Emby, Silo and network shares before movies or episodes",
     "HDMI audio passthrough for Dolby TrueHD, DTS-HD, DTS core, AC-3 and E-AC-3 with individual 5.1 tests for compatible receivers (experimental, Apple TV beta)",
     "In-player file and edition switching on the active server",
-    "Offline downloads and movie/episode streaming-quality controls on iPhone and iPad",
+    "Offline downloads on Mac, iPhone and iPad; cellular streaming-quality controls on iPhone and iPad",
     "Dual subtitles, themes, per-profile settings and circadian mode",
     "IPTV via M3U playlists or Xtream accounts, XMLTV guides, authorized server channels and scheduled library channels",
     "Live TV guide, search, favorites, recently watched channels and up to four-channel Multiview",
-    "Music playback where supported by the source",
+    "Music player for Plex, Jellyfin and Emby with album browsing and a playback queue",
+    "Native macOS player with local files, desktop widgets and synced lyrics",
   ],
   image: `${SITE}${SOCIAL_IMAGE_PATH}`,
   author: {
@@ -107,7 +108,7 @@ const faqLd = {
 
 <Layout
   title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad"
-  description="Play 4K MKV remuxes over SMB or WebDAV. Stream from Plex, Jellyfin, Emby or Silo and watch IPTV / Live TV. Free and open source on Apple TV, Mac, iPhone and iPad."
+  description="Play movies, music and IPTV / Live TV on Apple TV, Mac, iPhone and iPad. Stream 4K MKV remuxes from a NAS, Plex, Jellyfin, Emby or Silo. Free and open source."
 >
   <link
     slot="head"
@@ -171,13 +172,14 @@ const faqLd = {
           <article class="setup-panel sync-panel">
             <h3><Copy field="syncSettingsTitle" /></h3>
             <Copy field="syncSettingsBody" optionalTag="p" />
-            <div class="sync-map" role="img" aria-label="iCloud sync between Apple TV, iPhone and iPad">
+            <div class="sync-map" role="img" aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad">
               <SyncCloud aria-hidden="true" />
-              <svg class="sync-routes" viewBox="0 0 300 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <path d="M150 0v58 M150 4c0 31-100 10-100 54 M150 4c0 31 100 10 100 54" stroke="currentColor" />
+              <svg class="sync-routes" viewBox="0 0 320 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M160 0v4 M160 4c0 31-120 10-120 54 M160 4c0 31-40 10-40 54 M160 4c0 31 40 10 40 54 M160 4c0 31 120 10 120 54" stroke="currentColor" />
               </svg>
               <div class="sync-endpoints" aria-hidden="true">
                 <span><SyncTVBox />Apple TV</span>
+                <span><Icon name="ph:laptop" />Mac</span>
                 <span><SyncPhone />iPhone</span>
                 <span><SyncTablet />iPad</span>
               </div>
@@ -267,6 +269,14 @@ const faqLd = {
         </ul>
       </SectionFrame>
     </section>
+
+    <PageSection id="music" layout="index" headingId="music-heading">
+      <Fragment slot="title"><Copy field="musicTitle" /></Fragment>
+      <div class="music-copy">
+        <p><Copy field="musicBody" /></p>
+        <a class="control-link" href="/features/#music"><Copy field="musicLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+      </div>
+    </PageSection>
 
     <PageSection id="trackers" headingId="trackers-heading">
       <Copy slot="title" field="trackersTitle" />

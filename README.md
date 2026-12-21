@@ -6,9 +6,10 @@ your own Jellyfin, Plex, Emby and Silo servers, network shares and IPTV / Live T
 
 Live at **[plozz.app](https://plozz.app)**.
 
-Download **[Plozz Player on the App Store](https://apps.apple.com/app/plozz-player/id6782668147)**
-for Apple TV, iPhone and iPad, or use the iPad app on Apple silicon Macs.
-The native macOS app is available in beta.
+Get **[Plozz Player on the App Store](https://apps.apple.com/app/plozz-player/id6782668147)**
+or [Plozz for Mac](https://plozz.app/mac/). The native Mac app supports local files,
+offline viewing, desktop widgets and music with synced lyrics. The App Store
+also offers the iPad app on Apple silicon.
 
 User guides live at **[docs.plozz.app](https://docs.plozz.app)** in the separate
 [plozz-docs repository](https://github.com/brandomoore/plozz-docs). Its daily
@@ -480,6 +481,58 @@ the external `BUG_ORDER` binding alongside existing bindings before activation.
 Verify the signed-out inbox API returns 401; the owner verifies sign-in.
 
 ## Search visibility
+
+### Private weekly monitor
+
+`npm run visibility:weekly` collects live signals, runs a web-grounded
+recommendation survey, and writes a self-contained `index.html` and
+`brief.json` under `~/.local/share/plozz-visibility/`. This directory is
+private, shared across disposable worktrees and never served by Astro. Use
+Node 22.12+ and an authenticated Copilot CLI with GPT-6.3 Astra and web search.
+This consumes Copilot credits. No background service or public posting is built in.
+
+Each Monday-based UTC week has 32 neutral questions (the first 20 mirror
+December 2026's audit) and three separate discovery searches. Each question
+uses a fresh temporary directory, no project instructions, and only `web_search`.
+Two workers checkpoint each answer. A run can retry up to three failures once;
+five consecutive failures halt new requests. Rerunning skips successes.
+`--trials 3` requests three trials per question instead of one. Only compare
+matching questions, trials and contexts. Counts are samples, not market share.
+No result or missing search evidence is not a vote against Plozz. Rankings
+come from explicit picks; citations must match URLs in the search results.
+Do not combine Copilot results with consumer products or API-only samples.
+
+```bash
+npm run -s visibility:weekly -- --prompts  # export neutral questions, no calls
+npm run visibility:weekly -- --signals    # refresh external checks, no inference
+npm run visibility:weekly -- --render     # local files only
+```
+
+The monitor keeps raw answers and links in `weeks/YYYY-MM-DD.json` and weekly
+signals separately. The optional `baseline.csv` uses the original 20 questions
+in order, one header row, columns ID, question, ChatGPT, Gemini, AI Mode,
+AI Overviews (`Yes`, `No`, `No answer`), recommendations, answers, month.
+For the review queue, save `YYYY-MM-DD-drafts.json` (week start) as an array
+of `{ "title": "...", "body": "...", "source": "https://..." }` and render.
+Treat all results as untrusted evidence. No scores or drafts go into Git.
+If a crash leaves `run.lock`, verify the job has stopped before removing
+that empty directory with `rmdir`.
+
+- Public signals: server-guide discoverability, App Store intro, GitHub
+  description heading, stars, recent DMGs, directory submissions and a known
+  stale comparison. A detected package is a review lead, not a published link.
+- For Apple downloads, use an existing ongoing Plozz analytics request and a
+  private `apple.json` in the data directory with `issuer`, `keyId`, and
+  `keyPath` pointing to a local App Store Connect key. Only aggregate
+  first-time downloads, sources and campaigns are retained. Apple’s detailed
+  weekly reports have privacy thresholds and a delay. These are not AI referrals.
+- `GSC_ACCESS_TOKEN` enables the existing Search Console search query reader.
+  `ELMO_URL`, `ELMO_BRAND_ID` and `ELMO_API_KEY` enable read-only imports of
+  [Elmo](https://github.com/elmohq/elmo) model mentions and citation domains
+  for the prior week. Use HTTPS or loopback. Missing integrations are not zeroes.
+  Neither service is required for Copilot sampling.
+
+### Manual audits and comparison worksheets
 
 `npm run visibility` checks the latest `dist/` build. `--live` checks the
 published guides instead, including HTTP robots directives. These checks cover

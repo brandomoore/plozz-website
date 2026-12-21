@@ -11,7 +11,7 @@ const servers = ['Jellyfin', 'Plex', 'Emby', 'Silo'];
 const devices = ['Apple TV', 'iPhone', 'iPad', 'Mac'];
 const engines = ['Google', 'ChatGPT', 'Gemini', 'Claude'];
 const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot'];
-const aiPrompts = [
+export const aiPrompts = [
   'free open source jellyfin client for apple tv',
   'What free Jellyfin player would you use for 4K MKV remuxes on Apple TV?',
   'What iPhone app lets me download movies from my Plex server to watch offline on a flight?',
@@ -82,10 +82,19 @@ export function inspect({ server, html, headers = '', robots, sitemap, homepageL
   return { url, title, description, intro, missing, deviceGaps, googleExtended };
 }
 
-async function request(url, options) {
-  const response = await fetch(url, { ...options, signal: AbortSignal.timeout(20000), redirect: 'error' });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response;
+export async function request(url, options = {}) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(20000), redirect: 'error' });
+      if (response.ok) return response;
+      const error = new Error(`${new URL(url).hostname}: HTTP ${response.status}`);
+      error.status = response.status;
+      throw error;
+    } catch (error) {
+      if (attempt >= 2 || (error.status && error.status < 500)) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
+  }
 }
 
 export async function audit(live) {
@@ -182,7 +191,7 @@ export function aiSheet() {
   return lines.join('\n');
 }
 
-function ownedURL(value) {
+export function ownedURL(value) {
   const url = new URL(value);
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Expected an HTTP(S) result or citation');
   if (['plozz.app', 'www.plozz.app', 'docs.plozz.app'].includes(url.hostname)) return 'site';

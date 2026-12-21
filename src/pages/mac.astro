@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteScripts from '../components/SiteScripts.astro';
+import PageHero from '../components/PageHero.astro';
+import PageSection from '../components/PageSection.astro';
+import MediaArt from '../components/MediaArt.astro';
+import FactSection from '../components/FactSection.astro';
+import { APP_STORE_URL, GITHUB_URL, SOFTWARE_LD } from '../data/site';
+---
+
+<Layout
+  title="Plozz for Mac — Free, open-source video and music player"
+  description="A native macOS player for local movies, music, IPTV, Plex, Jellyfin, Emby, Silo and NAS shares. Watch offline or follow synced lyrics. No paid tier."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
+  <SiteHeader />
+  <main>
+    <PageHero title="Plozz for Mac"
+      lead="Open a movie with Command-O, queue an album or watch four live channels at once. One native macOS app, free and open source.">
+      <Fragment slot="actions">
+        <a class="btn btn-primary btn-lg" href="/testflight/#mac">Get the native Mac app</a>
+        <a class="btn btn-light btn-lg" href={GITHUB_URL}>View source</a>
+      </Fragment>
+      <p class="availability">Apple silicon · macOS 15 or later. The <a href={`${APP_STORE_URL}?platform=mac`}>iPad app</a> is also available on the App Store.</p>
+    </PageHero>
+
+    <PageSection id="music" title="Give the album the whole window" layout="showcase" class="showcase">
+      <Fragment slot="intro">
+        <p>Play music from Plex, Jellyfin or Emby. The player takes its colors from the cover art. Bring up the queue to change what’s next, or follow synced lyrics when available.</p>
+      </Fragment>
+      <MediaArt type="music" />
+    </PageSection>
+
+    <FactSection title="From your desktop to your library" columns facts={[
+      { name: 'Desktop widgets', value: 'See what’s coming up or pick up a show from Continue Watching.' },
+      { name: 'Offline downloads', value: 'Save movies and episodes before you travel, when your source allows downloads.' },
+      { name: 'Local and network files', value: 'Open files on your Mac or play 4K MKV remuxes directly from a shared folder.' },
+    ]} />
+    <PageSection title="Bring your own sources" layout="index" class="reference-section">
+      <p>Combine <a href="/plex/">Plex</a>, <a href="/jellyfin/">Jellyfin</a>, <a href="/emby/">Emby</a> and <a href="/silo/">Silo</a> with <a href="/network-shares/">SMB, NFS or WebDAV</a> folders and <a href="/live-tv/">live TV</a>. Plozz doesn’t supply media or subscriptions.</p>
+    </PageSection>
+  </main>
+  <SiteFooter />
+  <SiteScripts />
+</Layout>
+
+<style>
+  .availability { margin-top: 16px; color: var(--text-muted); font-size: .9375rem; }
+</style>
