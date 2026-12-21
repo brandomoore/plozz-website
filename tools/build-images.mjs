@@ -93,6 +93,7 @@ const LADDERS = {
  * size it actually needs.
  */
 const USAGE = {
+  'plozz-demo-mac-detail': ['figure'],
   'plozz-demo-tv-home': ['hero', 'marquee'],
   'plozz-demo-tv-resume': ['hero', 'marquee', 'thumb'],
   'plozz-demo-tv-store-spring': ['figure', 'marquee'],

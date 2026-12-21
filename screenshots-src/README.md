@@ -1,6 +1,6 @@
 # Reviewed screenshot originals
 
-These are real Plozz simulator captures and display crops from Plozz's published
+These are real Plozz simulator and native Mac captures and display crops from Plozz's published
 App Store artwork. Prefer recent reviewed artwork that shows the feature in question.
 Do not reuse the “Wing It!” playback frame, including its subtitle-panel variant.
 The demonstration library
@@ -27,6 +27,11 @@ PNG without resizing. Keep original media credits even after retiring a capture
 if other library artwork still uses that film.
 The bootstrap configures an owned loopback fixture through the normal media
 provider path. It does not recreate or repaint the app and is not shipped.
+
+The `macos-window` entry uses its own revision, date, fixture catalog and
+bootstrap hashes from the Mac store capture set (`masters/mac/detail.png`,
+`catalog/credits.json`, `patches/macos.patch`). The original offscreen
+AppKit window was captured at 2x with online metadata disabled.
 
 The fixture contains synthetic watch progress within genuine edition runtimes.
 Home has multiple Continue Watching entries; library browsing uses the normal

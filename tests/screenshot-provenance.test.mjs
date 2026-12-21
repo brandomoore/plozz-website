@@ -107,6 +107,12 @@ test('licensed capture imports require reviewed, hashed credits for every refere
   media.rights = 'CC BY 4.0'; record.screenshots[0].mediaIds = ['unreviewed-title']; saveEvidence();
   assert.throws(() => validateMasters(root, source), /Uncredited screenshot media/);
   record.screenshots[0].mediaIds = ['test-film']; saveEvidence();
+  Object.assign(image, { platform: 'macOS', method: 'macos-window', request: 'detail',
+    appRevision: 'b'.repeat(40), capturedAt: record.capturedAt, catalogSha256: hash('mac catalog') });
+  saveEvidence();
+  assert.throws(() => validateMasters(root, source), /Missing Mac capture bootstrap hash/);
+  image.captureBootstrapSha256 = hash('mac bootstrap'); saveEvidence();
+  assert.doesNotThrow(() => validateMasters(root, source));
   save('media-credits.json', '{}');
   assert.throws(() => validateMasters(root, source), /Media inventory changed/);
   saveEvidence(); save('capture-bootstrap.patch', 'changed');

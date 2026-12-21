@@ -36,7 +36,7 @@
 }
 .features :is(.feature-link, .feature-links a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .features .film-notes { padding-block: 0 var(--guide-chapter); }
-.features :is(.film-stills, .library-tools) {
+.features .film-stills {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap);
 }
 .features .film-stills img { width: 100%; aspect-ratio: 16/9; height: auto; object-fit: cover; border-radius: var(--guide-radius); }
@@ -47,7 +47,7 @@
 .features :is(.film-stills, .feature-labs, .library-tools, .subtitle-notes) > * > p {
   padding-inline-end: var(--guide-inset); font-size: .9375rem; max-width: 54ch;
 }
-.features .subtitle-notes, .features .feature-labs {
+.features :is(.subtitle-notes, .feature-labs, .library-tools) {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--guide-gap);
 }
 .features .subtitle-notes h3, .features .library-tools h3 { margin-top: 0; }

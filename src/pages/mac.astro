@@ -5,11 +5,10 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import PageSection from '../components/PageSection.astro';
+import Shot from '../components/Shot.astro';
 import { GITHUB_URL, SITE, SOFTWARE_LD } from '../data/site';
-import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
-import { spectrum } from '../data/heroDevices';
 
-const description = 'A free, open-source music and video player built for macOS. Play your Jellyfin, Plex or Emby music library in an Apple Music–style interface.';
+const description = 'A free, open-source media player built for macOS. Open local files, stream from your NAS or media servers, play music and watch live TV.';
 const mac = {
   ...SOFTWARE_LD,
   name: 'Plozz for Mac',
@@ -23,56 +22,28 @@ const mac = {
 };
 ---
 
-<Layout title="Plozz for Mac — Free, native music and video player" {description}>
+<Layout title="Plozz for Mac — Free, native macOS media player" {description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(mac)} />
   <SiteHeader />
   <main class="mac">
     <PageHero title="Plozz for Mac"
-      lead="Play your music, movies and live TV from Jellyfin, Plex or Emby in one native macOS app. Free and open source, with no ads or subscriptions.">
+      lead="A free, open-source player built for macOS. Open local files, stream from your NAS or bring your movies, music and live TV together.">
       <Fragment slot="actions">
         <a class="btn btn-primary btn-lg" href="/testflight/#mac">Get Plozz for Mac</a>
         <a class="btn btn-light btn-lg" href={GITHUB_URL}>View source</a>
       </Fragment>
-      <div slot="artwork" class="record" aria-hidden="true">
-        <div class="vinyl"></div>
-        <div class="sleeve">
-          <img src={WORDMARK_PATH} {...WORDMARK_SIZE} alt="" />
-          <svg viewBox="0 0 320 320" fill="none">
-            <defs>
-              <linearGradient id="sound" x1=".1" y1=".8" x2=".95" y2=".25">
-                {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
-              </linearGradient>
-            </defs>
-            {Array.from({ length: 54 }, (_, i) => (
-              <path stroke="url(#sound)" stroke-width="1.6"
-                d={`M-12 ${137 + i * 2.6} C75 ${76 + i * 4.9} 112 ${351 - i * 6} 188 ${165 - i * 1.6} S280 ${202 + i * 2.6} 340 ${68 + i * 3}`} />
-            ))}
-          </svg>
-        </div>
-      </div>
+      <Shot slot="artwork" name="plozz-demo-mac-detail" class="mac-window"
+        alt="Movie details and playback controls in the native Plozz Mac app"
+        sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) min(760px, 85vw), min(51vw, 645px)"
+        loading="eager" fetchpriority="high" />
     </PageHero>
 
-    <PageSection id="music" title="The feel of Apple Music, with your own library" layout="index" class="reference-section">
-      <Fragment slot="intro">
-        <p>Browse artists, albums and playlists. Drag songs to rearrange your queue or follow synced lyrics as you listen.</p>
-      </Fragment>
-      <div class="libraries">
-        <div class="providers">
-          <a href="/jellyfin/"><img src="/providers/jellyfin.svg" alt="Jellyfin" width="252" height="72" /></a>
-          <a href="/plex/"><img src="/providers/plex.svg" alt="Plex" width="105" height="48" /></a>
-          <a href="/emby/"><img src="/providers/emby.png" alt="Emby" width="617" height="188" /></a>
-        </div>
-        <p>Connect your music server directly. No Apple Music subscription needed.</p>
-        <p class="note">Navidrome (Subsonic) support is in development for Mac.</p>
-      </div>
-    </PageSection>
-
-    <PageSection title="Movies, shows and live TV" layout="index" class="reference-section">
-      <p slot="intro">Bring <a href="/silo/">Silo</a>, <a href="/network-shares/">network shares</a> and <a href="/live-tv/">live TV</a> together with your media servers.</p>
+    <PageSection title="Your library on the desktop" layout="index" class="reference-section">
+      <p slot="intro">Browse <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a>, <a href="/emby/">Emby</a> and <a href="/silo/">Silo</a> alongside <a href="/network-shares/">shared folders</a> and <a href="/live-tv/">live channels</a>.</p>
       <ul class="proof">
-        <li><span>Local and network files</span><span>Open a file with Command-O or play a 4K MKV remux straight from your NAS.</span></li>
-        <li><span>Desktop widgets</span><span>See what’s coming up or pick up a show from Continue Watching.</span></li>
-        <li><span>Offline downloads</span><span>Save movies and episodes before you travel, when your source allows downloads.</span></li>
+        <li><span>Desktop widgets</span><span>Pick up a show from Continue Watching or see what’s coming up without opening the app.</span></li>
+        <li><span>Offline downloads</span><span>Save movies and episodes on your Mac before you travel, when your source allows downloads.</span></li>
+        <li id="music"><span><a href="/features/#music">Music player</a></span><span>Browse albums, queue tracks and follow synced lyrics from your own library.</span></li>
         <li><span>Multiview</span><span>Watch up to four live channels at once.</span></li>
       </ul>
     </PageSection>
@@ -82,38 +53,12 @@ const mac = {
 </Layout>
 
 <style>
-  .mac :global(.page-hero) { padding-block: var(--guide-group); }
+  .mac :global(.page-hero) { padding-block: var(--guide-stage); }
   .mac :global(h1) { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.06; }
-  .record {
-    width: min(100%, 610px); aspect-ratio: 1.55; justify-self: center;
-    position: relative; isolation: isolate;
+  .mac :global(.mac-window) {
+    display: block; width: 100%; max-width: 760px; height: auto; margin-inline: auto;
+    border-radius: var(--guide-radius); outline: 1px solid var(--border-bright); outline-offset: -1px;
+    box-shadow: 0 18px 44px #0009;
   }
-  .record::before {
-    content: ""; position: absolute; inset: 8% 0;
-    background: radial-gradient(ellipse, #8ab6f032, transparent 70%);
-  }
-  .sleeve, .vinyl { position: absolute; aspect-ratio: 1; box-shadow: 0 16px 32px #0009; }
-  .sleeve {
-    width: 57%; top: 6%; left: 6%; rotate: -5deg; border-radius: 1.5%;
-    background: linear-gradient(105deg, #262136, #11101e 25%, #121424 70%, #292637);
-    box-shadow: inset 1px 1px 1px #ffffff4d, inset 5px 0 3px #0006, 10px 18px 32px #000a;
-    overflow: hidden;
-  }
-  .sleeve img { position: absolute; width: 21%; height: auto; left: 9%; top: 8%; }
-  .sleeve svg { display: block; width: 100%; }
-  .vinyl {
-    width: 54%; top: 8%; right: 4%; border-radius: 50%; border: 1px solid #777880;
-    background: radial-gradient(circle, #080809 1.3%, #efc6db 1.6%, #b4cbfc 21%, #111 21.4% 24%, transparent 24.5%),
-      repeating-radial-gradient(circle, #0006 0 1px, transparent 1px 2px),
-      repeating-conic-gradient(from 12deg, #101014, #545560 19deg, #15151a 40deg, #08080a 98deg, #24252a 113deg, #101014 180deg);
-  }
-  .providers { display: flex; align-items: center; gap: 8%; margin-bottom: 16px; }
-  .providers a { min-height: 44px; display: flex; align-items: center; }
-  .providers img { width: auto; height: clamp(26px, 3.5vw, 42px); max-width: 100%; object-fit: contain; }
-  .libraries p { max-width: 58ch; line-height: 1.55; color: var(--text-muted); }
-  .libraries .note { font-size: .9rem; margin-top: 10px; }
-  @media (width < 1024px) {
-    .record { width: min(94%, 480px); }
-    .mac :global(.page-hero .section-frame) { gap: 28px; }
-  }
+  #music { scroll-margin-top: calc(var(--site-header-height) + 20px); }
 </style>

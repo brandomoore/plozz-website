@@ -10,11 +10,12 @@ import FilmPreview from '../components/FilmPreview.astro';
 import Showcase from '../components/Showcase.astro';
 import LibraryPreview from '../components/LibraryPreview.astro';
 import FactSection from '../components/FactSection.astro';
+import ServerMusic from '../components/ServerMusic.astro';
 import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = "Free Emby client for Apple TV, Mac, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Emby client for Apple TV, Mac, iPhone and iPad. Play pre-roll trailers and custom intros with Emby Cinema Intros.";
+const description = "Plozz is a free, open-source Emby client for Apple TV, Mac, iPhone and iPad. Stream movies and music, with pre-roll trailers and custom Emby Cinema Intros.";
 
 const compatibility = [
   {
@@ -102,6 +103,8 @@ const compatibility = [
         <li id="can-i-make-the-subtitles-readable"><span>Dual subtitles</span><span>Pair two text tracks and <a href={`${DOCS_URL}/find-subtitles/`}>find missing subtitles</a> with file matches confirmed by Emby.</span></li>
       </ul>
     </Showcase>
+
+    <ServerMusic server="Emby" />
 
     <FactSection
       title="At home or away"

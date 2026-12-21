@@ -1,0 +1,15 @@
+---
+import MediaArt from './MediaArt.astro';
+import PageSection from './PageSection.astro';
+
+interface Props { server: 'Jellyfin' | 'Plex' | 'Emby' }
+const { server } = Astro.props;
+---
+
+<PageSection id="music" layout="pair" class="reference-section" title={`Your ${server} music library`} headingId="music-heading">
+  <Fragment slot="intro">
+    <p>Browse albums, queue songs and follow synced lyrics in the same app as your movies. Listen on Apple TV and Mac, or try the beta on iPhone and iPad.</p>
+    <p><a href="/features/#music">Explore the music player</a></p>
+  </Fragment>
+  <MediaArt type="music" />
+</PageSection>

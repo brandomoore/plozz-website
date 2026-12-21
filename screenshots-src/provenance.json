@@ -3,10 +3,25 @@
   "mediaOrigin": "reviewed-licensed",
   "onlineMetadata": false,
   "appRevision": "ce355f2bc1d1e427ce07475a19e3121930929c8c",
-  "mediaInventorySha256": "8765eed31888846922088a9d0e2b33ddf80f620f9794b77346033d6ad7e29678",
+  "mediaInventorySha256": "d25ebda3e3a5bbfe738eb664ba240adcbde696d6de4ab6cac749f04ff8db1791",
   "captureBootstrapSha256": "e9953d6f83a805f5a2e0ada2056c059e8a97fdbad583e993c71c22bd88f637dc",
   "capturedAt": "2026-10-25T07:24:31.992186+00:00",
   "screenshots": [
+    {
+      "name": "plozz-demo-mac-detail",
+      "width": 2880,
+      "height": 1800,
+      "platform": "macOS",
+      "method": "macos-window",
+      "request": "MacHomeBrowseTests/testStorePanels — detail, 1440 × 900 at 2x",
+      "appRevision": "755e68443b2a825361cd997faba8fc7f013993fb",
+      "capturedAt": "2026-12-21T01:54:19-05:00",
+      "captureBootstrapSha256": "cfc3f428aacea43530761fe67d9494afd3407d094382578f71e43dd0f0daebb2",
+      "catalogSha256": "f2e188a4a9764b23c0c099b64ee713c0c9f537ab1f7a8385622e0e7c1c2daad7",
+      "sha256": "1393d4ca96cabccd92add27f544d5769c8f39d55fc7bb0ae0272dbd311f0ba65",
+      "reviewed": true,
+      "mediaIds": ["sprite-fright"]
+    },
     {
       "name": "plozz-demo-tv-home",
       "width": 1920,

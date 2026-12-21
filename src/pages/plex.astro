@@ -7,13 +7,14 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
+import ServerMusic from '../components/ServerMusic.astro';
 import CaptionSample from '../components/CaptionSample.astro';
 import FilmPreview from '../components/FilmPreview.astro';
 import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = "Free Plex client for Apple TV, Mac, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Plex client for Apple TV, Mac, iPhone and iPad. Play Plex Cinema Trailers and custom pre-rolls, stream 4K and use dual subtitles.";
+const description = "Plozz is a free, open-source Plex client for Apple TV, Mac, iPhone and iPad. Stream 4K movies and music, play pre-roll trailers and use dual subtitles.";
 
 const compatibility = [
   {
@@ -118,6 +119,8 @@ const compatibility = [
         <li><span>Review scores</span><span>Choose sources, priority and the number shown</span></li>
       </ul>
     </Showcase>
+
+    <ServerMusic server="Plex" />
 
     <FactSection
       title="More ways to watch"

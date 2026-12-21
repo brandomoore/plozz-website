@@ -17,6 +17,7 @@ import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
+import MusicRecord from "../components/MusicRecord.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import TrackerList from "../components/TrackerList.astro";
 import { trackers } from "../data/trackers";
@@ -62,8 +63,8 @@ const softwareLd = {
     "Dual subtitles, themes, per-profile settings and circadian mode",
     "IPTV via M3U playlists or Xtream accounts, XMLTV guides, authorized server channels and scheduled library channels",
     "Live TV guide, search, favorites, recently watched channels and up to four-channel Multiview",
-    "Music player for Plex, Jellyfin and Emby with album browsing and a playback queue",
-    "Native macOS player with local files, desktop widgets and synced lyrics",
+    "Music from Plex, Jellyfin and Emby with a playback queue and synced lyrics on Apple TV, Mac and the iPhone and iPad beta",
+    "Native macOS player with local files and desktop widgets",
   ],
   image: `${SITE}${SOCIAL_IMAGE_PATH}`,
   author: {
@@ -270,12 +271,14 @@ const faqLd = {
       </SectionFrame>
     </section>
 
-    <PageSection id="music" layout="index" headingId="music-heading">
+    <PageSection id="music" layout="showcase" headingId="music-heading">
       <Fragment slot="title"><Copy field="musicTitle" /></Fragment>
-      <div class="music-copy">
+      <Fragment slot="intro">
         <p><Copy field="musicBody" /></p>
+        <p><Copy field="musicAvailability" /></p>
         <a class="control-link" href="/features/#music"><Copy field="musicLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
-      </div>
+      </Fragment>
+      <MusicRecord />
     </PageSection>
 
     <PageSection id="trackers" headingId="trackers-heading">

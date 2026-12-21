@@ -10,6 +10,7 @@ import FilmPreview from '../components/FilmPreview.astro';
 import PreviewSelector from '../components/PreviewSelector.astro';
 import EngineArt from '../components/EngineArt.astro';
 import MediaArt from '../components/MediaArt.astro';
+import MusicRecord from '../components/MusicRecord.astro';
 import SubtitleStyles from '../components/SubtitleStyles.astro';
 import DensityLab from '../components/DensityLab.astro';
 import SpoilerLab from '../components/SpoilerLab.astro';
@@ -118,6 +119,16 @@ const playback = [
       <LiveGuide />
     </PageSection>
 
+    <PageSection id="music" layout="showcase" class="showcase" headingId="what-else-can-i-watch-or-listen-to"
+      title="The feel of Apple Music, with your own library">
+      <Fragment slot="intro">
+        <p>Bring your albums and playlists from <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a> or <a href="/emby/">Emby</a>. Queue the next song, follow synced lyrics or keep listening in the background.</p>
+        <p>Listen for free on Apple TV and Mac, or try the <a href="/testflight/">beta on iPhone and iPad</a>.</p>
+        <p>The beta also supports Navidrome and compatible Subsonic servers on Apple TV, iPhone and iPad. Mac setup is still in development.</p>
+      </Fragment>
+      <MusicRecord />
+    </PageSection>
+
     <PageSection id="can-i-watch-on-a-plane" layout="showcase" class="showcase"
       title="Take your movies offline" headingId="can-i-use-less-data">
       <Fragment slot="intro">
@@ -141,12 +152,6 @@ const playback = [
           <MediaArt type="ratings" />
           <h3>Custom ratings</h3>
           <p>Choose the scores you trust, set their order or hide them until the credits roll.</p>
-        </div>
-        <div id="what-else-can-i-watch-or-listen-to">
-          <MediaArt type="music" />
-          <h3 id="music">A dedicated music player</h3>
-          <p>Browse artists, albums and playlists from Plex, Jellyfin or Emby. Queue a track, shuffle an album or keep listening in the background. On iPhone and iPad, music is in the beta.</p>
-          <a class="feature-link" href="/mac/#music">Explore the native Mac music player</a>
         </div>
       </div>
     </PageSection>

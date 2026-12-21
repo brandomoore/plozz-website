@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "records": [
     {
+      "id": "sprite-fright",
+      "title": "Sprite Fright",
+      "credit": "Sprite Fright (2021) — Blender Studio. CC BY 4.0.",
+      "rights": "CC BY 4.0",
+      "rightsStatement": "The film is licensed under CC BY 4.0. Creator credit, source and adaptation notice appear in Media credits.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+        "https://image.tmdb.org/t/p/original/mvlU54q7U8Qgcq3FBlBb6IxaP1i.jpg",
+        "https://image.tmdb.org/t/p/original/eHUj6cIvrKH0bDIDnpOeYS1qCHY.png"
+      ],
+      "changes": "Frame at 212 seconds from the silent local film copy, resized as a backdrop. Title artwork presented in white for contrast.",
+      "reviewed": true,
+      "visualReview": "Mac detail view with film backdrop and title. No poster rail, portraits or additional media.",
+      "poster": {
+        "sha256": "319430b40906fd4919a408a67503b1a9009217430f02b6bfe2b168c9b59a8dba",
+        "source_sha256": "f03f7ed7a778a1bfce7275d10b8d18da023bfe620fd787438fd5ec5a4536d706"
+      },
+      "backdrop": {
+        "sha256": "b37bb1a56ff51511493e4e017312202e19ad71426b33bc1508a35352991f79dd",
+        "source_sha256": "6e640940478ee86d19ac7a8b5e8cd1e9af4377310b438440ea7b73cbf07b4fa0"
+      },
+      "logo": {
+        "sha256": "7cd7210d4f528caebc94893ecbee8f96c0326bcbb2bdcbd6daa553fcf7713464",
+        "source_sha256": "9e401f713bd93caefcf2f7f6e6c15f4feb7f768b3902a419ee28372bec26f89c"
+      }
+    },
+    {
       "id": "netflix-sol-levante",
       "title": "Sol Levante",
       "credit": "Sol Levante (2020) — Netflix / Production I.G. — CC BY 4.0.",

@@ -43,7 +43,7 @@ export function validateMasters(root = ROOT, source = resolve(root, 'screenshots
       assert(['CC BY 4.0', 'CC BY 3.0', 'CC0 1.0', 'Public domain'].includes(media.rights), `Unapproved rights category: ${media.id}`);
       assert(Array.isArray(media.sources) && media.sources.length, `Missing source evidence: ${media.id}`);
       for (const url of media.sources) assert.equal(new URL(url).protocol, 'https:', 'Source evidence must use HTTPS');
-      for (const role of ['poster', 'backdrop']) {
+      for (const role of ['poster', 'backdrop', ...('logo' in media ? ['logo'] : [])]) {
         assert.match(media[role].sha256, digest, `Missing artwork hash: ${media.id}/${role}`);
         assert.match(media[role].source_sha256, digest, `Missing source frame hash: ${media.id}/${role}`);
       }
@@ -61,8 +61,16 @@ export function validateMasters(root = ROOT, source = resolve(root, 'screenshots
     assert.match(image.name, imageName);
     assert(!names.has(image.name), `Duplicate screenshot: ${image.name}`);
     names.add(image.name);
-    assert(['tvOS', 'iOS', 'iPadOS'].includes(image.platform));
-    if (image.method === 'published-store-display') {
+    assert(['tvOS', 'iOS', 'iPadOS', 'macOS'].includes(image.platform));
+    if (image.platform === 'macOS') {
+      assert.equal(record.schemaVersion, 2);
+      assert.equal(image.method, 'macos-window');
+      assert.match(image.appRevision, /^[a-f0-9]{40}$/);
+      assert(Number.isFinite(Date.parse(image.capturedAt)));
+      assert.match(image.captureBootstrapSha256 ?? '', digest, `Missing Mac capture bootstrap hash: ${image.name}`);
+      assert.match(image.catalogSha256, digest);
+      assert(typeof image.request === 'string' && image.request.length > 0);
+    } else if (image.method === 'published-store-display') {
       assert.equal(record.schemaVersion, 2, 'Store artwork requires licensed-media evidence');
       const source = new URL(image.sourceUrl);
       assert(source.protocol === 'https:' && source.hostname.endsWith('.mzstatic.com'), 'Expected an Apple-hosted store panel');

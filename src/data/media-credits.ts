@@ -115,7 +115,7 @@ export const MEDIA_CREDITS: readonly MediaCredit[] = [
     source: 'https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm',
     coverSource: 'https://www.themoviedb.org/movie/891761/images/posters',
     license: 'CC BY 4.0',
-    material: 'Film imagery and the identified library cover variant.',
+    material: 'Film frames, the identified library cover variant and title lettering presented in white for contrast.',
   },
   {
     title: 'The Daily Dweebs (2017)',

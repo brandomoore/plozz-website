@@ -424,5 +424,46 @@
         "webpSha256": "fb866bb33095f2a7b0bf72953982e8a72889c59ffcd36d2467aed0cb5c2667a4"
       }
     ]
+  },
+  "plozz-demo-mac-detail": {
+    "width": 1600,
+    "height": 1000,
+    "rungs": [
+      {
+        "w": 480,
+        "avif": "plozz-demo-mac-detail-480.cb20c9f8.avif",
+        "webp": "plozz-demo-mac-detail-480.878553a5.webp",
+        "avifSha256": "6e2021826f384cc37fed70c166d06ebdebebffc00cf518fc3ca6e767dfa78f64",
+        "webpSha256": "f94fd36ef6e8c2c0c1c6876164c08ef357b2e41b00cc5e56fbba1c4f0204e718"
+      },
+      {
+        "w": 700,
+        "avif": "plozz-demo-mac-detail-700.2a9efc15.avif",
+        "webp": "plozz-demo-mac-detail-700.44ba0afd.webp",
+        "avifSha256": "a23bdbb203d512b17024bce6e2b62a2ebb756851c3f6b222fb5dd2b5224f3fb9",
+        "webpSha256": "9cde7990426754d03b65ea0391c3cb6909e09e9a2dc24ab959054cdf1abb71d1"
+      },
+      {
+        "w": 1000,
+        "avif": "plozz-demo-mac-detail-1000.41fca378.avif",
+        "webp": "plozz-demo-mac-detail-1000.8a9c78ee.webp",
+        "avifSha256": "4595dc8de91628e75948e04f52c2e4747608ec4b7b82cb474e43cfce80a48a6a",
+        "webpSha256": "4311ea0a96329132095867f618cb09675155097bb17c7b803d73b52d001b0343"
+      },
+      {
+        "w": 1300,
+        "avif": "plozz-demo-mac-detail-1300.b7164926.avif",
+        "webp": "plozz-demo-mac-detail-1300.03e7cfeb.webp",
+        "avifSha256": "d16363a9d0cf93c7dbf79b449fdc7270cd98afecb2634e25c31469f8d5ef3f9c",
+        "webpSha256": "7b14235be9309f8e445a4b87827c198ce5840a65699b7e27df7dcf25c2c60623"
+      },
+      {
+        "w": 1600,
+        "avif": "plozz-demo-mac-detail-1600.a92dba05.avif",
+        "webp": "plozz-demo-mac-detail-1600.fa7e48d6.webp",
+        "avifSha256": "b114284027f9b164b5dd9e06876d2b228ba9c6241e8cfa34f65ab656bf93b9e5",
+        "webpSha256": "fa7ecad545f6f94940ff227e27610134559f6639b6f8b5c4fbd73f92c40320c5"
+      }
+    ]
   }
 }

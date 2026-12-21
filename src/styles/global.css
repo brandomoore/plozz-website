@@ -2316,7 +2316,7 @@ a.cell:hover .cell-arrow {
   .setup-spread, .feature-grid .household-band > .section-frame { grid-template-columns: 1fr; }
   .profile-window { aspect-ratio: 2.15; }
 }
-.passthrough-copy p, .music-copy p {
+.passthrough-copy p {
   margin: 0; max-width: 56ch; color: var(--text-muted); line-height: 1.55; text-wrap: pretty;
 }
 .control-link {

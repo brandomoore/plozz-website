@@ -7,13 +7,14 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
+import ServerMusic from '../components/ServerMusic.astro';
 import CaptionSample from '../components/CaptionSample.astro';
 import FilmPreview from '../components/FilmPreview.astro';
 import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = "Free Jellyfin client for Apple TV, Mac, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Jellyfin client for Apple TV, Mac, iPhone and iPad. Play 4K MKV remuxes with pre-roll trailers and dual subtitles.";
+const description = "Plozz is a free, open-source Jellyfin client for Apple TV, Mac, iPhone and iPad. Play music and 4K MKV remuxes, with pre-roll trailers and dual subtitles for movies.";
 
 const compatibility = [
   {
@@ -107,6 +108,8 @@ const compatibility = [
         <li><span>Server markers only</span><span>Turn off <a href={`${DOCS_URL}/playback/#autoplay-and-skipping`}>Use community markers</a> in playback settings</span></li>
       </ul>
     </Showcase>
+
+    <ServerMusic server="Jellyfin" />
 
     <FactSection
       title="Jellyfin at home and offline"

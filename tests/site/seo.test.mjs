@@ -813,19 +813,32 @@ test('the Native Player comparison describes Plozz beta audio without speculatin
   assert.doesNotMatch(plain(comparisons), /on-device audio decoding|patented|unlicensed|Native Player is (?:a )?paid/i);
 });
 
+test('music is a cross-platform feature on Home, Features and supported server pages', () => {
+  const features = built('features/index.html');
+  for (const html of [home, features, ...['jellyfin', 'plex', 'emby'].map(name => built(`${name}/index.html`))]) {
+    const music = html.match(/<section\b[^>]*id="music"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert(music);
+    assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
+    if (html !== features) assert.match(music, /href="\/features\/#music"/);
+  }
+  assert.match(plain(features), /Apple Music.*Jellyfin.*Plex.*Emby.*Navidrome.*Subsonic.*Mac setup is still in development/);
+  assert.doesNotMatch(built('silo/index.html'), /id="music"/);
+});
+
 test('native Mac features are discoverable without mislabeling the App Store download', () => {
   const mac = built('mac/index.html');
   assert.match(built('sitemap-0.xml'), /<loc>https:\/\/plozz\.app\/mac\/<\/loc>/);
   assert.match(mac, /href="\/testflight\/#mac"/);
-  assert.match(plain(mac), /Jellyfin, Plex or Emby.*native macOS.*free and open source.*Apple Music.*synced lyrics.*Offline downloads/i);
-  assert.match(plain(mac), /Navidrome \(Subsonic\) support is in development for Mac/);
+  const hero = mac.match(/<section\b[^>]*\bpage-hero\b[\s\S]*?<\/section>/)[0];
+  assert.match(hero, /<img\b[^>]*src="\/screenshots\/plozz-demo-mac-detail-/);
+  assert.match(plain(hero), /free, open-source.*macOS.*local files.*NAS/i);
+  assert.match(plain(mac), /Desktop widgets.*Offline downloads.*Music player.*Multiview/);
   const native = structured(mac).find(item => item['@type'] === 'SoftwareApplication');
   assert.equal(native.installUrl, 'https://plozz.app/testflight/#mac');
   assert.equal(native.downloadUrl, native.installUrl);
   assert.match(plain(built('testflight/index.html')), /Apple silicon.*macOS 15.*native macOS beta.*iPad app.*Intel Mac release notes/i);
   assert.doesNotMatch(mac + built('testflight/index.html'), /href="[^"]*\.dmg"/i);
   assert.match(home, /href="\/mac\/"/);
-  assert.match(home, /href="\/features\/#music"/);
   assert.match(home, /aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad"/);
   for (const html of [home, comparisons, landing]) {
     const faq = structured(html).find(item => item['@type'] === 'FAQPage');
