@@ -17,8 +17,7 @@ import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
-import FilmPreview from "../components/FilmPreview.astro";
-import { clips } from "../data/previewClips";
+import MusicPreview from "../components/MusicPreview.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import TrackerList from "../components/TrackerList.astro";
 import { trackers } from "../data/trackers";
@@ -272,14 +271,14 @@ const faqLd = {
       </SectionFrame>
     </section>
 
-    <PageSection id="music" layout="showcase" headingId="music-heading">
+    <PageSection id="music" layout="demo" headingId="music-heading">
       <Fragment slot="title"><Copy field="musicTitle" /></Fragment>
-      <Fragment slot="intro">
+      <div slot="intro">
         <p><Copy field="musicBody" /></p>
         <p><Copy field="musicAvailability" /></p>
         <a class="control-link" href="/features/#music"><Copy field="musicLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
-      </Fragment>
-      <FilmPreview mode="lyrics" {...clips.lyrics} />
+      </div>
+      <MusicPreview />
     </PageSection>
 
     <PageSection id="trackers" headingId="trackers-heading">

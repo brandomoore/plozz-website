@@ -7,6 +7,7 @@ import PageHero from '../components/PageHero.astro';
 import PageSection from '../components/PageSection.astro';
 import SectionFrame from '../components/SectionFrame.astro';
 import FilmPreview from '../components/FilmPreview.astro';
+import MusicPreview from '../components/MusicPreview.astro';
 import PreviewSelector from '../components/PreviewSelector.astro';
 import EngineArt from '../components/EngineArt.astro';
 import MediaArt from '../components/MediaArt.astro';
@@ -118,14 +119,14 @@ const playback = [
       <LiveGuide />
     </PageSection>
 
-    <PageSection id="music" layout="showcase" class="showcase" headingId="what-else-can-i-watch-or-listen-to"
+    <PageSection id="music" layout="demo" headingId="what-else-can-i-watch-or-listen-to"
       title="The feel of Apple Music, with your own library">
-      <Fragment slot="intro">
+      <div slot="intro">
         <p>Bring your albums and playlists from <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a> or <a href="/emby/">Emby</a>. Queue the next song, follow synced lyrics or keep listening in the background.</p>
         <p>Listen for free on Apple TV and Mac, or try the <a href="/testflight/">beta on iPhone and iPad</a>.</p>
         <p>The beta also supports Navidrome and compatible Subsonic servers on Apple TV, iPhone and iPad. Mac setup is still in development.</p>
-      </Fragment>
-      <FilmPreview mode="lyrics" {...clips.lyrics} />
+      </div>
+      <MusicPreview />
     </PageSection>
 
     <PageSection id="can-i-watch-on-a-plane" layout="showcase" class="showcase"

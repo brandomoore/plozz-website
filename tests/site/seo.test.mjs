@@ -821,10 +821,12 @@ test('music is a cross-platform feature on Home, Features and supported server p
     assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
     const player = music.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
     assert(player);
-    assert.match(player, /aria-label="Plozz on Apple TV highlights each line of If I Was Alone/);
+    assert.match(music, /<source\b[^>]*media="\(max-width: 767px\)"[^>]*srcset="[^"]*iphone-album\./);
+    assert.match(music, /<img\b[^>]*src="[^"]*mac-queue\.[^"]+"[^>]*alt="Crumbling Castle[^"]*Polygondwanaland/);
+    assert.match(player, /aria-label="Plozz on iPhone scrolls through synced lyrics for If I Was Alone/);
     assert.match(player, /preload="none"[^>]*muted[^>]*loop[^>]*playsinline/);
     assert.doesNotMatch(player, /\bautoplay\b/);
-    assert.match(player, /\/videos\/synced-lyrics\.[a-f0-9]{12}\.mp4/);
+    assert.match(player, /\/videos\/iphone-lyrics\.[a-f0-9]{12}\.mp4/);
     assert.match(music, /aria-label="Play synced lyrics preview"/);
     const poster = player.match(/poster="([^"]+)"/)[1];
     assert(readFileSync(new URL(`../../dist${poster}`, import.meta.url)).length);
@@ -832,7 +834,9 @@ test('music is a cross-platform feature on Home, Features and supported server p
   }
   assert.match(plain(features), /Apple Music.*Jellyfin.*Plex.*Emby.*Navidrome.*Subsonic.*Mac setup is still in development/);
   assert.doesNotMatch(built('silo/index.html'), /id="music"/);
-  assert.match(plain(built('media-credits/index.html')), /If I Was Alone.*Lorenzo’s Music.*silent loop.*CC BY-SA 4\.0/);
+  const credits = plain(built('media-credits/index.html'));
+  assert.match(credits, /Crumbling Castle.*Polygondwanaland.*King Gizzard.*Jason Galea.*public-domain cover art/);
+  assert.match(credits, /If I Was Alone.*Lorenzo’s Music.*silent loop.*CC BY-SA 4\.0/);
 });
 
 test('native Mac features are discoverable without mislabeling the App Store download', () => {

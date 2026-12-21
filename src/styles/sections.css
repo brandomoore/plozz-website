@@ -126,6 +126,7 @@ main:has(.page-hero) .section-intro p { line-height: 1.5; }
 }
 .layout-demo .section-intro h2 { padding-inline-end: var(--guide-inset); }
 .layout-demo .section-intro p { margin: 0; max-width: none; }
+#music .section-intro p + p { margin-top: 12px; }
 .feature-notes {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--guide-group) var(--guide-gap); list-style: none; padding: 0; margin: 0;
