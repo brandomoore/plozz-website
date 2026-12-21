@@ -1,32 +1,24 @@
 ---
-import { Icon } from 'astro-icon/components';
 import PageSection from './PageSection.astro';
 import DownloadButton from './DownloadButton.astro';
-import { GITHUB_URL } from '../data/site';
+import ProductArt, { type Artwork } from './ProductArt.astro';
 
 export interface Props {
-  eyebrow?: string;
+  art?: Artwork;
   title: string;
   lead?: string;
   cta?: boolean;
 }
 
-const { eyebrow, title, lead, cta = true } = Astro.props;
+const { art, title, lead, cta = true } = Astro.props;
 ---
 
-<PageSection class="page-hero">
-  {eyebrow && <p class="page-hero-eyebrow">{eyebrow}</p>}
-  <h1>{title}</h1>
-  {lead && <p class="page-hero-lead">{lead}</p>}
-  {cta && (
-    <div class="page-hero-cta">
-      <slot name="actions">
-        <DownloadButton />
-        <a class="btn btn-light btn-lg" href={GITHUB_URL} target="_blank" rel="noopener">
-          <Icon name="simple-icons:github" />
-          Read the source
-        </a>
-      </slot>
-    </div>
-  )}
+<PageSection class={art || Astro.slots.has('artwork') ? 'page-hero illustrated' : 'page-hero'}>
+  <div class="hero-copy">
+    <h1>{title}</h1>
+    {lead && <p class="page-hero-lead">{lead}</p>}
+    {cta && <div class="page-hero-cta"><slot name="actions"><DownloadButton /></slot></div>}
+  </div>
+  <slot name="artwork">{art && <ProductArt {art} />}</slot>
+  <slot />
 </PageSection>

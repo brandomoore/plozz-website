@@ -7,10 +7,13 @@ import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
+import LibraryPreview from '../components/LibraryPreview.astro';
 import FactSection from '../components/FactSection.astro';
+import FilmPreview from '../components/FilmPreview.astro';
+import { clips } from '../data/previewClips';
 
-const title = 'Free Silo client for Apple TV, iPhone and iPad — Plozz';
-const description = 'Plozz is a free, open-source Silo client for Apple TV, iPhone and iPad. Use Silo v2 profiles, watchlists and playback without Jellyfin compatibility mode.';
+const title = 'Free Silo client for Apple TV, Mac, iPhone and iPad — Plozz';
+const description = 'Plozz is a free, open-source Silo client for Apple TV, Mac, iPhone and iPad. Use native Silo v2 profiles and let Plozz pick pre-roll trailers from your library.';
 ---
 
 <Layout title={title} description={description}>
@@ -18,58 +21,69 @@ const description = 'Plozz is a free, open-source Silo client for Apple TV, iPho
   <SiteHeader />
   <main>
     <PageHero
-      eyebrow="Silo"
-      title="Silo, without compatibility mode."
-      lead="Plozz is a free, open-source Silo client for Apple TV, iPhone and iPad. Use your Silo watchlist and resume movies and shows through Silo’s native v2 API."
+      art="silo"
+      title="A native Silo player. Free forever."
+      lead="Connect directly to Silo v2 without Jellyfin compatibility mode. Plozz is an open-source Silo client for Apple TV, Mac, iPhone and iPad."
     />
 
     <Showcase
-      question="Do I need Jellyfin compatibility mode?"
-      detail="No. Enter your Silo web address, approve the device in a browser and choose your Silo profile. Plozz connects directly to Silo."
+      title="Your Silo library and watchlist"
+      headingId="do-i-need-jellyfin-compatibility-mode"
+      detail="Resume a show right from Home. Browse Silo on its own or alongside your other servers and shares."
+      demo
     >
-      <ul class="proof">
-        <li><span>Libraries</span><span>Browse Silo on its own or alongside your other servers</span></li>
+      <LibraryPreview />
+      <ul class="feature-notes" slot="notes">
         <li><span>Progress</span><span>Choose <a href={`${DOCS_URL}/appearance/#read-watch-indicators`}>watch indicators</a> on posters without changing your history</span></li>
         <li><span>Watchlist</span><span>Read and update your Silo watchlist</span></li>
-        <li><span>Subtitles</span><span>Search, download and load subtitles for the playing file</span></li>
+        <li><span>Dual subtitles</span><span>Watch with two compatible text tracks and customize their appearance</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      question="Whose profile am I using?"
-      detail="Choose a Silo server profile after approval. Its library restrictions, watch history and PIN protection remain in Silo. A Plozz household profile chooses which connections it uses; it isn’t a replacement Silo identity."
+      title="Pre-roll trailers from your Silo library"
+      id="trailers-before-playback"
+      detail="Let Plozz pick a local trailer before a movie or episode. Filter out trailers you’ve already seen and previews for movies you’ve watched."
       flip
+    >
+      <FilmPreview mode="preroll" {...clips.sintel} movie={clips.nocturne} />
+    </Showcase>
+
+    <Showcase
+      title="Silo profiles and PIN protection"
+      headingId="whose-profile-am-i-using"
+      detail="Each Silo profile keeps its watch history, PIN and library restrictions. Your Plozz profile chooses which connections appear."
     >
       <ul class="proof">
         <li><span>Approval</span><span>Browser or device-code pairing, with a QR option on TV</span></li>
         <li><span>Protected profiles</span><span>The server verifies the PIN</span></li>
-        <li><span>Another device</span><span>Setup transfers the server descriptor, not Silo’s rotating login</span></li>
-        <li><span>Finish setup</span><span>Approve the receiving device separately in Settings → iCloud Sync</span></li>
+        <li><span>New devices</span><span>Server details sync, but each device needs its own Silo approval</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      question="Can I choose the streaming quality?"
-      detail="On iPhone and iPad, movies and episodes use presets or custom resolution and total-bitrate limits. Defaults are saved per Plozz profile and connection category. Player changes are temporary, and the original plays when it fits."
+      title="Streaming quality by network"
+      headingId="can-i-choose-the-streaming-quality"
+      detail="Set separate Wi-Fi and cellular limits for movies and episodes on iPhone and iPad. Plozz plays the original when it fits."
     >
       <ul class="proof">
-        <li><span>Native height limits</span><span>480p, 720p, 1080p and 2160p / 4K</span></li>
+        <li><span>Resolution limits</span><span>480p, 720p, 1080p and 2160p / 4K</span></li>
         <li><span>Conversion</span><span>H.264 with mono or stereo AAC, subject to <a href={`${DOCS_URL}/streaming-quality/#change-one-video`}>Silo’s conversion limits</a></span></li>
-        <li><span>Not currently offered</span><span>240p, 1440p or HEVC conversion through Silo’s native API</span></li>
-        <li><span>Original HEVC files</span><span>Still playable; conversion support is a separate question</span></li>
+        <li><span>HEVC</span><span>Play original HEVC files directly. Silo v2 doesn’t offer HEVC conversion.</span></li>
         <li><span>HDR</span><span>Conversion may change the format; not every HDR conversion will play</span></li>
       </ul>
     </Showcase>
 
     <FactSection
-      title="Worth knowing"
+      title="Silo playback and compatibility"
+      columns
       facts={[
-        { name: 'Offline on iPhone and iPad', value: 'Silo must allow downloads. Original keeps embedded tracks intact. New smaller copies can keep multiple audio languages, but conversion can change the audio format.' },
-        { name: 'Version selection', value: 'Switch files from the player on every platform, keeping position and settings on the active Silo account. Different editions may have different timelines.' },
-        { name: 'Alphabet navigation', value: 'Jump through name-sorted Silo and combined libraries. Deep jumps resolve on demand and can be cancelled.' },
-        { name: 'Subtitle sources', value: 'Search needs an available, configured source on the Silo server. Results belong to the playing file and session.' },
-        { name: 'Separate controls', value: 'Streaming quality is for iPhone/iPad movies and episodes, not Apple TV, music, Live TV, downloads or network shares.' },
-        { name: 'Server compatibility', value: 'Silo is evolving. Features depend on its advertised capabilities and permissions. Plozz’s native Silo provider doesn’t currently offer music or Live TV.' },
+        { name: 'Offline on iPhone and iPad', value: 'Download originals with all embedded tracks when Silo allows it. Smaller copies can keep multiple languages but may change audio formats.' },
+        { name: 'Switch versions', value: 'Keep your timestamp and settings on the same Silo account. Scenes can shift between cuts.' },
+        { name: 'A–Z navigation', value: 'Jump to any letter in a name-sorted Silo or combined library.' },
+        { name: 'Subtitle search', value: 'Find and download subtitles for the current file from sources configured on your Silo server.' },
+        { name: 'Download quality', value: 'Choose download quality independently of your streaming limits.' },
+        { name: 'Source support', value: 'Features depend on server permissions and capabilities. Native Silo connections don’t currently include music or Live TV.' },
       ]}
     />
     <Closer secondaryHref={`${DOCS_URL}/servers/`} secondaryLabel="Silo setup guide" />

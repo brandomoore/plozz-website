@@ -1,0 +1,226 @@
+---
+import { spectrum } from '../data/heroDevices';
+import '../styles/tv-frame.css';
+import tv from '../assets/hero/tv-screen.webp';
+import phone from '../assets/hero/iphone-screen.webp';
+import pad from '../assets/hero/ipad-screen.webp';
+import kit from '../assets/hero/studio-hardware.webp';
+import scene from '../assets/hero/sol-preview.webp';
+
+const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
+---
+<div class="platform-preview">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><linearGradient id="device-spectrum" x2="1" y2=".5">
+      {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
+    </linearGradient></defs>
+  </svg>
+  <div class="choices" role="group" aria-label="Preview a device">
+    <button type="button" data-for="tv" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="1.5" y="6.5" width="16" height="15" rx="4"/><rect x="21" y="3" width="5.5" height="22" rx="2.3"/><circle cx="23.75" cy="7.5" r="1"/></svg>Apple TV</button>
+    <button type="button" data-for="mac" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="3.8" y="5" width="20.4" height="15" rx="2"/><path d="M1 22.6h26"/></svg>Mac</button>
+    <button type="button" data-for="pad" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="5.5" y="2.6" width="17" height="22.8" rx="2.6"/><path d="M12 22.5h4"/></svg>iPad</button>
+    <button type="button" data-for="phone" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="8" y="2" width="12" height="24" rx="3"/><path d="M13 4.8h2"/></svg>iPhone</button>
+  </div>
+<figure class="tv-stage" data-frame="tv" aria-label="Plozz on Apple TV">
+  <div class="device">
+    <div class="picture">
+      <button type="button" class="home" aria-label="Play Sol Levante artwork preview">
+        {Object.entries(screens).map(([id, src]) => <img data-screen={id} src={src} alt="" loading="lazy" />)}
+      </button>
+      <div class="player" hidden>
+        <img class="scene" src={scene.src} loading="lazy" alt="Sol Levante">
+        <div class="controls">
+          <button type="button" class="back" aria-label="Close preview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="transport">
+            <button type="button" class="toggle" aria-label="Pause preview"><svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg></button>
+            <input type="range" min="0" max="36" step=".1" value="0" aria-label="Seek in artwork preview">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="kit" aria-label="Play preview with Apple TV remote"><img src={kit.src} width={kit.width} height={kit.height} loading="lazy" alt="Apple TV box and remote"></button>
+  <figcaption>iPad app shown · <a href="/testflight/#mac">Free native macOS beta</a></figcaption>
+</figure>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.platform-preview')!;
+  const frame = root.querySelector('figure')!;
+  const choices = root.querySelectorAll<HTMLButtonElement>('[data-for]');
+  const home = frame.querySelector<HTMLButtonElement>('.home')!;
+  const remote = frame.querySelector<HTMLButtonElement>('.kit')!;
+  const player = frame.querySelector<HTMLElement>('.player')!;
+  const play = frame.querySelector<HTMLButtonElement>('.toggle')!;
+  const back = frame.querySelector<HTMLButtonElement>('.back')!;
+  const scene = frame.querySelector<HTMLElement>('.scene')!;
+  const seek = frame.querySelector('input')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const choice of choices) {
+    choice.onclick = () => {
+      for (const button of choices) button.ariaPressed = String(button === choice);
+      frame.dataset.frame = choice.dataset.for;
+      frame.ariaLabel = `Plozz on ${choice.textContent?.trim()}`;
+    };
+  }
+  const duration = Number(seek.max);
+  let playing = false, seeking = false, visible = false;
+  let position = 0, previous = 0, animation = 0, idle = 0;
+  function reveal() {
+    clearTimeout(idle);
+    player.classList.add('awake');
+    if (playing && !seeking) idle = window.setTimeout(() => player.classList.remove('awake'), 1800);
+  }
+  function paint() {
+    const phase = position / duration * Math.PI * 2;
+    scene.style.transform = reduced.matches ? '' : `scale(${1.13 - .1 * Math.cos(phase)}) translate(${3 * Math.sin(phase)}%,${2 * Math.sin(phase)}%)`;
+    seek.valueAsNumber = position;
+    seek.style.setProperty('--progress', `${position / duration * 100}%`);
+    seek.setAttribute('aria-valuetext', `${Math.floor(position)} seconds`);
+  }
+  function tick(now: number) {
+    if (previous) position = (position + (now - previous) / 1000) % duration;
+    previous = now;
+    paint();
+    animation = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(animation);
+    previous = 0;
+    const label = playing ? 'Pause preview' : 'Play preview';
+    play.ariaLabel = label;
+    remote.ariaLabel = `${label} with Apple TV remote`;
+    play.querySelector('path')!.setAttribute('d', playing ?
+      'M4 4Q4 2 6 2H8Q10 2 10 4V20Q10 22 8 22H6Q4 22 4 20ZM14 4Q14 2 16 2H18Q20 2 20 4V20Q20 22 18 22H16Q14 22 14 20Z':
+      'M5 4Q5 1 8 2.8L21 10.3Q24 12 21 13.7L8 21.2Q5 23 5 20Z');
+    paint();
+    if (playing && visible && !document.hidden && !seeking) animation = requestAnimationFrame(tick);
+  }
+  function toggle(event: MouseEvent) {
+    const start = player.hidden;
+    const keyboard = event.detail === 0 && event.currentTarget === home;
+    home.hidden = true;
+    player.hidden = false;
+    playing = !playing;
+    sync();
+    reveal();
+    if (start && keyboard) play.focus({ preventScroll: true });
+  }
+  home.onclick = remote.onclick = play.onclick = toggle;
+  back.onclick = () => {
+    playing = false;
+    player.hidden = true;
+    home.hidden = false;
+    clearTimeout(idle);
+    sync();
+    home.focus({ preventScroll: true });
+  };
+  player.onpointermove = e => { if (e.pointerType !== 'touch') reveal(); };
+  player.onclick = e => {
+    if (e.target instanceof Element && e.target.closest('button,input')) return;
+    if (!player.classList.contains('awake') && e instanceof PointerEvent && e.pointerType === 'touch') reveal();
+    else toggle(e);
+  };
+  seek.onpointerdown = e => {
+    seeking = true;
+    seek.setPointerCapture(e.pointerId);
+    sync();
+    reveal();
+  };
+  seek.onlostpointercapture = () => { seeking = false; sync(); reveal(); };
+  seek.oninput = () => { position = seek.valueAsNumber; paint(); reveal(); };
+  root.onkeydown = event => { if (!player.hidden && event.key === 'Escape') back.click(); };
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', sync);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(frame);
+</script>
+
+<style>
+  .platform-preview { display: contents; }
+  button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; touch-action: manipulation; padding: 0; }
+  button:focus-visible,input:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  .choices { align-self: start; margin-top: 28px; display: grid; gap: 5px; }
+  .choices button { min-height: 48px; font-size: clamp(20px,2.15vw,28px); letter-spacing: var(--track-heading); font-weight: 480; display: flex; align-items: center; gap: .64em; color: var(--text-muted); padding: 5px 0; transition: color .25s,transform .38s cubic-bezier(.2,.8,.2,1); }
+  .choices svg { width: 1.12em; height: 1.12em; stroke: currentColor; stroke-width: 1.55; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .choices button:hover { color: #dbdbe0; }
+  .choices button[aria-pressed=true] { color: white; transform: translateX(.45em); }
+  .choices button[aria-pressed=true]::after { content: ""; width: .32em; height: .32em; background: currentColor; border-radius: 50%; margin-left: .12em; }
+  .choices button[aria-pressed=true] svg { stroke: url(#device-spectrum); }
+  figure { grid-area: 1/2/3; align-self: center; width: 100%; margin: 0; display: grid; place-items: center; position: relative; container-type: inline-size; aspect-ratio: 1.4; isolation: isolate; contain: layout size; }
+  [data-frame=tv]::before { content: ""; position: absolute; pointer-events: none; inset: 72% 8% -6%; z-index: -1; background: radial-gradient(ellipse 36% 44% at 42% 53%,#77c9ed1a,transparent),radial-gradient(ellipse 22% 27% at 63% 59%,#abcfe811,transparent); }
+  .device { position: absolute; background: #050507; border-radius: var(--radius); padding: var(--edge); box-shadow: 0 0 0 1px #3c3d42,0 0 0 2px #b9bbc0,0 0 0 3px #46484d,0 2cqw 3cqw #000a; }
+  .picture { height: 100%; overflow: hidden; position: relative; border-radius: calc(var(--radius) - var(--edge)); background: #080809; isolation: isolate; }
+  .home,.home img,.scene,.player { display: block; width: 100%; height: 100%; }
+  .home { position: absolute; inset: 0; }
+  .home img { position: absolute; inset: 0; object-fit: cover; object-position: center top; opacity: 0; }
+  [data-frame=tv] .home img[data-screen=tv],
+  [data-frame=mac] .home img[data-screen=mac],
+  [data-frame=pad] .home img[data-screen=pad],
+  [data-frame=phone] .home img[data-screen=phone] { opacity: 1; transition-delay: .12s; }
+  .home img[data-screen=mac] { top: 9.5%; height: 90.5%; object-position: center 12%; }
+  figcaption { position: absolute; bottom: 0; color: var(--text-muted); font-size: .875rem; }
+  figcaption a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; padding-block: 13px; }
+  figure:not([data-frame=mac]) figcaption { display: none; }
+  .home:focus-visible { outline-offset: -4px; border-radius: inherit; }
+  [data-frame=tv] .device { width: 85%; height: 48.22cqw; transform: translateY(-7.86cqw); }
+  .kit { position: absolute; width: 39%; bottom: 2.7%; left: 30.5%; transition: transform .28s,opacity .22s; filter: drop-shadow(0 .65cqw .6cqw #000e); border-radius: 1cqw; }
+  .kit img { width: 100%; height: auto; display: block; }
+  .kit:hover { transform: translateY(-4%); }
+  .kit:active { transform: scale(.97); }
+  figure:not([data-frame=tv]) .kit { visibility: hidden; opacity: 0; transform: translateY(14%); }
+  [data-frame=mac] .device { --radius: 2cqw; --edge: 1.06cqw; width: 84%; height: 53.25cqw; padding-bottom: 1.65cqw; }
+  [data-frame=mac] .home { background: #17181c; }
+  [data-frame=mac] .home::before { content: ""; position: absolute; left: 2.3%; top: 4.4%; width: 1.25%; aspect-ratio: 1; background: #ff605b; border-radius: 50%; box-shadow: 1.7cqw 0 #ffbd44,3.4cqw 0 #00ca4e; }
+  [data-frame=mac] .device::after { content: ""; position: absolute; bottom: -3%; left: -8%; height: 4%; width: 116%; border-radius: 2px 2px 6% 6%/2px 2px 95% 95%; background: linear-gradient(#fff3,transparent 23%,#07070b50 63%,#09090d 100%),linear-gradient(90deg,#41444c,#eee 2%,#838489 8%,#d1d2d5 45%,#909197 94%,#eee 98%,#49494f); }
+  [data-frame=mac] .device::before { content: ""; position: absolute; bottom: -.7%; left: 42%; width: 16%; height: 1.6%; border-radius: 0 0 .8cqw .8cqw; background: linear-gradient(90deg,#64646a,#a4a4ac,#696970); z-index: 1; }
+  [data-frame=pad] .device { --radius: 3.2cqw; --edge: 1.88cqw; width: 50%; height: 65.4cqw; }
+  [data-frame=phone] .device { --radius: 5.8cqw; --edge: .88cqw; width: 32.6%; height: 68.74cqw; }
+  [data-frame=phone] .player::after { content: ""; position: absolute; top: 1.7%; left: 38.5%; width: 23%; height: 4%; border-radius: 100px; background: #030304; pointer-events: none; }
+  .player { position: absolute; inset: 0; cursor: pointer; }
+  [hidden] { display: none; }
+  .scene { object-fit: cover; object-position: 36% 76%; pointer-events: none; }
+  .controls { position: absolute; inset: 0; pointer-events: none; color: white; opacity: 0; transition: opacity .22s; background: linear-gradient(#0009,transparent 27%,transparent 57%,#000c); }
+  .player.awake .controls,.controls:has(:focus-visible) { opacity: 1; }
+  .player.awake .controls :is(button,input),.controls:has(:focus-visible) :is(button,input) { pointer-events: auto; }
+  .controls button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: background .15s,scale .2s; }
+  .controls button:hover { background: #ffffff21; }
+  .controls button:active { scale: .91; }
+  .controls svg { width: 18px; fill: currentColor; filter: drop-shadow(0 1px 3px #0009); }
+  .back { position: absolute; left: 2%; top: 3%; }
+  .transport { position: absolute; inset: auto 6% 3% 3%; display: flex; align-items: center; gap: 1.2cqw; }
+  .transport input { --progress: 0%; appearance: none; cursor: pointer; margin: 0; flex: 1; min-width: 0; height: 44px; background: transparent; }
+  .transport input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right,white var(--progress),#ffffff59 var(--progress)); }
+  .transport input::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; border-radius: 50%; background: white; margin-top: -3px; transform: scale(0); transition: transform .15s; }
+  .transport input:is(:hover,:focus-visible,:active)::-webkit-slider-thumb { transform: scale(1); }
+  .transport input::-moz-range-track { height: 4px; border-radius: 4px; background: #ffffff59; }
+  .transport input::-moz-range-progress { height: 4px; border-radius: 4px; background: white; }
+  .transport input::-moz-range-thumb { width: 9px; height: 9px; border: 0; background: white; }
+  [data-frame=phone] .back { top: 6%; }
+  [data-frame=phone] .transport { inset: auto 10% 3%; }
+  [data-frame=phone] .toggle { position: absolute; bottom: 78%; left: 50%; translate: -50% 0; }
+  [data-frame=phone] .toggle svg { width: 23px; }
+  @media(max-width: 800px){
+   .choices { margin-block: 20px 32px; grid-template-columns: repeat(4,1fr); justify-items: center; gap: 0; }
+   .choices button { flex-direction: column; gap: 7px; font-size: clamp(14px,3.6vw,18px); padding: 6px 0; width: 100%; }
+   .choices button svg { width: 26px; height: 26px; }
+   .choices button[aria-pressed=true] { transform: translateY(-3px); }
+   .choices button[aria-pressed=true]::after { position: absolute; bottom: -4px; }
+   figure { grid-area: auto; aspect-ratio: 1.18; width: min(100%,535px); justify-self: center; }
+   [data-frame=tv] .device { width: 96%; height: 54.4cqw; transform: translateY(-8.05cqw); }
+   .kit { width: 46%; left: 27%; bottom: 3.5%; }
+   [data-frame=pad] .device { width: 60%; height: 78.47cqw; --edge: 2.3cqw; --radius: 4cqw; }
+   [data-frame=phone] .device { width: 39%; height: 81.89cqw; --radius: 7.2cqw; --edge: 1.2cqw; }
+   [data-frame=mac] .device { width: 86%; height: 54.49cqw; }
+   .back { left: 1%; top: 1%; }
+   .transport { bottom: 1%; left: 1%; }
+  }
+  @media(prefers-reduced-motion: no-preference){
+   /* Resize inside the isolated stage so images crop rather than stretching between aspect ratios. */
+   .device { transition-property: width,height,transform,padding,border-radius,box-shadow; transition-duration: .68s; transition-timing-function: cubic-bezier(.22,.8,.15,1); }
+   .picture { transition: border-radius .68s cubic-bezier(.22,.8,.15,1); }
+   .home img { transition: opacity .32s ease; }
+   .device::before,.device::after { animation: reveal-base .35s .32s ease backwards; }
+   @keyframes reveal-base{from { opacity: 0; } }
+  }
+  @media(prefers-reduced-motion: reduce){* { transition: none!important; } }
+</style>

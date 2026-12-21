@@ -5,13 +5,19 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Closer from '../components/Closer.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import PageSection from '../components/PageSection.astro';
+import FilmPreview from '../components/FilmPreview.astro';
+import CaptionSample from '../components/CaptionSample.astro';
 import Showcase from '../components/Showcase.astro';
+import LibraryPreview from '../components/LibraryPreview.astro';
+import ShareLibrary from '../components/ShareLibrary.astro';
 import FactSection from '../components/FactSection.astro';
-import SubtitleStyles from '../components/SubtitleStyles.astro';
+import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
-const title = "Network shares on Apple TV, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source NAS player for Apple TV, iPhone and iPad. Play files over SMB, NFS, WebDAV, SFTP or FTP without a media server.";
+const title = "Free NAS player for Apple TV, Mac, iPhone and iPad — SMB, WebDAV and NFS | Plozz";
+const description = "Plozz is a free, open-source NAS player for Apple TV, Mac, iPhone and iPad. Play 4K Blu-ray remuxes and pre-roll trailers over SMB, NFS, WebDAV, SFTP or FTP.";
 
 const compatibility = [
   {
@@ -41,58 +47,57 @@ const compatibility = [
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
 
-  <main>
+  <main class="shares">
     <PageHero
-      eyebrow={"Network shares"}
-      title={"A folder of films is a perfectly good library."}
-      lead="Plozz is a free, open-source player for Apple TV, iPhone and iPad. Watch directly from your NAS over SMB, WebDAV, NFS, SFTP or FTP."
-    />
+      title="Stream straight from your NAS."
+      lead="Play 4K Blu-ray remuxes over SMB, NFS or WebDAV without a media server."
+    >
+      <Fragment slot="actions">
+        <DownloadButton />
+        <span class="availability">Free on Apple TV, Mac, iPhone and iPad.</span>
+      </Fragment>
+      <ShareLibrary slot="artwork" />
+    </PageHero>
 
     <Showcase
-      question={"Do I need a media server?"}
+      title="Browse your NAS by folder or poster"
+      headingId="can-a-folder-look-like-a-library"
+      detail="Plozz adds artwork, cast and descriptions to matched movies and shows. Switch back to your original folders anytime."
+      demo
     >
-      <ul class="proof">
-        <li><span>No media server</span><span><a href={`${DOCS_URL}/network-shares/#connect-a-folder`}>Connect a folder</a> without installing Plex, Jellyfin, Emby or Silo</span></li>
-        <li><span>Folders or a library</span><span>Browse files directly or let Plozz scan and match them</span></li>
-        <li><span>Nothing to transcode</span><span>No middleman to re-encode</span></li>
-        <li><span>Mixed sources</span><span>Keep your shares, media servers and <a href="/live-tv/">IPTV channels</a> in one app</span></li>
+      <LibraryPreview folders />
+      <ul class="feature-notes" slot="notes">
+        <li><span>Personal videos</span><span>Keep home movies in their original folders without matching.</span></li>
+        <li><span>Local metadata</span><span>Use the NFO files and artwork beside your videos.</span></li>
+        <li><span>Library scans</span><span>Scan changed folders while Plozz is open, with a daily deep scan.</span></li>
       </ul>
     </Showcase>
 
-    <Showcase
-      question="Can a folder look like a library?"
-      detail="Recognized films and shows get artwork, descriptions, cast and related titles. Open their usual detail pages or choose Browse Files to inspect the originals. Unknown and mixed folders stay browsable."
-    >
-      <ul class="proof">
-        <li><span>Content types</span><span>Movies, TV, mixed or personal videos, with a separate anime option</span></li>
-        <li><span>Local metadata</span><span>NFO files and artwork sidecars</span></li>
-        <li><span>Personal videos</span><span>No movie or TV matching imposed on your own recordings</span></li>
-        <li><span>Scanning</span><span>Runs while the app is active; normal scans skip unchanged folders</span></li>
-        <li><span>Deep scans</span><span>Daily, or with Scan now, to catch changes timestamps can miss</span></li>
-      </ul>
-    </Showcase>
+    <PageSection id="trailers-before-playback" layout="showcase" class="showcase showcase-reverse"
+      headingId="do-i-need-a-media-server" title="Pre-roll trailers from your NAS">
+      <Fragment slot="intro">
+        <p>Play local trailers before movies and episodes. Plozz finds matching files beside the movie or in a Trailers folder. No media server needed.</p>
+        <p>Browse <a href={`${DOCS_URL}/network-shares/#connect-a-folder`}>shared folders</a> alongside your other libraries and <a href="/live-tv/">IPTV channels</a>.</p>
+      </Fragment>
+      <FilmPreview mode="preroll" {...clips.sintel} movie={clips.helheim} />
+    </PageSection>
 
     <Showcase
-      question={"Can I make the subtitles readable?"}
+      title="Dual subtitles from your own files"
+      headingId="can-i-make-the-subtitles-readable"
+      detail="Watch in two languages at once. Plozz finds SRT, ASS, SSA and VTT files beside the movie or in a Subs folder."
       flip
     >
-      <SubtitleStyles />
-    </Showcase>
-
-    <Showcase
-      question={"What about subtitles and Up Next?"}
-    >
-      <ul class="proof">
-        <li><span>Sidecar subtitles</span><span>SRT, ASS, SSA and VTT</span></li>
-        <li><span>Where it looks</span><span>The same folder, and a Subs folder beside it</span></li>
-        <li><span>Up Next lead time</span><span>15, 20, 30, 45 or 60 seconds</span></li>
-        <li><span>Resume</span><span><a href={`${DOCS_URL}/network-shares/#keep-your-place`}>Watch history for shares</a> stays on this device, separate from iCloud Sync</span></li>
+      <CaptionSample control="files" />
+      <ul slot="notes" id="what-about-subtitles-and-up-next" class="feature-notes">
+        <li><span>Up Next</span><span>Choose when to show the next episode, from 15 to 60 seconds before the end.</span></li>
+        <li><span>Resume</span><span><a href={`${DOCS_URL}/network-shares/#keep-your-place`}>Pick up where you left off</a> on this device.</span></li>
       </ul>
     </Showcase>
 
     <FactSection
       title="Compatibility"
-      lead="Share playback has no server transcoder. The iPhone/iPad movie and episode streaming-quality controls apply to managed media servers, not these connections."
+      lead="AetherEngine plays the original file on your device, so your NAS doesn’t have to transcode it."
       facts={compatibility}
     />
 
@@ -102,3 +107,18 @@ const compatibility = [
   <SiteFooter />
   <SiteScripts />
 </Layout>
+
+<style>
+  .shares :global(.page-hero) { padding-block: var(--guide-group); }
+  .shares :global(h1) { font-size: clamp(2.25rem, 4.1vw, 3.5rem); line-height: 1.07; max-width: 15ch; }
+  .shares :global(.page-hero-lead) { max-width: 36ch; }
+  .shares :global(.page-hero-cta) { flex-direction: column; align-items: start; gap: 12px; }
+  .availability { color: var(--text-muted); font-size: .875rem; }
+  @media (768px <= width < 1024px) {
+    .shares :global(.page-hero .section-frame) { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
+  }
+  #what-about-subtitles-and-up-next { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (width < 768px) {
+    #what-about-subtitles-and-up-next { grid-template-columns: 1fr; }
+  }
+</style>

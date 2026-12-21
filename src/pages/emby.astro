@@ -5,13 +5,16 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Closer from '../components/Closer.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
+import PageSection from '../components/PageSection.astro';
+import FilmPreview from '../components/FilmPreview.astro';
 import Showcase from '../components/Showcase.astro';
+import LibraryPreview from '../components/LibraryPreview.astro';
 import FactSection from '../components/FactSection.astro';
-import SubtitleStyles from '../components/SubtitleStyles.astro';
+import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
-const title = "Free Emby client for Apple TV, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Browse mixed libraries by title or folder and watch offline on mobile.";
+const title = "Free Emby client for Apple TV, Mac, iPhone and iPad — Plozz";
+const description = "Plozz is a free, open-source Emby client for Apple TV, Mac, iPhone and iPad. Play pre-roll trailers and custom intros with Emby Cinema Intros.";
 
 const compatibility = [
   {
@@ -59,51 +62,57 @@ const compatibility = [
 
   <main>
     <PageHero
-      eyebrow={"Emby"}
-      title={"Emby, not an afterthought."}
-      lead="Plozz is a free, open-source Emby client for Apple TV, iPhone and iPad. Browse movies and shows together or open the folders you organized on your server."
+      art="emby"
+      title="A native Emby player. Free forever."
+      lead="Keep your Emby folders and custom pre-rolls. Plozz is an open-source Emby client for Apple TV, Mac, iPhone and iPad."
     />
 
+    <PageSection id="cinema-intros" layout="showcase" class="showcase showcase-reverse"
+      headingId="cinema-intros-heading" title="Emby Cinema Intros on Apple TV">
+      <Fragment slot="intro">
+        <p>Start movies and episodes with local trailers and custom intros from your Emby server. Skip to the feature anytime.</p>
+        <p>Plozz can also pick trailers across all your servers and network shares. A trailer from Plex can play before a movie on Emby.</p>
+        <p><a href="/testflight/">Try Cinema Intros in the Plozz beta</a></p>
+      </Fragment>
+      <FilmPreview mode="preroll" {...clips.charge} movie={clips.nocturne} />
+    </PageSection>
+
     <Showcase
-      question={"Does it play the original?"}
-      detail="Plozz handles compatible original files on the device. On iPhone and iPad, quality limits can ask Emby to convert instead. Server configuration and permissions still apply."
+      title="Emby direct play at original quality"
+      headingId="does-it-play-the-original"
+      detail="Play compatible files without transcoding. On iPhone and iPad, quality limits can ask Emby to convert instead if your server allows it."
     >
       <ul class="proof">
         <li><span>Dolby Digital Plus</span><span>Original E-AC-3 JOC stream on compatible native paths</span></li>
-        <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough on Apple TV</a></span></li>
+        <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough in the Apple TV beta</a></span></li>
         <li><span>Your server</span><span>Delivers the original or a supported conversion</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      question={"Can I make the subtitles readable?"}
-      detail="Style two tracks at once, adjust position in 0.5% steps and search for missing subtitles from the player. Emby-confirmed file matches get their own badge."
-      flip
+      title="Browse Emby by folder or poster"
+      headingId="can-i-keep-my-emby-folder-layout"
+      detail="Switch views in a Mixed Content library without moving a file."
+      demo
     >
-      <SubtitleStyles />
-    </Showcase>
-
-    <Showcase
-      question="Can I keep my Emby folder layout?"
-      detail="Yes. Both views in a Mixed Content library leave your files in place."
-    >
-      <ul class="proof">
-        <li><span>Browse</span><span>See movies and shows together, including titles inside folders</span></li>
-        <li><span>Folders</span><span>Follow your <a href={`${DOCS_URL}/library/#browse-an-emby-mixed-content-library`}>original folder structure</a></span></li>
-        <li><span>History</span><span>Progress and watched status go back to your Emby user</span></li>
-        <li><span>Access</span><span>Sign in directly or use <a href={`${DOCS_URL}/servers/#use-emby-connect`}>Emby Connect</a>. Your server permissions still apply.</span></li>
+      <LibraryPreview folders />
+      <ul slot="notes" class="feature-notes">
+        <li><span>Mixed Content</span><span>See movies and shows together or follow your <a href={`${DOCS_URL}/library/#browse-an-emby-mixed-content-library`}>original folders</a></span></li>
+        <li><span>Emby Connect</span><span>Sign in with <a href={`${DOCS_URL}/servers/#use-emby-connect`}>Emby Connect</a> and keep your watch history with your Emby user.</span></li>
+        <li id="can-i-make-the-subtitles-readable"><span>Dual subtitles</span><span>Pair two text tracks and <a href={`${DOCS_URL}/find-subtitles/`}>find missing subtitles</a> with file matches confirmed by Emby.</span></li>
       </ul>
     </Showcase>
 
     <FactSection
       title="At home or away"
+      columns
       facts={[
-        { name: 'Mobile streaming quality', value: 'Movie and episode presets or independent resolution and total-bitrate limits on iPhone/iPad. Save defaults per Plozz profile and network category; player changes are temporary.' },
-        { name: 'Conversion limits', value: 'Automatic, Prefer HEVC or Prefer H.264 where supported. Emby’s encoder settings and entitlements apply; HDR tone mapping may require Premiere, and conversion success isn’t guaranteed.' },
-        { name: 'Offline downloads', value: 'Save films and episodes on iPhone and iPad. These use their own download controls, not the current streaming-quality limit.' },
-        { name: 'Files and editions', value: 'Switch on the active Emby account from the TV or mobile player, keeping position and settings. Different cuts can have different timelines.' },
-        { name: 'Library navigation', value: 'Browse music, collections and extras. On Apple TV, jump to a letter in name-sorted libraries. Skip intros and credits when Emby supplies markers.' },
-        { name: 'Clear playback facts', value: 'Current converted-stream formats are separate from the original file. Unknown output never inherits the original’s HDR or Atmos badge.' },
+        { name: 'Offline downloads', value: 'Save films and episodes on iPhone and iPad. Choose download quality separately from streaming quality.' },
+        { name: 'Mobile streaming', value: 'Set resolution and bitrate limits for each network, or change them just for this movie.' },
+        { name: 'Server conversion', value: 'Prefer HEVC or H.264 when supported. Emby may require Premiere for HDR tone mapping.' },
+        { name: 'Switch editions', value: 'Keep your timestamp and settings on the same Emby account. Scenes can shift between cuts.' },
+        { name: 'Skip intros and credits', value: 'Jump past the opening or straight to the next episode when Emby supplies markers.' },
+        { name: 'Playback stats', value: 'Compare the stream you’re watching with the original file, including changes to HDR and audio.' },
       ]}
     />
 

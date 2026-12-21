@@ -145,5 +145,5 @@ test('closing copy and hidden text cannot answer the intro; report crawler and r
   assert.equal(page.googleExtended, false);
   assert(!page.missing.some(gap => gap.startsWith('Google')));
   assert(page.missing.some(gap => gap.includes('noindex')));
-  assert.equal(page.deviceGaps.length, 3);
+  assert.deepEqual(page.deviceGaps, ['Apple TV', 'iPhone', 'iPad', 'Mac']);
 });

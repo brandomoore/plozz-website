@@ -24,7 +24,7 @@ export const MEDIA_CREDITS: readonly MediaCredit[] = [
     creator: '© Netflix Inc.',
     source: 'https://s3.amazonaws.com/download.opencontent.netflix.com/Meridian/creative-commons-attribution-4-intl-public-license.txt',
     license: 'CC BY 4.0',
-    material: 'Current project-root master frames, converted for standard displays.',
+    material: 'Project-root master frames converted for standard displays. Driving and coastal shots edited into a silent reel. The dialogue excerpt uses the original stereo mix, with English captions and Danish subtitles converted from STL to WebVTT and retimed.',
   },
   {
     title: 'Nocturne (2018)',
@@ -32,7 +32,7 @@ export const MEDIA_CREDITS: readonly MediaCredit[] = [
     creator: '© Netflix Inc.',
     source: 'https://s3.amazonaws.com/download.opencontent.netflix.com/Nocturne/creative-commons-attribution-4-intl-public-license.txt',
     license: 'CC BY 4.0',
-    material: 'Current project-root master frames, converted for standard displays.',
+    material: 'Project-root master frames converted for standard displays, stills and a silent video excerpt.',
   },
   {
     title: 'Sparks (2017)',

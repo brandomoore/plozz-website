@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-People evaluating Plozz as a native media and IPTV player for Apple TV, iPhone, and iPad. They may use Jellyfin, Plex, Emby, Silo, direct network storage, or their own IPTV accounts and playlists.
+People evaluating Plozz as a free media and IPTV player for Apple TV, Mac, iPhone, and iPad. They may use Jellyfin, Plex, Emby, Silo, direct network storage, or their own IPTV accounts and playlists. Distinguish the native macOS beta from the App Store iPad app on Apple silicon Macs.
 
 ## Product Purpose
 
@@ -71,7 +71,10 @@ The whole site uses the same layout system, including the utility pages:
   color outward in a broad, faint glow; no separate drifting shapes. Use
   neutral surfaces for the drive and broadcast monitor illustrations. Leave
   screens and provider marks untinted.
-- Distinguish media-server support from direct network-share support.
+- Distinguish media-server support from direct network-share support. For NAS
+  owners, lead with 4K Blu-ray remux playback without a media server. Show the
+  NAS alongside the Plozz library on Apple TV. Use clips only when they
+  demonstrate a player feature, such as pre-rolls or dual subtitles.
 - Use authentic provider assets without altering their artwork.
 - Make every visible word earn its place; prefer short labels over explanatory copy.
 - Vary section treatment by importance instead of repeating the same container pattern.
@@ -92,9 +95,9 @@ The whole site uses the same layout system, including the utility pages:
   to lossless audio passthrough and a compact index for formats. Keep
   compatibility notes visible alongside the format names.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
-- Demonstrate a setting, do not list it. A page of option names is raw data, not
-  design. Lead with the question a person arrives with, answer it in one line,
-  then show the thing working.
+- Lead with what sets the free native player apart. Name the feature in the
+  heading, explain the benefit in one line and show it working. Save questions
+  for actual FAQs.
 - Real option names belong inside a demo, not in a table of their own.
 - A grid of identical chips is a data dump wearing rounded corners. On the home
   page, show a short row of two-tone badges (the shape used in the Plozz README)
@@ -136,24 +139,26 @@ diagnostic use from independently operated services the user connects.
 ## Alternative-app searches
 
 Use natural, factual mentions of other Apple TV media apps when they help a
-visitor choose. The `/infuse-alternative` page owns the "free, open-source
-Infuse alternative" positioning; link to it from relevant copy instead of
+visitor understand what they can do in Plozz. The `/infuse-alternative` page
+owns the "free, open-source Infuse alternative" positioning. Link to it instead of
 creating near-duplicate pages for every competitor or repeating names everywhere.
-`/apple-tv-media-players` provides the broader app-by-app comparisons, with
-Infuse first and a link to its focused page. Give each app a fair use case,
-a specific reason to try Plozz and a switching caveat. Link official sources
-and date the comparison; do not call an app the most popular without evidence.
-Keep Plozz as the product, distinguish clients from servers, and acknowledge
-that VLC and Swiftfin are also free and open source. Never imply affiliation, universal
-feature parity, automatic migration or guaranteed search rankings.
+`/apple-tv-media-players` answers “best Apple TV client” searches, with
+Infuse first and a link to its focused page. Show what makes the interface
+different. Keep design preferences in the developer’s signed voice and name
+specific shared features instead of promising parity. Lead each comparison with what
+Plozz offers someone switching players and what they can keep. Don’t recommend
+another player or speculate about a vendor’s business or licensing. Keep dated
+official sources together, separate from Plozz’s calls to action.
+Distinguish clients from servers and acknowledge that VLC and Swiftfin are also
+free and open source. Never imply affiliation, universal feature parity,
+automatic migration or guaranteed search rankings.
 
 ### Never name a competitor's price
 
-Say what Plozz does and that it is free. Do not name another app's paid tier,
-do not frame a feature as "they charge for this", and do not run a comparison
-table. Price and paywall comparisons go stale; explain Plozz's own features
-and limitations instead. Mentioning an alternative is not a claim that the
-other app lacks those features.
+Say what Plozz does and that every feature is free. A free download with
+in-app purchases is not a paid-only app. Do not quote prices, name another
+app’s paid tier, frame a feature as "they charge for this" or run a comparison
+table. Mentioning an alternative is not a claim that it lacks those features.
 
 ## Claims we must not make
 
@@ -206,8 +211,14 @@ Refreshed against brandomoore/Plozz commit
 plus the maintained app README and `docs/live-tv-prototype.md` (the production
 Live TV documentation despite its historical filename).
 
-Music, Trakt, AniList, MyAnimeList, Simkl and Last.fm are current features for
-their supported media types. Preserve network-share matching and sidecars,
+[Trackers](https://docs.plozz.app/trackers/) are profile-specific: Trakt, Simkl,
+WeTrakr, PublicMetaDB and [MDBList](https://github.com/brandomoore/Plozz/blob/accbd9d36522c5dc3032d422fab70e74de315adc/Sources/MDBListService/README.md)
+for movies and TV, AniList and MyAnimeList for anime, and Last.fm for music on
+Apple TV. A public MDBList link can populate a Home row without sign-in.
+Connecting starts playback reporting, while watchlist sync needs separate
+confirmation. The homepage services grid links to the eight tracker entries
+on Features and to subtitle search for OpenSubtitles, not a tracker account.
+Preserve network-share matching and sidecars,
 watchlists, Seerr season requests, collections/extras, Live TV where supported,
 profile-scoped presentation, dual subtitles, themes/layout and circadian mode.
 Plozz profiles do not replace server users or their restrictions/history.
@@ -216,6 +227,14 @@ user-supplied M3U playlists, Xtream accounts, XMLTV guides, authorized
 Plex/Jellyfin/Emby channels and scheduled library channels. It supplies no public
 channels or channel subscription. Source setup carries an Experimental note on
 both TV and mobile; navigation is simply Live TV.
+
+[Trailers before playback](https://github.com/brandomoore/Plozz/releases/tag/release/079.1)
+shipped to TestFlight on Apple TV, iPhone and iPad. Distinguish the playing
+server’s queue from Plozz’s library picks. [Emby Cinema Intros](https://emby.media/support/articles/Cinema-Intros.html)
+and Jellyfin intros can precede movies and episodes; Plex supplies movie
+pre-rolls. Plozz can separately select local trailers across Plex, Jellyfin,
+Emby, Silo and network shares. Resuming skips the previews. Don’t claim
+Apple TV exclusivity.
 
 IPTV / Live TV is a first-class supported source: include it in navigation,
 the sources section below the hero and social artwork, not in extra hero paragraphs.

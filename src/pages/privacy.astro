@@ -1,27 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ReadingFrame from '../components/ReadingFrame.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import { GITHUB_URL } from '../data/site';
-import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
 const CONTACT_EMAIL = 'feedback@plozz.app';
 const SENTRY_PRIVACY_URL = 'https://sentry.io/privacy/';
 const GITHUB_PRIVACY_URL = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
-const LAST_UPDATED = 'December 1, 2026';
+const LAST_UPDATED = 'December 19, 2026';
 ---
 
 <Layout
   title="Privacy Policy — Plozz"
   description="What Plozz shares, why, and how you control it. Plain-language information about optional diagnostics, connected services and iCloud."
 >
+  <SiteHeader />
   <main class="legal">
     <ReadingFrame>
-      <a class="legal-home" href="/" aria-label="Plozz home">
-        <img src={WORDMARK_PATH} alt="" {...WORDMARK_SIZE} />
-      </a>
-
       <h1>Privacy Policy</h1>
       <p class="legal-updated">Last updated: {LAST_UPDATED}</p>
 
@@ -95,9 +92,17 @@ const LAST_UPDATED = 'December 1, 2026';
         servers, also use a saved device identifier.
       </p>
       <p>
-        Optional services such as Trakt, AniList, MyAnimeList, Simkl, Last.fm,
-        WeTrakr and Seerr receive the watchlist, playback or request activity
-        you enable. Their own privacy policies apply; they may retain
+        If you enable OpenSubtitles, Plozz sends it the title or release name
+        and your chosen subtitle language to find matches.
+      </p>
+      <p>
+        Optional services such as Trakt, Simkl, WeTrakr, PublicMetaDB, AniList,
+        MyAnimeList, Last.fm and Seerr receive the watchlist, playback or request
+        activity you enable. Opening a public MDBList link without signing in
+        requests the list without enabling tracking. Connecting MDBList starts
+        playback reporting for that profile. You can pause it in Trackers. MDBList also receives your
+        list searches and ratings. Watchlist sync requires separate confirmation.
+        These services’ own privacy policies apply; they may retain
         account-linked data for purposes such as recommendations or analytics.
         This isn’t a Plozz-operated analytics service.
       </p>
@@ -174,41 +179,27 @@ const LAST_UPDATED = 'December 1, 2026';
 </Layout>
 
 <style>
-  .legal-home {
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 48px;
-  }
-
-  .legal-home img {
-    width: auto;
-    height: 48px;
-  }
-
   .legal h1 {
     margin-bottom: 8px;
   }
 
-  .legal-updated {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-dim);
-    margin-bottom: 36px;
+  .legal .legal-updated {
+    font-size: .9375rem;
+    margin-bottom: 48px;
   }
 
   .legal h2 {
-    font-size: var(--section-title);
-    margin-top: var(--column-space);
-    margin-bottom: 10px;
+    margin-block: 4.7em 24px;
+    margin-top: clamp(64px, 8vw, 80px);
   }
 
   .legal p {
     color: var(--text-muted);
-    margin-bottom: 14px;
+    margin-bottom: 1.875em;
   }
 
   .legal a {
-    color: var(--brand);
+    color: var(--text);
   }
 
   .legal a:hover {

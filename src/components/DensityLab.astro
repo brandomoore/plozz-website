@@ -1,5 +1,6 @@
 ---
-/** Density is a number of columns. Showing the grid change says it instantly. */
+import { shot } from '../data/shots';
+
 const steps = [
   { label: 'Micro', columns: 10 },
   { label: 'Tiny', columns: 9 },
@@ -9,19 +10,22 @@ const steps = [
   { label: 'Huge', columns: 5 },
 ];
 
-// Rendered up front for the no-JS case; the script keeps the rows full.
-const tiles = Array.from({ length: 28 });
+// Crop the two complete rows of covers from the demo library, in 1152×648 coordinates.
+const library = shot('plozz-demo-tv-library').rungs.find(rung => rung.w === 1152)!;
+const tiles = Array.from({ length: 40 }, (_, index) => {
+  const x = 50 + (index % 8) * 944 / 7;
+  const y = index % 16 < 8 ? 131 : 382;
+  return `${x / (1152 - 108) * 100}% ${y / (648 - 162) * 100}%`;
+});
 ---
 
-<div class="denselab" data-denselab>
-  <div class="denselab-stage">
-    <div class="denselab-grid" data-denselab-grid style="--columns: 7">
-      {tiles.map(() => <span></span>)}
-    </div>
+<div class="denselab">
+  <div class="denselab-grid" aria-hidden="true" style={`--library: url("/screenshots/${library.webp}")`}>
+    {tiles.map(position => <span style={{ backgroundPosition: position }}></span>)}
   </div>
 
   <fieldset class="denselab-controls">
-    <legend>Density</legend>
+    <legend class="sr-only">Density</legend>
     <div class="denselab-options">
       {steps.map((step) => (
         <label class="sublab-option">
@@ -30,7 +34,6 @@ const tiles = Array.from({ length: 28 });
             name="denselab"
             value={step.columns}
             checked={step.label === 'Default'}
-            data-denselab-step
           />
           <span>{step.label}</span>
         </label>
@@ -39,24 +42,30 @@ const tiles = Array.from({ length: 28 });
   </fieldset>
 </div>
 
-<script>
-  document.querySelectorAll('[data-denselab]').forEach((lab) => {
-    const grid = lab.querySelector('[data-denselab-grid]');
-
-    const rows = 4;
-
-    const apply = () => {
-      const step = lab.querySelector('[data-denselab-step]:checked');
-      const columns = Number(step ? step.value : 7);
-      grid.style.setProperty('--columns', String(columns));
-
-      // Keep the last row full, otherwise the grid ends on a ragged edge.
-      const wanted = columns * rows;
-      while (grid.children.length > wanted) grid.lastElementChild.remove();
-      while (grid.children.length < wanted) grid.appendChild(document.createElement('span'));
-    };
-
-    lab.addEventListener('change', apply);
-    apply();
-  });
-</script>
+<style>
+  .denselab { container-type: inline-size; display: grid; gap: 24px; height: 100%; grid-template-rows: 1fr auto; }
+  .denselab:has([value="10"]:checked) { --columns: 10; }
+  .denselab:has([value="9"]:checked) { --columns: 9; }
+  .denselab:has([value="8"]:checked) { --columns: 8; }
+  .denselab:has([value="6"]:checked) { --columns: 6; }
+  .denselab:has([value="5"]:checked) { --columns: 5; }
+  .denselab-grid {
+    display: grid; grid-template-columns: repeat(var(--columns, 7), minmax(0, 1fr));
+    gap: 1.6cqi; align-content: start; overflow: hidden; min-height: 54cqi; contain: size;
+    mask-image: linear-gradient(black 72%, transparent);
+  }
+  .denselab-grid span {
+    aspect-ratio: 2 / 3; border-radius: 10% / 7%;
+    background: var(--library) no-repeat; background-size: 1066.667% 400%;
+  }
+  .denselab-controls { min-width: 0; }
+  .denselab-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .sublab-option span {
+    width: 100%; text-align: center; padding-inline: 0; border: 0; border-radius: 0;
+    border-bottom: 2px solid var(--border); color: var(--text-muted);
+  }
+  .sublab-option input:checked + span { background: none; color: var(--text); border-color: currentColor; }
+  @container (width < 350px) {
+    .denselab-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

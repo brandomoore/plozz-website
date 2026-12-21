@@ -3,84 +3,119 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
-import PageSection from '../components/PageSection.astro';
 import SectionFrame from '../components/SectionFrame.astro';
 import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
+import Shot from '../components/Shot.astro';
 import Closer from '../components/Closer.astro';
+import { SOFTWARE_LD } from '../data/site';
 
-const title = 'Apple TV media player comparisons — Plozz vs Infuse & more';
-const description = 'Compare Plozz with Infuse, VLC, Plex, Emby and Swiftfin for Apple TV. See when a free, open-source player fits your servers, NAS and subtitle needs.';
+const title = 'Best Apple TV client: Plozz vs Infuse and Native Player';
+const description = 'Plozz is a free Native Player alternative for Apple TV. Get a custom Home screen, open-source 4K playback with AetherEngine and iCloud sync with iPhone and iPad.';
 
 const comparisons = [
   {
     id: 'infuse',
     name: 'Infuse',
-    fit: 'Infuse connects personal media from servers, network shares and cloud services. It also runs on Mac and Apple Vision Pro, alongside Apple TV, iPhone and iPad.',
-    plozz: 'Try Plozz if you want a completely free, open-source player for Apple TV, iPhone and iPad. It combines supported media servers and network shares, and plays your own IPTV in Live TV with a guide and Multiview.',
-    caveat: 'If you rely on Infuse’s cloud-drive connections, Mac or Vision Pro app, do not assume Plozz covers the same setup. Check your sources and devices before switching.',
+    points: [
+      ['A Home screen for each profile', 'Pick the layout of every row, change poster sizes and hide sections you never use.'],
+      ['4K without a subscription', 'Keep the servers and shares you use with Infuse. AetherEngine plays 4K MKV remuxes straight from your NAS.'],
+      ['Dual subtitles and Multiview', 'Watch a movie in two languages or follow up to four IPTV channels at once. Every feature is free.'],
+    ],
     source: 'https://firecore.com/infuse',
     more: '/infuse-alternative/',
     label: 'Plozz as a free Infuse alternative',
   },
   {
+    id: 'native-player',
+    name: 'Native Player',
+    points: [
+      ['4K Blu-ray playback', 'Plozz is a free Native Player alternative. AetherEngine plays MKV remuxes and decrypted Blu-ray images directly from your NAS.'],
+      ['Home theater audio', 'In the Apple TV beta, experimental HDMI passthrough can send TrueHD and DTS-HD MA straight to a compatible receiver.'],
+      ['Beyond Apple TV', 'Sync profiles and watchlists with iCloud. Download movies and episodes on iPhone and iPad to watch offline.'],
+    ],
+    source: 'https://native-player.com/',
+    more: '/apple-tv-audio-passthrough/',
+    label: 'Apple TV audio passthrough',
+  },
+  {
     id: 'vlc',
     name: 'VLC',
-    fit: 'VLC for Apple TV is already free and open source. It is worth considering when your starting point is a file or network video stream you want to play.',
-    plozz: 'Try Plozz when you want to start with a combined library: browse shows by season, return to Continue Watching and keep each profile’s layout and library choices separate. Dual subtitles and in-player styling are included.',
-    caveat: 'Price and open source are not exclusive advantages over VLC. Choose by the browsing and playback workflow you prefer; Plozz does not promise to accept every input VLC can open.',
+    points: [
+      ['From files to a library', 'Like VLC, Plozz is free and open source. Turn a shared folder into a movie library with posters, cast and descriptions.'],
+      ['Continue Watching', 'Pick up a film where you left off or jump into the next episode.'],
+      ['Pre-rolls from your NAS', 'Plozz can play trailers from your shared folders before movies and episodes, without a media server.'],
+    ],
     source: 'https://www.videolan.org/vlc/download-appletv.html',
-    more: '/features/',
-    label: 'Explore Plozz’s library and player',
+    more: '/network-shares/#trailers-before-playback',
+    label: 'Preview trailers from a network share',
   },
   {
     id: 'plex',
     name: 'Plex',
-    fit: 'The Plex app is a natural starting point for a Plex Media Server library. Plex also has its own streaming catalog and discovery services, separate from your personal files.',
-    plozz: 'Use Plozz as an alternative Plex player if you want your personal Plex library alongside Jellyfin, Emby, Silo or NAS files. Keep the server and choose a different interface for supported playback.',
-    caveat: 'Plozz does not replace Plex Media Server or provide Plex’s streaming catalog. Your Plex user, server permissions and any required entitlements still apply. This is a client choice, not a way around server requirements.',
-    source: 'https://www.plex.tv/your-media/',
-    more: '/plex/',
-    label: 'Plozz’s Plex support and limits',
+    points: [
+      ['Personal and shared libraries', 'Bring your Plex movies and shows together with Jellyfin, Emby, Silo and NAS folders.'],
+      ['Plex Cinema Trailers', 'Start a movie with your custom pre-roll alone or play up to five trailers first.'],
+      ['Keep Plex Media Server', 'Use your existing Plex account, library permissions and watch history.'],
+    ],
+    source: 'https://support.plex.tv/articles/202920803-extras/',
+    more: '/plex/#trailers-before-playback',
+    label: 'Preview Plex Cinema Trailers',
   },
   {
     id: 'emby',
     name: 'Emby',
-    fit: 'Emby for Apple TV is designed around the media on your Emby server, with a home screen, movie and TV browsing, and search for that collection.',
-    plozz: 'Try Plozz if Emby is one part of your library rather than the whole setup. It can bring Emby together with other supported servers and direct network shares, with shared subtitle and layout controls.',
-    caveat: 'You still need access to the Emby server. Changing the player does not remove its permission or entitlement requirements, and not every Emby workflow is a Plozz feature.',
-    source: 'https://emby.media/emby-for-appletv.html',
-    more: '/emby/',
-    label: 'Plozz’s Emby support and limits',
+    points: [
+      ['Emby Cinema Intros', 'Play your server’s pre-roll trailers and custom intros before movies and episodes on Apple TV.'],
+      ['Mixed libraries', 'Browse by poster or folder. Your watch history stays with your Emby user.'],
+      ['Dual subtitles', 'Pair two text tracks and adjust the font, color and position while you watch.'],
+    ],
+    source: 'https://emby.media/support/articles/Cinema-Intros.html',
+    more: '/emby/#cinema-intros',
+    label: 'Preview Emby Cinema Intros',
   },
   {
     id: 'swiftfin',
     name: 'Swiftfin',
-    fit: 'Swiftfin is a free, open-source Jellyfin video client built with Swift. It is a useful starting point if Jellyfin is the server you want to watch from.',
-    plozz: 'Try Plozz if you want a Jellyfin client that also brings Plex, Emby, Silo and network shares into the same browsing experience. You can keep Jellyfin and add other sources without making them separate apps.',
-    caveat: 'Both projects are open source. Mixed-source browsing is a reason to try Plozz, not a claim that Swiftfin lacks good Jellyfin playback. Compare the particular formats and controls you use.',
+    points: [
+      ['More than movies', 'Like Swiftfin, Plozz is free and open source. Queue an album from Jellyfin or watch your IPTV channels in the same app.'],
+      ['Jellyfin pre-rolls', 'Play server intros before movies or episodes. Plozz can also pick trailers from your other libraries.'],
+      ['Keep your Jellyfin account', 'Pick up where you left off with the watch history saved on your server.'],
+    ],
     source: 'https://github.com/jellyfin/Swiftfin',
-    more: '/jellyfin/',
-    label: 'Plozz’s Jellyfin support and limits',
+    more: '/jellyfin/#trailers-before-playback',
+    label: 'Preview Jellyfin pre-rolls',
   },
 ];
 
 const faqs = [
   {
-    q: 'Which Apple TV media player should I choose?',
-    a: 'Start with where your media lives and how you want to browse it. Plozz is a completely free, open-source option for combined supported servers and network shares. Infuse, VLC, Plex, Emby and Swiftfin serve different workflows; none is the best fit for every library.',
+    q: 'What’s the best Apple TV client for Plex and Jellyfin?',
+    a: 'Plozz brings both libraries together for free. It groups matching copies of a movie under one poster, so you can choose which server to play from.',
   },
   {
-    q: 'Is Plozz the only free, open-source alternative?',
-    a: 'No. VLC and Swiftfin are also free and open source. Plozz offers another choice, with combined libraries across supported providers, per-profile presentation and detailed subtitle controls. Its features are not split into free and paid tiers.',
+    q: 'Is Plozz a free Native Player alternative for Apple TV?',
+    a: 'Yes. Native Player is a free download with in-app purchases. Plozz is completely free and open source, with no ads, subscriptions or paid upgrades.',
   },
   {
-    q: 'Does switching players move my library or watch history?',
-    a: 'Trying Plozz does not require moving files from a supported server or NAS. Connect to the source again in Plozz. Server-owned history stays with the connected server user; do not assume another app’s local settings or history are imported.',
+    q: 'Which servers support trailers before playback on Apple TV?',
+    a: 'Plozz can pick skippable trailers from Plex, Jellyfin, Emby, Silo and network shares. It also plays Plex Cinema Trailers before movies, plus Jellyfin intros and Emby Cinema Intros before movies or episodes.',
   },
   {
-    q: 'Are all of Plozz’s features available on Apple TV?',
-    a: 'No. Plozz is available on the App Store for Apple TV, iPhone and iPad, but offline downloads and movie/episode streaming-quality controls are iPhone/iPad features. Format support depends on the device and playback chain.',
+    q: 'Can I play movies from my NAS without a media server?',
+    a: 'Yes. Plozz connects directly over SMB, NFS, WebDAV, SFTP or FTP. Browse your folders or let Plozz match files to movies and episodes.',
+  },
+  {
+    q: 'Will I keep my watch history?',
+    a: 'Yes, for progress saved on your media server. Connect Plozz to the same server account to pick up where you left off.',
+  },
+  {
+    q: 'Can I watch offline on iPhone and iPad?',
+    a: 'Yes. Download movies and episodes with their artwork and subtitles. You can also set separate streaming quality limits for Wi-Fi and cellular.',
+  },
+  {
+    q: 'Is Plozz available on Mac?',
+    a: 'Yes. Try the free native macOS beta or download the iPad app from the App Store on Apple silicon Macs running macOS 15 or later.',
   },
 ];
 
@@ -96,70 +131,110 @@ const faqLd = {
 ---
 
 <Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(SOFTWARE_LD)} />
   <SiteHeader />
   <main>
     <PageHero
-      eyebrow="Compare Apple TV players"
-      title="Same media. Different ways to watch."
-      lead="Comparing Infuse, VLC, Plex, Emby or Swiftfin? Here’s where Plozz fits: a completely free, open-source player for your own library, without a paid feature tier."
-    />
-
+      title="Your library looks better in Plozz."
+      lead="One native Apple TV client for Plex, Jellyfin, Emby, Silo, network shares and IPTV. Completely free and open source."
+    >
+      <Shot slot="artwork" name="plozz-demo-tv-store-library" class="shot"
+        alt="The Plozz library and Continue Watching on Apple TV" loading="eager" fetchpriority="high"
+        sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 85vw, 645px" />
+    </PageHero>
     <SectionFrame class="reference-aside">
-      <nav class="comparison-nav" aria-label="Choose an app comparison">
-        {comparisons.map((app) => <a href={`#${app.id}`}>Plozz vs {app.name}</a>)}
-      </nav>
+      <fieldset>
+        <legend class="sr-only">Compare Plozz with another player</legend>
+        <div class="players" style={{ '--count': comparisons.length }}>
+          {comparisons.map((app, i) => (
+            <>
+              <label>
+                <input type="radio" name="player" value={app.id} checked={i === 0} aria-controls={app.id} />
+                <span>{app.name}</span>
+              </label>
+              <section id={app.id} aria-labelledby={`${app.id}-heading`} class="comparison-copy">
+                <h2 id={`${app.id}-heading`}>Plozz vs {app.name}</h2>
+                <dl>
+                  {app.points.map(([heading, detail]) => (
+                    <><dt>{heading}</dt><dd>{detail}</dd></>
+                  ))}
+                </dl>
+                <a class="comparison-link" href={app.more}>{app.label}</a>
+              </section>
+            </>
+          ))}
+        </div>
+      </fieldset>
     </SectionFrame>
 
-    {comparisons.map((app) => (
-      <PageSection class="reference-section" layout="index" id={app.id} headingId={`${app.id}-heading`}>
-        <Fragment slot="title">Plozz vs {app.name}</Fragment>
-        <div class="comparison-copy">
-          <dl>
-            <dt>When {app.name} fits</dt>
-            <dd>{app.fit}</dd>
-            <dt>Why try Plozz</dt>
-            <dd>{app.plozz}</dd>
-            <dt>Before switching</dt>
-            <dd>{app.caveat}</dd>
-          </dl>
-          <p><a href={app.more}>{app.label}</a></p>
-          <p class="comparison-source"><a href={app.source} target="_blank" rel="noopener">{app.name}’s official documentation</a></p>
-        </div>
-      </PageSection>
-    ))}
-
-    <FaqSection title="Choosing a player" items={faqs} />
+    <FaqSection title="Switching to Plozz" items={faqs} />
 
     <SectionFrame class="reference-aside">
       <div class="comparison-note">
-        <p>
-          This is Plozz’s perspective, not an independent ranking. App descriptions
-          were checked against the official sources linked above on <time datetime="2026-10-14">October 14, 2026</time>.
-          This comparison doesn’t cover prices or promise feature-for-feature parity.
-        </p>
-        <p>Plozz is not affiliated with Firecore, Infuse, VideoLAN, Plex, Emby or the Jellyfin and Swiftfin projects.</p>
+        <div class="comparison-sources">
+          <span>Sources checked <time datetime="2026-12-20">December 20, 2026</time>:</span>
+          {comparisons.map(app => <a href={app.source} target="_blank" rel="noopener">{app.name}</a>)}
+        </div>
+        <p>Plozz is not affiliated with Firecore, Native IT, VideoLAN, Plex, Emby, Jellyfin or Swiftfin.</p>
       </div>
     </SectionFrame>
-    <Closer secondaryHref="/infuse-alternative/" secondaryLabel="Looking for a free Infuse alternative?" />
+    <Closer secondaryHref="/features/" secondaryLabel="Explore Plozz features" />
   </main>
   <SiteFooter />
   <SiteScripts />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>
 
+<script>
+  function selectComparison() {
+    const option = [...document.querySelectorAll<HTMLInputElement>('.players input')]
+      .find(input => `#${input.value}` === location.hash);
+    if (option) option.checked = true;
+  }
+  selectComparison();
+  window.addEventListener('hashchange', selectComparison);
+</script>
+
 <style>
-  .comparison-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
+  fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+  .players {
+    --choice-height: 48px;
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: repeat(var(--count), auto); column-gap: var(--guide-gap);
   }
-
-  .comparison-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  label {
+    grid-column: 1; position: relative; display: flex; align-items: center; min-height: var(--choice-height);
+    margin-right: var(--guide-group); border-top: 1px solid var(--border); color: var(--text-muted);
+    font: var(--w-regular) 1.25rem/1.25 var(--font); letter-spacing: var(--track-heading);
   }
-
+  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  label:hover, label:has(:checked) { color: var(--text); }
+  label:has(:checked) { border-color: currentColor; font-weight: var(--w-strong); }
+  label:has(:checked)::after { content: ''; width: .4em; height: .4em; border-radius: 50%; background: currentColor; margin-left: auto; }
+  label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+  .comparison-copy {
+    grid-area: 1 / 2 / -1; padding: 0; visibility: hidden; opacity: 0; align-content: start;
+    scroll-margin-top: calc(var(--site-header-height) + 24px);
+  }
+  label:has(:checked) + .comparison-copy { visibility: visible; opacity: 1; }
+  h2 { font: var(--w-regular) var(--guide-heading) var(--font); color: var(--text); letter-spacing: var(--track-heading); }
+  .comparison-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+  .comparison-sources a, .comparison-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .comparison-link { justify-self: start; color: var(--text); }
+  @media (prefers-reduced-motion: no-preference) {
+    label:has(:checked) + .comparison-copy { transition: opacity .25s ease-out; }
+  }
+  @media (width < 768px) {
+    .players { grid-template-columns: 1fr 1.5fr 1fr; grid-template-rows: auto auto auto; }
+    label { grid-column: auto; justify-content: center; margin: 0; text-align: center; font-size: .9375rem; }
+    label:has(:checked)::after { display: none; }
+    label:has(:checked) { text-decoration: underline; text-underline-offset: .3em; }
+    .comparison-copy {
+      grid-area: 3 / 1 / 4 / -1; margin-top: var(--guide-group);
+      /* Keep both selector rows visible when arriving from a comparison link. */
+      scroll-margin-top: calc(var(--site-header-height) + 2 * var(--choice-height) + var(--guide-group) + var(--guide-gap));
+    }
+  }
   .comparison-copy,
   .comparison-note {
     display: grid;
@@ -180,14 +255,15 @@ const faqLd = {
 
   dd {
     margin: 0;
+    max-width: 68ch;
+    text-wrap: pretty;
   }
 
-  .comparison-source,
+  .comparison-link,
   .comparison-note {
     font-size: 0.9rem;
   }
 
-  .comparison-nav a,
   .comparison-copy a,
   .comparison-note a {
     text-decoration: underline;

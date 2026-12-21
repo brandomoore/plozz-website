@@ -19,7 +19,8 @@ const docs = secondaryHref === DOCS_URL || secondaryHref.startsWith(`${DOCS_URL}
 ---
 
 <PageSection class="closer" layout="pair" headingId="closer-heading">
-  <Fragment slot="title">Free forever. {!downloadOnly && <br />}Open source.</Fragment>
+  <Fragment slot="title">Free forever. Open source.</Fragment>
+  {!downloadOnly && !github && <p slot="intro"><a href={GITHUB_URL} target="_blank" rel="noopener">Read the source on GitHub</a></p>}
   <div class="closer-cta">
     <DownloadButton />
     {!downloadOnly && <a

@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
   { question: 'faqFreeQuestion', answer: 'faqFreeAnswer' },
   { question: 'faqTrailersQuestion', answer: 'faqTrailersAnswer', links: [{ field: 'faqTrailersLink', href: '/features/#trailers-before-playback' }] },
   { question: 'faqInfuseQuestion', answer: 'faqInfuseAnswer', links: [{ field: 'faqInfuseLink', href: '/infuse-alternative/' }] },
-  { question: 'faqPlayersQuestion', answer: 'faqPlayersAnswer', links: [{ field: 'faqPlayersLink', href: '/apple-tv-media-players/' }] },
+  { question: 'faqPlayersQuestion', answer: 'faqPlayersAnswer', links: [{ field: 'faqPlayersLink', href: '/apple-tv-media-players/#native-player' }] },
   { question: 'faqLiveQuestion', answer: 'faqLiveAnswer', links: [{ field: 'faqLiveLink', href: '/live-tv/' }] },
   { question: 'faqServerQuestion', answer: 'faqServerAnswer' },
   { question: 'faqPrivacyQuestion', answer: 'faqPrivacyAnswer', links: [{ field: 'faqPrivacyLink', href: '/privacy/' }] },

@@ -21,7 +21,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
 
-const tagline = ['A free, open-source', 'media player for Apple TV,', 'iPhone and iPad.'];
+const tagline = ['A free, open-source', 'media player for Apple TV,', 'Mac, iPhone and iPad.'];
 
 const escapeXml = (text) => text
   .replaceAll('&', '&amp;')

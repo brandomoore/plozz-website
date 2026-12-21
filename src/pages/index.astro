@@ -15,7 +15,11 @@ import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
+import PlatformLineup from "../components/PlatformLineup.astro";
+import PlatformPreview from "../components/PlatformPreview.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
+import TrackerList from "../components/TrackerList.astro";
+import { trackers } from "../data/trackers";
 import SyncCloud from "../icons/sync-cloud.svg";
 import SyncTVBox from "../icons/sync-tv-box.svg";
 import SyncPhone from "../icons/sync-phone.svg";
@@ -23,7 +27,7 @@ import SyncTablet from "../icons/sync-tablet.svg";
 import { PROFILE_LIBRARY } from "../data/imageSizes";
 import { poster, wordmarkPaint } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
-import { GITHUB_URL, DONATE_URL, DISCORD_URL, SITE, SOFTWARE_LD } from "../data/site";
+import { GITHUB_URL, INTEL_DMG_URL, DONATE_URL, DISCORD_URL, SITE, SOFTWARE_LD } from "../data/site";
 import copy from "../data/home-copy.json";
 import { faqs } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH } from "../data/brand";
@@ -41,13 +45,18 @@ const formatIndex = [
 const softwareLd = {
   ...SOFTWARE_LD,
   description:
-    "Plozz is a free, open source media and IPTV player for Apple TV, iPhone and iPad. Bring your own M3U playlist or Xtream account, authorized Live TV channels, Jellyfin, Plex, Emby, native Silo or network shares.",
+    "Plozz is a free, open-source media and IPTV player for Apple TV, Mac, iPhone and iPad. Bring your own M3U playlist or Xtream account, authorized Live TV channels, Jellyfin, Plex, Emby, native Silo or network shares.",
   featureList: [
     "Jellyfin, Plex, Emby and native Silo libraries and playback",
     "SMB, NFS, WebDAV, SFTP and FTP network shares",
     "Combined libraries, watchlists and optional watch-history sync",
+    ...trackers.map(({ name, detail }) => `${name}: ${detail}`),
+    "In-player subtitle search and downloads with OpenSubtitles where available",
     "Dolby Vision playback on compatible devices and displays",
-    "Experimental lossless HDMI audio passthrough for Dolby TrueHD and DTS-HD MA on Apple TV with a compatible AV receiver",
+    "AetherEngine playback for 4K MKV remuxes and Blu-ray images",
+    "Plex Cinema Trailers and movie pre-rolls, Jellyfin intros and Emby Cinema Intros",
+    "Skippable pre-roll trailers from Plex, Jellyfin, Emby, Silo and network shares before movies or episodes",
+    "Experimental HDMI audio passthrough for Dolby TrueHD and DTS-HD MA in the Apple TV beta with a compatible AV receiver",
     "In-player file and edition switching on the active server",
     "Offline downloads and movie/episode streaming-quality controls on iPhone and iPad",
     "Dual subtitles, themes, per-profile settings and circadian mode",
@@ -97,8 +106,8 @@ const faqLd = {
 ---
 
 <Layout
-  title="Plozz — Free media player for Apple TV, iPhone and iPad"
-  description="Play from SMB and WebDAV shares, Plex, Jellyfin, Emby, Silo or your own IPTV / Live TV playlist. Free and open source for Apple TV, iPhone and iPad."
+  title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad"
+  description="Play 4K MKV remuxes over SMB or WebDAV. Stream from Plex, Jellyfin, Emby or Silo and watch IPTV / Live TV. Free and open source on Apple TV, Mac, iPhone and iPad."
 >
   <link
     slot="head"
@@ -117,7 +126,7 @@ const faqLd = {
           <h1><Copy field="hero" /></h1>
           <DownloadButton />
           <p class="intel-download">
-            <a href={`${GITHUB_URL}/releases/download/release/080/Plozz-Intel.dmg`}>Download for Intel Mac</a>
+            <a href={INTEL_DMG_URL}>Download for Intel Mac</a>
             <span>Beta · macOS 15+</span>
           </p>
         </div>
@@ -159,8 +168,8 @@ const faqLd = {
             <h3><Copy field="profilesTitle" /></h3>
             <Copy field="profilesBody" optionalTag="p" />
             <div class="profile-window">
-              <Shot name="plozz-demo-tv-library" sizes={PROFILE_LIBRARY}
-                alt="Movie posters in the Plozz library on Apple TV" defer="viewport" />
+              <Shot name="plozz-demo-tv-store-library" sizes={PROFILE_LIBRARY}
+                alt="Recommendations and Continue Watching in Plozz on Apple TV" defer="viewport" />
             </div>
           </article>
           <article class="setup-panel sync-panel">
@@ -262,6 +271,18 @@ const faqLd = {
         </ul>
       </SectionFrame>
     </section>
+
+    <PageSection id="trackers" headingId="trackers-heading">
+      <Copy slot="title" field="trackersTitle" />
+      <TrackerList />
+    </PageSection>
+
+    <PageSection id="platforms" headingId="platforms-heading">
+      <Copy slot="title" field="platformsTitle" />
+      <PlatformPreview />
+      <noscript><PlatformLineup /></noscript>
+    </PageSection>
+
     <PageSection id="why-plozz" headingId="mission-heading" layout="index">
       <Copy slot="title" field="missionTitle" />
       <div class="mission-note">

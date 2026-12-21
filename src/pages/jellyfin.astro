@@ -7,11 +7,13 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
-import SubtitleStyles from '../components/SubtitleStyles.astro';
+import CaptionSample from '../components/CaptionSample.astro';
+import FilmPreview from '../components/FilmPreview.astro';
+import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
-const title = "Free Jellyfin client for Apple TV, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Play MKV remuxes, use dual subtitles and download episodes on mobile.";
+const title = "Free Jellyfin client for Apple TV, Mac, iPhone and iPad — Plozz";
+const description = "Plozz is a free, open-source Jellyfin client for Apple TV, Mac, iPhone and iPad. Play 4K MKV remuxes with pre-roll trailers and dual subtitles.";
 
 const compatibility = [
   {
@@ -59,34 +61,45 @@ const compatibility = [
 
   <main>
     <PageHero
-      eyebrow={"Jellyfin"}
-      title={"Your Jellyfin library, on every screen."}
-      lead="Plozz is a free, open-source Jellyfin client for Apple TV, iPhone and iPad. Watch with two subtitle tracks or save episodes on your phone or tablet."
+      art="jellyfin"
+      title="A native Jellyfin player. Free forever."
+      lead="Play 4K remuxes with dual subtitles or save episodes on your phone. Plozz is an open-source Jellyfin client for Apple TV, Mac, iPhone and iPad."
     />
 
     <Showcase
-      question="Can I play a Jellyfin remux on Apple TV?"
-      detail="Plozz can play compatible MKV remuxes directly from Jellyfin. The tracks inside the file, your device and your display determine what you see and hear."
+      title="Direct play for 4K MKV remuxes"
+      headingId="can-i-play-a-jellyfin-remux-on-apple-tv"
+      detail="Stream compatible files straight from Jellyfin without transcoding. The tracks, device and display determine the final output."
     >
       <ul class="proof">
         <li><span>Dolby Digital Plus</span><span>Original E-AC-3 JOC stream on compatible native paths</span></li>
-        <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough on Apple TV</a></span></li>
+        <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough in the Apple TV beta</a></span></li>
         <li><span>Dolby Vision</span><span>Profile 7 plays in HDR10. Check <a href="/formats/#high-dynamic-range">other profiles and fallbacks</a>.</span></li>
         <li><span>Direct play</span><span>Incompatible streams may still need server conversion</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      question={"Can I make the subtitles readable?"}
-      detail="Style two simultaneous tracks, adjust position in 0.5% steps, or search and download a missing subtitle. A File match badge appears when Jellyfin confirms a match to the video."
-      flip
+      title="Jellyfin intros and pre-roll trailers"
+      id="trailers-before-playback"
+      detail="Start movies and episodes with intros from your Jellyfin server. If it has none, Plozz can pick a trailer from another library. Resuming skips the previews."
     >
-      <SubtitleStyles />
+      <FilmPreview mode="preroll" {...clips.charge} movie={clips.aurora} />
     </Showcase>
 
     <Showcase
-      question={"Does it skip intros?"}
-      detail="Yes. Plozz uses Jellyfin’s markers and can check community databases for missing intros and credits. Coverage varies by title."
+      title="Dual subtitles for Jellyfin"
+      headingId="can-i-make-the-subtitles-readable"
+      detail="Watch together in two languages. Search for a missing track in the player and see when Jellyfin finds an exact file match."
+      flip
+    >
+      <CaptionSample control="language" />
+    </Showcase>
+
+    <Showcase
+      title="Automatic intro and credit skipping"
+      headingId="does-it-skip-intros"
+      detail="Plozz uses Jellyfin’s markers and can check community databases for missing ones. Coverage varies by title."
     >
       <ul class="proof">
         <li><span>Manual</span><span>Show a Skip button or leave skipping off</span></li>
@@ -96,14 +109,15 @@ const compatibility = [
     </Showcase>
 
     <FactSection
-      title="Beyond direct play"
+      title="Jellyfin at home and offline"
+      columns
       facts={[
-        { name: 'Mobile quality', value: 'iPhone/iPad movies and episodes get per-network presets or Custom resolution and total bitrate. Local and remote networks default to Maximum; cellular starts at 720p / 2 Mbps.' },
-        { name: 'Conversion choices', value: 'Automatic, Prefer HEVC or Prefer H.264 where supported. Server configuration, encoder support and permissions apply; HDR conversion isn’t guaranteed.' },
-        { name: 'Offline downloads', value: 'On iPhone and iPad, choose Original to keep all embedded audio tracks. A smaller Jellyfin download may keep just one.' },
-        { name: 'Versions in the player', value: 'Change files or editions on the active Jellyfin account, keeping position, pause state, speed, quality and matching tracks. Different cuts may have different timelines.' },
-        { name: 'Find your place', value: 'A–Z navigation in name-sorted libraries, collections, extras and a combined watchlist.' },
-        { name: 'Your server user', value: 'Sign in with Quick Connect or your password. Your Jellyfin user controls access and watch history. Your Plozz profile chooses which libraries appear.' },
+        { name: 'Offline downloads', value: 'Save movies and episodes on iPhone and iPad. Original downloads keep every embedded audio track. Smaller copies may keep just one.' },
+        { name: 'Mobile quality', value: 'Stream at full quality at home and set a lower bitrate for cellular. Cellular starts at 720p / 2 Mbps.' },
+        { name: 'Server conversion', value: 'Prefer HEVC or H.264 when your server allows it. Conversion can change HDR output.' },
+        { name: 'Switch editions', value: 'Keep your timestamp and matching tracks on the same Jellyfin account. Scenes can shift between cuts.' },
+        { name: 'Library navigation', value: 'Jump to a letter, browse collections and extras, or add films to a combined watchlist.' },
+        { name: 'Household profiles', value: 'Each profile chooses its libraries. Your Jellyfin user controls access and watch history.' },
       ]}
     />
 

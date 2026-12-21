@@ -1,0 +1,63 @@
+---
+import Shot from './Shot.astro';
+import nas from '../assets/hero/nas.svg';
+import kit from '../assets/hero/studio-hardware.webp';
+import '../styles/tv-frame.css';
+---
+
+<figure class="tv-stage" data-frame="tv">
+  <div class="device">
+    <Shot
+      name="plozz-demo-tv-store-library"
+      alt="Plozz on Apple TV showing the library and Continue Watching row"
+      sizes="(max-width: 639px) calc(88vw - 35px), (max-width: 767px) calc(88vw - 113px), (max-width: 1023px) calc(49vw - 77px), min(51vw - 80px, 563px)"
+      loading="eager" fetchpriority="high"
+    />
+  </div>
+  <img class="nas" src={nas.src} width={nas.width} height={nas.height} alt="Four-bay NAS" />
+  <img class="kit" src={kit.src} width={kit.width} height={kit.height} alt="Apple TV and remote" />
+</figure>
+
+<style>
+  .tv-stage {
+    position: relative; isolation: isolate; container-type: inline-size;
+    width: 100%; max-width: 640px; aspect-ratio: 1.4; margin: 0; justify-self: center;
+    background: radial-gradient(ellipse 48% 15% at 52% 84%, #94aaba36, transparent);
+  }
+  .tv-stage::before {
+    content: ""; position: absolute; inset: 5% 5% 22% 15%; z-index: -1;
+    background: #416f8970; filter: blur(64px);
+  }
+  .tv-stage[data-frame=tv] > .device {
+    position: absolute; width: 88%; right: 2%; top: 3%;
+    --edge: 1px; --radius: .65cqw;
+    background: linear-gradient(125deg, #bec4cd, #41444a 18%, #16191d 49%, #717982 94%, #cacccf);
+    box-shadow: 0 1.8cqw 3cqw #0009;
+  }
+  .device :global(picture) {
+    display: block; padding: .6cqw;
+    border-radius: inherit; position: relative; background: #08090b;
+  }
+  .device :global(img) { display: block; width: 100%; height: auto; }
+  .device :global(picture)::after {
+    content: ""; position: absolute; inset: .6cqw;
+    background: linear-gradient(115deg, #edf7ff20, transparent 29% 54%, #e8f3ff08 54.3%, #fff1 68%, transparent 68.3%),
+      radial-gradient(ellipse at 95% -12%, #e1f3ff24, transparent 52%);
+    mask-image: linear-gradient(black, transparent 92%);
+  }
+  .tv-stage[data-frame=tv] > .device::before {
+    width: 15%; height: 10%; clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+    background: linear-gradient(#000e, transparent 60%, #0005),
+      linear-gradient(90deg, #8c9096, #33383f 3%, #535860 12%, #252831 67%, #13161c 94%, #777c82);
+  }
+  .tv-stage[data-frame=tv] > .device::after {
+    width: 39%; height: 5.7%; transform: none; border-radius: 0;
+    clip-path: polygon(12% 0, 88% 0, 100% 75%, 100% 92%, 99% 100%, 1% 100%, 0 92%, 0 75%);
+    background: linear-gradient(transparent 69%, #c1c8ce 73%, #575e67 78%, #14161b 95%, #050608),
+      radial-gradient(ellipse at 50% 0%, #06080ce0, transparent 50%),
+      linear-gradient(112deg, #a5a7ab, #61656a 15%, #383c45 61%, #23262b 84%, #55595e);
+  }
+  .nas, .kit { position: absolute; height: auto; filter: drop-shadow(0 1cqw 1.2cqw #000b); }
+  .nas { width: 29%; bottom: 0; left: 0; }
+  .kit { width: 36%; bottom: 0; right: 5%; }
+</style>

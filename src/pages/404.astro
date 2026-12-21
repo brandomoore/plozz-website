@@ -20,12 +20,7 @@ import { NAV_LINKS, SERVER_LINKS } from '../data/site';
           <h1>That page doesn’t exist.</h1>
         </div>
 
-        <div class="slab" style="--cols: 1">
-          <div class="cell">
-            <p>
-              The link may be out of date, or it may never have been a page.
-              Everything on the site is one of these:
-            </p>
+        <nav aria-label="Find a page">
             <ul class="notfound-links">
               <li><a href="/">Home</a></li>
               {
@@ -44,8 +39,7 @@ import { NAV_LINKS, SERVER_LINKS } from '../data/site';
               }
               <li><a href="/privacy/">Privacy</a></li>
             </ul>
-          </div>
-        </div>
+        </nav>
     </PageSection>
   </main>
 

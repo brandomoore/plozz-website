@@ -1,0 +1,42 @@
+---
+import { Icon } from 'astro-icon/components';
+import PreviewSelector from './PreviewSelector.astro';
+import Shot from './Shot.astro';
+
+interface Props { folders?: boolean }
+const { folders = false } = Astro.props;
+const views = folders ? [
+  { id: 'folders', title: 'Folders', detail: 'Follow the structure you already use for your files.' },
+  { id: 'browse', title: 'Browse', detail: 'See the same films by cover, without moving a file.' },
+] : [
+  { id: 'home', title: 'Home', detail: 'Choose which libraries and rows appear for each profile.' },
+  { id: 'resume', title: 'Resume', detail: 'Pick up a film or episode where you left off.' },
+  { id: 'browse', title: 'Browse', detail: 'Find a title by cover, or filter and sort your collection.' },
+];
+const sizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 983px) calc(100vw - 128px), (max-width: 1279px) 60vw, 740px';
+---
+
+<PreviewSelector label="Library preview" name="library-view" {views}>
+  <div class="files" slot="folders">
+    <div class="path"><Icon name="ph:folder-open" /> Movies</div>
+    {['Sol Levante (2020)', 'Charge (2022)', 'Tears of Steel (2012)'].map(title => (
+      <div><Icon name="ph:folder-fill" />{title}<Icon name="ph:caret-right" /></div>
+    ))}
+  </div>
+  <Shot slot="home" name="plozz-demo-tv-home" alt="Sol Levante featured on Home" {sizes} class="shot" />
+  <Shot slot="resume" name="plozz-demo-tv-store-spring" alt="Resume Spring with four minutes left" {sizes} class="shot" />
+  <Shot slot="browse" name="plozz-demo-tv-store-library" alt="Sol Levante, Charge and Tears of Steel in the Apple TV library" {sizes} class="shot" />
+</PreviewSelector>
+
+<style>
+  .files {
+    height: 100%; display: grid; align-content: center; padding: 0 7%;
+    background: var(--bg-card); container-type: inline-size;
+  }
+  .files div { display: flex; align-items: center; gap: 3cqi; padding-block: 2.25cqi; font-size: 4.3cqi; }
+  .files .path { font-size: 4.8cqi; font-weight: var(--w-strong); }
+  .files svg { width: 1.35em; height: 1.35em; color: var(--text-muted); }
+  .files div + div { border-top: 1px solid var(--border); }
+  .files div + div svg:first-child { color: color-mix(in srgb, var(--brand) 55%, var(--text)); }
+  .files svg + svg { width: .85em; margin-left: auto; }
+</style>

@@ -296,7 +296,7 @@ a {
   text-decoration: none;
 }
 
-:where(p, .proof li, .beta-copy li) a {
+:where(p, .proof li, .feature-notes li, .beta-copy li) a {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -730,6 +730,12 @@ h3 {
   letter-spacing: var(--track-display);
   line-height: 1.1;
   text-wrap: balance;
+}
+
+@media (width > 700px) and (height <= 900px) {
+  .hero-intro { padding-block: 4svh 3svh; }
+  .hero-intro h1 { font-size: clamp(1.9rem, min(4vw, 6svh), 3.75rem); }
+  .hero-intro .btn { margin-top: 20px; }
 }
 
 @media (max-height: 500px) {
@@ -1421,7 +1427,7 @@ button.btn {
 /* ---------- Focus accessibility ---------- */
 .footer-nav a:focus-visible,
 .faq summary:focus-visible,
-:where(p, .proof li, .beta-copy li) a:focus-visible {
+:where(p, .proof li, .feature-notes li, .beta-copy li) a:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
@@ -1444,46 +1450,6 @@ button.btn {
    Interior pages
    Same ledger vocabulary as the home page, at a calmer scale.
    ========================================================================== */
-
-.page-hero-eyebrow {
-  display: inline-block;
-  margin: 0 0 var(--heading-gap);
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-.page-hero h1 {
-  max-width: 20ch;
-  margin: 0;
-}
-
-.page-hero-lead {
-  max-width: 56ch;
-  margin: clamp(24px, 3vw, 32px) 0 0;
-  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
-  line-height: 1.5;
-  color: var(--text-muted);
-  text-wrap: pretty;
-}
-
-.page-hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: clamp(30px, 3.5vw, 40px);
-}
-
-/* Same chip as the settings tracks, so the vocabulary carries across pages. */
-.chip {
-  padding: 5px 11px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-pill);
-  font-size: 0.79rem;
-  line-height: 1.25;
-  color: var(--text-dim);
-  white-space: nowrap;
-}
-
 
 /* ---------- Shared lab controls ---------- */
 .showcase-surface fieldset {
@@ -1594,45 +1560,9 @@ button.btn {
   gap: 8px;
 }
 
-/* ---------- Density lab ---------- */
-.denselab-stage {
-  padding: clamp(18px, 2.4vw, 28px);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: #050506;
-}
-
-.denselab-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: clamp(5px, 0.7vw, 9px);
-}
-
-.denselab-grid span {
-  display: block;
-  aspect-ratio: 2 / 3;
-  border-radius: 5px;
-  background: #26262b;
-  transition: background 200ms ease;
-}
-
-.denselab-grid span:nth-child(3n) { background: #303036; }
-.denselab-grid span:nth-child(5n) { background: #1e1e22; }
-
-.denselab-controls {
-  margin-top: clamp(20px, 2.5vw, 28px);
-}
-
-.denselab-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sublab-caption,
-  .warmlab-tint,
-  .denselab-grid span {
+  .warmlab-tint {
     transition: none;
   }
 }
@@ -1646,42 +1576,41 @@ button.btn {
 
 /* Proof list: a claim and its evidence, for showcases where the evidence is a
    fact rather than something to interact with. */
-.proof {
+.proof, .fmt-rows {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.proof li {
+.proof li, .fmt-rows li {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-  gap: 10px clamp(16px, 2.5vw, 32px);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: 6px var(--guide-gap);
   align-items: baseline;
-  padding: clamp(15px, 1.9vw, 20px) 0;
+  padding: 20px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.proof > li + li { border-top: 1px solid var(--border); }
-.proof > li:first-child { padding-block-start: 0; }
-.proof > li:last-child { padding-block-end: 0; }
+:is(.proof, .fmt-rows) > li + li { border-top: var(--divider-subtle); }
+:is(.proof, .fmt-rows) > li:first-child { padding-block-start: 4px; }
+:is(.proof, .fmt-rows) > li:last-child { padding-block-end: 0; }
 
-.proof li > span:first-child {
-  font-size: 0.98rem;
+.proof li > span:first-child, .fmt-name {
+  padding-right: 16px;
   font-weight: var(--w-strong);
   letter-spacing: var(--track-ui);
   color: var(--text);
 }
 
-.proof li > span:last-child {
-  font-size: 0.93rem;
-  line-height: 1.4;
+.proof li > span:last-child, .fmt-note {
   color: var(--text-muted);
   text-wrap: pretty;
 }
 
-@media (max-width: 480px) {
-  .proof li {
+@media (width < 640px) {
+  .proof li, .fmt-rows li {
     grid-template-columns: 1fr;
-    gap: 5px;
   }
 }
 
@@ -1859,36 +1788,6 @@ button.btn {
    A reference table people arrive at from a search, so it stays scannable and
    the notes only appear where they change the answer.
    ========================================================================== */
-
-.fmt-rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--border);
-}
-
-.fmt-rows li {
-  display: grid;
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-  gap: 6px clamp(16px, 2.4vw, 32px);
-  align-items: baseline;
-  padding: clamp(13px, 1.5vw, 17px) 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.fmt-name {
-  font-size: 0.97rem;
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-ui);
-  color: var(--text);
-}
-
-.fmt-note {
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--text-dim);
-  text-wrap: pretty;
-}
 
 /* ---------- FAQ ---------- */
 .faq-list details {
@@ -2111,6 +2010,27 @@ a.cell:hover .cell-arrow {
   border-block: 1px solid var(--rule);
 }
 .feature-grid .band, .source-grid { padding: 0; }
+#trackers, #trackers > .section-frame { padding: 0; }
+#trackers > .section-frame { margin-inline: 0; }
+#trackers .section-intro {
+  padding: min(var(--chapter-space), 114px) var(--text-inset);
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
+#trackers h2 { max-width: 34ch; margin-inline: auto; font-size: 2rem; }
+#trackers .tracker-logos { margin: 0 var(--rail); }
+#platforms .layout-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--column-space);
+}
+#platforms .section-intro { align-self: end; }
+#platforms:has(noscript .platform-lineup) .layout-stack { display: block; text-align: center; }
+#platforms:has(noscript .platform-lineup) .platform-preview { display: none; }
+@media (max-width: 800px) {
+  #platforms .layout-stack { grid-template-columns: 1fr; text-align: center; }
+}
+#platforms .platform-lineup { display: block; width: 100%; height: auto; margin-top: var(--column-space); }
 .feature-grid .band > .section-frame, .source-spread {
   padding: 0 var(--inset) var(--chapter-space);
 }
@@ -2792,14 +2712,17 @@ a.cell:hover .cell-arrow {
 }
 
 .notfound-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.98rem;
   color: var(--text);
   text-decoration: none;
-  border-bottom: 1px solid var(--border-bright);
-  padding-bottom: 2px;
-  transition: border-color 160ms ease;
+  text-decoration: underline;
+  text-decoration-color: var(--border-bright);
+  text-underline-offset: .25em;
 }
 
 .notfound-links a:hover {
-  border-bottom-color: var(--text);
+  text-decoration-color: var(--text);
 }

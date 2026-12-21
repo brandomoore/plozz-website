@@ -8,6 +8,7 @@ import * as publicmetadb from "../functions/publicmetadb.js";
 import { handlePairing } from "../functions/_lib/publicmetadb-pairing.js";
 import { handleRoadmap } from "./roadmap.js";
 import { handleRoadmapEditor } from "./roadmap-editor.js";
+import { serveVideo } from "./video.js";
 
 const ROUTES = {
   "/anilist": anilist,
@@ -30,6 +31,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (url.pathname.startsWith("/videos/")) return serveVideo(request, env.ASSETS);
     if (path === "/api/roadmap") return handleRoadmap(request, ctx);
     if (path.startsWith("/api/roadmap/editor/") || path.startsWith("/auth/roadmap/")) {
       return handleRoadmapEditor(request, env, ctx);
@@ -50,7 +52,7 @@ export default {
       });
     }
 
-    // Static assets are served before this handler. Only unmatched requests
+    // Other static assets are served before this handler. Only unmatched requests
     // reach this fallback; /pair and the app association belong to another Worker.
     const page = await env.ASSETS.fetch(new URL("/404", url));
     const headers = new Headers();

@@ -1,0 +1,144 @@
+---
+import { Icon } from 'astro-icon/components';
+import { clips } from '../data/previewClips';
+import '../styles/tv-frame.css';
+
+const channels = [clips.artemis, clips.helheim, clips.aurora, clips.poralia];
+const layouts = [
+  { id: 'grid', label: 'Grid', boxes: [[1, 2, 9, 6], [12, 2, 9, 6], [1, 10, 9, 6], [12, 10, 9, 6]] },
+  { id: 'main', label: 'Main picture', boxes: [[1, 4, 13, 10], [16, 1, 5, 4], [16, 7, 5, 4], [16, 13, 5, 4]] },
+  { id: 'corner', label: 'Corner', boxes: [[1, 1, 20, 16], [14, 3, 5, 3], [14, 7.5, 5, 3], [14, 12, 5, 3]] },
+];
+---
+
+<div class="multiview">
+  <figure class="tv-stage" data-frame="tv" aria-label="Multiview preview with four silent sample videos">
+    <div class="device">
+      <div class="screen" aria-hidden="true">
+        {channels.map(({ src, small, poster }) => (
+          <div class="picture">
+            <video {poster} muted playsinline loop preload="none">
+              <source src={small} media="(max-width: 767px)" type="video/mp4" />
+              <source {src} type="video/mp4" />
+            </video>
+          </div>
+        ))}
+      </div>
+    </div>
+  </figure>
+  <div class="controls">
+    <fieldset>
+      <legend class="sr-only">Preview a Multiview layout</legend>
+      <div class="options">
+        {layouts.map(({ id, label, boxes }) => (
+          <label class="sublab-option">
+            <input type="radio" name="multiview" value={id} checked={id === 'grid'} />
+            <span>
+              <svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                {boxes.map(([x, y, width, height]) => <rect {x} {y} {width} {height} rx="1" />)}
+              </svg>
+              {label}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <button type="button" aria-label="Play Multiview preview" hidden>
+      <Icon name="ph:play-fill" aria-hidden="true" />
+      <Icon name="ph:pause-fill" aria-hidden="true" />
+    </button>
+  </div>
+  <span role="status"></span>
+</div>
+
+<script>
+  for (const preview of document.querySelectorAll<HTMLElement>('.multiview')) {
+    const videos = preview.querySelectorAll('video');
+    const control = preview.querySelector('button')!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let enabled = !motion.matches;
+    let visible = false;
+
+    function sync() {
+      const playing = enabled && visible && !document.hidden;
+      control.classList.toggle('playing', playing);
+      control.ariaLabel = playing ? 'Pause Multiview preview' : 'Play Multiview preview';
+      for (const video of videos) {
+        if (!playing) {
+          video.pause();
+          continue;
+        }
+        video.play().catch(error => {
+          if (error.name === 'AbortError') return;
+          enabled = false;
+          sync();
+          if (error.name !== 'NotAllowedError') {
+            control.hidden = true;
+            preview.querySelector('[role=status]')!.textContent = 'Video unavailable. Reload to try again.';
+          }
+        });
+      }
+    }
+    control.hidden = false;
+    control.addEventListener('click', () => { enabled = !enabled; sync(); });
+    motion.addEventListener('change', () => {
+      if (motion.matches) enabled = false;
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(preview.querySelector('figure')!);
+  }
+</script>
+
+<style>
+  .multiview { container-type: inline-size; }
+  figure { margin: 0 1%; padding-bottom: 7cqi; }
+  .device { position: relative; }
+  .screen {
+    position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16/9;
+    border-radius: calc(var(--radius) - var(--edge)); background: black;
+  }
+  .picture {
+    position: absolute; width: 50%; height: 50%; padding: max(1px, .26cqi); transform-origin: top left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .picture { transition: transform .55s cubic-bezier(.22,.8,.15,1); }
+  }
+  video { display: block; width: 100%; height: 100%; border-radius: .5cqi; object-fit: cover; }
+  .picture:nth-child(2) { --y: 0%; transform: translateX(100%); }
+  .picture:nth-child(3) { --y: 66.67%; transform: translateY(100%); }
+  .picture:nth-child(4) { --y: 133.33%; transform: translate(100%, 100%); }
+  .multiview:has([value=main]:checked) .picture:first-child { transform: translateY(33.33%) scale(1.3333); }
+  .multiview:has([value=main]:checked) .picture:not(:first-child) { transform: translate(133.33%, var(--y)) scale(.6667); }
+  .multiview:has([value=corner]:checked) .picture:first-child { transform: scale(2); }
+  .multiview:has([value=corner]:checked) .picture:not(:first-child) {
+    transform: translate(141%, calc(6% + var(--y) * .99)) scale(.53);
+    background: black; border-radius: 8px;
+  }
+  .controls, .options { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .controls { margin-top: 24px; }
+  fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+  .options label span { display: flex; align-items: center; gap: 8px; }
+  svg { width: 20px; }
+  button {
+    flex: none; width: 44px; height: 44px; border: 0; background: none;
+    color: var(--text-muted); cursor: pointer;
+  }
+  button:hover { color: var(--text); }
+  button:focus-visible { outline: 2px solid currentColor; border-radius: var(--r-sm); }
+  button.playing svg:first-child, button:not(.playing) svg:last-child { display: none; }
+  [role=status]:not(:empty) { display: block; margin-top: 12px; text-align: center; }
+  @container (width < 450px) {
+    .controls, .options { gap: 4px; }
+    .options label span { flex-direction: column; padding: 10px 6px; min-width: 22cqi; border-radius: var(--r-sm); }
+  }
+  @container (width < 300px) {
+    .controls { flex-wrap: wrap; }
+  }
+  @media (forced-colors: active) {
+    input:checked + span { outline: 2px solid Highlight; }
+  }
+</style>

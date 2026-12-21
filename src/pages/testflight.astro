@@ -6,22 +6,22 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageSection from '../components/PageSection.astro';
 import PageHero from '../components/PageHero.astro';
-import { APP_STORE_URL, TESTFLIGHT_URL, GITHUB_URL, DISCORD_URL } from '../data/site';
+import { APP_STORE_URL, TESTFLIGHT_URL, INTEL_DMG_URL, GITHUB_URL, DISCORD_URL } from '../data/site';
 
 const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 ---
 
 <Layout
-  title="Plozz TestFlight beta — Join on Apple TV, iPhone and iPad"
-  description="Try upcoming Plozz changes in the TestFlight beta. Learn what to expect, how to join on your device, and how to return to the App Store release."
+  title="Plozz TestFlight beta — Apple TV, Mac, iPhone and iPad"
+  description="Try the free native macOS beta or test upcoming Plozz features on Apple TV, iPhone and iPad. Learn how to join TestFlight and return to the App Store release."
 >
   <SiteHeader />
 
   <main>
     <PageHero
-      eyebrow="TestFlight beta"
-      title="Try what's next."
-      lead="Early Plozz builds for Apple TV, iPhone and iPad. Help test upcoming changes before they reach the App Store."
+      art="hardware"
+      title="Try the Plozz beta."
+      lead="Try the free native app for macOS or test upcoming features on Apple TV, iPhone and iPad."
     >
       <Fragment slot="actions">
         <a class="btn btn-primary btn-lg btn-cta" href={TESTFLIGHT_URL} target="_blank" rel="noopener">
@@ -43,6 +43,10 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 
     <PageSection class="reference-section" layout="index" headingId="how-to-join" title="Join on your device.">
       <div class="beta-copy">
+        <h3 id="mac">Mac</h3>
+        <p>On Apple silicon, open your invitation in <a href={TESTFLIGHT_APP}>TestFlight</a> for the free native macOS beta. The <a href={`${APP_STORE_URL}?platform=mac`}>iPad app</a> is also free on Apple silicon Macs running macOS 15 or later.</p>
+        <p>On an Intel Mac running macOS 15 or later, <a href={INTEL_DMG_URL}>download the signed and notarized DMG</a> instead. Open it and drag Plozz to Applications. No TestFlight invitation is needed. <a href={`${INTEL_DMG_URL}.sha256`}>SHA-256 checksum</a></p>
+        <p>Sign in separately on your Intel Mac. Profiles stay local. iCloud sync, push notifications and some third-party integrations are unavailable.</p>
         <h3>iPhone and iPad</h3>
         <ol>
           <li>Install <a href={TESTFLIGHT_APP}>Apple's TestFlight app</a>.</li>
@@ -84,6 +88,7 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 </Layout>
 
 <style>
+  #mac { scroll-margin-top: calc(var(--site-header-height) + 24px); }
   .beta-copy {
     max-width: 62ch;
     color: var(--text-muted);

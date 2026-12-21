@@ -6,12 +6,13 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageSection from '../components/PageSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
+import PageNav from '../components/PageNav.astro';
 import Closer from '../components/Closer.astro';
 import { FORMAT_TABLE, FORMAT_CAVEATS } from '../data/site';
 
-const title = 'Supported formats — Plozz for Apple TV, iPhone and iPad';
+const title = 'Supported formats — Plozz for Apple TV, Mac, iPhone and iPad';
 const description =
-  'Video, audio, subtitle and disc formats for Apple TV, iPhone and iPad, including experimental TrueHD and DTS-HD passthrough on Apple TV.';
+  'Video, audio, subtitle and disc formats for Apple TV, Mac, iPhone and iPad, including experimental TrueHD and DTS-HD passthrough in the Apple TV beta.';
 
 /** Answers the "does it play X" queries people actually type. */
 const faqs = [
@@ -21,7 +22,7 @@ const faqs = [
   },
   {
     q: 'How does Plozz play surround sound?',
-    a: 'Compatible native playback can keep the original Dolby Digital Plus stream, including JOC metadata. Software playback decodes it to PCM. By default, TrueHD and DTS-HD MA play as channel-based audio. On Apple TV, experimental HDMI passthrough lets a compatible receiver decode supported tracks instead.',
+    a: 'Compatible native playback can keep the original Dolby Digital Plus stream, including JOC metadata. Software playback decodes it to PCM. By default, TrueHD and DTS-HD MA play as channel-based audio. In the Apple TV beta, experimental HDMI passthrough lets a compatible receiver decode supported tracks instead.',
   },
   {
     q: 'Does it cost anything?',
@@ -37,6 +38,7 @@ const faqs = [
   },
 ];
 
+const groups = FORMAT_TABLE.map(group => ({ ...group, id: group.group.toLowerCase().replace(/[^a-z0-9]+/g, '-') }));
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -53,13 +55,13 @@ const faqLd = {
 
   <main>
     <PageHero
-      eyebrow="Formats"
-      title="If it's in your library, it plays."
+      title="Supported formats"
       lead="Video, audio, subtitles and disc images, with device and playback-path requirements."
     />
 
-    {FORMAT_TABLE.map((section) => (
-      <PageSection class="reference-section" layout="index" headingId={section.group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+    <PageNav label="Format categories" links={[...groups.map(({ id, group }) => ({ id, label: group })), { id: 'caveats', label: 'Limitations' }]} />
+    {groups.map((section) => (
+      <PageSection class="reference-section" layout="index" headingId={section.id}>
         <Fragment slot="title">{section.group}</Fragment>
         {section.group === 'Audio' && (
           <p slot="intro">For TrueHD and DTS-HD MA, see how to <a href="/apple-tv-audio-passthrough/">set up experimental lossless audio passthrough on Apple TV</a>.</p>
@@ -89,7 +91,7 @@ const faqLd = {
 
     <FaqSection title="Common questions" items={faqs} />
 
-    <Closer secondaryHref="/features/" secondaryLabel="The questions people ask" />
+    <Closer secondaryHref="/features/" secondaryLabel="Explore features" />
   </main>
 
   <SiteFooter />

@@ -1,4 +1,5 @@
 export const GITHUB_URL = 'https://github.com/brandomoore/Plozz';
+export const INTEL_DMG_URL = `${GITHUB_URL}/releases/download/release/080/Plozz-Intel.dmg`;
 export const DONATE_URL = 'https://github.com/sponsors/brandomoore';
 export const DISCORD_URL = 'https://plozz.app/discord';
 export const DOCS_URL = 'https://docs.plozz.app';
@@ -13,7 +14,7 @@ export const SOFTWARE_LD = {
   '@id': `${SITE}/#app`,
   name: 'Plozz',
   applicationCategory: 'MultimediaApplication',
-  operatingSystem: 'tvOS, iOS, iPadOS',
+  operatingSystem: 'tvOS, macOS, iOS, iPadOS',
   url: SITE,
   downloadUrl: APP_STORE_URL,
   installUrl: APP_STORE_URL,
@@ -108,7 +109,7 @@ export const FORMAT_TABLE = [
   {
     group: 'Containers and sources',
     rows: [
-      { name: 'MKV', note: '' },
+      { name: 'MKV', note: 'Including 4K Blu-ray remuxes with multiple audio and subtitle tracks' },
       { name: 'MP4 and MOV', note: '' },
       { name: 'WebM, AVI, OGG, FLV', note: '' },
       { name: 'MPEG-TS', note: 'Including live broadcast' },

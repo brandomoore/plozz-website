@@ -1,0 +1,67 @@
+---
+import Shot from './Shot.astro';
+import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
+import { spectrum } from '../data/heroDevices';
+import hardware from '../assets/hero/studio-hardware.webp';
+
+const providers = {
+  jellyfin: '/providers/jellyfin.svg',
+  plex: '/providers/plex.svg',
+  emby: '/providers/emby.png',
+  silo: '/providers/silo.svg',
+};
+export type Artwork = keyof typeof providers | 'audio' | 'hardware';
+interface Props { art: Artwork }
+const { art } = Astro.props;
+const sizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) min(620px, 85vw), (max-width: 1306px) 46vw, 600px';
+---
+
+<div class:list={['product-art', art]} aria-hidden="true">
+  {art === 'audio' ? (
+    <svg class="signal" viewBox="0 0 580 300" fill="none">
+      <defs>
+        <linearGradient id="signal-ink">
+          {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
+        </linearGradient>
+      </defs>
+      {Array.from({ length: 36 }, (_, i) => (
+        <path stroke="url(#signal-ink)" stroke-opacity={.26 + i / 56}
+          d={`M0 150 C100 150 112 ${60 + i * 5} 168 ${80 + i * 4} S260 ${325 - i * 7} 315 ${205 - i * 4} S380 ${-80 + i * 12} 436 ${112 + i * 3} S510 150 580 150`} />
+      ))}
+    </svg>
+  ) : art === 'hardware' ? (
+    <img class="hardware-art" src={hardware.src} width={hardware.width} height={hardware.height} alt="" />
+  ) : (
+    <>
+      <Shot name="plozz-demo-tv-store-library" alt="" sizes={sizes} class="art-screen" loading="eager" fetchpriority="high" />
+      <div class="connection">
+        {art === 'silo' ? (
+          <span class="silo-lockup"><img src={providers.silo} alt="" />Silo</span>
+        ) : (
+          <img class="provider" src={providers[art]} alt="" />
+        )}
+        <span class="wire"></span>
+        <img src={WORDMARK_PATH} {...WORDMARK_SIZE} alt="" />
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .product-art { position: relative; width: 100%; container-type: inline-size; }
+  .product-art :global(.art-screen) {
+    display: block; width: 100%; height: auto; border-radius: var(--guide-radius);
+    outline: 1px solid var(--border); outline-offset: -1px;
+  }
+  .connection {
+    display: grid; grid-template-columns: 1fr 24% 1fr; align-items: center;
+    gap: 4%; margin-top: 6%; color: var(--text-muted);
+  }
+  .connection img { height: 6cqw; width: auto; max-width: 100%; }
+  .connection .provider { justify-self: end; max-width: 21cqw; object-fit: contain; }
+  .wire { height: 1px; background: linear-gradient(90deg, var(--border), var(--text-muted), var(--border)); }
+  .silo-lockup { justify-self: end; font-size: 5.4cqw; letter-spacing: var(--track-heading); }
+  .silo-lockup img { margin-inline: -1.6cqw; }
+  .signal { width: 100%; mask-image: linear-gradient(90deg, transparent, black 24%, black 76%, transparent); }
+  .hardware-art { width: 84%; margin: 10% auto; height: auto; }
+</style>

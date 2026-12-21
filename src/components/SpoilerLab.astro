@@ -1,21 +1,22 @@
 ---
 import { Icon } from 'astro-icon/components';
+import PreviewSwitch from './PreviewSwitch.astro';
 
 const episodes = [
-  { number: 3, watched: true, title: 'Last Crossing', still: 'ferry', minutes: 46, rating: '8.4',
-    summary: 'The last ferry leaves the island just before the fog rolls in.' },
-  { number: 4, watched: false, title: 'The Night Signal', still: 'beacon', minutes: 48, rating: '9.1',
-    summary: 'A light returns to the headland after thirty years of darkness.' },
+  { number: 5, watched: true, title: 'Journey to Space', still: 'ascent', duration: '5:32',
+    summary: 'After years of preparation, the team counts down to launch.' },
+  { number: 6, watched: false, title: 'On Station', still: 'orbit', duration: '5:48',
+    summary: 'In orbit, the crew puts the samples to the test in microgravity.' },
 ];
 ---
 
 <div class="spoillab">
-  <div class="show-heading"><strong>North Sound</strong><span>Season 1</span></div>
-  <ol class="episodes" start="3" aria-label="North Sound, season 1 episodes">
-    {episodes.map(({ number, watched, title, still, minutes, rating, summary }) => (
+  <div class="show-heading"><strong>NASA Explorers</strong><span>Season 4</span></div>
+  <ol class="episodes" start="5" aria-label="NASA Explorers, season 4 episodes">
+    {episodes.map(({ number, watched, title, still, duration, summary }) => (
       <li class:list={['episode', { upcoming: !watched }]}>
         <div class="still">
-          <img src={`/art/north-sound-${still}.svg`} width="400" height="240" alt="" loading="lazy" />
+          <img src={`/films/${still}.webp`} width="672" height="378" alt="" loading="lazy" />
           <span class="watch-state">
             <Icon name={watched ? 'ph:check-bold' : 'ph:play-fill'} aria-hidden="true" />
             {watched ? 'Watched' : 'Up next'}
@@ -23,8 +24,7 @@ const episodes = [
         </div>
         <div class="details">
           <div class="meta">
-            <span>E{number} · {minutes} min</span>
-            <span class="score reveal"><Icon name="ph:star-fill" aria-hidden="true" /><span class="sr-only">Rating: </span>{rating}</span>
+            <span>E{number} · {duration}</span>
           </div>
           <p class="episode-title swap">
             <span class="reveal">{title}</span>
@@ -38,23 +38,13 @@ const episodes = [
       </li>
     ))}
   </ol>
-  <fieldset>
-    <legend>Spoiler protection</legend>
-    <div class="options">
-      {['On', 'Off'].map((option) => (
-        <label class="sublab-option">
-          <input type="radio" name="spoillab" value={option.toLowerCase()} checked={option === 'On'} />
-          <span>{option}</span>
-        </label>
-      ))}
-    </div>
-  </fieldset>
+  <PreviewSwitch name="spoillab">Hide spoilers</PreviewSwitch>
 </div>
 
 <style>
-  .spoillab { container-type: inline-size; display: grid; gap: var(--heading-gap); }
-  .show-heading, .meta, .watch-state, .score, .options { display: flex; align-items: center; }
-  .show-heading, .meta { justify-content: space-between; gap: 8px; }
+  .spoillab { container-type: inline-size; display: grid; height: 100%; grid-template-rows: auto 1fr auto; gap: var(--heading-gap); }
+  .show-heading, .watch-state { display: flex; align-items: center; }
+  .show-heading { justify-content: space-between; gap: 8px; }
   .show-heading strong { font-size: clamp(1.35rem, 4.8cqi, 2rem); letter-spacing: var(--track-display); line-height: 1.15; }
   .show-heading > span, .summary { color: var(--text-muted); font-size: .85rem; }
   .episodes {
@@ -62,15 +52,14 @@ const episodes = [
     list-style: none; margin: 0; padding: 0;
   }
   .still { position: relative; overflow: hidden; border-radius: var(--r-sm); }
-  .still img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+  .still img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   .watch-state {
     position: absolute; bottom: 8px; left: 8px; gap: 4px; padding: 4px 8px; border-radius: var(--r-pill);
     font-size: .7rem; font-weight: var(--w-strong); line-height: 1.3; background: rgb(8 8 9 / .82); color: var(--text);
   }
   .details { min-width: 0; }
   .meta { margin-top: 12px; font-size: .75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-  .score { gap: 4px; }
-  .score svg, .watch-state svg { width: .9em; height: .9em; }
+  .watch-state svg { width: .9em; height: .9em; }
   .episode-title { margin: 4px 0; font-size: 1.05rem; font-weight: var(--w-strong); letter-spacing: var(--track-subhead); }
   .summary { margin: 0; line-height: 1.45; }
   /* Stack both states in the same footprint, without exposing masked text to assistive technology. */
@@ -83,13 +72,12 @@ const episodes = [
     background: currentColor; border-radius: var(--r-pill); opacity: .44; filter: blur(2px);
   }
   .summary .mask i::after { width: 61%; }
-  .spoillab:has(input[value='off']:checked) .upcoming .still img { filter: none; transform: none; }
-  .spoillab:has(input[value='off']:checked) .upcoming .reveal { visibility: visible; }
-  .spoillab:has(input[value='off']:checked) .mask { visibility: hidden; }
-  .spoillab fieldset { min-width: 0; }
-  .spoillab legend { float: left; margin: 0; line-height: 44px; color: var(--text-muted); }
-  .options { justify-content: flex-end; gap: 8px; }
-  .options label > span { display: grid; place-items: center; min-height: 44px; min-width: 44px; }
+  .spoillab:not(:has(:checked)) .upcoming .still img { filter: none; transform: none; }
+  .spoillab:not(:has(:checked)) .upcoming .reveal { visibility: visible; }
+  .spoillab:not(:has(:checked)) .mask { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .upcoming .still img { transition: filter .35s ease-out, transform .35s ease-out; }
+  }
   @container (max-width: 410px) {
     .episodes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .episode { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 12px; align-items: center; }

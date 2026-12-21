@@ -6,11 +6,15 @@ import SiteScripts from '../components/SiteScripts.astro';
 import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
+import Multiview from '../components/Multiview.astro';
+import LiveGuide from '../components/LiveGuide.astro';
+import PageSection from '../components/PageSection.astro';
+import PreviewSelector from '../components/PreviewSelector.astro';
 import Closer from '../components/Closer.astro';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = 'Free IPTV & Live TV player for Apple TV — Plozz';
-const description = 'Bring your IPTV to Apple TV, iPhone and iPad. M3U playlists, Xtream accounts, XMLTV guides, favorites and four-channel Multiview in a free, open-source player.';
+const description = 'Bring your IPTV to Apple TV, Mac, iPhone and iPad. M3U playlists, Xtream accounts, XMLTV guides, favorites and four-channel Multiview in a free, open-source player.';
 const faqs = [
   {
     q: 'Do I need Plex, Jellyfin or Emby to use IPTV?',
@@ -49,14 +53,25 @@ const faqLd = {
   <SiteHeader />
   <main>
     <PageHero
-      eyebrow="IPTV / Live TV"
-      title="Your channels. One guide."
-      lead="Bring your IPTV to Apple TV, iPhone and iPad. Plozz is a free, open-source player for your own playlists and authorized Live TV sources—not another channel subscription."
-    />
+      title="A free IPTV player with Multiview."
+      lead="Put your channels and your library side by side on Apple TV, Mac, iPhone and iPad. Plozz is open source, with every feature included."
+    >
+      <LiveGuide slot="artwork" compact />
+    </PageHero>
 
     <Showcase
-      question="Start with the channels you already have."
-      detail="IPTV works without a media server. Connect a playlist or account you’re authorized to use, then add the guide for your lineup. Plozz doesn’t supply public channels."
+      title="Up to four channels on one screen"
+      headingId="watch-up-to-four-channels-together"
+      detail="Keep the main event big and the other games in view. Switch layouts, pick a channel for sound and save the mix on your device."
+      flip
+    >
+      <Multiview />
+    </Showcase>
+
+    <Showcase
+      title="M3U, Xtream and server channels"
+      headingId="start-with-the-channels-you-already-have"
+      detail="Use your own IPTV subscription without a media server, or bring in channels from Plex, Jellyfin and Emby."
     >
       <ul class="proof">
         <li><span>M3U playlists</span><span>Connect a playlist URL; import a playlist file on iPhone or iPad</span></li>
@@ -66,41 +81,29 @@ const faqLd = {
       </ul>
     </Showcase>
 
-    <Showcase
-      question="More than a channel list."
-      detail="Your configured sources meet in one guide. Find a channel or program, keep favorites close, and return to what you watched recently. Missing guide data doesn’t have to make a channel unplayable."
-      flip
-    >
-      <ul class="proof">
-        <li><span>Guide and search</span><span>Browse programs, search and filter by category</span></li>
-        <li><span>Favorites and recents</span><span>Shortcuts that belong to your Plozz profile</span></li>
-        <li><span>Home shortcuts</span><span>Recently watched channels and a favorites-first Live TV row, controlled by your Home settings</span></li>
-        <li><span>Missed a show?</span><span><a href={`${DOCS_URL}/live-tv-replay/#replay-a-program`}>Replay from the guide</a> with compatible IPTV sources, not Plex, Emby, Jellyfin or library channels</span></li>
+    <PageSection title="Live TV guide and replay" layout="demo" headingId="more-than-a-channel-list">
+      <p slot="intro">Search across sources, rewind live TV or jump back to an earlier program on supported channels.</p>
+      <PreviewSelector name="program" label="Preview live TV and replay" views={[
+        { id: 'live', title: 'Live now', detail: 'On supported channels, rewind up to 30 minutes of what you’ve watched in full screen.' },
+        { id: 'replay', title: 'Earlier today', detail: 'Replay a past program with IPTV catch-up and matching listings from your provider.' },
+      ]}>
+        <div slot="live" class="program">
+          <img src="/films/spring.webp" alt="" loading="lazy" />
+          <span>Cinema · 9:00 PM</span>
+          <strong>Spring</strong>
+        </div>
+        <div slot="replay" class="program">
+          <img src="/films/charge.webp" alt="" loading="lazy" />
+          <span>Cinema · 8:00 PM</span>
+          <strong>Charge</strong>
+        </div>
+      </PreviewSelector>
+      <ul class="feature-notes">
+        <li id="favorites-and-recents"><span>Favorites and recents</span><span>Each profile can show its favorite and recently watched channels on Home, with favorites first.</span></li>
+        <li id="missed-a-show"><span>IPTV catch-up</span><span><a href={`${DOCS_URL}/live-tv-replay/#replay-a-program`}>Replay from the guide</a> is for compatible IPTV sources, not Plex, Emby, Jellyfin or library channels.</span></li>
+        <li id="turn-your-library-into-a-lineup"><span>Turn your library into a lineup</span><span>Schedule movies and shows from Plex, Jellyfin and Emby. Use automatic themes or pick the mix yourself.</span></li>
       </ul>
-    </Showcase>
-
-    <Showcase
-      question="Watch up to four channels together."
-      detail="Multiview keeps several pictures on screen and lets you choose which one you hear. Change the layout or return to a single channel without setting up the whole composition again."
-    >
-      <ul class="proof">
-        <li><span>Up to four channels</span><span>Subject to your provider’s simultaneous-stream limits and device performance</span></li>
-        <li><span>Layout and audio</span><span>Choose the arrangement and audible picture</span></li>
-        <li><span>Saved Multiviews</span><span>Keep favorite compositions on the device, per profile</span></li>
-      </ul>
-    </Showcase>
-
-    <Showcase
-      question="Turn your library into a lineup."
-      detail="Build scheduled channels from accessible Plex, Jellyfin and Emby libraries. Enable an automatic lineup or create custom channels. The content is still yours."
-      flip
-    >
-      <ul class="proof">
-        <li><span>Automatic channels</span><span>Movie and TV lineups based on your actual library</span></li>
-        <li><span>Themed channels</span><span>Where your metadata and collection support them</span></li>
-        <li><span>Custom channels</span><span>Define the library mix you want to watch</span></li>
-      </ul>
-    </Showcase>
+    </PageSection>
 
     <FaqSection title="Before you connect" items={faqs} />
     <Closer secondaryHref={`${DOCS_URL}/live-tv/`} secondaryLabel="IPTV and Live TV guide" />
@@ -109,3 +112,16 @@ const faqLd = {
   <SiteScripts />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>
+
+<style>
+  .program {
+    position: relative; isolation: isolate; height: 100%; container-type: inline-size;
+    display: grid; align-content: end; color: var(--text);
+  }
+  .program img, .program::before {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  }
+  .program::before { content: ''; background: linear-gradient(transparent 40%, var(--bg) 105%); z-index: -1; }
+  .program span { margin: 0 6cqi 1cqi; font-size: max(.75rem, 2.5cqi); }
+  .program strong { margin: 0 6cqi 5cqi; font-size: 5cqi; letter-spacing: var(--track-heading); }
+</style>
