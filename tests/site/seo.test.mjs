@@ -821,12 +821,11 @@ test('music is a cross-platform feature on Home, Features and supported server p
     assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
     const player = music.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
     assert(player);
-    assert.match(music, /<source\b[^>]*media="\(max-width: 767px\)"[^>]*srcset="[^"]*iphone-album\./);
-    assert.match(music, /<img\b[^>]*src="[^"]*mac-queue\.[^"]+"[^>]*alt="Crumbling Castle[^"]*Polygondwanaland/);
-    assert.match(player, /aria-label="Plozz on iPhone scrolls through synced lyrics for If I Was Alone/);
+    assert.match(music, /<img\b[^>]*src="[^"]*iphone-album\.[^"]+"[^>]*alt="Crumbling Castle[^"]*iPhone[^"]*Polygondwanaland/);
+    assert.match(player, /aria-label="Plozz on iPad scrolls through synced lyrics for If I Was Alone/);
     assert.match(player, /preload="none"[^>]*muted[^>]*loop[^>]*playsinline/);
     assert.doesNotMatch(player, /\bautoplay\b/);
-    assert.match(player, /\/videos\/iphone-lyrics\.[a-f0-9]{12}\.mp4/);
+    assert.match(player, /\/videos\/ipad-lyrics\.[a-f0-9]{12}\.mp4/);
     assert.match(music, /aria-label="Play synced lyrics preview"/);
     const poster = player.match(/poster="([^"]+)"/)[1];
     assert(readFileSync(new URL(`../../dist${poster}`, import.meta.url)).length);
