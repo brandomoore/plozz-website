@@ -225,7 +225,10 @@ Preserve network-share matching and sidecars,
 watchlists, Seerr season requests, collections/extras, Live TV where supported,
 profile-scoped presentation, dual subtitles, themes/layout and circadian mode.
 Plozz profiles do not replace server users or their restrictions/history.
-Music libraries use Plex/Jellyfin/Emby, not Silo or shares. Live TV supports
+Music libraries use Plex/Jellyfin/Emby, not Silo or shares. On Mac,
+[Navidrome setup is debug-only](https://github.com/brandomoore/Plozz/blob/125ae1d21e38a26f21952460d01ba2806a12b5b5/Sources/AppShellMac/MacOnboarding.swift#L211-L217).
+Describe the Apple Music comparison as interface familiarity, not integration.
+Live TV supports
 user-supplied M3U playlists, Xtream accounts, XMLTV guides, authorized
 Plex/Jellyfin/Emby channels and scheduled library channels. It supplies no public
 channels or channel subscription. Source setup carries an Experimental note on

@@ -817,7 +817,13 @@ test('native Mac features are discoverable without mislabeling the App Store dow
   const mac = built('mac/index.html');
   assert.match(built('sitemap-0.xml'), /<loc>https:\/\/plozz\.app\/mac\/<\/loc>/);
   assert.match(mac, /href="\/testflight\/#mac"/);
-  assert.match(plain(mac), /Command-O.*native macOS.*Apple silicon.*macOS 15.*iPad app.*App Store.*synced lyrics.*Offline downloads/i);
+  assert.match(plain(mac), /Jellyfin, Plex or Emby.*native macOS.*free and open source.*Apple Music.*synced lyrics.*Offline downloads/i);
+  assert.match(plain(mac), /Navidrome \(Subsonic\) support is in development for Mac/);
+  const native = structured(mac).find(item => item['@type'] === 'SoftwareApplication');
+  assert.equal(native.installUrl, 'https://plozz.app/testflight/#mac');
+  assert.equal(native.downloadUrl, native.installUrl);
+  assert.match(plain(built('testflight/index.html')), /Apple silicon.*macOS 15.*native macOS beta.*iPad app.*Intel Mac release notes/i);
+  assert.doesNotMatch(mac + built('testflight/index.html'), /href="[^"]*\.dmg"/i);
   assert.match(home, /href="\/mac\/"/);
   assert.match(home, /href="\/features\/#music"/);
   assert.match(home, /aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad"/);
