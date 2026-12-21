@@ -10,7 +10,6 @@ import FilmPreview from '../components/FilmPreview.astro';
 import PreviewSelector from '../components/PreviewSelector.astro';
 import EngineArt from '../components/EngineArt.astro';
 import MediaArt from '../components/MediaArt.astro';
-import MusicRecord from '../components/MusicRecord.astro';
 import SubtitleStyles from '../components/SubtitleStyles.astro';
 import DensityLab from '../components/DensityLab.astro';
 import SpoilerLab from '../components/SpoilerLab.astro';
@@ -126,7 +125,7 @@ const playback = [
         <p>Listen for free on Apple TV and Mac, or try the <a href="/testflight/">beta on iPhone and iPad</a>.</p>
         <p>The beta also supports Navidrome and compatible Subsonic servers on Apple TV, iPhone and iPad. Mac setup is still in development.</p>
       </Fragment>
-      <MusicRecord />
+      <FilmPreview mode="lyrics" {...clips.lyrics} />
     </PageSection>
 
     <PageSection id="can-i-watch-on-a-plane" layout="showcase" class="showcase"

@@ -819,10 +819,20 @@ test('music is a cross-platform feature on Home, Features and supported server p
     const music = html.match(/<section\b[^>]*id="music"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert(music);
     assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
+    const player = music.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
+    assert(player);
+    assert.match(player, /aria-label="Plozz on Apple TV highlights each line of If I Was Alone/);
+    assert.match(player, /preload="none"[^>]*muted[^>]*loop[^>]*playsinline/);
+    assert.doesNotMatch(player, /\bautoplay\b/);
+    assert.match(player, /\/videos\/synced-lyrics\.[a-f0-9]{12}\.mp4/);
+    assert.match(music, /aria-label="Play synced lyrics preview"/);
+    const poster = player.match(/poster="([^"]+)"/)[1];
+    assert(readFileSync(new URL(`../../dist${poster}`, import.meta.url)).length);
     if (html !== features) assert.match(music, /href="\/features\/#music"/);
   }
   assert.match(plain(features), /Apple Music.*Jellyfin.*Plex.*Emby.*Navidrome.*Subsonic.*Mac setup is still in development/);
   assert.doesNotMatch(built('silo/index.html'), /id="music"/);
+  assert.match(plain(built('media-credits/index.html')), /If I Was Alone.*Lorenzo’s Music.*silent loop.*CC BY-SA 4\.0/);
 });
 
 test('native Mac features are discoverable without mislabeling the App Store download', () => {

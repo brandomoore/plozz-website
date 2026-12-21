@@ -636,6 +636,14 @@ Replace both older files when recutting. These URLs cache for a year.
 Only `/videos/*` runs Worker-first for Safari byte ranges; keep each clip
 under 3 MB because the Worker buffers the asset for partial responses.
 
+The `synced-lyrics` clips and `src/assets/synced-lyrics.webp` are from the
+native Apple TV Now Playing view at Plozz revision `125ae1d21e38a26f21952460d01ba2806a12b5b5`.
+An isolated simulator host supplied a muted clock, [If I Was Alone](https://lorenzosmusic.bandcamp.com/track/if-i-was-alone)
+lyrics with demonstration timing and the [original EP cover](https://faircamp.lorenzosmusic.com/if-i-was-alone-ep/).
+The excerpt and resized artwork © 2024 Lorenzo’s Music, the silent loop and its
+poster are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Keep the artist credit and license on `/media-credits/` with the preview.
+
 Pristine masters live in [`screenshots-src/`](screenshots-src/) and are **not**
 shipped as-is — Astro serves the re-encoded ladders under `public/screenshots/`.
 Only reviewed real-app captures with documented media reuse rights may be published.

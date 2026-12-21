@@ -3,11 +3,12 @@ import { Icon } from 'astro-icon/components';
 
 import type { Clip } from '../data/previewClips';
 type Props = Clip & (
-  | { mode: 'cinema' | 'dialogue' | 'guide' }
+  | { mode: 'cinema' | 'dialogue' | 'guide' | 'lyrics' }
   | { mode: 'preroll'; movie: Clip }
 );
 const { src, small, poster, label, mode } = Astro.props;
 const cinema = mode === 'cinema';
+const subject = mode === 'lyrics' ? 'synced lyrics preview' : 'preview';
 const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
 ---
 
@@ -19,7 +20,7 @@ const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
     <slot name="tracks" />
   </video>
   <div class="transport" hidden>
-    <button class="play" type="button" aria-label="Play preview">
+    <button class="play" type="button" aria-label={`Play ${subject}`} data-subject={subject}>
       <Icon name="ph:play-fill" aria-hidden="true" />
       <Icon name="ph:pause-fill" aria-hidden="true" />
     </button>
@@ -68,7 +69,7 @@ const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
     const notice = preview.querySelector<HTMLElement>('.notice')!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
-    let shouldPlay = !reduced.matches;
+    let shouldPlay = !reduced.matches && !preview.classList.contains('lyrics');
     let waitingForView = Boolean(switchClip);
 
     function unavailable() {
@@ -92,7 +93,7 @@ const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
     }
 
     function updateControls() {
-      play.ariaLabel = video.paused ? 'Play preview' : 'Pause preview';
+      play.ariaLabel = `${video.paused ? 'Play' : 'Pause'} ${play.dataset.subject}`;
       play.classList.toggle('active', !video.paused);
       if (sound) {
         sound.ariaLabel = video.muted ? 'Unmute preview' : 'Mute preview';
@@ -240,7 +241,9 @@ const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
     position: absolute; display: flex; align-items: center; top: 8px; right: 10px;
   }
   .cinema .transport { inset: auto 3% 3% 2%; gap: clamp(8px, 2cqi, 24px); }
-  .preroll { aspect-ratio: 16/9; }
+  .preroll, .lyrics { aspect-ratio: 16/9; }
+  .lyrics::before { content: none; }
+  .lyrics .transport { top: auto; bottom: 8px; }
   .preroll::before { background: linear-gradient(transparent 44%, rgb(0 0 0 / .88)); }
   .preroll .transport { inset: auto 4% 5% 2%; gap: clamp(4px, 1.5cqi, 12px); }
   .lineup { flex: 1; display: grid; gap: 2px; line-height: 1.3; text-shadow: 0 1px 4px black; }
@@ -266,20 +269,20 @@ const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
   button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
   button svg { width: 20px; height: 20px; filter: drop-shadow(0 2px 4px #000b); }
   .guide .transport { position: static; }
-  .guide .play {
+  :is(.guide, .lyrics) .play {
     border-radius: 50%; border: 1px solid rgb(255 255 255 / .3);
     background: rgb(0 0 0 / .5);
   }
-  .guide .play:hover { color: white; background: rgb(0 0 0 / .75); }
-  .guide .play svg { width: 16px; height: 16px; }
+  :is(.guide, .lyrics) .play:hover { color: white; background: rgb(0 0 0 / .75); }
+  :is(.guide, .lyrics) .play svg { width: 16px; height: 16px; }
   .play, .sound { position: relative; }
   :is(.play, .sound):is(:hover, :focus-visible)::after {
     content: attr(aria-label); position: absolute; top: 100%; left: 0; z-index: 1;
     width: max-content; padding: 4px 8px; color: white; background: var(--bg-card);
     font-size: .8125rem; border-radius: 6px;
   }
-  :is(.cinema, .preroll) .play::after { top: auto; bottom: 100%; }
-  .dialogue button::after { left: auto; right: 0; }
+  :is(.cinema, .preroll, .lyrics) .play::after { top: auto; bottom: 100%; }
+  :is(.dialogue, .lyrics) button::after { left: auto; right: 0; }
   .ambient {
     display: flex; gap: 10px; font-size: .875rem; font-weight: var(--w-strong); white-space: nowrap;
     text-shadow: 0 1px 6px black;
