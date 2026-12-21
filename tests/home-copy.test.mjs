@@ -66,6 +66,13 @@ test('FAQ edits match the public schema without interpreting markup or changing 
   assert.doesNotMatch(published, /plozz-copy/);
 });
 
+test('the copy editor leaves timed captions and preview controls intact', () => {
+  const film = '<div class="film-preview dialogue"><button>Play</button><div class="captions"><span lang="en">Hello</span></div></div>';
+  const editor = renderSiteCopy(`<main><h1>Dual subtitles</h1>${film}</main>`, '/features/', {}, true);
+  assert.match(editor, /<!--plozz-copy:.*?-->Dual subtitles/);
+  assert(editor.includes(film));
+});
+
 test('clearing an optional homepage field saves an empty value and can be undone without overwriting newer copy', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'plozz-optional-copy-'));
   t.after(() => rm(dir, { recursive: true }));

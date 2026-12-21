@@ -10,25 +10,20 @@ export interface Props {
   title: string;
   lead?: string;
   facts: Fact[];
-  cols?: number;
+  columns?: boolean;
 }
 
-const { title, lead, facts, cols = 3 } = Astro.props;
+const { title, lead, facts, columns = false } = Astro.props;
 const headingId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
-<PageSection title={title} headingId={headingId}>
+<PageSection title={title} headingId={headingId} layout={columns ? 'stack' : 'index'} class="reference-section">
   {lead && <p slot="intro">{lead}</p>}
-  <ul class="fact-grid" style={`--cols: ${cols}`}>
+  <ul class={columns ? 'feature-notes' : 'proof'}>
     {facts.map((fact) => (
-      <li class="cell">
-        <h3>{fact.name}</h3>
-        {fact.value && <p>{fact.value}</p>}
-        {fact.chips && (
-          <span class="cell-chips">
-            {fact.chips.map((chip) => <span class="chip">{chip}</span>)}
-          </span>
-        )}
+      <li>
+        <span>{fact.name}</span>
+        <span>{fact.value ?? fact.chips?.join(' · ')}</span>
       </li>
     ))}
   </ul>

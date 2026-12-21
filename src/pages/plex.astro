@@ -7,11 +7,13 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import Showcase from '../components/Showcase.astro';
 import FactSection from '../components/FactSection.astro';
-import SubtitleStyles from '../components/SubtitleStyles.astro';
+import CaptionSample from '../components/CaptionSample.astro';
+import FilmPreview from '../components/FilmPreview.astro';
+import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 
 const title = "Free Plex client for Apple TV, iPhone and iPad — Plozz";
-const description = "Plozz is a free, open-source Plex client for Apple TV, iPhone and iPad. Watch from shared libraries, switch editions and display two subtitle tracks at once.";
+const description = "Plozz is a free, open-source Plex client for Apple TV, iPhone and iPad. Play Plex Cinema Trailers and custom pre-rolls, stream 4K and use dual subtitles.";
 
 const compatibility = [
   {
@@ -58,64 +60,75 @@ const compatibility = [
 
   <main>
     <PageHero
-      eyebrow={"Plex"}
-      title={"Your Plex library. Your player."}
-      lead="Plozz is a free, open-source Plex client for Apple TV, iPhone and iPad. Browse your own and shared Plex libraries alongside Jellyfin and NAS folders."
+      art="plex"
+      title="A native Plex player. Free forever."
+      lead="Keep your shared libraries and movie pre-rolls. Plozz is an open-source Plex client for Apple TV, iPhone and iPad."
     />
 
     <Showcase
-      question={"Does it play the original?"}
-      detail="Original-file playback keeps compatible media on the device. Mobile quality limits can request a server conversion instead; Plex settings and entitlements still apply."
+      title="Plex Cinema Trailers on Apple TV"
+      id="trailers-before-playback"
+      detail="Play your custom Plex pre-roll on its own or show up to five trailers before the movie. For TV episodes, Plozz can pick trailers from your libraries."
+      flip
+    >
+      <FilmPreview mode="preroll" {...clips.sintel} movie={clips.artemis} />
+    </Showcase>
+
+    <Showcase
+      title="Plex direct play at original quality"
+      headingId="does-it-play-the-original"
+      detail="Stream compatible files without transcoding. Mobile quality limits can request conversion instead. Plex settings and entitlements still apply."
     >
       <ul class="proof">
         <li><span>Dolby Digital Plus</span><span>Original E-AC-3 JOC stream on compatible native paths</span></li>
-        <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough on Apple TV</a></span></li>
+        <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough in the Apple TV beta</a></span></li>
         <li><span>Your server</span><span>Direct play when possible, conversion when needed</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      question={"Can I make the subtitles readable?"}
-      detail="Pick a font, adjust position in 0.5% steps or display two tracks at once. Subtitle search stays in the player."
-      flip
+      title="Custom subtitles for Plex"
+      headingId="can-i-make-the-subtitles-readable"
+      detail="Give dialogue a bold outline or its own background. Pair two languages with dual subtitles, and fine-tune the position in 0.5% steps."
     >
-      <SubtitleStyles />
+      <CaptionSample control="style" />
     </Showcase>
 
     <Showcase
-      question="What if I have the same movie on Plex and Jellyfin?"
-      detail="All Libraries can group matching copies on one card without moving either file. Some titles may still appear twice."
+      title="Plex and Jellyfin in one library"
+      headingId="what-if-i-have-the-same-movie-on-plex-and-jellyfin"
+      detail="See one poster for matching copies and choose which server to play from. Unmatched copies may still appear twice."
     >
       <ul class="proof">
-        <li><span>Before playback</span><span>Open More actions and choose <a href={`${DOCS_URL}/combined-libraries/#choose-among-copies`}>Server or Version</a> when available</span></li>
+        <li><span>Before playback</span><span>Choose the <a href={`${DOCS_URL}/combined-libraries/#choose-among-copies`}>server or version</a> you want</span></li>
         <li><span>During playback</span><span>Switch versions on the same account, not between servers</span></li>
-        <li><span>Watch history</span><span>Turn off <a href={`${DOCS_URL}/profiles-and-sync/#keep-watch-history-separate`}>Sync across servers</a> before watching to keep progress separate</span></li>
+        <li><span>Watch history</span><span><a href={`${DOCS_URL}/profiles-and-sync/#keep-watch-history-separate`}>Sync across servers</a> or keep progress separate</span></li>
         <li><span>Plex Home</span><span><a href={`${DOCS_URL}/downloads/#browse-only-your-downloads`}>Offline Mode</a> shows only the current user’s completed downloads</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      question="Is that an age recommendation or a review score?"
-      detail="They’re separate. Plex movie and show details can show Common Sense Media’s recommended age alongside review scores. Choose age visibility and review-score visibility independently."
-      flip
+      title="Age guidance alongside reviews"
+      headingId="is-that-an-age-recommendation-or-a-review-score"
+      detail="Show Common Sense Media’s recommended age on Plex movies and shows, even when you hide review scores."
     >
       <ul class="proof">
         <li><span>Recommended age</span><span>Plex-provided Common Sense Media guidance</span></li>
         <li><span>Topic details</span><span>Requires an eligible active Plex user with Plex Pass access</span></li>
         <li><span>Review scores</span><span>Choose sources, priority and the number shown</span></li>
-        <li><span>Provider scope</span><span>Common Sense Media is Plex-only, not a feature of every server</span></li>
       </ul>
     </Showcase>
 
     <FactSection
       title="More ways to watch"
+      columns
       facts={[
-        { name: 'Quality on iPhone and iPad', value: 'Movie and episode presets or Custom resolution and total-bitrate limits, saved per Plozz profile for local, remote Wi-Fi/Ethernet and cellular connections.' },
-        { name: 'Original or converted', value: 'Keep the original when it fits. Automatic and codec preferences use supported server conversion; hardware transcoding generally needs Plex Pass. HDR and audio can change.' },
-        { name: 'Offline on mobile', value: 'Download films and episodes on iPhone and iPad if your server allows it. Sign in as the right Plex Home user before going offline.' },
-        { name: 'Editions and intros', value: 'Plozz keeps your position when you change editions, but different cuts can have different timelines. Skip intros when Plex supplies markers.' },
-        { name: 'Libraries and extras', value: 'Collections, bonus videos and A–Z jumps in name-sorted individual or combined libraries.' },
-        { name: 'Current stream info', value: 'See measured conversion dimensions, codecs and audio when known, separately from original-file metadata and selected quality limits.' },
+        { name: 'Mobile quality', value: 'Set separate resolution and bitrate limits for home, remote Wi-Fi and cellular on iPhone and iPad.' },
+        { name: 'Server conversion', value: 'Hardware transcoding generally requires Plex Pass. Conversion can change HDR and audio.' },
+        { name: 'Offline downloads', value: 'Save movies and episodes on iPhone and iPad if your Plex server allows downloads.' },
+        { name: 'Intro skipping', value: 'Skip the opening sequence when Plex supplies markers.' },
+        { name: 'Collections and extras', value: 'Browse a collection or go behind the scenes with bonus videos.' },
+        { name: 'Playback stats', value: 'See the current resolution, codec and audio when available, separate from the original file.' },
       ]}
     />
 

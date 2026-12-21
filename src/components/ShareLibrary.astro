@@ -1,0 +1,119 @@
+---
+import { Icon } from 'astro-icon/components';
+import Shot from './Shot.astro';
+import { spectrum } from '../data/heroDevices';
+
+const files = [
+  { icon: 'ph:film-strip', name: 'Sol Levante.mkv' },
+  { icon: 'ph:film-slate', name: 'Sol Levante-trailer.mp4' },
+  { icon: 'ph:subtitles', name: 'Sol Levante.en.srt' },
+];
+---
+
+<figure class="product-art share-library" aria-label="A movie and its companion files on a network share">
+  <Shot name="plozz-demo-tv-home" class="library-screen"
+    alt="Sol Levante on the Plozz Home screen on Apple TV" loading="eager" fetchpriority="high"
+    sizes="(max-width: 639px) calc(88vw - 35px), (max-width: 767px) calc(88vw - 113px), (max-width: 1023px) 546px, min(51.33vw - 80px, 546px)" />
+  <figcaption>
+    <svg class="sleeve" viewBox="0 0 620 160" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <path id="share-cover" d="M2 25Q0 2 25 2H169C198 2 201 25 230 25H595Q620 25 618 48L610 134Q608 159 583 159H37Q12 159 10 134Z" />
+        <linearGradient id="share-face" x2=".07" y2="1">
+          <stop stop-color="#4c4e5d" />
+          <stop offset=".34" stop-color="#272932" />
+          <stop offset=".96" stop-color="#141519" />
+          <stop offset="1" stop-color="#101115" />
+        </linearGradient>
+        <radialGradient id="share-reflection" cx=".6" cy="0" r=".84">
+          <stop stop-color="#8de3f9" stop-opacity=".32" />
+          <stop offset="1" stop-color="#7ccdee" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="share-light">
+          {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
+        </linearGradient>
+        <linearGradient id="share-bevel" x2="0" y2="1">
+          <stop offset=".16" stop-color="white" />
+          <stop offset=".4" stop-color="white" stop-opacity="0" />
+        </linearGradient>
+        <mask id="share-rim">
+          <rect width="620" height="160" fill="url(#share-bevel)" />
+        </mask>
+      </defs>
+      <use href="#share-cover" fill="url(#share-face)" />
+      <use href="#share-cover" fill="url(#share-reflection)" stroke="white" stroke-opacity=".22" />
+      <g fill="none" mask="url(#share-rim)">
+        <use href="#share-cover" stroke="url(#share-light)" stroke-width="3" />
+        <use href="#share-cover" stroke="white" stroke-opacity=".85" transform="translate(0 -1)" />
+      </g>
+    </svg>
+    <div class="share">
+      <Icon name="ph:hard-drives" aria-hidden="true" />
+      <code><span>smb://nas/</span>Movies</code>
+    </div>
+    <svg class="paths" viewBox="0 0 140 80" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="share-wire" href="#share-light" gradientUnits="userSpaceOnUse" x2="140" />
+        <g id="share-branches">
+          {[0, 40, 80].map(y => <path pathLength="100" vector-effect="non-scaling-stroke" d={`M0 40C80 40 64 ${y} 140 ${y}`} />)}
+        </g>
+      </defs>
+      <use href="#share-branches" stroke="url(#share-wire)" stroke-opacity=".65" />
+      <use href="#share-branches" class="read" stroke="white" stroke-width="1.5" />
+    </svg>
+    <ul>
+      {files.map(({ icon, name }) => <li><Icon name={icon} aria-hidden="true" /><code>{name}</code></li>)}
+    </ul>
+  </figcaption>
+</figure>
+
+<style>
+  .share-library {
+    width: 100%; position: relative; isolation: isolate; container-type: inline-size;
+  }
+  .share-library::before {
+    content: ""; position: absolute; inset: 28cqi 2.5% 4%; z-index: -1;
+    border-radius: var(--guide-radius);
+    background: linear-gradient(#41454e, #111317 15cqi);
+    box-shadow: inset 0 1px 1px #e3edff88, inset 0 -8px 20px #0008;
+  }
+  .share-library :global(.library-screen) {
+    width: 88%; height: auto; margin-inline: auto; border-radius: var(--guide-radius);
+    outline: 1px solid #ffffff38; outline-offset: -1px;
+    mask-image: linear-gradient(black 86%, transparent 94%);
+  }
+  figcaption {
+    --row: 2.4em;
+    position: relative; isolation: isolate; display: grid; align-items: center;
+    grid-template-columns: auto minmax(1.5em, 1fr) minmax(0, max-content); gap: 3cqi;
+    margin-top: -8cqi; padding: 7.25cqi 8cqi 3.75cqi;
+    font-size: clamp(.8125rem, 2.4cqi, .9375rem);
+  }
+  .sleeve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; filter: drop-shadow(0 10px 16px #000a); }
+  .share, li { display: flex; align-items: center; gap: .7em; }
+  .share code { font: .95em/1.3 var(--font-mono); }
+  .share span { color: #c1c4cc; }
+  .share svg { width: 2.2em; height: 2.2em; }
+  .paths { width: 100%; height: calc(2 * var(--row)); overflow: visible; }
+  .read { stroke-dasharray: 16 100; stroke-dashoffset: 16; }
+  li { min-height: var(--row); line-height: 1.4; }
+  li code { font: inherit; overflow-wrap: anywhere; }
+  li svg { width: 1.35em; height: 1.35em; flex: none; color: #c1c4cc; }
+  @container (width < 30rem) {
+    figcaption { --row: 2.1em; gap: 2.7cqi; padding: 8cqi 6.5cqi 4cqi; font-size: clamp(.75rem, 3.35cqi, .875rem); }
+    .share { flex-direction: column; gap: .5em; }
+    .share span { display: none; }
+    .share svg { width: 2.6em; height: 2.6em; }
+    li { gap: .5em; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .read { animation: read-share .85s ease-in-out; }
+    .share-library :global(.library-screen) { animation: open-share 1.4s .3s cubic-bezier(.2,.8,.2,1) backwards; }
+  }
+  @keyframes read-share { to { stroke-dashoffset: -100; } }
+  @keyframes open-share { from { transform: translateY(14%); } }
+  @media (forced-colors: active) {
+    .sleeve { display: none; }
+    figcaption { background: Canvas; border: 1px solid CanvasText; border-radius: var(--guide-radius); }
+    .paths use { stroke: CanvasText; }
+  }
+</style>

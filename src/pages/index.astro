@@ -15,7 +15,11 @@ import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
+import PlatformLineup from "../components/PlatformLineup.astro";
+import PlatformPreview from "../components/PlatformPreview.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
+import TrackerList from "../components/TrackerList.astro";
+import { trackers } from "../data/trackers";
 import SyncCloud from "../icons/sync-cloud.svg";
 import SyncTVBox from "../icons/sync-tv-box.svg";
 import SyncPhone from "../icons/sync-phone.svg";
@@ -46,8 +50,13 @@ const softwareLd = {
     "Jellyfin, Plex, Emby and native Silo libraries and playback",
     "SMB, NFS, WebDAV, SFTP and FTP network shares",
     "Combined libraries, watchlists and optional watch-history sync",
+    ...trackers.map(({ name, detail }) => `${name}: ${detail}`),
+    "In-player subtitle search and downloads with OpenSubtitles where available",
     "Dolby Vision playback on compatible devices and displays",
-    "Experimental lossless HDMI audio passthrough for Dolby TrueHD and DTS-HD MA on Apple TV with a compatible AV receiver",
+    "AetherEngine playback for 4K MKV remuxes and Blu-ray images",
+    "Plex Cinema Trailers and movie pre-rolls, Jellyfin intros and Emby Cinema Intros",
+    "Skippable pre-roll trailers from Plex, Jellyfin, Emby, Silo and network shares before movies or episodes",
+    "Experimental HDMI audio passthrough for Dolby TrueHD and DTS-HD MA in the Apple TV beta with a compatible AV receiver",
     "In-player file and edition switching on the active server",
     "Offline downloads and movie/episode streaming-quality controls on iPhone and iPad",
     "Dual subtitles, themes, per-profile settings and circadian mode",
@@ -155,8 +164,8 @@ const faqLd = {
             <h3><Copy field="profilesTitle" /></h3>
             <Copy field="profilesBody" optionalTag="p" />
             <div class="profile-window">
-              <Shot name="plozz-demo-tv-library" sizes={PROFILE_LIBRARY}
-                alt="Movie posters in the Plozz library on Apple TV" defer="viewport" />
+              <Shot name="plozz-demo-tv-store-library" sizes={PROFILE_LIBRARY}
+                alt="Recommendations and Continue Watching in Plozz on Apple TV" defer="viewport" />
             </div>
           </article>
           <article class="setup-panel sync-panel">
@@ -258,6 +267,18 @@ const faqLd = {
         </ul>
       </SectionFrame>
     </section>
+
+    <PageSection id="trackers" headingId="trackers-heading">
+      <Copy slot="title" field="trackersTitle" />
+      <TrackerList />
+    </PageSection>
+
+    <PageSection id="platforms" headingId="platforms-heading">
+      <Copy slot="title" field="platformsTitle" />
+      <PlatformPreview />
+      <noscript><PlatformLineup /></noscript>
+    </PageSection>
+
     <PageSection id="why-plozz" headingId="mission-heading" layout="index">
       <Copy slot="title" field="missionTitle" />
       <div class="mission-note">

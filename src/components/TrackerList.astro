@@ -1,0 +1,118 @@
+---
+import { trackers } from '../data/trackers';
+
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+---
+<ul class={detailed ? 'tracker-details' : 'tracker-logos'} role="list">
+  {trackers.map(({ id, name, detail }) => (
+    <li id={detailed ? `tracker-${id}` : undefined}>
+      {detailed ? (
+        <>
+          <img src={`/trackers/${id}.png`} alt="" width="40" height="40" loading="lazy" />
+          <div>
+            <h3>{name}</h3>
+            <p>{detail}</p>
+          </div>
+        </>
+      ) : (
+        <a href={`/features/#tracker-${id}`}>
+          <span class:list={['mark', id]}>
+            {id === 'mdblist' ? (
+              <><img src="/trackers/mdblist.png" alt="" width="32" height="32" loading="lazy" />{name}</>
+            ) : id === 'anilist' ? (
+              <><img src="/trackers/anilist-dark.svg" alt="" width="36" height="28" loading="lazy" />{name}</>
+            ) : id === 'publicmetadb' ? name : (
+              <img src={`/trackers/${id}-wordmark.png`} alt={name} loading="lazy" />
+            )}
+          </span>
+        </a>
+      )}
+    </li>
+  ))}
+  {!detailed && (
+    <li>
+      <a href="/features/#what-if-the-subtitle-is-missing">
+        <span class="mark opensubtitles">
+          <img src="/trackers/opensubtitles.png" alt="" width="32" height="32" loading="lazy" />OpenSubtitles
+        </span>
+      </a>
+    </li>
+  )}
+</ul>
+
+<style>
+  ul { display: grid; padding: 0; margin: 0; list-style: none; }
+  .tracker-details img, .mdblist img {
+    border-radius: 22%; outline: 1px solid rgb(255 255 255 / .12); outline-offset: -1px;
+  }
+  .tracker-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --dots: radial-gradient(circle, var(--rule) .6px, transparent .95px);
+  }
+  .tracker-logos li {
+    background:
+      var(--vertical, none) left top / 2px 6px repeat-y,
+      var(--horizontal, none) left top / 6px 2px repeat-x;
+  }
+  @media (width > 800px) {
+    .tracker-logos li:not(:nth-child(3n + 1)) { --vertical: var(--dots); }
+    .tracker-logos li:nth-child(n + 4) { --horizontal: var(--dots); }
+  }
+  .tracker-logos a {
+    display: grid; place-items: center;
+    min-height: clamp(104px, 11.5vw, 150px);
+    font: var(--w-bold) clamp(1.0625rem, 1.56vw, 1.275rem)/1.2 var(--font);
+    color: var(--text); text-decoration: none; outline-offset: -5px;
+  }
+  .mark {
+    display: inline-flex; align-items: center; gap: .38em;
+    letter-spacing: var(--track-heading);
+    filter: grayscale(1) brightness(var(--mono, 1)); opacity: .6;
+  }
+  .mark img { width: var(--logo-width); height: auto; }
+  .trakt { --logo-width: 5.15em; }
+  .mdblist { --logo-width: 1.3em; }
+  .simkl { --logo-width: 5.35em; }
+  .wetrakr { --logo-width: 5.05em; }
+  .publicmetadb { font-size: 1.03em; letter-spacing: -.04em; }
+  .anilist { font-size: 1.08em; --logo-width: 1.7em; }
+  .myanimelist { --logo-width: 5.85em; --mono: 3; --color: 1.68; }
+  .lastfm { --logo-width: 4.2em; --mono: 4.1; --color: 1.35; }
+  .opensubtitles { font-size: .9em; letter-spacing: -.04em; --logo-width: 1.3em; }
+  .opensubtitles img { filter: brightness(0) invert(1); }
+  .tracker-logos a:is(:hover, :focus-visible, :active) .mark {
+    filter: grayscale(0) brightness(var(--color, 1)); opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mark { transition: filter 180ms ease-out, opacity 180ms ease-out; }
+  }
+  @media (forced-colors: active) {
+    .mark { filter: none; opacity: 1; }
+  }
+  .tracker-details { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--guide-group) var(--guide-gap); }
+  .tracker-details li {
+    display: grid; align-content: start; gap: 16px; padding-inline-end: var(--guide-inset);
+    scroll-margin-top: calc(var(--site-header-height) + var(--heading-gap));
+  }
+  .tracker-details li:target h3 { text-decoration: underline; text-underline-offset: .2em; }
+  .tracker-details img { flex: none; }
+  .tracker-details h3 { margin: 0; font: var(--w-strong) var(--label-size)/1.4 var(--font); }
+  .tracker-details p { margin: 6px 0 0; color: var(--text-muted); line-height: 1.5; font-size: .9375rem; text-wrap: pretty; }
+  @media (width < 1024px) {
+    .tracker-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tracker-details li { grid-template-columns: auto 1fr; padding-inline-end: 12px; }
+  }
+  @media (max-width: 800px) {
+    .tracker-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tracker-logos li:nth-child(even) { --vertical: var(--dots); }
+    .tracker-logos li:nth-child(n + 3) { --horizontal: var(--dots); }
+    .tracker-logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .tracker-logos a { font-size: clamp(.9375rem, 4.3vw, 1.275rem); }
+  }
+  @media (width < 768px) {
+    .tracker-details li { grid-template-columns: 1fr; gap: 10px; padding-inline-end: 6px; }
+    .tracker-details p { font-size: .875rem; }
+    .tracker-details h3 { font-size: 1rem; }
+  }
+</style>

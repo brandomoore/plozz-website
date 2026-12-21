@@ -68,7 +68,7 @@ const falloff = [[0, 1], [.24, .83], [.50, .43], [.73, .13], [.90, .019], [1, 0]
 </script>
 
 <style>
-  .hardware { position: relative; max-width: 1000px; margin: 0 auto; }
+  .hardware { position: relative; max-width: clamp(540px, 92svh, 1000px); margin: 0 auto; }
   .studio-stage { position: relative; width: 100%; isolation: isolate; }
   .studio-aura { position: absolute; left: 0; top: 0; z-index: -1; display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
   .studio-poster { display: block; width: 100%; height: auto; pointer-events: none; }
@@ -98,6 +98,6 @@ const falloff = [[0, 1], [.24, .83], [.50, .43], [.73, .13], [.90, .019], [1, 0]
     }
   }
   @media (max-width: 700px) {
-    .hardware { margin-inline: calc((100% - 100vw) / 2); }
+    .hardware { max-width: none; margin-inline: calc((100% - 100vw) / 2); }
   }
 </style>

@@ -11,7 +11,7 @@ directory = "./dist"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
-run_worker_first = false
+run_worker_first = ["/videos/*"]
 
 [[kv_namespaces]]
 binding = "AUTH_KV"

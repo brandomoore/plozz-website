@@ -1,16 +1,20 @@
 ---
 import PageSection from './PageSection.astro';
 export interface Props {
-  question: string;
+  id?: string;
+  title: string;
+  headingId?: string;
   detail?: string;
   flip?: boolean;
+  demo?: boolean;
 }
 
-const { question, detail, flip = false } = Astro.props;
-const id = question.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const { id, title, headingId, detail, flip = false, demo = false } = Astro.props;
+const labelId = headingId ?? (id ? `${id}-heading` : title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
 ---
 
-<PageSection layout="showcase" class={flip ? 'showcase-reverse' : undefined} title={question} headingId={id}>
+<PageSection {id} layout={demo ? 'demo' : 'showcase'} class={demo ? undefined : flip ? 'showcase showcase-reverse' : 'showcase'} {title} headingId={labelId}>
   {detail && <p slot="intro">{detail}</p>}
-  <div class="showcase-surface"><slot /></div>
+  {demo ? <slot /> : <div class="showcase-surface"><slot /></div>}
+  <slot name="notes" />
 </PageSection>

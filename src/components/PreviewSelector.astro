@@ -1,0 +1,93 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  views: readonly { id: string; title: string; detail: string }[];
+}
+const { label, name, views } = Astro.props;
+---
+
+<fieldset class="preview-selector">
+  <legend class="sr-only">{label}</legend>
+  <div class="views" style={{ '--count': views.length }}>
+    {views.map(({ id, title, detail }, index) => (
+      <>
+        <label>
+          <input type="radio" {name} value={id} checked={index === 0} aria-controls={`${name}-${id}`} />
+          <strong>{title}</strong>
+          <span>{detail}</span>
+        </label>
+        <div class="view" id={`${name}-${id}`}><slot name={id} /></div>
+      </>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; container-type: inline-size; }
+  .views {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: repeat(var(--count), auto); column-gap: var(--guide-gap);
+  }
+  label {
+    position: relative; grid-column: 1; align-self: stretch; display: grid; align-content: center;
+    gap: 8px; padding: 20px 24px 20px 0; margin-right: var(--guide-group);
+    cursor: pointer; color: var(--text-muted); border-top: 1px solid var(--border);
+  }
+  label::before {
+    content: ''; position: absolute; inset: -1px 0 auto; height: 2px;
+    background: var(--text); transform: scaleX(0); transform-origin: left;
+  }
+  label:has(:checked)::before { transform: scaleX(1); }
+  label::after {
+    content: ''; position: absolute; right: 4px; top: calc(50% - 4px);
+    width: 8px; height: 8px; border: solid currentColor; border-width: 1px 1px 0 0;
+    transform: rotate(45deg); opacity: .5;
+  }
+  label:is(:hover, :has(:checked))::after { opacity: 1; color: var(--text); }
+  label:is(:hover, :has(:checked)) strong { color: var(--text); }
+  input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+  label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 4px; }
+  strong { font: var(--w-strong) 1.125rem/1.4 var(--font); letter-spacing: var(--track-subhead); }
+  span { line-height: 1.5; text-wrap: pretty; }
+  .view {
+    grid-area: 1 / 2 / -1; align-self: center; width: 100%; min-width: 0; overflow: hidden;
+    visibility: hidden; opacity: 0; border-radius: var(--guide-radius); aspect-ratio: 16 / 9;
+  }
+  label:has(:checked) + .view { visibility: visible; opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    label::before { transition: transform .28s ease-out; }
+    .view { transform: scale(.98); transition: visibility 0s .28s, opacity .28s ease-out, transform .36s ease-out; }
+    label:has(:checked) + .view { transition-delay: 0s; transform: none; }
+  }
+  @media (width >= 1024px) and (height < 870px) {
+    label { margin-right: var(--guide-inset); padding-block: 14px; }
+    span { font-size: .9375rem; }
+  }
+  @container (width < 840px) {
+    .views {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+      grid-template-rows: auto auto; row-gap: 20px;
+    }
+    label { grid-column: auto; grid-row: 2; align-content: start; margin: 0; padding: 16px 0 0; min-height: 44px; }
+    label::after { display: none; }
+    .view { grid-area: 1 / 1 / 2 / -1; }
+  }
+  @container (width < 560px) {
+    .views { position: relative; grid-template-rows: auto auto auto; row-gap: 12px; }
+    label { position: static; padding: 0; display: contents; }
+    label::before { display: none; }
+    input { width: 1px; height: 1px; inset: auto; grid-row: 2; }
+    strong {
+      grid-row: 2; display: grid; place-items: center; text-align: center; min-height: 44px;
+      font-size: .9375rem; border-bottom: 2px solid var(--border); overflow-wrap: anywhere;
+    }
+    :checked + strong { border-color: currentColor; }
+    :focus-visible + strong { outline: 2px solid var(--text); outline-offset: 2px; }
+    span { grid-area: 3 / 1 / 4 / -1; visibility: hidden; }
+    :checked ~ span { visibility: visible; }
+  }
+  @media (forced-colors: active) {
+    :checked + strong { text-decoration: underline; }
+  }
+</style>

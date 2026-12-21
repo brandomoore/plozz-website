@@ -1,0 +1,24 @@
+---
+import SectionFrame from './SectionFrame.astro';
+interface Props {
+  label: string;
+  links: { id: string; label: string }[];
+}
+const { label, links } = Astro.props;
+---
+<SectionFrame class="page-nav">
+  <nav aria-label={label}>
+    {links.map(link => <a href={`#${link.id}`}>{link.label}</a>)}
+  </nav>
+</SectionFrame>
+<style>
+  nav { display: flex; flex-wrap: wrap; column-gap: 32px; padding-block: 12px; border-top: var(--divider-subtle); }
+  a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-muted); font-size: .9375rem; }
+  a::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
+  a:is(:hover, :focus-visible) { color: var(--text); text-decoration: underline; text-underline-offset: .3em; }
+  @media (width < 640px) {
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+    a { font-size: .875rem; justify-content: space-between; }
+    a::after { flex: none; }
+  }
+</style>

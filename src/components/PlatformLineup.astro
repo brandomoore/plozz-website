@@ -1,0 +1,84 @@
+---
+import { spectrum } from '../data/heroDevices';
+---
+
+<svg class="platform-lineup" viewBox="0 0 1080 282" width="1080" height="282" aria-hidden="true" focusable="false" fill="none">
+  <defs>
+    <linearGradient id="lineup-metal">
+      <stop stop-color="#636369"/><stop offset=".025" stop-color="#dedee1"/>
+      <stop offset=".08" stop-color="#8d8d93"/><stop offset=".47" stop-color="#c7c7cb"/>
+      <stop offset=".93" stop-color="#85858b"/><stop offset=".975" stop-color="#d6d6da"/>
+      <stop offset="1" stop-color="#56565e"/>
+    </linearGradient>
+    <linearGradient id="lineup-edge" x2="0" y2="1">
+      <stop stop-color="#bbbcc2"/><stop offset=".12" stop-color="#56565e"/>
+      <stop offset=".82" stop-color="#38383d"/><stop offset="1" stop-color="#83848a"/>
+    </linearGradient>
+    <linearGradient id="lineup-black" x2="0" y2="1">
+      <stop stop-color="#515155"/><stop offset=".14" stop-color="#28282b"/>
+      <stop offset="1" stop-color="#101012"/>
+    </linearGradient>
+    <radialGradient id="lineup-shadow">
+      <stop stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lineup-paint" gradientUnits="userSpaceOnUse" x1="22" x2="1060">
+      {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
+    </linearGradient>
+    <linearGradient id="lineup-depth" x2="0" y2="1">
+      <stop stop-color="#060619" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#101132" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#03030d" stop-opacity=".93"/>
+    </linearGradient>
+    <linearGradient id="lineup-sheen" x2=".25" y2="1">
+      <stop stop-color="white" stop-opacity=".13"/><stop offset=".42" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lineup-displays">
+      <rect x="35" y="73" width="282" height="180" rx="6"/>
+      <rect x="364" y="111" width="66" height="144" rx="11"/>
+      <rect x="467" y="104" width="198" height="146" rx="5"/>
+      <rect x="701" y="27" width="364" height="205" rx="1"/>
+    </clipPath>
+    <filter id="lineup-soft" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <path id="lineup-swell" d="M0 201C184 -11 268 205 407 190S558 98 709 151S929 30 1080 73V265H0Z"/>
+    <path id="lineup-fold" d="M0 124C162 245 211 84 354 144S534 244 670 161S864 203 1080 106V265H0Z"/>
+    <path id="lineup-crest" d="M0 227C150 212 149 61 343 161S535 119 687 168S904 236 1080 51V265H0Z"/>
+  </defs>
+
+  <ellipse cx="540" cy="260" rx="540" ry="17" fill="url(#lineup-shadow)"/>
+  <g fill="#09090b" stroke="url(#lineup-edge)" stroke-width="2">
+    <rect x="28" y="66" width="296" height="193" rx="12"/>
+    <rect x="359" y="106" width="76" height="154" rx="16"/>
+    <rect x="457" y="94" width="218" height="166" rx="14"/>
+    <rect x="697" y="23" width="372" height="213" rx="4" stroke-width="1.4"/>
+  </g>
+
+  <!-- A single wallpaper, masked by all four displays. -->
+  <g clip-path="url(#lineup-displays)">
+    <rect width="1080" height="265" fill="#090915"/>
+    <g fill="url(#lineup-paint)">
+      <rect width="1080" height="265" opacity=".14"/>
+      <rect width="1080" height="265" fill="url(#lineup-depth)"/>
+      <use href="#lineup-fold" opacity=".64" filter="url(#lineup-soft)"/>
+      <use href="#lineup-swell" filter="url(#lineup-soft)" opacity=".75"/>
+      <use href="#lineup-swell"/>
+      <use href="#lineup-swell" fill="url(#lineup-depth)" stroke="white" stroke-opacity=".35"/>
+      <use href="#lineup-crest" fill="#070822" filter="url(#lineup-soft)"/>
+      <use href="#lineup-crest"/>
+      <use href="#lineup-crest" fill="url(#lineup-depth)" stroke="white" stroke-opacity=".47"/>
+    </g>
+    <rect width="1080" height="265" fill="url(#lineup-sheen)"/>
+  </g>
+
+  <path d="M158 72h36v4q0 4-4 4h-28q-4 0-4-4Z" fill="#09090b"/>
+  <path d="M5 254h342v2q-3 6-19 6H24q-16 0-19-6Z" fill="url(#lineup-metal)"/>
+  <path d="M5 256h342q-3 6-19 6H24q-16 0-19-6Z" fill="url(#lineup-depth)" opacity=".74"/>
+  <path d="M149 254h54q-1 3-6 3h-42q-5 0-6-3Z" fill="#58585e"/>
+  <rect x="387" y="114" width="20" height="6" rx="3" fill="#060609"/>
+  <path d="M357 137v5m0 6v10m0 5v10m80-24v16M483 92h10m4 0h10" stroke="#818189" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="566" cy="99" r="1.5" fill="#232534"/>
+  <path d="M745 236h6l-14 21h-8Zm276 0h-6l14 21h8Z" fill="url(#lineup-edge)"/>
+  <rect x="843" y="244" width="80" height="16" rx="5" fill="url(#lineup-black)" stroke="#444449"/>
+  <circle cx="915" cy="252" r="1" fill="#f2f2f3"/>
+</svg>

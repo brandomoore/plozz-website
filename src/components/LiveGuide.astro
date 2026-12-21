@@ -1,0 +1,113 @@
+---
+import { Icon } from 'astro-icon/components';
+import FilmPreview from './FilmPreview.astro';
+import { clips } from '../data/previewClips';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const channels = [
+  { name: 'Film', icon: 'ph:film-slate', programs: [clips.nocturne, clips.sintel] },
+  { name: 'Earth', icon: 'ph:globe-hemisphere-west', programs: [clips.helheim, clips.poralia] },
+  { name: 'Space', icon: 'ph:planet', programs: [clips.artemis, clips.aurora] },
+];
+const initialChannel = compact ? 2 : 0;
+const first = channels[initialChannel].programs[0];
+---
+
+<div class:list={['live-guide', { compact }]}>
+  <FilmPreview mode="guide" {...first} label={`Live TV preview: ${first.label}`}>
+    <div class="tuning">
+      <strong>{first.label}</strong>
+      <span>Live TV preview</span>
+    </div>
+    <fieldset disabled>
+      <legend class="sr-only">Preview a program in the sample guide</legend>
+      <div class="schedule">
+        {!compact && (
+          <div class="times"><span>Channels</span><span>On now</span><span>Up next</span></div>
+        )}
+        {channels.map(({ name, icon, programs }, row) => (
+          <div class="channel">
+            <span class="station"><Icon name={icon} aria-hidden="true" />{name}</span>
+            {programs.slice(0, compact ? 1 : 2).map(({ label: title, src, small, poster }, column) => (
+              <label>
+                <input type="radio" name="guide-program" value={title} data-src={src} data-small={small} data-poster={poster}
+                  checked={row === initialChannel && column === 0} />
+                <span>
+                  <span class="sr-only">{name}, {column === 0 ? 'on now' : 'up next'}: </span>
+                  <Icon name="ph:equalizer-fill" aria-hidden="true" />{title}
+                </span>
+              </label>
+            ))}
+          </div>
+        ))}
+      </div>
+    </fieldset>
+  </FilmPreview>
+</div>
+
+<style>
+  .live-guide { width: 100%; min-width: 0; container-type: inline-size; --guide-ratio: 16/9; }
+  .live-guide :global(.guide) { min-height: max(320px, 200px + 36cqi); }
+  .compact { justify-self: center; max-width: 660px; --guide-ratio: 16/10; }
+  .compact :global(.guide) { min-height: 228px; }
+  .tuning {
+    display: grid; gap: 2px;
+    font: var(--w-strong) max(.8125rem, 1.65cqi)/1.4 system-ui, sans-serif;
+    text-shadow: 0 2px 12px rgb(0 0 0 / .7);
+  }
+  .tuning strong { font-size: clamp(1.375rem, 4.5cqi, 2rem); line-height: 1.12; letter-spacing: var(--track-heading); }
+  fieldset {
+    position: absolute; inset: auto 3% 5%; min-width: 0; border: 1px solid rgb(255 255 255 / .19);
+    background: linear-gradient(145deg, rgb(32 34 42 / .57), rgb(11 13 20 / .5));
+    padding: 2.1cqi; border-radius: max(16px, 3cqi);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    backdrop-filter: blur(22px) saturate(155%);
+    box-shadow: inset 0 1px rgb(255 255 255 / .09), 0 6px 18px rgb(0 0 0 / .15);
+  }
+  .schedule, .channel, .times { display: grid; gap: max(5px, .85cqi); align-items: center; }
+  .schedule { font: 500 max(.8125rem, 1.7cqi)/1.25 system-ui, sans-serif; }
+  .channel, .times { grid-template-columns: 1fr 2.15fr 1.85fr; }
+  .times { padding-block: .25cqi .85cqi; font-size: .9em; }
+  .times span, .station { padding-inline-start: 1.25cqi; }
+  .times span:nth-child(2) { padding-inline-start: 1.7cqi; }
+  label, .station, label > span { position: relative; display: flex; align-items: center; min-width: 0; }
+  .station, label > span { gap: .45em; }
+  .station { font-weight: var(--w-strong); }
+  svg { flex: none; width: 1.15em; height: 1.15em; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  label > span {
+    width: 100%; padding: 6px 1.7cqi; min-height: max(44px, 6cqi);
+    background: rgb(255 255 255 / .11); border-radius: max(9px, 1.5cqi); pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+  }
+  label:hover > span { background: rgb(255 255 255 / .22); }
+  input:checked + span { background: white; color: var(--bg); font-weight: var(--w-strong); }
+  .live-guide:not(.compact) label:first-of-type > span {
+    background-image: linear-gradient(90deg, rgb(0 0 0 / .11) 58%, transparent 58%);
+  }
+  .times + .channel label:first-of-type::before {
+    content: ''; position: absolute; left: 58%; bottom: calc(100% + 2px); translate: -50%;
+    border: 5px solid transparent; border-top-color: currentColor; border-bottom: 0;
+  }
+  input:not(:checked) + span svg { display: none; }
+  input:focus-visible + span { outline: 2px solid white; outline-offset: 2px; }
+  .compact .schedule { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compact .channel { grid-template-columns: minmax(0, 1fr); }
+  .compact .station { font-size: .875em; }
+  @container (width < 630px) {
+    .channel, .times { grid-template-columns: 1fr 1.6fr 1.45fr; }
+  }
+  @container (width < 435px) { .station svg { display: none; } }
+  @container (width < 385px) {
+    .schedule { font-size: .75rem; }
+    label > span { justify-content: center; }
+    .times span:not(:first-child) { text-align: center; }
+    label svg { display: none; }
+  }
+  @media (forced-colors: active) {
+    fieldset, .tuning { background: Canvas; color: CanvasText; }
+    input:checked + span { outline: 2px solid Highlight; text-decoration: underline; }
+    input:focus-visible + span { outline-style: dashed; }
+  }
+</style>

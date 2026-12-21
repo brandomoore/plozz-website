@@ -1,0 +1,341 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import type { Clip } from '../data/previewClips';
+type Props = Clip & (
+  | { mode: 'cinema' | 'dialogue' | 'guide' }
+  | { mode: 'preroll'; movie: Clip }
+);
+const { src, small, poster, label, mode } = Astro.props;
+const cinema = mode === 'cinema';
+const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
+---
+
+<div class:list={['film-preview', mode]} role="group" aria-label={movie ? `Pre-roll preview: ${label} before ${movie.label}` : label}>
+  {cinema && <canvas aria-hidden="true" width="32" height="14" style={{ backgroundImage: `url(${poster})` }}></canvas>}
+  <video {poster} aria-label={label} preload={cinema ? 'metadata' : 'none'} muted loop={!movie} playsinline>
+    <source src={small} media="(max-width: 767px)" type="video/mp4" />
+    <source {src} type="video/mp4" />
+    <slot name="tracks" />
+  </video>
+  <div class="transport" hidden>
+    <button class="play" type="button" aria-label="Play preview">
+      <Icon name="ph:play-fill" aria-hidden="true" />
+      <Icon name="ph:pause-fill" aria-hidden="true" />
+    </button>
+    {cinema && (
+      <>
+        <input type="range" aria-label="Seek in movie preview" min="0" step="0.05" value="0" disabled />
+        <button class="ambient" type="button" aria-pressed="true">
+          Ambient Mode
+          <span aria-hidden="true"></span>
+        </button>
+      </>
+    )}
+    {mode === 'dialogue' && (
+      <button class="sound" type="button" aria-label="Unmute preview">
+        <Icon name="ph:speaker-simple-slash-fill" aria-hidden="true" />
+        <Icon name="ph:speaker-simple-high-fill" aria-hidden="true" />
+      </button>
+    )}
+    {movie && (
+      <>
+        <div class="lineup" role="status">
+          <strong>{label}</strong>
+          <span>Up next: {movie.label}</span>
+        </div>
+        <button type="button" class="switch-clip" data-src={movie.src} data-small={movie.small} data-poster={movie.poster} data-label={movie.label}>
+          Skip trailer
+        </button>
+      </>
+    )}
+  </div>
+  <slot />
+  <span class="notice" role="status"></span>
+</div>
+
+<script>
+  for (const preview of document.querySelectorAll<HTMLElement>('.film-preview')) {
+    const video = preview.querySelector('video')!;
+    const controls = preview.querySelector<HTMLElement>('.transport')!;
+    const guide = preview.querySelector('fieldset');
+    const play = controls.querySelector<HTMLButtonElement>('.play')!;
+    const switchClip = controls.querySelector<HTMLButtonElement>('.switch-clip');
+    const sound = controls.querySelector<HTMLButtonElement>('.sound');
+    const scrubber = controls.querySelector<HTMLInputElement>('input');
+    const ambient = controls.querySelector<HTMLButtonElement>('.ambient');
+    const light = preview.querySelector('canvas')?.getContext('2d');
+    const notice = preview.querySelector<HTMLElement>('.notice')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let shouldPlay = !reduced.matches;
+    let waitingForView = Boolean(switchClip);
+
+    function unavailable() {
+      video.pause();
+      controls.hidden = true;
+      notice.textContent = 'Preview unavailable. Reload to try again.';
+    }
+
+    function syncPlayback() {
+      if (!shouldPlay || !visible || waitingForView || document.hidden || controls.hidden) {
+        if (!video.muted) shouldPlay = false;
+        video.pause();
+        return;
+      }
+      video.play().catch((error) => {
+        if (error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') shouldPlay = false;
+        else unavailable();
+        updateControls();
+      });
+    }
+
+    function updateControls() {
+      play.ariaLabel = video.paused ? 'Play preview' : 'Pause preview';
+      play.classList.toggle('active', !video.paused);
+      if (sound) {
+        sound.ariaLabel = video.muted ? 'Unmute preview' : 'Mute preview';
+        sound.classList.toggle('active', !video.muted);
+      }
+    }
+
+    play.addEventListener('click', () => {
+      waitingForView = false;
+      shouldPlay = video.paused;
+      syncPlayback();
+    });
+    sound?.addEventListener('click', () => { video.muted = !video.muted; });
+    video.addEventListener('play', updateControls);
+    video.addEventListener('pause', updateControls);
+    video.addEventListener('volumechange', updateControls);
+    video.addEventListener('error', unavailable);
+
+    const [mobile, desktop] = video.querySelectorAll('source');
+    function loadClip(src: string, small: string, poster: string, label: string) {
+      video.poster = poster;
+      mobile.src = small;
+      desktop.src = src;
+      video.load();
+      video.ariaLabel = label;
+      notice.textContent = '';
+      controls.hidden = false;
+      updateControls();
+      syncPlayback();
+    }
+
+    guide?.addEventListener('change', event => {
+      const program = event.target;
+      if (!(program instanceof HTMLInputElement)) return;
+      const label = `Live TV preview: ${program.value}`;
+      preview.ariaLabel = label;
+      preview.querySelector('strong')!.textContent = program.value;
+      loadClip(program.dataset.src!, program.dataset.small!, program.dataset.poster!, label);
+    });
+    if (guide) guide.disabled = false;
+
+    if (switchClip) {
+      const title = controls.querySelector('strong')!;
+      const next = controls.querySelector('.lineup span')!;
+      const trailer = { src: desktop.src, small: mobile.src, poster: video.poster, label: title.innerText };
+      const movie = { src: switchClip.dataset.src!, small: switchClip.dataset.small!, poster: switchClip.dataset.poster!, label: switchClip.dataset.label! };
+      const showMovie = (playingMovie: boolean) => {
+        const clip = playingMovie ? movie : trailer;
+        video.loop = playingMovie;
+        title.textContent = clip.label;
+        next.toggleAttribute('hidden', playingMovie);
+        switchClip.textContent = playingMovie ? 'Replay trailer' : 'Skip trailer';
+        loadClip(clip.src, clip.small, clip.poster, clip.label);
+      };
+      video.addEventListener('ended', () => showMovie(true));
+      switchClip.addEventListener('click', () => {
+        waitingForView = false;
+        if (video.loop) shouldPlay = true;
+        showMovie(!video.loop);
+      });
+    }
+
+    if (scrubber && ambient) {
+      const paint = () => {
+        if (light && ambient.ariaPressed === 'true' && video.readyState >= video.HAVE_CURRENT_DATA) {
+          light.drawImage(video, 0, 0, light.canvas.width, light.canvas.height);
+        }
+      };
+      const setDuration = () => {
+        scrubber.max = String(video.duration);
+        scrubber.disabled = false;
+      };
+      if (video.readyState >= video.HAVE_METADATA) setDuration();
+      video.addEventListener('loadedmetadata', setDuration);
+      const updatePosition = () => {
+        if (!video.seeking) scrubber.valueAsNumber = video.currentTime;
+        scrubber.setAttribute('aria-valuetext', `${Math.floor(video.currentTime)} seconds`);
+        paint();
+      };
+      video.addEventListener('timeupdate', updatePosition);
+      video.addEventListener('seeked', updatePosition);
+      scrubber.addEventListener('input', () => { video.currentTime = scrubber.valueAsNumber; });
+      ambient.hidden = !light;
+      ambient.addEventListener('click', () => {
+        ambient.ariaPressed = String(ambient.ariaPressed !== 'true');
+        paint();
+      });
+    }
+
+    // Keep the browser’s cue timing but let the visitor style both tracks at once.
+    for (const element of video.querySelectorAll('track')) {
+      const line = preview.querySelector<HTMLElement>(`.captions [lang="${element.srclang}"]`)!;
+      const track = element.track;
+      track.mode = 'hidden';
+      track.addEventListener('cuechange', () => {
+        const cue = track.activeCues?.[0];
+        line.textContent = cue instanceof VTTCue ? cue.text : '';
+      });
+      element.addEventListener('error', unavailable);
+    }
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) shouldPlay = false;
+      syncPlayback();
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+    // Wait for half the trailer to be visible on first autoplay, not on manual play.
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (entry.intersectionRatio >= 0.5) waitingForView = false;
+      syncPlayback();
+    }, { threshold: switchClip ? [0, 0.5] : 0 }).observe(video);
+    if (video.error) unavailable();
+    else controls.hidden = false;
+  }
+</script>
+
+<style>
+  .film-preview {
+    position: relative; isolation: isolate; width: 100%; min-width: 0; container-type: inline-size;
+    border-radius: var(--guide-radius); background: var(--bg-card); color: white;
+  }
+  video, .film-preview::before, canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit;
+    object-fit: cover; pointer-events: none;
+  }
+  video { z-index: -2; }
+  .film-preview::before { content: ''; z-index: -1; background: linear-gradient(transparent 52%, #0009); }
+  .cinema { aspect-ratio: 21/9; }
+  @media (width >= 1024px) and (height < 870px) {
+    .cinema { max-height: max(350px, calc(100svh - 336px)); }
+    .cinema video { object-position: 50% 32%; }
+  }
+  .cinema::before { background: linear-gradient(transparent 60%, #000b); }
+  canvas { z-index: -3; background-size: cover; filter: blur(44px) saturate(1.5); opacity: .85; transform: scale(1.04); }
+  .cinema:has(.ambient[aria-pressed=false]) canvas { opacity: 0; }
+  .dialogue { border-radius: 0; min-height: min(32vw, 424px); }
+  .dialogue::before { background: linear-gradient(#0009, transparent 26%, transparent 44%, #000a); }
+  .guide {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start;
+    gap: 12px; padding: max(16px, 4cqi) 5%; aspect-ratio: var(--guide-ratio); overflow: hidden;
+  }
+  .guide video[poster$="/films/nocturne.webp"] { object-position: 25% center; }
+  .guide::before { background: linear-gradient(140deg, #000c, transparent 56%), linear-gradient(transparent 38%, #0003); }
+  .transport:not([hidden]) {
+    position: absolute; display: flex; align-items: center; top: 8px; right: 10px;
+  }
+  .cinema .transport { inset: auto 3% 3% 2%; gap: clamp(8px, 2cqi, 24px); }
+  .preroll { aspect-ratio: 16/9; }
+  .preroll::before { background: linear-gradient(transparent 44%, rgb(0 0 0 / .88)); }
+  .preroll .transport { inset: auto 4% 5% 2%; gap: clamp(4px, 1.5cqi, 12px); }
+  .lineup { flex: 1; display: grid; gap: 2px; line-height: 1.3; text-shadow: 0 1px 4px black; }
+  .lineup strong { font-size: clamp(1rem, 3.5cqi, 1.5rem); letter-spacing: var(--track-subhead); }
+  .lineup span { font-size: clamp(.75rem, 2.3cqi, .9375rem); }
+  .preroll .switch-clip {
+    padding-inline: clamp(12px, 3cqi, 20px); border-radius: var(--r-pill);
+    font: var(--w-strong) clamp(.8125rem, 2.5cqi, 1rem)/1.4 var(--font);
+    background: var(--text); color: var(--bg);
+  }
+  .preroll .switch-clip:hover { background: white; }
+  .preroll .switch-clip:focus-visible { outline-color: white; }
+  @container (width < 280px) {
+    .preroll .lineup { display: none; }
+    .preroll .switch-clip { margin-inline-start: auto; }
+  }
+  button {
+    font: inherit; background: none; color: inherit; border: none; padding: 0; cursor: pointer;
+    display: grid; place-items: center; min-width: 44px; min-height: 44px;
+  }
+  button[hidden], .active svg:first-child, button:not(.active) svg:nth-child(2) { display: none; }
+  button:hover { color: var(--text-muted); }
+  button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+  button svg { width: 20px; height: 20px; filter: drop-shadow(0 2px 4px #000b); }
+  .guide .transport { position: static; }
+  .guide .play {
+    border-radius: 50%; border: 1px solid rgb(255 255 255 / .3);
+    background: rgb(0 0 0 / .5);
+  }
+  .guide .play:hover { color: white; background: rgb(0 0 0 / .75); }
+  .guide .play svg { width: 16px; height: 16px; }
+  .play, .sound { position: relative; }
+  :is(.play, .sound):is(:hover, :focus-visible)::after {
+    content: attr(aria-label); position: absolute; top: 100%; left: 0; z-index: 1;
+    width: max-content; padding: 4px 8px; color: white; background: var(--bg-card);
+    font-size: .8125rem; border-radius: 6px;
+  }
+  :is(.cinema, .preroll) .play::after { top: auto; bottom: 100%; }
+  .dialogue button::after { left: auto; right: 0; }
+  .ambient {
+    display: flex; gap: 10px; font-size: .875rem; font-weight: var(--w-strong); white-space: nowrap;
+    text-shadow: 0 1px 6px black;
+  }
+  .ambient span {
+    display: flex; align-items: center; width: 32px; height: 19px; padding: 3px;
+    background: rgb(0 0 0 / .35); border: 1px solid currentColor; border-radius: var(--r-pill);
+  }
+  .ambient span::before { content: ''; width: 11px; height: 11px; background: currentColor; border-radius: 50%; }
+  .ambient[aria-pressed=true] span { background: currentColor; }
+  .ambient[aria-pressed=true] span::before { background: var(--bg); transform: translateX(13px); }
+  input {
+    flex: 1; min-width: 0; height: 44px; appearance: none; background: transparent;
+    color: inherit; cursor: ew-resize; border: 0;
+  }
+  input::-webkit-slider-runnable-track {
+    height: 32px; background: url('/films/strip.webp') center / 100% 100%; border-radius: 4px;
+  }
+  input::-moz-range-track {
+    height: 32px; background: url('/films/strip.webp') center / 100% 100%; border-radius: 4px;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none; width: 4px; height: 40px; margin-top: -4px;
+    background: white; border-radius: 3px; box-shadow: 0 1px 4px #000;
+  }
+  input::-moz-range-thumb {
+    width: 4px; height: 40px; border: none; background: white; border-radius: 3px; box-shadow: 0 1px 4px #000;
+  }
+  .notice:empty { display: none; }
+  .notice:not(:empty) {
+    position: absolute; top: 12px; right: 12px; padding: 6px 10px; font-size: .875rem;
+    border-radius: 8px; background: rgb(0 0 0 / .8);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    canvas { transition: opacity .45s ease-out; }
+    .ambient span::before { transition: transform .2s ease-out; }
+  }
+  @media (width < 940px) {
+    .dialogue { min-height: 264px; aspect-ratio: 16/9; }
+  }
+  @media (width < 768px) {
+    .cinema { aspect-ratio: 16/10; }
+    .cinema video { object-position: 60%; }
+    .cinema .transport { inset: auto 16px 4px 2px; }
+    canvas { filter: blur(24px) saturate(1.4); }
+    .ambient { font-size: .75rem; gap: 6px; }
+  }
+  @container (width < 630px) {
+    input::-webkit-slider-runnable-track { background: rgb(255 255 255 / .5); height: 3px; }
+    input::-moz-range-track { background: rgb(255 255 255 / .5); height: 3px; }
+    input::-webkit-slider-thumb { height: 16px; margin-top: -6px; }
+    input::-moz-range-thumb { height: 16px; }
+  }
+  @media (forced-colors: active) {
+    input { appearance: auto; }
+    .ambient span { forced-color-adjust: none; color: ButtonText; }
+    .ambient[aria-pressed=true] span::before { background: ButtonFace; }
+  }
+</style>

@@ -8,15 +8,15 @@ import { MEDIA_CREDITS, MEDIA_LICENSE_URLS } from '../data/media-credits';
 ---
 
 <Layout
-  title="Screenshot media credits — Plozz"
-  description="Creator credits, source records and licenses for the demonstration media shown in Plozz screenshots."
+  title="Media credits — Plozz"
+  description="Creator credits, source records and licenses for the media in Plozz screenshots and previews."
 >
   <SiteHeader />
   <main class="credits-page">
     <ReadingFrame>
-      <h1>Screenshot media credits</h1>
+      <h1>Media credits</h1>
       <p class="intro">
-        Plozz screenshots use demonstration media from the sources below.
+        Plozz screenshots and previews use demonstration media from the sources below.
         Images have been extracted where indicated, cropped and resized.
         Some source imagery has been converted for standard displays.
       </p>
@@ -24,6 +24,46 @@ import { MEDIA_CREDITS, MEDIA_LICENSE_URLS } from '../data/media-credits';
         These credits identify media sources, not service integrations or
         endorsements. Plozz does not include these films or provide a channel catalog.
       </p>
+
+      <section class="tmdb-credit" aria-labelledby="films-heading">
+        <h2 id="films-heading">Film and episode previews</h2>
+        <p>The interactive examples use a sample lineup, not recordings of live channels. Excerpts were
+          trimmed, cropped, resized and converted to standard dynamic range where needed.</p>
+        <p>Credits for the <a href="https://opencontent.netflix.com/">Netflix Open Content</a> clips and subtitles appear under each film below.</p>
+        <p>Blender Studio: a still and a shortened, silent pre-roll from the{' '}
+          <a href="https://studio.blender.org/projects/api/assets/6233/">Charge teaser</a>{' '}
+          and a still from <a href="https://studio.blender.org/projects/api/assets/889/">Spring</a>,
+          © Blender Foundation, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>Still and shortened, silent excerpt from the <a href="https://download.blender.org/durian/trailer/">Sintel trailer</a>.
+          © copyright Blender Foundation | <a href="https://durian.blender.org/sharing/">durian.blender.org</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+        <p>The spoiler preview uses frames from season four of NASA Explorers:{' '}
+          <a href="https://plus.nasa.gov/video/nasa-explorers-journey-to-space/">Journey to Space</a> and{' '}
+          <a href="https://plus.nasa.gov/video/nasa-explorers-on-station/">On Station</a>, courtesy of NASA.
+          Episode descriptions were written for this example.</p>
+      </section>
+
+      <section class="tmdb-credit" aria-labelledby="subtitles-heading">
+        <h2 id="subtitles-heading">Aurora subtitle preview</h2>
+        <p><a href="https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#auroraNA_ISS057_20181112">West to East coast Aurora Borealis in North America</a>,
+          filmed by the Expedition 57 crew. Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.
+          The excerpt was cropped, color adjusted and looped.</p>
+        <p>Christine Lehman reads the closing lines of Walt Whitman’s{' '}
+          <a href="https://librivox.org/when-i-heard-the-learnd-astronomer-by-walt-whitman/">When I Heard the Learn’d Astronomer</a>{' '}
+          (LibriVox, public domain). English captions and Spanish subtitles were added for this preview.</p>
+      </section>
+
+      <section class="tmdb-credit" aria-labelledby="multiview-heading">
+        <h2 id="multiview-heading">Multiview preview and channel guide</h2>
+        <p>These four silent loops and their poster frames are cropped, resized excerpts, not live broadcasts.</p>
+        <p><a href="https://images.nasa.gov/details/Artemis%20I%20Launch%202022%20CU%20tracking%20from%20Press%20Site_compressed">Artemis I Launch (Press Site)</a>{' '}
+          by NASA/Sam Lott, <a href="https://svs.gsfc.nasa.gov/11862/">The Helheim Experience</a>{' '}
+          from NASA Goddard’s Operation IceBridge, and the Expedition 57 aurora footage credited above.{' '}
+          <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media usage guidelines</a>.</p>
+        <p><a href="https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-express-ex2301-gallery-media-ex2301-dive08-redjelly/">Big Jellyfish</a>:
+          NOAA Ocean Exploration, 2023 Shakedown + EXPRESS West Coast Exploration
+          (<a href="https://oceanexplorer.noaa.gov/faq/#permission">public domain</a>).</p>
+      </section>
 
       <ul class="credits-list">
         {MEDIA_CREDITS.map((item) => (
@@ -89,17 +129,16 @@ import { MEDIA_CREDITS, MEDIA_LICENSE_URLS } from '../data/media-credits';
 </Layout>
 
 <style>
-  h1 { margin-bottom: var(--heading-gap); }
-  .intro { color: var(--text-muted); margin-bottom: 16px; max-width: 760px; }
-  .credits-list { list-style: none; margin: 42px 0 32px; padding: 0; }
-  .credits-list li { padding: 24px 0; border-top: 1px solid var(--border); }
-  h2 { font-size: 1.15rem; margin-bottom: 8px; }
+  .intro { color: var(--text-muted); margin-bottom: 1.875em; }
+  .credits-list { list-style: none; margin: var(--guide-space) 0 32px; padding: 0; }
+  .credits-list li { padding: 32px 0; border-top: var(--divider-subtle); }
+  h2 { font: var(--w-strong) 1.25rem/1.35 var(--font); margin-bottom: 8px; }
   .credits-list p { color: var(--text-muted); margin: 5px 0; }
   .credits-list .material, .notes { color: var(--text-dim); font-size: .95rem; }
-  .credit-links a { color: var(--brand); text-underline-offset: 3px; }
+  .credit-links a { color: var(--text); text-underline-offset: 3px; }
   .credit-links a:hover { text-decoration: underline; }
   .notes { max-width: 760px; }
-  .tmdb-credit { margin: 32px 0; padding-top: 24px; border-top: 1px solid var(--border); }
+  .tmdb-credit { margin: 48px 0; padding-top: 40px; border-top: 1px solid var(--border); }
   .tmdb-credit img { width: 140px; height: auto; margin: 12px 0; }
   .tmdb-credit p { color: var(--text-muted); margin: 12px 0; }
 </style>

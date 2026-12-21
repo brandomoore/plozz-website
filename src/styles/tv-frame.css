@@ -1,0 +1,30 @@
+.tv-stage[data-frame=tv] > .device {
+  --radius: .68cqw;
+  --edge: .46cqw;
+  padding: var(--edge);
+  border-radius: var(--radius);
+  background: #050507;
+  box-shadow: 0 0 0 1px #73767a, 0 1.6cqw 3cqw #000b;
+}
+.tv-stage[data-frame=tv] > .device::before,
+.tv-stage[data-frame=tv] > .device::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+}
+.tv-stage[data-frame=tv] > .device::before {
+  width: 3%;
+  height: 8%;
+  background: linear-gradient(#18191c, #3b3c40);
+}
+.tv-stage[data-frame=tv] > .device::after {
+  width: 22%;
+  top: 107%;
+  height: 3.8%;
+  background: linear-gradient(178deg, #27292c, #48494c 74%, #24252b 79%);
+  transform: perspective(6cqw) rotateX(33deg);
+  border-radius: .5cqw;
+  box-shadow: 0 .6cqw .9cqw #000b;
+}

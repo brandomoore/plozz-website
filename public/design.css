@@ -34,6 +34,18 @@
   --gutter: clamp(12px, 1.3vw, 20px);
   --heading-gap: clamp(16px, 2vw, 24px);
   --reading-width: 68ch;
+  --guide-rail: max(64px, calc((100% - 1178px) / 2));
+  --guide-inset: 32px;
+  --guide-gap: 12px;
+  --guide-radius: 16px;
+  --guide-group: 48px;
+  --guide-stage: 80px;
+  --guide-hero-space: 96px;
+  --guide-space: 80px;
+  --guide-chapter: 120px;
+  --guide-title: 2.75rem/3rem;
+  --guide-heading: 2rem/2.25rem;
+  --guide-prose: 1.0625rem/1.875rem;
   --r-xl: 56px;
   --r-lg: 34px;
   --r-md: 22px;
@@ -42,6 +54,30 @@
   --r-pill: 999px;
 }
 
+@media (width < 1280px) {
+  :root { --guide-rail: 40px; }
+}
+@media (width < 1024px) {
+  :root { --guide-hero-space: 80px; --guide-stage: 56px; --guide-group: 40px; }
+}
+@media (width < 768px) {
+  :root {
+    --guide-hero-space: 64px;
+    --guide-stage: 32px;
+    --guide-group: 24px;
+    --guide-space: 56px;
+    --guide-chapter: 80px;
+    --guide-title: 2.25rem/2.625rem;
+    --guide-heading: 1.625rem/2rem;
+    --guide-prose: 1rem/1.75rem;
+    --guide-radius: 12px;
+    --guide-inset: 24px;
+    --guide-gap: 8px;
+  }
+}
+@media (width < 640px) {
+  :root { --guide-rail: 20px; }
+}
 @media (max-width: 560px) {
   :root {
     --rail: 0px; --inset: 16px; --text-inset: 20px;

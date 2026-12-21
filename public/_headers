@@ -24,6 +24,22 @@
 /providers/*
   Cache-Control: public, max-age=604800
 
+/trackers/*
+  Cache-Control: public, max-age=604800
+
+/videos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Poster and subtitle URLs are not fingerprinted.
+/films/*
+  Cache-Control: public, max-age=86400
+
+/multiview/*
+  Cache-Control: public, max-age=86400
+
+/aurora.*
+  Cache-Control: public, max-age=86400
+
 # The font filename carries its upstream release (v20), so these bytes never
 # change at this URL — a newer cut of Manrope arrives as a different filename.
 # Same reasoning as the screenshots above, and worth the most aggressive setting

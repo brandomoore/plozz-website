@@ -169,14 +169,40 @@ test("unmatched requests use the asset 404 without inheriting success cache head
   assert.deepEqual(calls, [["asset", "https://plozz.app/404"]]);
 });
 
-test("production configuration preserves assets-first behavior and delegates route ownership", () => {
+test("preview videos support Safari probes, seeks, suffixes and unsatisfiable ranges", async () => {
+  const env = { ASSETS: { async fetch(req) {
+    assert.equal(req.headers.get("Range"), null);
+    return new Response(req.method === "HEAD" ? null : "abcdefgh", {
+      headers: { "Content-Type": "video/mp4", ETag: '"current"', "Content-Length": "8" },
+    });
+  } } };
+  const get = (headers, method = "GET") => worker.fetch(new Request("https://plozz.app/videos/sample.mp4", { headers, method }), env);
+  for (const [range, body, span] of [["0-1", "ab", "0-1"], ["5-", "fgh", "5-7"], ["-2", "gh", "6-7"], ["4-99", "efgh", "4-7"]]) {
+    const res = await get({ Range: `bytes=${range}` });
+    assert.equal(res.status, 206);
+    assert.equal(res.headers.get("Content-Range"), `bytes ${span}/8`);
+    assert.equal(res.headers.get("Content-Length"), String(body.length));
+    assert.equal(await res.text(), body);
+  }
+  const invalid = await get({ Range: "bytes=8-" });
+  assert.equal(invalid.status, 416);
+  assert.equal(invalid.headers.get("Content-Range"), "bytes */8");
+  assert.equal((await get({}, "HEAD")).headers.get("Accept-Ranges"), "bytes");
+  for (const headers of [{}, { Range: "bytes=0-1,4-5" }, { Range: "bytes=2-", "If-Range": '"old"' }]) {
+    const res = await get(headers);
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), "abcdefgh");
+  }
+});
+
+test("production configuration reserves only videos for Worker-first routing", () => {
   const config = readFileSync(new URL("../wrangler.worker.toml", import.meta.url), "utf8");
   assert.match(config, /name = "plozz-website"/);
   assert.match(config, /compatibility_date = "2026-08-18"/);
   assert.match(config, /keep_vars = true/);
   assert.match(config, /binding = "AUTH_KV"/);
   assert.match(config, /binding = "ASSETS"/);
-  assert.match(config, /run_worker_first = false/);
+  assert.match(config, /run_worker_first = \["\/videos\/\*"\]/);
   assert.match(config, /html_handling = "auto-trailing-slash"/);
   assert.match(config, /not_found_handling = "none"/);
   assert.doesNotMatch(config, /^\s*(routes?|workers_dev|preview_urls|pages_build_output_dir)\s*=/m);

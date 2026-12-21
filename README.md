@@ -382,17 +382,34 @@ Primary install buttons and software structured data use `APP_STORE_URL` from
 the same file. Keep TestFlight explicitly secondary; do not redirect the beta
 page to the store or describe the released app as beta-only.
 
+[`src/pages/features.astro`](src/pages/features.astro) is the visual product tour.
+Keep incoming links to features and tracker entries working without an in-page
+jump menu. The full subtitle editor lives here; server pages show shorter examples.
+Use real, credited media for playback and episode previews and original vector art
+for concepts such as decoding and network selection.
+The tour and all five video library guides pair different trailers and features
+from [`src/data/previewClips.ts`](src/data/previewClips.ts). Distinguish server
+pre-rolls from trailers Plozz picks across libraries, including Silo and shares.
+Keep the film credits and adaptation notes on `/media-credits/`.
+
+On [`/network-shares/`](src/pages/network-shares.astro), `ShareLibrary` pairs
+a reviewed Apple TV capture with the same film’s example movie, trailer and
+subtitle filenames. The subtitle demo uses the actual WebVTT filenames as
+switch labels so visitors can try either track or both together.
+
 [`src/pages/infuse-alternative.astro`](src/pages/infuse-alternative.astro) is the
-landing page for free/open-source Apple TV player alternatives. Its visible
+landing page for free Infuse alternatives on Apple devices. Its visible
 questions and FAQ structured data share one list. Keep competitor references
 factual, avoid price comparisons and feature-parity promises, and preserve the
 internal links from Home and the broader comparison page.
 
 [`src/pages/apple-tv-media-players.astro`](src/pages/apple-tv-media-players.astro)
-compares Infuse, VLC, Plex, Emby and Swiftfin by workflow rather than price or
-unsupported feature checklists. Each entry links its official source and gives
-a use case, a reason to try Plozz, and a caveat. Infuse remains the lead
-comparison. Features and the shared footer link to this broader page.
+shows what people switching from Infuse, Native Player, VLC, Plex, Emby and
+Swiftfin can do in Plozz. Readers select a player in place. Infuse appears
+first; the Native Player FAQ links directly to `#native-player`. Keep the
+panels focused on Plozz, with dated official sources below the comparisons.
+Distinguish experimental HDMI passthrough in the Apple TV beta from the
+App Store release, and the iPad app on Apple silicon from native Mac development.
 
 [`src/pages/live-tv.astro`](src/pages/live-tv.astro) covers IPTV / Live TV,
 including M3U/Xtream sources, XMLTV, Multiview and scheduled library channels.
@@ -554,6 +571,16 @@ in App Store assets live at [`/media-credits`](https://plozz.app/media-credits/)
 `src/data/media-credits.ts`. Preserve creator credit, source and license links,
 and the extraction/cropping notices when updating that selection. These are
 artwork-source credits, not claims of service integration or endorsement.
+The self-hosted clips in `public/videos/`, film stills and WebVTT tracks are
+licensed separately from the site code. The media credits page links the original
+editions. Never substitute broadcast footage from development screen recordings.
+
+For each clip, ship a fast-start H.264 MP4 and a smaller encode for screens
+up to 767px wide, with identical timing. Name each `name.<hash>.mp4` and
+`name-small.<hash>.mp4` using the first 12 hex digits of that file’s SHA-256.
+Replace both older files when recutting. These URLs cache for a year.
+Only `/videos/*` runs Worker-first for Safari byte ranges; keep each clip
+under 3 MB because the Worker buffers the asset for partial responses.
 
 Pristine masters live in [`screenshots-src/`](screenshots-src/) and are **not**
 shipped as-is — Astro serves the re-encoded ladders under `public/screenshots/`.

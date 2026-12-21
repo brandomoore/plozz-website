@@ -1,0 +1,61 @@
+---
+interface Props { type: 'request' | 'ratings' | 'music' }
+const { type } = Astro.props;
+---
+
+<svg viewBox="0 0 240 144" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+  {type === 'request' && (
+    <>
+      <g transform="rotate(-14 114 116)" stroke-opacity=".45">
+        <rect x="70" y="20" width="70" height="102" rx="7" />
+        <path d="M76 29v84M82 29v84" stroke-dasharray="4 4" />
+      </g>
+      <rect x="85" y="19" width="70" height="103" rx="7" fill="var(--bg)" />
+      <g transform="rotate(14 128 112)">
+        <rect x="101" y="18" width="70" height="102" rx="7" fill="var(--bg-card)" />
+        <path d="M111 28v83m50-83v83" stroke-dasharray="6 5" stroke-width="3" stroke-opacity=".35" />
+        <path d="m130 58 17 11-17 11z" fill="currentColor" />
+      </g>
+      <circle cx="168" cy="108" r="17" fill="var(--bg)" />
+      <path d="M160 108h16m-8-8v16" stroke-linecap="round" stroke-width="1.6" />
+    </>
+  )}
+  {type === 'ratings' && (
+    <>
+      <defs>
+        <path id="score-star" d="m120 16 17 35 39 6-28 27 6.5 39-34.5-18-34.5 18L92 84 64 57l39-6Z" />
+        <clipPath id="score-fill"><use href="#score-star" /></clipPath>
+      </defs>
+      <circle cx="120" cy="74" r="58" stroke-dasharray="1 5" opacity=".6" />
+      <use href="#score-star" fill="var(--tile)" />
+      <g clip-path="url(#score-fill)" opacity=".75">
+        {Array.from({ length: 19 }, (_, i) => <path d={`M${i * 4 + 62} 18v104`} />)}
+      </g>
+      <g stroke-linecap="round">
+        <path d="M52 90h16m-8-8v16M168 32h12m-6-6v12" />
+        <circle cx="184" cy="74" r="2" /><circle cx="79" cy="32" r="2.5" />
+      </g>
+    </>
+  )}
+  {type === 'music' && (
+    <>
+      <g transform="translate(148 72) rotate(-30)">
+        <circle r="52" />
+        {Array.from({ length: 10 }, (_, i) => <circle r={21 + i * 3.1} opacity=".45" />)}
+        <circle r="17" fill="var(--border)" />
+        <circle r="3" /><path d="M18 2l33 4M18 -2l33 -4" opacity=".6" />
+      </g>
+      <g transform="rotate(-9 93 74)">
+        <rect x="44" y="24" width="100" height="100" rx="3" fill="var(--bg-card)" />
+        {Array.from({ length: 11 }, (_, i) => (
+          <path d={`M54 ${72 + i * 2}q10 -3 15 -5t14 ${-22 + i * 2}t14 5t13 10t24 ${8 - i}`} stroke-opacity={1 - i / 15} />
+        ))}
+      </g>
+    </>
+  )}
+</svg>
+
+<style>
+  svg { width: min(100%, 232px); margin: 0 auto var(--guide-inset); color: var(--text-muted); }
+  @media (width < 768px) { svg { width: 100%; margin: 0; } }
+</style>

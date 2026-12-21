@@ -1,0 +1,44 @@
+---
+interface Props { name: string }
+---
+
+<label class="preview-switch">
+  <slot />
+  <input type="checkbox" name={Astro.props.name} role="switch" checked />
+  <span aria-hidden="true"></span>
+</label>
+
+<script>
+  for (const input of document.querySelectorAll<HTMLInputElement>('.preview-switch input')) {
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!event.repeat) input.click();
+    });
+  }
+</script>
+
+<style>
+  .preview-switch {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 44px; font-size: .9375rem; cursor: pointer;
+  }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  span {
+    flex: none; border: 1px solid currentColor; border-radius: var(--r-pill); padding: 3px;
+    width: 42px; color: var(--text-muted);
+  }
+  span::before { content: ''; display: block; width: 17px; height: 17px; background: currentColor; border-radius: 50%; }
+  :checked + span { color: var(--text); background: currentColor; }
+  :checked + span::before { background: var(--bg); transform: translateX(17px); }
+  input:hover + span { color: white; }
+  input:active + span { color: var(--text-muted); }
+  :focus-visible + span { outline: 2px solid var(--text); outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    span::before { transition: transform .15s ease-in-out; }
+  }
+  @media (forced-colors: active) {
+    input { position: static; opacity: 1; width: 24px; height: 24px; }
+    span { display: none; }
+  }
+</style>

@@ -208,10 +208,10 @@ test('every page uses the supplied wordmark for site identity and its favicon', 
 
 test('alternative landing page is indexable with focused, consistent search and social metadata', () => {
   const title = plain(landing.match(/<title>([\s\S]*?)<\/title>/)[1]);
-  assert.equal(title, 'Free, open-source Infuse alternative for Apple TV — Plozz');
+  assert.match(title, /Free Infuse alternative for Apple TV, iPhone and iPad/);
   assert.equal(metadata(landing, 'og:title'), title);
   assert.equal(metadata(landing, 'twitter:title'), title);
-  assert.match(metadata(landing, 'description'), /free Infuse alternative.*open-source Apple TV/);
+  assert.match(metadata(landing, 'description'), /free Infuse alternative.*open-source.*AetherEngine/);
   assert.equal(metadata(landing, 'og:description'), metadata(landing, 'description'));
   assert.equal(metadata(landing, 'twitter:description'), metadata(landing, 'description'));
   assert.match(landing, /<link rel="canonical" href="https:\/\/plozz\.app\/infuse-alternative\/"/);
@@ -219,7 +219,7 @@ test('alternative landing page is indexable with focused, consistent search and 
   assert.equal(metadata(landing, 'og:url'), 'https://plozz.app/infuse-alternative/');
   const headings = [...landing.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
   assert.equal(headings.length, 1);
-  assert.equal(plain(headings[0][1]), 'A free, open-source Infuse alternative.');
+  assert.match(plain(headings[0][1]), /free Infuse alternative/);
 });
 
 test('visible FAQ answers and structured data stay identical on home and comparison pages', () => {
@@ -254,6 +254,51 @@ test('IPTV is prominent in navigation, home sources, social metadata and its own
   for (const term of ['M3U', 'Xtream', 'XMLTV', 'Multiview', 'four channels', 'Plex', 'Jellyfin', 'Emby', 'Experimental', 'iPhone and iPad', 'does not provide a channel catalog', 'up to 30 minutes', 'IPTV catch-up and matching listings', 'Neither option saves a recording', 'Imported playlist files remain on the importing device']) {
     assert(content.includes(term), `Missing IPTV capability or boundary: ${term}`);
   }
+});
+
+test('every video uses a smaller mobile source and immutable, content-versioned URLs', () => {
+  const files = new Map();
+  for (const name of readdirSync(new URL('../../dist/videos/', import.meta.url))) {
+    const bytes = readFileSync(new URL(`../../dist/videos/${name}`, import.meta.url));
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    assert(name.endsWith(`.${hash}.mp4`), name);
+    assert(bytes.length < 3_000_000, name);
+    assert(bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), name);
+    files.set(`/videos/${name}`, bytes.length);
+  }
+  assert.match(built('_headers'), /\/videos\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
+  for (const route of ['features', 'plex', 'jellyfin', 'emby', 'silo', 'network-shares', 'live-tv']) {
+    const html = built(`${route}/index.html`);
+    for (const [tag] of html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>|<(?:button|input)\b[^>]*data-src="[^"]+\.mp4"[^>]*>/g)) {
+      const urls = [...tag.matchAll(/(?:data-small|data-src|src)="(\/videos\/[^"]+)"/g)].map(m => m[1]);
+      assert.equal(urls.length, 2, route);
+      if (tag.startsWith('<video')) {
+        assert.match(tag, /<source\b[^>]*media="\(max-width: 767px\)"/);
+        urls.reverse();
+      }
+      const [desktop, mobile] = urls;
+      assert.equal(mobile.split('.')[0], `${desktop.split('.')[0]}-small`);
+      assert(files.get(mobile) < files.get(desktop), mobile);
+    }
+  }
+});
+
+test('Multiview includes four distinct muted video loops and stills inside the TV', () => {
+  const frame = liveTv.match(/<figure\b[^>]*data-frame="tv"[^>]*>[\s\S]*?<\/figure>/)[0];
+  const videos = [...frame.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map(([tag]) => tag);
+  assert.equal(videos.length, 4);
+  for (const attribute of ['src', 'poster']) {
+    const paths = videos.map(tag => tag.match(new RegExp(`${attribute}="(/(?:videos|multiview)/[^"]+)"`))[1]);
+    assert.equal(new Set(paths).size, 4);
+    for (const path of paths) assert(readFileSync(new URL(`../../dist${path}`, import.meta.url)).length, path);
+  }
+  for (const tag of videos) {
+    for (const attr of ['muted', 'playsinline', 'loop', 'preload="none"']) assert(tag.includes(attr));
+    assert.doesNotMatch(tag, /\bautoplay\b/);
+  }
+  assert.match(liveTv, /aria-label="Play Multiview preview"/);
+  const credits = plain(built('media-credits/index.html'));
+  assert.match(credits, /Multiview preview.*Artemis I.*Helheim.*aurora.*NOAA Ocean Exploration/);
 });
 
 test('internal page links point directly to sitemap URLs, including links with fragments', () => {
@@ -333,7 +378,8 @@ test('share setup matches the app’s sign-in options, not underlying transport 
 test('screenshots reference only the reviewed capture inventory', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
-    const images = [...html.matchAll(/\/screenshots\/([^"\s,<>]+)/g)].map(match => match[1]);
+    // Quoted CSS URLs in inline styles use HTML entities for their delimiters.
+    const images = [...html.replaceAll('&quot;', '"').matchAll(/\/screenshots\/([^"\s,<>]+)/g)].map(match => match[1]);
     for (const image of images) assert.match(image, /^plozz-demo-[a-z0-9-]+-[0-9]+\.[a-f0-9]{8}\.(avif|webp)$/);
     assert.doesNotMatch(html, /Oppenheimer|The Last of Us|Super Mario|Lord of the Rings|The Fellowship|Cillian Murphy|Breaking Bad|The One Where They Find Out/i);
   }
@@ -355,7 +401,6 @@ test('one source grid immediately follows the studio and distinguishes servers, 
   for (const route of ['/network-shares/', '/plex/', '/jellyfin/', '/emby/', '/silo/', '/live-tv/']) {
     assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);
   }
-  assert(plain(built('features/index.html')).includes('Movies, shows and music on Apple TV, iPhone and iPad.'));
   const faq = structured(home).find((item) => item['@type'] === 'FAQPage');
   assert(faq.mainEntity.some((item) => item.name === homeCopy.faqInfuseQuestion));
 });
@@ -472,6 +517,190 @@ test('audio formats retain channel-based playback and output qualifications', ()
   assert.match(surround?.acceptedAnswer.text ?? '', /native playback.*JOC metadata.*Software playback decodes it to PCM.*channel-based audio/);
 });
 
+test('each homepage tracker logo has a searchable name and links to its matching feature', () => {
+  const section = home.match(/<section\b[^>]*id="trackers"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const features = built('features/index.html');
+  const claims = structured(home).find(item => item['@type'] === 'SoftwareApplication').featureList;
+  const links = [...section.matchAll(/<a\b[^>]*href="\/features\/#(tracker-[^"]+)"[^>]*>(.*?)<\/a>/gs)];
+  const names = ['MDBList', 'Trakt', 'Simkl', 'WeTrakr', 'PublicMetaDB', 'AniList', 'MyAnimeList', 'Last.fm'];
+  const label = body => plain(body) || body.match(/alt="([^"]+)"/)?.[1];
+  assert.deepEqual(links.map(([, , body]) => label(body)).sort(), names.sort());
+  for (const [, anchor, body] of links) {
+    const name = label(body);
+    const logo = body.match(/<img\b[^>]*src="(\/trackers\/[^"]+)"/)?.[1];
+    if (logo) assert(built(logo.slice(1)).length, name);
+    const entry = features.split(`id="${anchor}"`)[1]?.split('</li>')[0];
+    assert(entry && plain(entry.match(/<h3\b[^>]*>(.*?)<\/h3>/s)[1]) === name, anchor);
+    const detail = plain(entry.match(/<p\b[^>]*>(.*?)<\/p>/s)[1]);
+    assert(claims.includes(`${name}: ${detail}`), name);
+  }
+});
+
+test('feature and source pages name the features visitors can try', () => {
+  const features = built('features/index.html');
+  const hero = plain(features.match(/<section\b[^>]*class="page-section page-hero[^"]*"[\s\S]*?<\/section>/)[0]);
+  for (const term of ['native', 'free', 'Plex', 'Jellyfin', 'Emby', 'Silo', 'network shares', 'IPTV', 'Apple TV, iPhone and iPad']) {
+    assert(hero.includes(term), term);
+  }
+  for (const route of ['features', 'plex', 'jellyfin', 'emby', 'silo', 'network-shares']) {
+    const main = built(`${route}/index.html`).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    const headings = [...main.matchAll(/<h[123]\b[^>]*>(.*?)<\/h[123]>/gs)].map(([, text]) => plain(text));
+    assert(!headings.some(title => title.endsWith('?')), route);
+    if (main.includes('aria-label="Subtitle preview"')) {
+      assert(headings.some(title => /dual subtitles/i.test(title)), route);
+      assert.match(main, /<input\b[^>]*name="dual"[^>]*checked/, route);
+    }
+    for (const [, id] of main.matchAll(/aria-controls="((?:library-view|engine)-[^"]+)"/g)) {
+      assert.equal(main.split(`id="${id}"`).length, 2, id);
+    }
+  }
+});
+
+test('the feature tour keeps incoming links without a jump menu or a text accordion', () => {
+  const main = built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.doesNotMatch(main, /<a\b[^>]+href="#|<details\b|No Plozz account required|north-sound-/);
+  const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(new Set(ids).size, ids.length, 'Illustrations must not shadow selector or section IDs');
+  for (const [, fragment] of home.matchAll(/href="\/features\/#([^"]+)"/g)) {
+    assert.equal(main.split(`id="${fragment}"`).length, 2, fragment);
+  }
+  assert.match(main, /AetherEngine/);
+  assert.match(main, /<video\b[^>]*aria-label="Ambient Mode preview/);
+  assert.match(main, /<input\b[^>]*type="range"[^>]+aria-label="Seek in movie preview"/);
+  for (const route of ['jellyfin', 'plex', 'emby', 'network-shares']) {
+    const guide = built(`${route}/index.html`);
+    assert.doesNotMatch(guide, /<form\b[^>]*aria-label="Subtitle preview"/, route);
+    assert.match(plain(guide), /dual subtitles/i, route);
+  }
+});
+
+test('the tour and every video library guide demonstrate skippable pre-rolls for that source', () => {
+  const lineups = new Set();
+  for (const [route, wording] of [
+    ['features', /server pre-rolls.*Plozz pick.*Plex, Jellyfin, Emby, Silo and network shares/i],
+    ['plex', /Plex Cinema Trailers.*custom Plex pre-roll.*five trailers before the movie.*episodes, Plozz/i],
+    ['jellyfin', /intros from your Jellyfin server.*pick a trailer from another library/i],
+    ['emby', /Emby Cinema Intros on Apple TV.*movies and episodes.*local trailers and custom intros/i],
+    ['silo', /Silo library.*Plozz pick a local trailer.*movie or episode/i],
+    ['network-shares', /pre-roll trailers from your NAS.*local trailers.*no media server needed/i],
+  ]) {
+    const html = built(`${route}/index.html`);
+    const anchor = route === 'emby' ? 'cinema-intros' : 'trailers-before-playback';
+    const container = route === 'features' ? 'article' : 'section';
+    const section = html.match(new RegExp(`<${container}\\b[^>]*id="${anchor}"[^>]*>([\\s\\S]*?)</${container}>`))?.[1];
+    assert(section, `${route}: missing trailer section`);
+    assert.match(metadata(html, 'description'), /pre-roll/i, route);
+    assert.match(plain(section), wording, route);
+    assert.doesNotMatch(plain(section), /only (?:third-party )?(?:Apple TV )?(?:client|player)/i);
+    const demo = section.match(/<div class="film-preview preroll"[\s\S]*?<span class="notice"/)?.[0];
+    assert(demo, `${route}: missing pre-roll demo`);
+    const trailer = demo.match(/<video\b[^>]*>[\s\S]*?<\/video>/)[0];
+    assert.match(trailer, /preload="none"[^>]*muted[^>]*playsinline/);
+    assert.doesNotMatch(trailer, /\b(?:loop|autoplay)\b/);
+    const movie = demo.match(/<button\b[^>]*data-src="[^"]+"[^>]*>\s*Skip trailer\s*<\/button>/)[0];
+    for (const key of ['src', 'poster']) {
+      const paths = [trailer, movie].map(tag => tag.match(new RegExp(`${key}="(/(?:videos|films|multiview)/[^"]+)"`))[1]);
+      assert.notEqual(paths[0], paths[1], route);
+      for (const path of paths) assert(readFileSync(new URL(`../../dist${path}`, import.meta.url)).length, path);
+      if (key === 'src') lineups.add(paths.join('|'));
+    }
+  }
+  assert.equal(lineups.size, 6, 'Vary the examples rather than repeating the same trailer and movie');
+  const credits = plain(built('media-credits/index.html'));
+  assert.match(credits, /Blender Studio.*silent pre-roll from the Charge teaser and a still from Spring.*CC BY 4\.0/);
+  assert.match(credits, /silent excerpt from the Sintel trailer.*Blender Foundation.*durian\.blender\.org, CC BY 3\.0/);
+});
+
+test('the film used for dialogue is named only in its attribution, not demo text, labels or URLs', () => {
+  for (const page of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true })) {
+    if (page.endsWith('.html') && page !== 'media-credits/index.html') {
+      assert.doesNotMatch(built(page), /meridian/i, page);
+    }
+  }
+  assert.match(plain(built('media-credits/index.html')), /Meridian \(2016\).*stereo mix.*Danish subtitles.*CC BY 4\.0/);
+});
+
+test('sample channel choices reference distinct local footage and matching posters', () => {
+  const features = built('features/index.html');
+  for (const [html, count] of [[features, 6], [liveTv, 3]]) {
+    assert.match(html, /<span\b[^>]*>Live TV preview<\/span>/);
+    assert.match(html, /<video\b[^>]*aria-label="Live TV preview:[^"]*"[^>]*preload="none"[^>]*muted/);
+    const choices = [...html.matchAll(/<input\b[^>]*name="guide-program"[^>]*>/g)].map(([tag]) => tag);
+    assert.equal(choices.length, count);
+    assert.equal(choices.filter(tag => tag.includes(' checked')).length, 1);
+    const sources = new Set();
+    for (const choice of choices) {
+      const src = choice.match(/data-src="(\/videos\/[\w.-]+\.mp4)"/)[1];
+      const poster = choice.match(/data-poster="(\/(?:films|multiview)\/[\w-]+\.(?:jpg|webp))"/)[1];
+      for (const path of [src, poster]) assert(readFileSync(new URL(`../../dist${path}`, import.meta.url)).length, path);
+      sources.add(src);
+    }
+    assert.equal(sources.size, count);
+  }
+  const credits = plain(built('media-credits/index.html'));
+  assert.match(credits, /Nocturne \(2018\).*silent video excerpt.*CC BY 4\.0/);
+  assert.match(credits, /NASA Explorers.*Journey to Space.*On Station/);
+});
+
+test('movie and narration previews ship matching timed tracks and start without sound', () => {
+  for (const [page, secondLanguage] of [['features', 'da'], ['jellyfin', 'es'], ['network-shares', 'es']]) {
+    const preview = built(`${page}/index.html`).match(/<div class="film-preview dialogue"[^>]*>[\s\S]*?<span class="notice"/)[0];
+    checkSubtitlePair(preview, secondLanguage);
+  }
+});
+
+test('each NAS subtitle switch names the file actually used for that language', () => {
+  const preview = built('network-shares/index.html').match(/<fieldset class="caption-sample"[\s\S]*?<\/fieldset>/)[0];
+  const labels = [...preview.matchAll(/<label\b[^>]*>[\s\S]*?<\/label>/g)].map(([label]) => label);
+  for (const [track] of preview.matchAll(/<track\b[^>]*>/g)) {
+    const lang = track.match(/srclang="([^"]+)"/)[1];
+    const file = track.match(/src="\/([^"]+)"/)[1];
+    const control = labels.find(label => label.includes(`name="subtitle-${lang}"`));
+    assert.match(control, /role="switch" checked/);
+    assert(plain(control).includes(file), file);
+  }
+});
+
+function checkSubtitlePair(preview, secondLanguage) {
+  const video = preview.match(/<video\b[^>]*>/)[0];
+  for (const attr of ['muted', 'playsinline', 'loop']) assert.match(video, new RegExp(`\\b${attr}\\b`));
+  assert.doesNotMatch(video, /\bautoplay\b/);
+  const tracks = [...preview.matchAll(/<track\b[^>]*>/g)].map(([tag]) => {
+    const lang = tag.match(/srclang="([^"]+)"/)[1];
+    const file = built(tag.match(/src="\/([^"]+)"/)[1]);
+    const cues = file.trim().split(/\r?\n\r?\n/).slice(1);
+    assert(cues.length > 1);
+    assert.equal(plain(preview.match(new RegExp(`<span lang="${lang}"[^>]*>([^<]+)</span>`))[1]), cues[0].split('\n')[1]);
+    return [lang, cues.map(cue => cue.split('\n')[0])];
+  });
+  const captions = Object.fromEntries(tracks);
+  assert(captions.en);
+  assert.deepEqual(captions[secondLanguage], captions.en);
+}
+
+test('OpenSubtitles links to subtitle downloads, not tracker setup', () => {
+  const grid = home.split('id="trackers"')[1].split('</section>')[0];
+  const link = grid.match(/<a\b[^>]*href="\/features\/#what-if-the-subtitle-is-missing"[^>]*>(.*?)<\/a>/s);
+  assert.equal(plain(link[1]), 'OpenSubtitles');
+  const features = built('features/index.html');
+  const subtitles = features.split('id="what-if-the-subtitle-is-missing"')[1].split('</section>')[0];
+  assert.match(plain(subtitles), /OpenSubtitles.*Download as a guest or sign in/);
+  assert.doesNotMatch(features.split('id="which-trackers-does-plozz-support"')[1].split('</section>')[0], /OpenSubtitles/);
+});
+
+test('tracker features link to setup docs instead of embedding a walkthrough', () => {
+  const section = built('features/index.html').split('id="which-trackers-does-plozz-support"')[1].split('</section>')[0];
+  assert.match(section, /href="https:\/\/docs\.plozz\.app\/trackers\/"/);
+  assert.match(plain(section), /MDBList.*public lists to Home without signing in/);
+  assert.doesNotMatch(plain(section), /Settings → Trackers|Add row → Custom row/);
+});
+
+test('privacy distinguishes public MDBList access from playback reporting and watchlist sync', () => {
+  const privacy = plain(built('privacy/index.html'));
+  assert.match(privacy, /public MDBList link.*without enabling tracking/);
+  assert.match(privacy, /Connecting MDBList starts playback reporting.*Watchlist sync requires separate confirmation/);
+});
+
 test('Apple TV passthrough links to indexed setup instructions and qualifies lossless output', () => {
   const path = '/apple-tv-audio-passthrough/';
   const section = home.match(/<section\b[^>]*id="playback"[^>]*>([\s\S]*?)<\/section>/)[1];
@@ -496,7 +725,7 @@ test('Apple TV passthrough links to indexed setup instructions and qualifies los
 
 test('both comparison pages are connected through content links, footer and sitemap', () => {
   assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/infuse-alternative\/"/);
-  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/"/);
+  assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/#native-player"/);
   assert.match(built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/"/);
   assert.match(built('silo/index.html').match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="\/apple-tv-media-players\/"/);
   assert.match(landing.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/apple-tv-media-players\/"/);
@@ -508,60 +737,84 @@ test('both comparison pages are connected through content links, footer and site
 
 test('broader comparisons have their own canonical and consistent search/social metadata', () => {
   const title = plain(comparisons.match(/<title>([\s\S]*?)<\/title>/)[1]);
-  assert.equal(title, 'Apple TV media player comparisons — Plozz vs Infuse & more');
+  assert.match(title, /best Apple TV client.*Plozz vs Infuse and Native Player/i);
   assert.equal(metadata(comparisons, 'og:title'), title);
   assert.equal(metadata(comparisons, 'twitter:title'), title);
   assert.equal(metadata(comparisons, 'description'), metadata(comparisons, 'og:description'));
   assert.equal(metadata(comparisons, 'description'), metadata(comparisons, 'twitter:description'));
-  assert.match(metadata(comparisons, 'description'), /Infuse, VLC, Plex, Emby and Swiftfin/);
+  assert.match(metadata(comparisons, 'description'), /free Native Player alternative for Apple TV.*AetherEngine.*iPhone and iPad/i);
   assert.match(comparisons, /<link rel="canonical" href="https:\/\/plozz\.app\/apple-tv-media-players\/"/);
   assert.equal(metadata(comparisons, 'og:url'), 'https://plozz.app/apple-tv-media-players/');
   assert.match(metadata(comparisons, 'robots'), /^index, follow/);
   assert.equal([...comparisons.matchAll(/<h1\b/g)].length, 1);
+  const faq = structured(comparisons).find(item => item['@type'] === 'FAQPage');
+  const client = faq.mainEntity.find(item => /best Apple TV client for Plex and Jellyfin/i.test(item.name));
+  assert.match(client?.acceptedAnswer.text ?? '', /Plozz.*one poster.*choose which server/i);
 });
 
-test('each app gets a sourced, substantive comparison with Infuse first', () => {
+test('each comparison selects a Plozz workflow in place and keeps external sources out of the panel', () => {
   const apps = [
-    ['infuse', 'Infuse', 'https://firecore.com/infuse'],
-    ['vlc', 'VLC', 'https://www.videolan.org/vlc/download-appletv.html'],
-    ['plex', 'Plex', 'https://www.plex.tv/your-media/'],
-    ['emby', 'Emby', 'https://emby.media/emby-for-appletv.html'],
-    ['swiftfin', 'Swiftfin', 'https://github.com/jellyfin/Swiftfin'],
+    ['infuse', 'Infuse', 'https://firecore.com/infuse', '/infuse-alternative/', /layout.*poster sizes.*4K.*AetherEngine.*dual subtitles.*IPTV/i],
+    ['native-player', 'Native Player', 'https://native-player.com/', '/apple-tv-audio-passthrough/', /AetherEngine.*Blu-ray.*iCloud.*offline/],
+    ['vlc', 'VLC', 'https://www.videolan.org/vlc/download-appletv.html', '/network-shares/#trailers-before-playback', /free and open source.*posters.*Continue Watching.*Pre-rolls from your NAS/],
+    ['plex', 'Plex', 'https://support.plex.tv/articles/202920803-extras/', '/plex/#trailers-before-playback', /shared libraries.*Plex Cinema Trailers.*Plex Media Server.*watch history/],
+    ['emby', 'Emby', 'https://emby.media/support/articles/Cinema-Intros.html', '/emby/#cinema-intros', /Emby Cinema Intros.*pre-roll trailers.*folder.*watch history.*dual subtitles/i],
+    ['swiftfin', 'Swiftfin', 'https://github.com/jellyfin/Swiftfin', '/jellyfin/#trailers-before-playback', /free and open source.*Jellyfin.*IPTV.*Jellyfin pre-rolls/],
   ];
-  let lastIndex = -1;
-  for (const [id, name, source] of apps) {
+  const choices = [...comparisons.matchAll(/<input\b[^>]*name="player"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(choices.length, apps.length);
+  const sources = comparisons.match(/<div class="comparison-sources"[^>]*>([\s\S]*?)<\/div>/)[1];
+  assert.match(sources, /<time datetime="\d{4}-\d{2}-\d{2}"/);
+  for (const [i, [id, name, source, path, workflow]] of apps.entries()) {
+    assert(choices[i].includes(`value="${id}"`) && choices[i].includes(`aria-controls="${id}"`), name);
+    assert.equal(choices[i].includes(' checked'), i === 0, name);
     const index = comparisons.indexOf(`id="${id}"`);
-    assert(index > lastIndex, `${name} comparison order`);
-    lastIndex = index;
+    assert(index >= 0, `${name} panel`);
     const section = comparisons.slice(index, comparisons.indexOf('</section>', index));
-    assert(section.includes(`href="${source}"`));
-    const content = plain(section);
-    for (const label of [`Plozz vs ${name}`, `When ${name} fits`, 'Why try Plozz', 'Before switching']) {
-      assert(content.includes(label), `${name}: ${label}`);
+    assert(sources.includes(`href="${source}"`), `${name} source`);
+    assert(section.includes(`href="${path}"`), `${name} Plozz link`);
+    if (path.includes('#')) {
+      const [route, anchor] = path.split('#');
+      assert(built(`${route.slice(1)}index.html`).includes(`id="${anchor}"`), `${name} demo target`);
     }
-    const descriptions = [...section.matchAll(/<dd\b[^>]*>([\s\S]*?)<\/dd>/g)];
-    assert.equal(descriptions.length, 3);
-    assert(descriptions.every(([, content]) => plain(content).length > 100));
-    assert(comparisons.includes(`href="#${id}"`));
+    assert.doesNotMatch(section, /href="https?:/);
+    const content = plain(section);
+    assert(content.includes(`Plozz vs ${name}`));
+    assert.match(content, workflow, name);
+    assert(!content.includes(`When ${name} fits`));
+    assert(!comparisons.includes(`href="#${id}"`));
   }
   const content = plain(comparisons);
-  assert(content.includes('VLC and Swiftfin are also free and open source.'));
-  assert(content.includes('not an independent ranking'));
   assert(content.includes('not affiliated'));
   assert.doesNotMatch(content, /most popular|Plozz is the only free|Infuse Pro|\$\d/i);
 });
 
+test('the Native Player comparison describes Plozz beta audio without speculating about other players', () => {
+  const section = comparisons.split('id="native-player"')[1].split('</section>')[0];
+  assert.match(plain(section), /free Native Player alternative.*Apple TV beta.*experimental HDMI passthrough.*compatible receiver/i);
+  assert.match(plain(comparisons), /Native Player is a free download with in-app purchases/i);
+  assert.doesNotMatch(plain(comparisons), /on-device audio decoding|patented|unlicensed|Native Player is (?:a )?paid/i);
+});
+
+test('device FAQs distinguish the iPad app on Mac from a native Mac release', () => {
+  for (const html of [home, comparisons, landing]) {
+    const faq = structured(html).find(item => item['@type'] === 'FAQPage');
+    assert(faq.mainEntity.some(item => /iPad app.*Apple silicon Macs.*macOS 15.*native Mac app is in development/i.test(item.acceptedAnswer.text)));
+    assert.equal(structured(html).find(item => item['@type'] === 'SoftwareApplication').offers.price, '0');
+  }
+});
+
 test('positioning stays factual and retains free/open-source and platform qualifications', () => {
   const content = plain(landing.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
-  for (const term of ['GPL-3.0', 'no subscription', 'Infuse', 'VLC', 'Plex', 'Emby', 'Jellyfin', 'Silo', 'SMB', 'not affiliated', 'on the App Store']) {
+  for (const term of ['GPL-3.0', 'No subscription', 'Infuse', 'Plex', 'Emby', 'Jellyfin', 'Silo', 'SMB', 'not affiliated', 'on the App Store']) {
     assert(content.includes(term), `Missing qualification or relevant context: ${term}`);
   }
-  assert.match(content, /not a replacement media server|does not replace a server/i);
-  assert.match(content, /not an import of your Infuse settings|connect to them again using Plozz/i);
-  assert.match(plain(comparisons), /offline downloads and movie\/episode streaming-quality controls are iPhone\/iPad features/i);
-  assert.match(landing, /href="https:\/\/firecore\.com\/infuse"/);
-  assert.match(landing, /href="https:\/\/www\.videolan\.org\/vlc\/download-appletv\.html"/);
-  assert(content.includes('Infuse is another player for personal media. VLC for Apple TV is also free and open source.'));
+  assert.match(content, /connect Plozz to your existing server or NAS.*watch history saved on your server/i);
+  const note = plain(landing.match(/<section\b[^>]*aria-labelledby="other-players"[^>]*>([\s\S]*?)<\/section>/)[1]);
+  assert.match(note, /I’d use Infuse for.*I think the interface looks better.*I help develop AetherEngine.*Brandon, Plozz developer/);
+  assert.match(content, /Both players support 4K MKV.*iCloud sync.*Trakt.*dual subtitles.*Multiview/);
+  assert.match(plain(comparisons), /offline on iPhone and iPad.*streaming quality limits/i);
+  assert.doesNotMatch(landing, /href="https:\/\/(?:firecore\.com|www\.videolan\.org)|Infuse set the bar|Infuse.*also supports cloud drives/);
   assert.doesNotMatch(content, /Plozz is the only free|better than Infuse|Infuse Pro|\$\d/i);
   assert.equal(structured(landing).some((item) => item.aggregateRating || item.review), false);
   const software = structured(home).find((item) => item['@type'] === 'SoftwareApplication');

@@ -1,0 +1,90 @@
+---
+import FilmPreview from './FilmPreview.astro';
+import PreviewSwitch from './PreviewSwitch.astro';
+import { clips } from '../data/previewClips';
+
+interface Props { control: 'language' | 'style' | 'files' }
+const { control } = Astro.props;
+const legend = {
+  language: 'Preview subtitle languages',
+  style: 'Preview subtitle styles',
+  files: 'Subtitle files',
+};
+const tracks = [
+  { lang: 'en', label: 'English', file: 'aurora.en.vtt', kind: 'captions' },
+  { lang: 'es', label: 'Spanish', file: 'aurora.es.vtt', kind: 'subtitles' },
+] as const;
+const options = control === 'language' ? ['Both', 'English', 'Spanish'] : ['Classic', 'Outline', 'Boxed'];
+---
+
+<fieldset class="caption-sample">
+  <legend class="sr-only">{legend[control]}</legend>
+  {control !== 'style' ? (
+    <FilmPreview mode="dialogue" {...clips.narration}>
+      <Fragment slot="tracks">
+        {tracks.map(({ lang, label, file, kind }) => <track {kind} src={`/${file}`} srclang={lang} {label} />)}
+      </Fragment>
+      <div class="captions">
+        <span lang="es">Hasta que me levanté y salí</span>
+        <span lang="en">Till rising and gliding out</span>
+      </div>
+    </FilmPreview>
+  ) : (
+    <FilmPreview mode="dialogue" {...clips.dialogue}>
+      <track slot="tracks" kind="captions" src="/films/dialogue.en.vtt" srclang="en" label="English" />
+      <div class="captions"><span lang="en">Yeah, on that stretch of road right above El Matador.</span></div>
+    </FilmPreview>
+  )}
+  {control === 'files' ? (
+    <div class="files">
+      {tracks.map(({ lang, label, file }) => (
+        <PreviewSwitch name={`subtitle-${lang}`}>
+          <span class="track">{label} <code>{file}</code></span>
+        </PreviewSwitch>
+      ))}
+    </div>
+  ) : (
+    <div class="options">
+      {options.map((option, i) => (
+        <label><input name={control} type="radio" value={option} checked={i === 0} /><span>{option}</span></label>
+      ))}
+    </div>
+  )}
+</fieldset>
+
+<style>
+  .caption-sample { min-width: 0; }
+  .caption-sample :global(.dialogue) { aspect-ratio: 16/9; min-height: 200px; border-radius: var(--guide-radius); }
+  .captions {
+    position: absolute; inset: auto 5% 9%; display: grid; justify-items: center; gap: .25em;
+    font: 600 max(14px, 3.75cqi)/1.25 system-ui, sans-serif; text-wrap: balance;
+    text-align: center; text-shadow: 0 1px 4px black, 0 2px 12px black;
+  }
+  .captions span[lang=es] { color: #ffe483; font-size: .9em; }
+  .caption-sample:has([value=English]:checked, [name=subtitle-es]:not(:checked)) [lang=es],
+  .caption-sample:has([value=Spanish]:checked, [name=subtitle-en]:not(:checked)) [lang=en] { display: none; }
+  .caption-sample:has([value=Outline]:checked) .captions span {
+    color: #ffe483; -webkit-text-stroke: .14em black; paint-order: stroke fill;
+  }
+  .caption-sample:has([value=Boxed]:checked) .captions span {
+    border-radius: .2em; background: rgb(0 0 0 / .88); padding: .15em .35em;
+  }
+  .files {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 16px var(--guide-group); margin-top: 20px;
+  }
+  .files :global(.preview-switch) { flex-direction: row-reverse; justify-content: flex-end; gap: 12px; }
+  .track { font-weight: var(--w-strong); overflow-wrap: anywhere; }
+  .track code { display: block; font: .8125rem/1.5 var(--font-mono); color: var(--text-muted); }
+  .options { margin-top: 16px; display: flex; justify-content: center; gap: 12px; }
+  label { position: relative; }
+  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  label > span {
+    display: grid; place-items: center; padding: 0 .6em; min-height: 44px;
+    font-size: .9375rem; color: var(--text-muted); border-bottom: 2px solid transparent;
+  }
+  label:hover span, :checked + span { color: var(--text); }
+  :checked + span { border-color: currentColor; }
+  :focus-visible + span { outline: 2px solid currentColor; outline-offset: 2px; }
+  @media (forced-colors: active) { :checked + span { text-decoration: underline; } }
+</style>
