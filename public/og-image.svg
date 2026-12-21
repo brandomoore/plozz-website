@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640" role="img">
-  <title>Plozz — A free, open-source media player for Apple TV, iPhone and iPad.</title>
+  <title>Plozz — A free, open-source media player for Apple TV, Mac, iPhone and iPad.</title>
   <style>
     @font-face {
       font-family: Manrope;
@@ -74,6 +74,6 @@
   <g font-size="44" font-weight="530" letter-spacing="-1.35" fill="#f3f2f4">
     <text x="95" y="434">A free, open-source</text>
     <text x="95" y="487">media player for Apple TV,</text>
-    <text x="95" y="540">iPhone and iPad.</text>
+    <text x="95" y="540">Mac, iPhone and iPad.</text>
   </g>
 </svg>

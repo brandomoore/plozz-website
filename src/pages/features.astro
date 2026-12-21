@@ -23,7 +23,7 @@ import { clips } from '../data/previewClips';
 import { DOCS_URL, SOFTWARE_LD } from '../data/site';
 import '../styles/features.css';
 
-const title = 'Plozz features — Free native media player for Apple TV, iPhone and iPad';
+const title = 'Plozz features — Free native media player for Apple TV, Mac, iPhone and iPad';
 const description =
   'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. One free, open-source player for Plex, Jellyfin, Emby, Silo, NAS and IPTV.';
 const playback = [
@@ -39,13 +39,13 @@ const playback = [
   <main class="features">
     <PageHero
       title="One native player. Completely free."
-      lead="Plozz brings Plex, Jellyfin, Emby, Silo, network shares and IPTV together on Apple TV, iPhone and iPad. Open source, with no ads or subscriptions."
+      lead="Plozz brings Plex, Jellyfin, Emby, Silo, network shares and IPTV together on Apple TV, Mac, iPhone and iPad. Open source, with no ads or subscriptions."
     >
       <FilmPreview mode="cinema" {...clips.cinema} />
     </PageHero>
 
     <PageSection id="playback" layout="demo" headingId="does-everything-need-transcoding" title="Built for 4K Blu-ray remuxes">
-      <p slot="intro">Your NAS serves the file. <a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes the original video on your Apple TV, iPhone or iPad.</p>
+      <p slot="intro">Your NAS serves the file. <a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes the original video on your device.</p>
       <PreviewSelector name="engine" label="Explore playback features" views={playback}>
         <EngineArt slot="picture" view="picture" />
         <EngineArt slot="audio" view="audio" />
@@ -155,7 +155,7 @@ const playback = [
       <Fragment slot="intro">
         <p>Arrange Home on your iPhone and open it on Apple TV. iCloud Sync brings your profiles, preferences, server details and watchlist along.</p>
         <p>Keep supported sign-ins in iCloud Keychain on iPhone and iPad. <a href="/privacy/#diagnostics">You control diagnostics.</a></p>
-        <a class="feature-link" href="https://github.com/brandomoore/Plozz/tree/main/Sources/AppShellMac">Follow native Mac development</a>
+        <a class="feature-link" href="/testflight/#mac">Explore the free native macOS beta</a>
       </Fragment>
       <div class="sync-preview">
         <img src={tablet.src} width={tablet.width} height={tablet.height} alt="Plozz Home on iPad" loading="lazy" />

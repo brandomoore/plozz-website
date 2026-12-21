@@ -167,7 +167,7 @@ test('every page uses the current image revision for Open Graph and Twitter', ()
 
 test('homepage search and share titles include every supported device', () => {
   const title = plain(home.match(/<title>([\s\S]*?)<\/title>/)[1]);
-  assert.match(title, /Apple TV, iPhone and iPad/);
+  assert.match(title, /Apple TV, Mac, iPhone and iPad/);
   assert.equal(metadata(home, 'og:title'), title);
   assert.equal(metadata(home, 'twitter:title'), title);
 });
@@ -208,7 +208,7 @@ test('every page uses the supplied wordmark for site identity and its favicon', 
 
 test('alternative landing page is indexable with focused, consistent search and social metadata', () => {
   const title = plain(landing.match(/<title>([\s\S]*?)<\/title>/)[1]);
-  assert.match(title, /Free Infuse alternative for Apple TV, iPhone and iPad/);
+  assert.match(title, /Free Infuse alternative for Apple TV, Mac, iPhone and iPad/);
   assert.equal(metadata(landing, 'og:title'), title);
   assert.equal(metadata(landing, 'twitter:title'), title);
   assert.match(metadata(landing, 'description'), /free Infuse alternative.*open-source.*AetherEngine/);
@@ -446,7 +446,7 @@ test('all six source guides identify the same free app and link to relevant inst
 test('the hero introduces the player with three device home screens and one download action', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), homeCopy.hero);
-  assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
+  assert.match(plain(hero), /free, open-source media player for Apple TV, Mac, iPhone and iPad/i);
   assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
   const stage = hero.match(/<div\b[^>]*class="studio-stage"[^>]*>/)[0];
   assert.match(stage, /role="img"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
@@ -500,7 +500,7 @@ test('TestFlight page explains the beta and provides verified device-specific jo
   assert(metadata(html, 'description').includes('beta'));
   for (const phrase of [
     'These are test builds.', 'Expect bugs', 'replaces the App Store copy',
-    "don't install side by side", '90 days', 'iPhone and iPad', 'Apple TV',
+    "don't install side by side", '90 days', 'iPhone and iPad', 'Apple TV', 'native macOS beta',
     'same App Store account', "waiting for Apple's review", 'Stop Testing',
     'Discord bug reports sync to public GitHub issues.', 'beta usage, crash information',
   ]) assert(content.includes(phrase), `Missing beta guidance: ${phrase}`);
@@ -558,7 +558,7 @@ test('each homepage tracker logo has a searchable name and links to its matching
 test('feature and source pages name the features visitors can try', () => {
   const features = built('features/index.html');
   const hero = plain(features.match(/<section\b[^>]*class="page-section page-hero[^"]*"[\s\S]*?<\/section>/)[0]);
-  for (const term of ['native', 'free', 'Plex', 'Jellyfin', 'Emby', 'Silo', 'network shares', 'IPTV', 'Apple TV, iPhone and iPad']) {
+  for (const term of ['native', 'free', 'Plex', 'Jellyfin', 'Emby', 'Silo', 'network shares', 'IPTV', 'Apple TV, Mac, iPhone and iPad']) {
     assert(hero.includes(term), term);
   }
   for (const route of ['features', 'plex', 'jellyfin', 'emby', 'silo', 'network-shares']) {
@@ -815,11 +815,13 @@ test('the Native Player comparison describes Plozz beta audio without speculatin
   assert.doesNotMatch(plain(comparisons), /on-device audio decoding|patented|unlicensed|Native Player is (?:a )?paid/i);
 });
 
-test('device FAQs distinguish the iPad app on Mac from a native Mac release', () => {
+test('device FAQs distinguish the free native macOS beta from the App Store iPad app', () => {
   for (const html of [home, comparisons, landing]) {
     const faq = structured(html).find(item => item['@type'] === 'FAQPage');
-    assert(faq.mainEntity.some(item => /iPad app.*Apple silicon Macs.*macOS 15.*native Mac app is in development/i.test(item.acceptedAnswer.text)));
-    assert.equal(structured(html).find(item => item['@type'] === 'SoftwareApplication').offers.price, '0');
+    assert(faq.mainEntity.some(item => /free native macOS beta.*iPad app.*App Store.*Apple silicon Macs.*macOS 15/i.test(item.acceptedAnswer.text)));
+    const app = structured(html).find(item => item['@type'] === 'SoftwareApplication');
+    assert.equal(app.offers.price, '0');
+    assert.match(app.operatingSystem, /\bmacOS\b/);
   }
 });
 

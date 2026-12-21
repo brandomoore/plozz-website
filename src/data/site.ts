@@ -13,7 +13,7 @@ export const SOFTWARE_LD = {
   '@id': `${SITE}/#app`,
   name: 'Plozz',
   applicationCategory: 'MultimediaApplication',
-  operatingSystem: 'tvOS, iOS, iPadOS',
+  operatingSystem: 'tvOS, macOS, iOS, iPadOS',
   url: SITE,
   downloadUrl: APP_STORE_URL,
   installUrl: APP_STORE_URL,

@@ -40,7 +40,7 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
     </div>
   </div>
   <button type="button" class="kit" aria-label="Play preview with Apple TV remote"><img src={kit.src} width={kit.width} height={kit.height} loading="lazy" alt="Apple TV box and remote"></button>
-  <figcaption>iPad app on Apple silicon</figcaption>
+  <figcaption>iPad app shown · <a href="/testflight/#mac">Free native macOS beta</a></figcaption>
 </figure>
 </div>
 
@@ -159,6 +159,7 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
   [data-frame=phone] .home img[data-screen=phone] { opacity: 1; transition-delay: .12s; }
   .home img[data-screen=mac] { top: 9.5%; height: 90.5%; object-position: center 12%; }
   figcaption { position: absolute; bottom: 0; color: var(--text-muted); font-size: .875rem; }
+  figcaption a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; padding-block: 13px; }
   figure:not([data-frame=mac]) figcaption { display: none; }
   .home:focus-visible { outline-offset: -4px; border-radius: inherit; }
   [data-frame=tv] .device { width: 85%; height: 48.22cqw; transform: translateY(-7.86cqw); }

@@ -12,8 +12,8 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 ---
 
 <Layout
-  title="Plozz TestFlight beta — Join on Apple TV, iPhone and iPad"
-  description="Try upcoming Plozz changes in the TestFlight beta. Learn what to expect, how to join on your device, and how to return to the App Store release."
+  title="Plozz TestFlight beta — Apple TV, Mac, iPhone and iPad"
+  description="Try the free native macOS beta or test upcoming Plozz features on Apple TV, iPhone and iPad. Learn how to join TestFlight and return to the App Store release."
 >
   <SiteHeader />
 
@@ -21,7 +21,7 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
     <PageHero
       art="hardware"
       title="Try the Plozz beta."
-      lead="Early Plozz builds for Apple TV, iPhone and iPad. Help test upcoming changes before they reach the App Store."
+      lead="Try the free native app for macOS or test upcoming features on Apple TV, iPhone and iPad."
     >
       <Fragment slot="actions">
         <a class="btn btn-primary btn-lg btn-cta" href={TESTFLIGHT_URL} target="_blank" rel="noopener">
@@ -43,6 +43,8 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 
     <PageSection class="reference-section" layout="index" headingId="how-to-join" title="Join on your device.">
       <div class="beta-copy">
+        <h3 id="mac">Mac</h3>
+        <p>For the free native macOS beta, open your Mac beta invitation in <a href={TESTFLIGHT_APP}>TestFlight</a>. The <a href={`${APP_STORE_URL}?platform=mac`}>iPad app</a> is also free on Apple silicon Macs running macOS 15 or later.</p>
         <h3>iPhone and iPad</h3>
         <ol>
           <li>Install <a href={TESTFLIGHT_APP}>Apple's TestFlight app</a>.</li>
@@ -84,6 +86,7 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 </Layout>
 
 <style>
+  #mac { scroll-margin-top: calc(var(--site-header-height) + 24px); }
   .beta-copy {
     max-width: 62ch;
     color: var(--text-muted);

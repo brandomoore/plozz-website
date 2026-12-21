@@ -13,8 +13,8 @@ import hardware from '../assets/hero/studio-hardware.webp';
 import { APP_STORE_URL, SOFTWARE_LD } from '../data/site';
 import '../styles/tv-frame.css';
 
-const title = 'Free Infuse alternative for Apple TV, iPhone and iPad — Plozz';
-const description = 'Plozz is a free Infuse alternative for Apple TV, iPhone and iPad. Customize your library and play 4K MKV files with the open-source AetherEngine.';
+const title = 'Free Infuse alternative for Apple TV, Mac, iPhone and iPad — Plozz';
+const description = 'Plozz is a free Infuse alternative for Apple TV, Mac, iPhone and iPad. Customize your library and play 4K MKV files with the open-source AetherEngine.';
 
 const faqs = [
   {
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: 'Can I use Plozz as a free Infuse alternative on Mac?',
-    a: 'Apple lists the iPad app for Apple silicon Macs with macOS 15 or later. A dedicated native Mac app is in development.',
+    a: 'Yes. Try the free native macOS beta or download the iPad app from the App Store on Apple silicon Macs running macOS 15 or later.',
   },
   {
     q: 'Can I watch offline on iPhone and iPad?',
@@ -60,7 +60,7 @@ const faqLd = {
   <main>
     <PageHero
       title="A free Infuse alternative."
-      lead="Play 4K movies in a native interface you can make your own. Plozz is completely free and open source on Apple TV, iPhone and iPad."
+      lead="Play 4K movies in a native interface you can make your own. Plozz is completely free and open source on Apple TV, Mac, iPhone and iPad."
     >
       <figure slot="artwork" class="tv-stage" data-frame="tv">
         <div class="device">
@@ -114,7 +114,7 @@ const faqLd = {
       <div class="alternatives-copy">
         <p><a href="/formats/">4K MKV, Dolby Vision, HDR10+ and more</a></p>
         <p><a href="/apple-tv-audio-passthrough/">Experimental HDMI passthrough in the Apple TV beta</a></p>
-        <p><a href={`${APP_STORE_URL}?platform=mac`}>Plozz on Mac</a></p>
+        <p><a href="/testflight/#mac">Native macOS beta</a> or <a href={`${APP_STORE_URL}?platform=mac`}>iPad app for Mac</a></p>
         <p><a href="/apple-tv-media-players/">Compare Plozz with other Apple TV clients</a></p>
         <p class="attribution">Plozz is a GPL-3.0 project, not affiliated with Firecore.</p>
       </div>

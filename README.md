@@ -1,13 +1,14 @@
 # plozz-website
 
 The marketing website for **[Plozz](https://github.com/brandomoore/Plozz)** — a
-free, open-source media player for Apple TV, iPhone, and iPad that plays from
+free, open-source media player for Apple TV, Mac, iPhone, and iPad that plays from
 your own Jellyfin, Plex, Emby and Silo servers, network shares and IPTV / Live TV sources.
 
 Live at **[plozz.app](https://plozz.app)**.
 
 Download **[Plozz Player on the App Store](https://apps.apple.com/app/plozz-player/id6782668147)**
-for Apple TV, iPhone and iPad.
+for Apple TV, iPhone and iPad, or use the iPad app on Apple silicon Macs.
+The native macOS app is available in beta.
 
 User guides live at **[docs.plozz.app](https://docs.plozz.app)** in the separate
 [plozz-docs repository](https://github.com/brandomoore/plozz-docs). Its daily
@@ -409,7 +410,7 @@ Swiftfin can do in Plozz. Readers select a player in place. Infuse appears
 first; the Native Player FAQ links directly to `#native-player`. Keep the
 panels focused on Plozz, with dated official sources below the comparisons.
 Distinguish experimental HDMI passthrough in the Apple TV beta from the
-App Store release, and the iPad app on Apple silicon from native Mac development.
+App Store release, and the iPad app on Apple silicon from the native macOS beta.
 
 [`src/pages/live-tv.astro`](src/pages/live-tv.astro) covers IPTV / Live TV,
 including M3U/Xtream sources, XMLTV, Multiview and scheduled library channels.
@@ -494,8 +495,8 @@ npm run -s visibility -- --sheet > build/visibility/samples.csv
 ```
 
 For real results, use one worksheet per round. It covers Jellyfin, Plex, Emby
-and Silo on Apple TV, iPhone, iPad and Mac. The benchmark includes Mac searches
-independently of the platforms advertised in the published server guides.
+and Silo on Apple TV, iPhone, iPad and Mac. The server guide audit checks
+that all four devices appear in each title and introduction.
 Use the unchanged, unbranded queries in
 fresh conversations or searches. Record the date (`YYYY-MM-DD`), consistent
 context (country, language, product/model and search mode), and
@@ -623,7 +624,7 @@ MIT — see [LICENSE](LICENSE).
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/brandomoore/Mozz" title="Mozz — Your music, wherever it lives"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/mozz-dark.svg" /><img src="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/mozz-light.svg" height="40" alt="Mozz" /></picture></a>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/brandomoore/Plozz" title="Plozz — Movies &amp; TV on Apple TV, iPhone &amp; iPad"><img src="public/plozz-wordmark.svg" height="40" alt="Plozz" /></a>
+  <a href="https://github.com/brandomoore/Plozz" title="Plozz — Movies &amp; TV on Apple TV, Mac, iPhone &amp; iPad"><img src="public/plozz-wordmark.svg" height="40" alt="Plozz" /></a>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/brandomoore/strozz" title="Strozz — Twitch on Apple TV, with real emotes"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/strozz-dark.svg" /><img src="https://raw.githubusercontent.com/brandomoore/brando/main/logos/lockups/strozz-light.svg" height="40" alt="Strozz" /></picture></a>
 </p>

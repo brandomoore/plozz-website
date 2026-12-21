@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-People evaluating Plozz as a native media and IPTV player for Apple TV, iPhone, and iPad. They may use Jellyfin, Plex, Emby, Silo, direct network storage, or their own IPTV accounts and playlists.
+People evaluating Plozz as a free media and IPTV player for Apple TV, Mac, iPhone, and iPad. They may use Jellyfin, Plex, Emby, Silo, direct network storage, or their own IPTV accounts and playlists. Distinguish the native macOS beta from the App Store iPad app on Apple silicon Macs.
 
 ## Product Purpose
 

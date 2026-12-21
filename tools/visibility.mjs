@@ -8,8 +8,7 @@ import robotsParser from 'robots-parser';
 
 const site = 'https://plozz.app';
 const servers = ['Jellyfin', 'Plex', 'Emby', 'Silo'];
-const guideDevices = ['Apple TV', 'iPhone', 'iPad'];
-const devices = [...guideDevices, 'Mac'];
+const devices = ['Apple TV', 'iPhone', 'iPad', 'Mac'];
 const engines = ['Google', 'ChatGPT', 'Gemini', 'Claude'];
 const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot'];
 const aiPrompts = [
@@ -79,7 +78,7 @@ export function inspect({ server, html, headers = '', robots, sitemap, homepageL
     const absent = identity.filter(word => !new RegExp(`\\b${word}\\b`, 'i').test(normalize(text)));
     if (absent.length) missing.push(`${label}: ${absent.join(', ')}`);
   }
-  const deviceGaps = guideDevices.filter(device => !intro.includes(device) || !title.includes(device));
+  const deviceGaps = devices.filter(device => !intro.includes(device) || !title.includes(device));
   return { url, title, description, intro, missing, deviceGaps, googleExtended };
 }
 
