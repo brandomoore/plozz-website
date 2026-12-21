@@ -379,7 +379,7 @@ test('all six source guides identify the same free app and link to relevant inst
   }
 });
 
-test('the hero introduces the player with three device home screens and one download action', () => {
+test('the hero keeps the App Store primary and links directly to the Intel Mac beta', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), homeCopy.hero);
   assert.match(plain(hero), /free, open-source media player for Apple TV, iPhone and iPad/i);
@@ -397,8 +397,11 @@ test('the hero introduces the player with three device home screens and one down
   assert.match(controls[0][0], /aria-label="Pause animation"[^>]*hidden/);
   assert.doesNotMatch(home.match(/<header\b[\s\S]*?<\/header>/)[0], /apps\.apple\.com/);
   const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
-  assert.equal(links.length, 1);
+  assert.equal(links.length, 2);
   assert.equal(plain(links[0][2]), 'Download on the App Store');
+  assert.equal(plain(links[1][2]), 'Download for Intel Mac');
+  assert.match(links[1][1], /href="https:\/\/github\.com\/brandomoore\/Plozz\/releases\/download\/release\/\d+(\.\d+)*\/Plozz-Intel\.dmg"/);
+  assert.match(plain(hero), /Beta · macOS 15\+/);
   assert.match(links[0][1], /\bbtn-primary\b/);
   assert.match(links[0][1], /href="https:\/\/apps\.apple\.com\/app\/plozz-player\/id6782668147"/);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
