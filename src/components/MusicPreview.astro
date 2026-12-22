@@ -1,12 +1,39 @@
 ---
+import { Icon } from 'astro-icon/components';
 import tabletAlbum from '../assets/music/ipad-album.webp';
 import phoneAlbum from '../assets/music/iphone-album.webp';
+import lyrics from '../assets/music/crumbling-castle.lrc?raw';
+
+const cues = Array.from(lyrics.matchAll(/^\[(\d+):(\d+\.\d+)\](.*)$/gm), ([, minutes, seconds, text]) => ({
+  time: Number(minutes) * 60 + Number(seconds),
+  text: text.trim(),
+}));
+if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)) {
+  throw new Error('Expected ordered timestamps in crumbling-castle.lrc');
+}
 ---
 
 <div class="music-preview">
   <div class="tablet">
-    <img src={tabletAlbum.src} width={tabletAlbum.width} height={tabletAlbum.height} loading="lazy"
-      alt="Crumbling Castle open in Plozz on iPad alongside the Polygondwanaland track queue" />
+    <div class="screen" role="group" aria-label="Crumbling Castle in Plozz on iPad">
+      <img src={tabletAlbum.src} width={tabletAlbum.width} height={tabletAlbum.height} loading="lazy"
+        alt="Crumbling Castle with the Polygondwanaland cover and synced lyrics on iPad" />
+      <audio preload="none" crossorigin="anonymous"
+        data-src="https://archive.org/download/polygondwanaland/King%20Gizzard%20%26%20The%20Lizard%20Wizard%20-%20Polygondwanaland%20-%2001%20Crumbling%20Castle.mp3"></audio>
+      <div class="lyrics" aria-label="Synced lyrics" role="group">
+        <div class="lines">
+          {cues.map(({ time, text }, i) => <span data-time={time.toFixed(2)} aria-current={i === 0 ? 'true' : undefined}>{text || '♪'}</span>)}
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <input type="range" aria-label="Seek in Crumbling Castle" min="0" max="644" step="1" value="348" />
+        <div class="times" aria-hidden="true"><span></span><span></span></div>
+        <button class="toggle" type="button" aria-label="Play Crumbling Castle">
+          <Icon name="ph:play-fill" aria-hidden="true" />
+          <Icon name="ph:pause-fill" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
   </div>
   <div class="phone">
     <img src={phoneAlbum.src} width={phoneAlbum.width} height={phoneAlbum.height} loading="lazy"
@@ -17,24 +44,134 @@ import phoneAlbum from '../assets/music/iphone-album.webp';
       <a href="https://kinggizzard.bandcamp.com/track/crumbling-castle">Crumbling Castle</a>
       <span>King Gizzard &amp; the Lizard Wizard</span>
     </div>
-    <button type="button" hidden>Load Bandcamp player</button>
-    <template>
-      <iframe title="Crumbling Castle by King Gizzard & the Lizard Wizard on Bandcamp"
-        src="https://bandcamp.com/EmbeddedPlayer/track=4074053307/size=small/bgcol=333333/linkcol=ffffff/artwork=none/transparent=true/"
-        height="42" referrerpolicy="no-referrer"></iframe>
-    </template>
+    <button class="listen" type="button" hidden>Play with sound</button>
+    <span role="status"></span>
   </div>
 </div>
 
 <script>
-  const track = document.querySelector('.music-preview .track')!;
-  const button = track.querySelector('button')!;
-  const player = track.querySelector('template')!.content.querySelector('iframe')!;
-  button.addEventListener('click', () => {
-    button.replaceWith(player);
-    player.focus();
-  });
-  button.hidden = false;
+  const root = document.querySelector<HTMLElement>('.music-preview')!;
+  const audio = root.querySelector('audio')!;
+  const controls = root.querySelector<HTMLElement>('.controls')!;
+  const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
+  const listen = root.querySelector<HTMLButtonElement>('.listen')!;
+  const status = root.querySelector<HTMLElement>('[role="status"]')!;
+  const seek = root.querySelector('input')!;
+  const [elapsed, remaining] = root.querySelectorAll('.times span');
+  const lines = root.querySelector<HTMLElement>('.lines')!;
+  const cues = [...lines.querySelectorAll('span')].map(line => ({ line, time: Number(line.dataset.time) }));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = Number(seek.max);
+  const previewFrom = seek.valueAsNumber;
+  const previewLength = 26;
+  let position = previewFrom;
+  let active = 0;
+  let preview = !motion.matches;
+  let visible = false;
+  let animation = 0;
+  let previewStart = 0;
+  let displayedSecond = -1;
+
+  const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  function centerLine(animate = false) {
+    const line = cues[active].line;
+    lines.classList.toggle('advancing', animate);
+    lines.style.transform = `translateY(-${line.offsetTop + line.offsetHeight * .34}px)`;
+  }
+
+  function paint(time: number) {
+    position = Math.max(0, Math.min(duration, time));
+    const second = Math.floor(position);
+    if (second !== displayedSecond) {
+      displayedSecond = second;
+      seek.valueAsNumber = second;
+      seek.style.setProperty('--progress', `${100 * second / duration}%`);
+      elapsed.textContent = clock(second);
+      remaining.textContent = `−${clock(duration - second)}`;
+      seek.setAttribute('aria-valuetext', `${clock(second)} of ${clock(duration)}`);
+    }
+    if (position >= cues[active].time && position < (cues[active + 1]?.time ?? Infinity)) return;
+    const next = Math.max(0, cues.findLastIndex(cue => cue.time <= position));
+    if (next === active) return;
+    const advance = Math.abs(next - active) === 1 || (preview && next < active);
+    cues[active].line.removeAttribute('aria-current');
+    active = next;
+    cues[active].line.setAttribute('aria-current', 'true');
+    cues.forEach(({ line }, i) => {
+      const distance = String(Math.min(4, Math.abs(i - active)));
+      if (line.dataset.distance !== distance) line.dataset.distance = distance;
+    });
+    centerLine(advance);
+  }
+
+  function sync() {
+    const playing = preview || !audio.paused;
+    toggle.classList.toggle('playing', playing);
+    toggle.ariaLabel = preview ? 'Pause lyrics preview' : `${playing ? 'Pause' : 'Play'} Crumbling Castle`;
+    listen.textContent = audio.paused ? 'Play with sound' : 'Pause';
+    cancelAnimationFrame(animation);
+    if (visible && !document.hidden && playing && !audio.error) {
+      previewStart = performance.now() - (position - previewFrom) * 1000;
+      animation = requestAnimationFrame(tick);
+    }
+  }
+
+  // Loop a verse silently, avoiding long instrumental breaks. Once requested,
+  // the full song drives the lyrics directly, including during buffering and seeks.
+  function tick(now: number) {
+    paint(preview ? previewFrom + Math.max(0, now - previewStart) / 1000 % previewLength : audio.currentTime);
+    animation = requestAnimationFrame(tick);
+  }
+
+  function stopPreview() {
+    preview = false;
+    sync();
+  }
+
+  function unavailable() {
+    status.textContent = 'Audio unavailable. Open Crumbling Castle on Bandcamp.';
+    sync();
+  }
+
+  function toggleAudio() {
+    stopPreview();
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    status.textContent = '';
+    if (!audio.src || audio.error) {
+      audio.src = audio.dataset.src!;
+      audio.currentTime = position;
+    }
+    if (audio.ended || position >= duration) audio.currentTime = 0;
+    audio.play().catch(error => {
+      if (error.name !== 'AbortError') unavailable();
+    });
+  }
+
+  toggle.onclick = () => preview ? stopPreview() : toggleAudio();
+  listen.onclick = toggleAudio;
+  seek.oninput = () => {
+    stopPreview();
+    paint(seek.valueAsNumber);
+    if (audio.src) audio.currentTime = position;
+  };
+  audio.onseeked = () => paint(audio.currentTime);
+  audio.onplay = sync;
+  audio.onpause = () => { paint(audio.currentTime); sync(); };
+  audio.onerror = unavailable;
+  motion.onchange = () => { if (motion.matches) stopPreview(); };
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(root.querySelector('.tablet')!);
+  new ResizeObserver(() => centerLine()).observe(lines);
+  paint(position);
+  controls.hidden = listen.hidden = false;
+  sync();
 </script>
 
 <style>
@@ -49,7 +186,54 @@ import phoneAlbum from '../assets/music/iphone-album.webp';
   .tablet { border-radius: 4.1% / 5.8%; }
   .phone { border-radius: 16% / 7.6%; }
   img { width: 100%; height: auto; }
-  .tablet img { border-radius: 2% / 2.9%; }
+  .screen {
+    position: relative; isolation: isolate; container-type: inline-size; overflow: hidden;
+    border-radius: 2% / 2.9%; color: white; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  .lyrics {
+    position: absolute; inset: 5% 2% 10% 52%; overflow: hidden;
+    mask-image: linear-gradient(transparent, black 9%, black 89%, transparent);
+  }
+  .lines { position: relative; top: 34%; font-size: 2.4cqi; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+  .lines span {
+    display: block; margin-bottom: 2.15cqi; transform-origin: left;
+    transform: scale(.97); color: rgb(255 255 255 / .4);
+  }
+  .lines [aria-current="true"] { color: white; transform: none; }
+  .lines [data-distance="2"] { filter: blur(.09cqi); opacity: .7; }
+  .lines [data-distance="3"] { filter: blur(.18cqi); opacity: .5; }
+  .lines [data-distance="4"] { filter: blur(.28cqi); opacity: .5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lines.advancing { transition: transform .62s cubic-bezier(.22, .86, .28, 1.03); }
+    /* Only the current lyric gets white text. Animate depth, not the highlight. */
+    .lines.advancing span { transition: opacity .38s, filter .46s, transform .46s; }
+  }
+  .toggle {
+    position: absolute; left: 25%; top: 85.6%; transform: translate(-50%, -50%);
+    width: max(44px, 7cqi); height: max(44px, 7cqi); padding: 0; border: 0;
+    border-radius: 50%; background: transparent; color: white; cursor: pointer;
+  }
+  .toggle svg { margin: auto; width: 4.1cqi; height: 4.1cqi; }
+  .toggle.playing svg:first-child, .toggle:not(.playing) svg:last-child { display: none; }
+  .toggle:hover { background: #ffffff1a; }
+  input {
+    appearance: none; position: absolute; left: 5.65%; width: 38.7%; top: 74%;
+    transform: translateY(calc(-50% - var(--lift))); padding: calc(2 * var(--lift)) 0 0;
+    height: 44px; margin: 0; background: none; cursor: pointer;
+    --lift: clamp(0px, 44px - 8cqi, 18px);
+    --bar: linear-gradient(to right, #ffffff52 var(--progress), #ffffff1a var(--progress));
+  }
+  @container (width < 326px) {
+    .toggle { top: auto; bottom: 0; transform: translateX(-50%); padding-bottom: calc(20cqi - 44px); }
+  }
+  input::-webkit-slider-runnable-track { height: .82cqi; border-radius: var(--r-pill); background: var(--bar); }
+  input::-moz-range-track { height: .82cqi; border-radius: var(--r-pill); background: var(--bar); }
+  input::-webkit-slider-thumb { appearance: none; width: 0; }
+  input::-moz-range-thumb { width: 0; border: none; }
+  .times {
+    position: absolute; top: 76.6%; left: 5.65%; width: 38.7%; display: flex; justify-content: space-between;
+    color: #ffffff99; font-size: 1.04cqi; font-variant-numeric: tabular-nums; pointer-events: none;
+  }
   .phone img { border-radius: 14.5% / 6.7%; }
   .track {
     grid-column: 1 / -1; display: flex; align-items: center; justify-content: center;
@@ -58,13 +242,13 @@ import phoneAlbum from '../assets/music/iphone-album.webp';
   .credit { display: grid; color: var(--text-muted); }
   .credit a { justify-self: start; color: var(--text); font-weight: var(--w-strong); }
   .credit a:hover { text-decoration: underline; }
-  button {
+  .listen {
     border: 1px solid var(--border-bright); border-radius: var(--r-pill); background: var(--bg-card);
     color: var(--text); font: inherit; min-height: 44px; padding-inline: 18px; cursor: pointer;
   }
-  button:hover { background: var(--rule); }
-  :is(button, a, iframe):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  iframe { border: 0; width: min(100%, 420px); }
+  .listen:hover { background: var(--rule); }
+  [role="status"]:empty { display: none; }
+  :is(button, a, input):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   @media (width < 768px) {
     .music-preview { display: contents; }
     .tablet { grid-column: 1 / -1; }

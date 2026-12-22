@@ -5,7 +5,7 @@ import { parseFragment } from 'parse5';
 export const siteDefaults = new Map();
 export const optionalCopyFields = new Set();
 const excluded = new Set(['script', 'style', 'svg', 'template', 'noscript', 'textarea', 'select', 'code']);
-const skipClasses = new Set(['sr-only', 'github-stars', 'denselab', 'spoillab', 'film-preview', 'donate-amounts']);
+const skipClasses = new Set(['sr-only', 'github-stars', 'denselab', 'spoillab', 'film-preview', 'music-preview', 'donate-amounts']);
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const escapeAttr = text => escapeText(text).replaceAll('"', '&quot;');

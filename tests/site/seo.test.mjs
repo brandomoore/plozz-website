@@ -857,14 +857,20 @@ test('music is a cross-platform feature on Home, Features and supported server p
     const music = html.match(/<section\b[^>]*id="music"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert(music);
     assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
-    assert.doesNotMatch(music, /<(?:audio|video)\b/);
+    const audio = music.match(/<audio\b[^>]*>/)?.[0];
+    assert.match(audio, /preload="none"/);
+    assert.match(audio, /data-src="https:\/\/archive\.org\/download\/polygondwanaland\/[^"]+\.mp3"/);
+    assert.doesNotMatch(audio, /\s(?:src=|autoplay\b)/);
     assert.match(music, /href="https:\/\/kinggizzard\.bandcamp\.com\/track\/crumbling-castle"/);
-    const embed = music.match(/<template\b[^>]*>([\s\S]*?)<\/template>/)?.[1];
-    assert.match(embed, /<iframe\b[^>]*src="https:\/\/bandcamp\.com\/EmbeddedPlayer\/track=4074053307\//);
-    assert.doesNotMatch(music.replace(embed, ''), /<iframe\b/);
-    const tablet = music.match(/<img\b[^>]*src="([^"]*ipad-album\.[^"]+)"[^>]*alt="Crumbling Castle[^"]*iPad[^"]*Polygondwanaland[^"]*queue/);
+    assert.doesNotMatch(music, /<iframe\b/);
+    const tablet = music.match(/<img\b[^>]*src="([^"]*ipad-album\.[^"]+)"[^>]*alt="Crumbling Castle[^"]*synced lyrics on iPad/);
     assert(tablet);
     assert(readFileSync(new URL(`../../dist${tablet[1]}`, import.meta.url)).length);
+    assert.match(music, /<button\b[^>]*aria-label="Play Crumbling Castle"/);
+    assert.match(music, /<input\b[^>]*type="range"[^>]*aria-label="Seek in Crumbling Castle"/);
+    const cues = [...music.matchAll(/data-time="([\d.]+)"/g)].map(([, time]) => Number(time));
+    assert(cues.length > 1 && cues.every((time, i) => time < 644 && (!i || cues[i - 1] < time)));
+    assert.equal(music.match(/aria-current="true"/g)?.length, 1);
     assert.match(music, /<img\b[^>]*src="[^"]*iphone-album\.[^"]+"[^>]*alt="Crumbling Castle[^"]*iPhone[^"]*Polygondwanaland/);
     if (html !== features) assert.match(music, /href="\/features\/#music"/);
   }

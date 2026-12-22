@@ -643,17 +643,19 @@ Replace both older files when recutting. These URLs cache for a year.
 Only `/videos/*` runs Worker-first for Safari byte ranges; keep each clip
 under 3 MB because the Worker buffers the asset for partial responses.
 
-The native Now Playing stills in `src/assets/music/` show “Crumbling Castle”
+The Now Playing previews in `src/assets/music/` show “Crumbling Castle”
 from King Gizzard & the Lizard Wizard’s [Polygondwanaland](https://kinggizzardandthelizardwizard.com/polygondwanaland).
 The landscape 11-inch iPad Pro simulator capture uses Plozz revision
-`b237dd1e3e4d5137334e17bd85e450f89ad7f59b`, the native queue and a muted
-fixture playing silence. The iPhone capture uses `125ae1d21e38a26f21952460d01ba2806a12b5b5`.
+`b237dd1e3e4d5137334e17bd85e450f89ad7f59b` with its lyrics panel open.
+The web controls and supplied `crumbling-castle.lrc` cues replace the static
+transport, time and lyrics. The iPhone still uses `125ae1d21e38a26f21952460d01ba2806a12b5b5`.
 Both show Jason Galea’s [original public-domain cover](https://commons.wikimedia.org/wiki/File:Polygondwanaland.jpg)
-resized without cropping. Neither includes the recording or lyrics.
-`MusicPreview` loads the band’s [unmodified track](https://kinggizzard.bandcamp.com/track/crumbling-castle)
-in a separate Bandcamp player only on request. Keep the direct link for visitors
-without JavaScript, and the [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)
-and artwork credits on `/media-credits/`.
+resized without cropping. `MusicPreview` advances silently in view unless reduced motion
+is enabled. Only a visitor’s play action loads the [original MP3](https://archive.org/details/polygondwanaland);
+the media clock then drives the current line and scrubber. Keep the
+[Bandcamp link](https://kinggizzard.bandcamp.com/track/crumbling-castle) available without JavaScript.
+The [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) credit covers the
+unmodified recording. The timed lyrics were provided separately with permission.
 
 Pristine masters live in [`screenshots-src/`](screenshots-src/) and are **not**
 shipped as-is — Astro serves the re-encoded ladders under `public/screenshots/`.
