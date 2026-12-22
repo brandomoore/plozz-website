@@ -29,8 +29,8 @@ const description =
   'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. Stream music from Plex, Jellyfin or Emby. Free on Apple TV, Mac, iPhone and iPad.';
 const playback = [
   { id: 'picture', title: '4K direct play', detail: 'Play MKV in Dolby Vision, HDR10+ or HLG on compatible displays.' },
-  { id: 'audio', title: 'HDMI passthrough', detail: 'Let your receiver decode TrueHD and DTS-HD MA. Test each format in the Apple TV beta (experimental).' },
-  { id: 'disc', title: 'Blu-ray & DVD', detail: 'Jump to a chapter in a decrypted disc image or Blu-ray folder.' },
+  { id: 'audio', title: 'HDMI passthrough', detail: 'Receiver decoding for TrueHD and DTS-HD MA (experimental Apple TV beta).' },
+  { id: 'disc', title: 'Blu-ray & DVD', detail: 'Jump to chapters in decrypted disc images and Blu-ray folders.' },
 ] as const;
 ---
 
@@ -40,13 +40,13 @@ const playback = [
   <main class="features">
     <PageHero
       title="One native player. Completely free."
-      lead="Plozz brings Plex, Jellyfin, Emby, Silo, network shares and IPTV together on Apple TV, Mac, iPhone and iPad. Open source, with no ads or subscriptions."
+      lead="Combine Plex, Jellyfin, Emby, Silo, network shares and IPTV on Apple TV, Mac, iPhone and iPad."
     >
       <FilmPreview mode="cinema" {...clips.cinema} />
     </PageHero>
 
     <PageSection id="playback" layout="demo" headingId="does-everything-need-transcoding" title="Built for 4K Blu-ray remuxes">
-      <p slot="intro">Your NAS serves the file. <a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes the original video on your device.</p>
+      <p slot="intro"><a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes the original video on your device.</p>
       <PreviewSelector name="engine" label="Explore playback features" views={playback}>
         <EngineArt slot="picture" view="picture" />
         <EngineArt slot="audio" view="audio" />
@@ -68,100 +68,100 @@ const playback = [
         <article id="does-it-skip-intros">
           <img loading="lazy" src="/films/recital.webp" alt="A rehearsal in Nocturne" width="1088" height="612" />
           <h3>Automatic intro skipping</h3>
-          <p>Skip intros and credits instantly or after a delay. Plozz can fill in missing markers from the community.</p>
+          <p>Skip intros and credits using server or community markers.</p>
         </article>
         <article id="can-i-change-versions-mid-film">
           <img loading="lazy" src="/films/coast.webp" alt="Lightning strikes beyond a detective on a cliff" width="1120" height="630" />
           <h3>Switch editions mid-film</h3>
-          <p>Change versions on the same server and keep your place, playback speed and matching audio and subtitle tracks.</p>
+          <p>Keep your place and matching tracks on the same server account.</p>
         </article>
       </div>
     </SectionFrame>
 
-    <PageSection id="dual-subtitles" layout="demo" title="Dual subtitles and custom styles" headingId="can-i-make-the-subtitles-readable">
-      <p slot="intro">Watch together in two languages. Pair two text tracks, choose a font and color, then fine-tune the position in 0.5% steps.</p>
+    <PageSection id="dual-subtitles" layout="demo" title="Dual subtitles" headingId="can-i-make-the-subtitles-readable">
+      <p slot="intro">Watch in two languages at once.</p>
       <SubtitleStyles />
       <div class="subtitle-notes">
         <div id="what-if-the-subtitle-is-missing">
-          <h3>In-player subtitle search</h3>
-          <p>Find missing tracks through your server or OpenSubtitles. Download as a guest or sign in to use your own allowance.</p>
+          <h3>Subtitle search</h3>
+          <p>Search your server or OpenSubtitles. Download as a guest or sign in.</p>
         </div>
         <div>
-          <h3>Different styles for movies and TV</h3>
-          <p>Keep dialogue close to the picture, even on a widescreen film. Save a <a href={`${DOCS_URL}/subtitles/#change-appearance`}>separate style for Live TV</a>.</p>
+          <h3>Subtitle styles</h3>
+          <p>Save a <a href={`${DOCS_URL}/subtitles/#change-appearance`}>separate style for Live TV</a>.</p>
         </div>
       </div>
     </PageSection>
 
     <PageSection id="library" layout="demo" title="One Home screen for every source" headingId="can-i-find-things-across-my-servers">
-      <p slot="intro">Browse your servers alongside <a href="/network-shares/">SMB and WebDAV shares</a>. Put favorite channels beside Continue Watching and give each profile its own layout.</p>
+      <p slot="intro">Browse servers, <a href="/network-shares/">SMB and WebDAV shares</a> and live channels together.</p>
       <div class="feature-labs">
         <article id="can-i-fit-more-on-screen">
           <div class="showcase-surface"><DensityLab /></div>
-          <h3>Custom library layouts</h3>
-          <p>Fit more movies in each row or give the artwork room.</p>
+          <h3>Poster size</h3>
+          <p>Fit more titles in each row.</p>
         </article>
         <article id="will-it-spoil-the-next-episode">
           <div class="showcase-surface"><SpoilerLab /></div>
           <h3>Spoiler protection</h3>
-          <p>Hide episode titles, stills and descriptions until you’ve watched.</p>
+          <p>Hide unwatched episode titles, stills and descriptions.</p>
         </article>
       </div>
     </PageSection>
 
     <PageSection id="can-i-bring-my-own-tv-channels" layout="showcase" class="showcase showcase-reverse"
-      title="Live TV, right in your library" headingId="live-guide">
+      title="Live TV" headingId="live-guide">
       <Fragment slot="intro">
-        <p>Browse the guide while the picture keeps playing. Watch up to four channels in Multiview, or turn your own movies and shows into a channel.</p>
-        <p>Bring an M3U playlist, Xtream account or channels from Plex, Jellyfin or Emby.</p>
-        <a class="feature-link" href="/live-tv/">Explore IPTV and Live TV</a>
+        <p>Watch up to four of your channels at once in Multiview.</p>
+        <a class="feature-link" href="/live-tv/">IPTV and Live TV sources</a>
       </Fragment>
       <LiveGuide />
     </PageSection>
 
     <PageSection id="music" layout="demo" headingId="what-else-can-i-watch-or-listen-to"
-      title="The feel of Apple Music, with your own library">
+      title="An Apple Music–style player">
       <div slot="intro">
-        <p>Bring your albums and playlists from <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a> or <a href="/emby/">Emby</a>. Queue the next song, follow synced lyrics or keep listening in the background.</p>
-        <p>Listen for free on Apple TV and Mac, or try the <a href="/testflight/">beta on iPhone and iPad</a>.</p>
-        <p>The beta also supports Navidrome and compatible Subsonic servers on Apple TV, iPhone and iPad. Mac setup is still in development.</p>
+        <p>Play <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a> or <a href="/emby/">Emby</a> albums with synced lyrics on Apple TV and Mac, or in the <a href="/testflight/">beta on iPhone and iPad</a>.</p>
+        <p><a href={`${DOCS_URL}/servers/#connect-navidrome-or-subsonic`}>Navidrome and Subsonic support</a> is in beta on Apple TV, iPhone and iPad. Mac setup is still in development.</p>
       </div>
       <MusicPreview />
     </PageSection>
 
     <PageSection id="can-i-watch-on-a-plane" layout="showcase" class="showcase"
-      title="Take your movies offline" headingId="can-i-use-less-data">
+      title="Offline downloads" headingId="can-i-use-less-data">
       <Fragment slot="intro">
-        <p>Download movies and episodes from supported sources on Mac, iPhone and iPad. Watch without an internet connection.</p>
-        <p id="what-am-i-actually-streaming">Check the resolution, codec and audio as you watch. On iPhone and iPad, set separate limits for Wi-Fi and cellular, switch to Picture in Picture or use AirPlay.</p>
-        <a class="feature-link" href={`${DOCS_URL}/streaming-quality/`}>Streaming quality</a>
+        <p>Save movies and episodes from supported sources on Mac, iPhone and iPad.</p>
+        <p id="what-am-i-actually-streaming">On iPhone and iPad, set <a href={`${DOCS_URL}/streaming-quality/`}>streaming limits</a> by network.</p>
       </Fragment>
       <TravelPreview />
     </PageSection>
 
     <PageSection id="requests" layout="demo" title="Your watchlist and trackers" headingId="which-trackers-does-plozz-support">
-      <p slot="intro">Keep a single watchlist across services. Each profile can connect its own <a href={`${DOCS_URL}/trackers/`}>tracker accounts</a> and choose whether to sync watch history across servers.</p>
+      <p slot="intro">Each profile chooses its <a href={`${DOCS_URL}/trackers/`}>tracker accounts</a> and whether to sync watch history.</p>
       <TrackerList detailed />
       <div class="library-tools">
         <div id="what-if-i-don-t-have-it-yet">
           <MediaArt type="request" />
           <h3>Seerr requests</h3>
-          <p><a href={`${DOCS_URL}/media-requests/`}>Request a movie or missing season</a> as soon as you find it, right inside Plozz.</p>
+          <p><a href={`${DOCS_URL}/media-requests/`}>Request a movie or missing season</a>.</p>
         </div>
         <div id="which-ratings-do-i-see">
           <MediaArt type="ratings" />
           <h3>Custom ratings</h3>
-          <p>Choose the scores you trust, set their order or hide them until the credits roll.</p>
+          <p>Reorder scores or hide them until the credits.</p>
         </div>
       </div>
     </PageSection>
 
     <PageSection id="built-for-apple-tv-iphone-and-ipad" layout="showcase" class="showcase showcase-reverse"
-      title="Your setup, synced with iCloud" headingId="what-are-you-doing-with-my-data">
+      title="iCloud Sync" headingId="what-are-you-doing-with-my-data">
       <Fragment slot="intro">
-        <p>Arrange Home on your iPhone and open it on Apple TV. iCloud Sync brings your profiles, preferences, server details and watchlist along.</p>
-        <p>Keep supported sign-ins in iCloud Keychain on iPhone and iPad. <a href="/privacy/#diagnostics">You control diagnostics.</a></p>
-        <a class="feature-link" href="/mac/">Explore the native Mac app</a>
+        <p>Sync profiles, preferences, server details and your watchlist across devices.</p>
+        <p>iCloud Keychain transfers supported sign-ins on iPhone and iPad.</p>
+        <div class="feature-links">
+          <a href="/privacy/#diagnostics">Optional diagnostics</a>
+          <a href="/mac/">Plozz for Mac</a>
+        </div>
       </Fragment>
       <div class="sync-preview">
         <img src={tablet.src} width={tablet.width} height={tablet.height} alt="Plozz Home on iPad" loading="lazy" />

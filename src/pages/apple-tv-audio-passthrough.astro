@@ -14,19 +14,19 @@ const description = 'Send Dolby TrueHD and DTS-HD MA to your receiver over HDMI.
 const faqs = [
   {
     q: 'How do I know if my receiver is getting lossless audio?',
-    a: 'Check your receiver’s input display for TrueHD or DTS-HD Master Audio. In Playback Diagnostics, Passthrough means Plozz is sending a bitstream. Source quality describes the original track. Neither confirms what your receiver decoded. A DTS-HD MA track can fall back to its lossy DTS core.',
+    a: 'Check your receiver’s input display for TrueHD or DTS-HD Master Audio. Plozz shows what it sends, not what the receiver decodes. DTS-HD MA can fall back to its lossy DTS core.',
   },
   {
     q: 'What do the speaker lights show?',
-    a: 'Each light follows a channel in the test track. Listen for the sound from the matching speaker. The lights show what the track contains, not which speakers actually played. The separate 7.1 LPCM test checks uncompressed audio without changing your passthrough settings.',
+    a: 'The lights show the test track’s channels, not which speakers played. Listen for each matching speaker. The separate 7.1 LPCM test checks uncompressed audio without changing your passthrough settings.',
   },
   {
     q: 'Is “Prefer lossless audio” the same as HDMI passthrough?',
-    a: 'No. Passthrough sends the encoded track to your receiver for decoding. Prefer lossless audio applies when Plozz needs to convert a track instead. You can still get lossless audio as FLAC or PCM without passthrough.',
+    a: 'No. Passthrough lets the receiver decode the track. Prefer lossless audio applies during conversion to formats such as FLAC or PCM.',
   },
   {
     q: 'When does Plozz use HDMI passthrough?',
-    a: 'Open a movie or episode with the original audio track from your media server or network share. Play at normal speed with audio effects off and HDMI as the only output. Reopen the video after changing your format choices. Live TV and previews use regular playback.',
+    a: 'Play the original movie or episode track at normal speed with effects off and HDMI as the only output. Reopen the video after changing formats. Live TV and previews use regular playback.',
   },
   {
     q: 'What if I hear static or no sound?',
@@ -51,7 +51,7 @@ const faqLd = {
     <PageHero
       art="audio"
       title="Lossless audio passthrough on Apple TV"
-      lead="Let your AV receiver decode the original Dolby TrueHD or DTS-HD Master Audio soundtrack over HDMI. Test five formats in Plozz, speaker by speaker."
+      lead="Let your AV receiver decode Dolby TrueHD or DTS-HD Master Audio over HDMI."
     >
       <p slot="actions">Experimental · <a href="/testflight/#apple-tv">Get the free Apple TV beta</a></p>
     </PageHero>
@@ -68,7 +68,7 @@ const faqLd = {
     </PageSection>
 
     <PageSection class="reference-section" layout="index" headingId="formats" title="Choose what your receiver decodes">
-      <p slot="intro">All five formats are off by default. Enable any combination on this Apple TV. Running a test alone doesn’t change your settings.</p>
+      <p slot="intro">All five formats are off by default. Enable any combination on this Apple TV. Tests don’t change settings.</p>
       <ul class="proof">
         <li><span>AC-3</span><span>Dolby Digital</span></li>
         <li><span>E-AC-3</span><span>Dolby Digital Plus</span></li>

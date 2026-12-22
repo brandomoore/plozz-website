@@ -19,7 +19,7 @@ const description = 'Plozz is a free Infuse alternative for Apple TV, Mac, iPhon
 const faqs = [
   {
     q: 'Can Plozz replace Infuse on Apple TV?',
-    a: 'Both players support 4K MKV playback, iCloud sync and Trakt. Plozz also includes native Silo support, dual subtitles and up to four live channels at once in Multiview.',
+    a: 'Both players support 4K MKV, iCloud sync and Trakt. Plozz includes native Silo, dual subtitles and four-channel Multiview.',
   },
   {
     q: 'Is every feature free?',
@@ -27,19 +27,19 @@ const faqs = [
   },
   {
     q: 'Can I keep the server or NAS I use with Infuse?',
-    a: 'Yes. Connect Plozz to your existing server or NAS. Your files stay in place, and you keep any watch history saved on your server.',
+    a: 'Yes. Connect Plozz to your existing server or NAS. You keep watch history saved on your server.',
   },
   {
     q: 'Do I need to run a media server?',
-    a: 'No. Plozz can turn a shared folder into a library with posters, cast and episode details. You can still browse by filename.',
+    a: 'No. Browse shared folders by filename or poster.',
   },
   {
     q: 'Can I use Plozz as a free Infuse alternative on Mac?',
-    a: 'Yes. The free native Mac app opens local files, streams from your NAS and plays music from Plex, Jellyfin and Emby. Apple silicon Macs can also run the iPad app from the App Store.',
+    a: 'Yes. The native Mac app is free. Apple silicon Macs can also run the iPad app from the App Store.',
   },
   {
     q: 'Can I watch offline on Mac, iPhone and iPad?',
-    a: 'Yes. Save movies and episodes from your server. Choose original quality or a smaller download when available.',
+    a: 'Yes. Download originals or smaller copies where supported.',
   },
 ];
 
@@ -60,7 +60,7 @@ const faqLd = {
   <main>
     <PageHero
       title="A free Infuse alternative."
-      lead="Play 4K movies in a native interface you can make your own. Plozz is completely free and open source on Apple TV, Mac, iPhone and iPad."
+      lead="Play 4K movies with Plozz, an open-source player for Apple TV, Mac, iPhone and iPad."
     >
       <figure slot="artwork" class="tv-stage" data-frame="tv">
         <div class="device">
@@ -73,9 +73,9 @@ const faqLd = {
     </PageHero>
 
     <Showcase
-      title="An interface worth switching for"
+      title="A Home screen for each profile"
       headingId="your-library-not-another-subscription"
-      detail="Put Continue Watching first. Give new movies big posters and keep your favorite live channels one row below. iCloud syncs each profile’s layout."
+      detail="Choose rows and poster sizes, then sync your layout with iCloud."
       flip
     >
       <Shot
@@ -89,13 +89,12 @@ const faqLd = {
     <Showcase
       title="Keep your server or NAS"
       headingId="coming-from-infuse-start-with-your-source"
-      detail="Connect your libraries and live TV without moving a file."
     >
       <ul class="proof">
         <li><span>Media servers</span><span><a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a>, <a href="/emby/">Emby</a> and native <a href="/silo/">Silo</a></span></li>
         <li><span>Music</span><span><a href="/features/#music">Albums, playlists and synced lyrics</a> from Jellyfin, Plex and Emby</span></li>
         <li><span>NAS and shared folders</span><span><a href="/network-shares/">SMB, NFS, WebDAV, SFTP and FTP</a>, without media-server software</span></li>
-        <li><span>Pre-roll trailers</span><span><a href="/features/#trailers-before-playback">Play trailers before movies and episodes</a> from any of your connected movie libraries</span></li>
+        <li><span>Pre-rolls</span><span><a href="/features/#trailers-before-playback">Trailers before movies and episodes</a></span></li>
         <li><span>IPTV / Live TV</span><span><a href="/live-tv/">M3U playlists, Xtream accounts and server channels</a> with a guide and four-channel Multiview</span></li>
       </ul>
     </Showcase>
@@ -103,7 +102,7 @@ const faqLd = {
     <PageSection class="reference-section" layout="showcase" headingId="other-players" title="Why I’d pick Plozz">
       <Fragment slot="intro">
         <p>Plozz does nearly everything I’d use Infuse for, plus four-channel Multiview. I think the interface looks better, too.</p>
-        <p>I help develop <a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a>, the open-source engine behind Plozz. I’d put its 4K playback up against Infuse any day.</p>
+        <p>I help develop <a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a>, Plozz’s open-source playback engine.</p>
         <p>Brandon, Plozz developer</p>
       </Fragment>
       <img class="shot" src="/films/coast.webp" loading="lazy" alt="A storm over the coast" width="1120" height="630" />

@@ -8,12 +8,12 @@
 // https://cdn.myanimelist.net/images/mal-logo-xsmall@2x.png
 // https://commons.wikimedia.org/wiki/File:Lastfm_logo.svg
 export const trackers = [
-  { id: 'trakt', name: 'Trakt', detail: 'Scrobble movies and TV episodes. Sync your watchlist.' },
+  { id: 'trakt', name: 'Trakt', detail: 'Scrobble movies and TV. Sync your watchlist.' },
   { id: 'simkl', name: 'Simkl', detail: 'Sync your watch history and watchlist.' },
   { id: 'mdblist', name: 'MDBList', detail: 'Add public lists to Home without signing in. Connect to track and rate titles.' },
-  { id: 'wetrakr', name: 'WeTrakr', detail: 'Log movies and episodes. Sync your planning list where available.' },
-  { id: 'publicmetadb', name: 'PublicMetaDB', detail: 'Save your place and log what you finish.' },
-  { id: 'lastfm', name: 'Last.fm', detail: 'Scrobble music and browse your listening history on Apple TV.' },
+  { id: 'wetrakr', name: 'WeTrakr', detail: 'Log movies and episodes. Sync supported planning lists.' },
+  { id: 'publicmetadb', name: 'PublicMetaDB', detail: 'Track progress and finished titles.' },
+  { id: 'lastfm', name: 'Last.fm', detail: 'Scrobble music and browse history on Apple TV.' },
   { id: 'anilist', name: 'AniList', detail: 'Track anime progress and sync your planning list.' },
   { id: 'myanimelist', name: 'MyAnimeList', detail: 'Log matched anime episodes and sync Plan to Watch.' },
 ];

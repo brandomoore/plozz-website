@@ -48,11 +48,11 @@ const compatibility = [
   },
   {
     "name": "One library",
-    "value": "Merges with Plex, Jellyfin, Silo and network shares, or keeps its own rows."
+    "value": "Combine sources or keep separate Emby rows."
   },
   {
-    "name": "Hide anything",
-    "value": "Any library can leave Home and Search without disconnecting."
+    "name": "Hidden libraries",
+    "value": "Hide from Home and Search without disconnecting."
   }
 ];
 ---
@@ -64,43 +64,40 @@ const compatibility = [
   <main>
     <PageHero
       art="emby"
-      title="A native Emby player. Free forever."
-      lead="Keep your Emby folders and custom pre-rolls. Plozz is an open-source Emby client for Apple TV, Mac, iPhone and iPad."
+      title="A free Emby client."
+      lead="Browse folders and posters with Plozz, an open-source player for Apple TV, Mac, iPhone and iPad."
     />
 
     <PageSection id="cinema-intros" layout="showcase" class="showcase showcase-reverse"
       headingId="cinema-intros-heading" title="Emby Cinema Intros on Apple TV">
       <Fragment slot="intro">
-        <p>Start movies and episodes with local trailers and custom intros from your Emby server. Skip to the feature anytime.</p>
-        <p>Plozz can also pick trailers across all your servers and network shares. A trailer from Plex can play before a movie on Emby.</p>
-        <p><a href="/testflight/">Try Cinema Intros in the Plozz beta</a></p>
+        <p>Start movies and episodes with local trailers and custom intros from Emby, or let Plozz pick trailers across libraries.</p>
+        <p><a href="/testflight/">Try the beta</a></p>
       </Fragment>
       <FilmPreview mode="preroll" {...clips.charge} movie={clips.nocturne} />
     </PageSection>
 
     <Showcase
-      title="Emby direct play at original quality"
+      title="Emby direct play"
       headingId="does-it-play-the-original"
-      detail="Play compatible files without transcoding. On iPhone and iPad, quality limits can ask Emby to convert instead if your server allows it."
+      detail="Play compatible files directly unless mobile quality limits require server conversion."
     >
       <ul class="proof">
         <li><span>Dolby Digital Plus</span><span>Original E-AC-3 JOC stream on compatible native paths</span></li>
         <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough in the Apple TV beta</a></span></li>
-        <li><span>Your server</span><span>Delivers the original or a supported conversion</span></li>
       </ul>
     </Showcase>
 
     <Showcase
       title="Browse Emby by folder or poster"
       headingId="can-i-keep-my-emby-folder-layout"
-      detail="Switch views in a Mixed Content library without moving a file."
       demo
     >
       <LibraryPreview folders />
       <ul slot="notes" class="feature-notes">
-        <li><span>Mixed Content</span><span>See movies and shows together or follow your <a href={`${DOCS_URL}/library/#browse-an-emby-mixed-content-library`}>original folders</a></span></li>
-        <li><span>Emby Connect</span><span>Sign in with <a href={`${DOCS_URL}/servers/#use-emby-connect`}>Emby Connect</a> and keep your watch history with your Emby user.</span></li>
-        <li id="can-i-make-the-subtitles-readable"><span>Dual subtitles</span><span>Pair two text tracks and <a href={`${DOCS_URL}/find-subtitles/`}>find missing subtitles</a> with file matches confirmed by Emby.</span></li>
+        <li><span>Mixed Content</span><span>Browse movies and shows in their <a href={`${DOCS_URL}/library/#browse-an-emby-mixed-content-library`}>original folders</a>.</span></li>
+        <li><span><a href={`${DOCS_URL}/servers/#use-emby-connect`}>Emby Connect</a></span><span>Watch history stays with your Emby user.</span></li>
+        <li id="can-i-make-the-subtitles-readable"><span>Dual subtitles</span><span>Pair text tracks or <a href={`${DOCS_URL}/find-subtitles/`}>find missing subtitles</a>.</span></li>
       </ul>
     </Showcase>
 
@@ -110,12 +107,12 @@ const compatibility = [
       title="At home or away"
       columns
       facts={[
-        { name: 'Offline downloads', value: 'Save films and episodes on Mac, iPhone and iPad. Choose download quality separately from streaming quality.' },
-        { name: 'Mobile streaming', value: 'Set resolution and bitrate limits for each network, or change them just for this movie.' },
-        { name: 'Server conversion', value: 'Prefer HEVC or H.264 when supported. Emby may require Premiere for HDR tone mapping.' },
-        { name: 'Switch editions', value: 'Keep your timestamp and settings on the same Emby account. Scenes can shift between cuts.' },
-        { name: 'Skip intros and credits', value: 'Jump past the opening or straight to the next episode when Emby supplies markers.' },
-        { name: 'Playback stats', value: 'Compare the stream you’re watching with the original file, including changes to HDR and audio.' },
+        { name: 'Offline downloads', value: 'Choose download quality on Mac, iPhone and iPad.' },
+        { name: 'Mobile streaming', value: 'Limit resolution and bitrate by network or movie.' },
+        { name: 'Server conversion', value: 'HEVC or H.264 where supported. HDR tone mapping may require Emby Premiere.' },
+        { name: 'Switch editions', value: 'Same account, same timestamp. Scenes may shift between cuts.' },
+        { name: 'Skip intros and credits', value: 'Available when Emby supplies markers.' },
+        { name: 'Playback stats', value: 'Compare HDR and audio with the original file.' },
       ]}
     />
 

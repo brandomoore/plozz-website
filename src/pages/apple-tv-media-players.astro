@@ -18,9 +18,9 @@ const comparisons = [
     id: 'infuse',
     name: 'Infuse',
     points: [
-      ['A Home screen for each profile', 'Pick the layout of every row, change poster sizes and hide sections you never use.'],
-      ['4K without a subscription', 'Keep the servers and shares you use with Infuse. AetherEngine plays 4K MKV remuxes straight from your NAS.'],
-      ['Dual subtitles and Multiview', 'Watch a movie in two languages or follow up to four IPTV channels at once. Every feature is free.'],
+      ['Home by profile', 'Choose row layouts and poster sizes.'],
+      ['4K without a subscription', 'AetherEngine plays MKV remuxes directly from your NAS.'],
+      ['Dual subtitles and Multiview', 'Watch in two languages or follow four IPTV channels at once.'],
     ],
     source: 'https://firecore.com/infuse',
     more: '/infuse-alternative/',
@@ -30,9 +30,9 @@ const comparisons = [
     id: 'native-player',
     name: 'Native Player',
     points: [
-      ['4K Blu-ray playback', 'Plozz is a free Native Player alternative. AetherEngine plays MKV remuxes and decrypted Blu-ray images directly from your NAS.'],
-      ['Lossless audio', 'Send TrueHD and DTS-HD MA straight to a compatible receiver. The free Apple TV beta includes experimental HDMI passthrough with individual tests for five formats.'],
-      ['Beyond Apple TV', 'Sync profiles and watchlists with iCloud. Download movies and episodes on Mac, iPhone and iPad to watch offline.'],
+      ['A free Native Player alternative', 'AetherEngine plays 4K MKV remuxes and decrypted Blu-ray images from your NAS.'],
+      ['Receiver audio', 'Send TrueHD and DTS-HD MA to a compatible receiver. The Apple TV beta includes experimental HDMI passthrough.'],
+      ['Beyond Apple TV', 'Sync profiles with iCloud and watch offline on Mac, iPhone and iPad.'],
     ],
     source: 'https://native-player.com/',
     more: '/apple-tv-audio-passthrough/',
@@ -42,9 +42,9 @@ const comparisons = [
     id: 'vlc',
     name: 'VLC',
     points: [
-      ['From files to a library', 'Like VLC, Plozz is free and open source. Turn a shared folder into a movie library with posters, cast and descriptions.'],
-      ['Continue Watching', 'Pick up a film where you left off or jump into the next episode.'],
-      ['Pre-rolls from your NAS', 'Plozz can play trailers from your shared folders before movies and episodes, without a media server.'],
+      ['Library view', 'Like VLC, Plozz is free and open source. Browse shared folders with posters and cast details.'],
+      ['Continue Watching', 'Resume a film or start the next episode.'],
+      ['Pre-rolls from your NAS', 'Play local trailers without a media server.'],
     ],
     source: 'https://www.videolan.org/vlc/download-appletv.html',
     more: '/network-shares/#trailers-before-playback',
@@ -54,9 +54,9 @@ const comparisons = [
     id: 'plex',
     name: 'Plex',
     points: [
-      ['Personal and shared libraries', 'Bring your Plex movies and shows together with Jellyfin, Emby, Silo and NAS folders.'],
-      ['Plex Cinema Trailers', 'Start a movie with your custom pre-roll alone or play up to five trailers first.'],
-      ['Keep Plex Media Server', 'Use your existing Plex account, library permissions and watch history.'],
+      ['Personal and shared libraries', 'Browse Plex alongside Jellyfin, Emby, Silo and NAS folders.'],
+      ['Plex Cinema Trailers', 'Play a custom pre-roll or up to five movie trailers.'],
+      ['Keep Plex Media Server', 'Keep your account, permissions and watch history.'],
     ],
     source: 'https://support.plex.tv/articles/202920803-extras/',
     more: '/plex/#trailers-before-playback',
@@ -66,9 +66,9 @@ const comparisons = [
     id: 'emby',
     name: 'Emby',
     points: [
-      ['Emby Cinema Intros', 'Play your server’s pre-roll trailers and custom intros before movies and episodes on Apple TV.'],
-      ['Mixed libraries', 'Browse by poster or folder. Your watch history stays with your Emby user.'],
-      ['Dual subtitles', 'Pair two text tracks and adjust the font, color and position while you watch.'],
+      ['Emby Cinema Intros', 'Play pre-roll trailers and custom intros before movies and episodes.'],
+      ['Mixed libraries', 'Browse by folder or poster with your Emby watch history.'],
+      ['Dual subtitles', 'Style two text tracks while watching.'],
     ],
     source: 'https://emby.media/support/articles/Cinema-Intros.html',
     more: '/emby/#cinema-intros',
@@ -78,9 +78,9 @@ const comparisons = [
     id: 'swiftfin',
     name: 'Swiftfin',
     points: [
-      ['More than movies', 'Like Swiftfin, Plozz is free and open source. Queue an album from Jellyfin or watch your IPTV channels in the same app.'],
-      ['Jellyfin pre-rolls', 'Play server intros before movies or episodes. Plozz can also pick trailers from your other libraries.'],
-      ['Keep your Jellyfin account', 'Pick up where you left off with the watch history saved on your server.'],
+      ['Music and live TV', 'Like Swiftfin, Plozz is free and open source. Play Jellyfin albums and IPTV channels.'],
+      ['Jellyfin pre-rolls', 'Use server intros or trailers from other libraries.'],
+      ['Keep your Jellyfin account', 'Resume from your server’s watch history.'],
     ],
     source: 'https://github.com/jellyfin/Swiftfin',
     more: '/jellyfin/#trailers-before-playback',
@@ -91,31 +91,31 @@ const comparisons = [
 const faqs = [
   {
     q: 'What’s the best Apple TV client for Plex and Jellyfin?',
-    a: 'Plozz brings both libraries together for free. It groups matching copies of a movie under one poster, so you can choose which server to play from.',
+    a: 'Plozz groups matching copies under one poster. You choose which server to play from.',
   },
   {
     q: 'Is Plozz a free Native Player alternative for Apple TV?',
-    a: 'Yes. Native Player is a free download with in-app purchases. Plozz is completely free and open source, with no ads, subscriptions or paid upgrades.',
+    a: 'Yes. Native Player is a free download with in-app purchases. Plozz has no paid features.',
   },
   {
     q: 'Which servers support trailers before playback on Apple TV?',
-    a: 'Plozz can pick skippable trailers from Plex, Jellyfin, Emby, Silo and network shares. It also plays Plex Cinema Trailers before movies, plus Jellyfin intros and Emby Cinema Intros before movies or episodes.',
+    a: 'Plex supplies movie pre-rolls. Jellyfin and Emby support intros for movies and episodes. Plozz can also pick trailers from Silo and network shares.',
   },
   {
     q: 'Can I play movies from my NAS without a media server?',
-    a: 'Yes. Plozz connects directly over SMB, NFS, WebDAV, SFTP or FTP. Browse your folders or let Plozz match files to movies and episodes.',
+    a: 'Yes. Connect over SMB, NFS, WebDAV, SFTP or FTP.',
   },
   {
     q: 'Will I keep my watch history?',
-    a: 'Yes, for progress saved on your media server. Connect Plozz to the same server account to pick up where you left off.',
+    a: 'Yes, if you use the same account and your server saved your progress.',
   },
   {
     q: 'Can I watch offline on Mac, iPhone and iPad?',
-    a: 'Yes. Download movies and episodes from supported sources. On iPhone and iPad you can also set separate streaming quality limits for Wi-Fi and cellular.',
+    a: 'Yes, from supported sources. On iPhone and iPad, streaming quality limits are separate from download quality.',
   },
   {
     q: 'Is Plozz available on Mac?',
-    a: 'Yes. The free native Mac app plays local files, streams from your servers and NAS, and supports offline downloads. Apple silicon Macs can also run the iPad app from the App Store.',
+    a: 'Yes. The native Mac app is free. Apple silicon Macs can also run the iPad app from the App Store.',
   },
 ];
 
@@ -136,7 +136,7 @@ const faqLd = {
   <main>
     <PageHero
       title="Your library looks better in Plozz."
-      lead="One native Apple TV client for Plex, Jellyfin, Emby, Silo, network shares and IPTV. Completely free and open source."
+      lead="A free, open-source Apple TV client for Plex, Jellyfin, Emby, Silo, network shares and IPTV."
     >
       <Shot slot="artwork" name="plozz-demo-tv-store-library" class="shot"
         alt="The Plozz library and Continue Watching on Apple TV" loading="eager" fetchpriority="high"

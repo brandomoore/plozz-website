@@ -27,7 +27,7 @@ const mac = {
   <SiteHeader />
   <main class="mac">
     <PageHero title="Plozz for Mac"
-      lead="A free, open-source player built for macOS. Open local files, stream from your NAS or bring your movies, music and live TV together.">
+      lead="A free, open-source macOS player for local files, NAS libraries and live TV.">
       <Fragment slot="actions">
         <a class="btn btn-primary btn-lg" href="/testflight/#mac">Get Plozz for Mac</a>
         <a class="btn btn-light btn-lg" href={GITHUB_URL}>View source</a>
@@ -38,12 +38,12 @@ const mac = {
         loading="eager" fetchpriority="high" />
     </PageHero>
 
-    <PageSection title="Your library on the desktop" layout="index" class="reference-section">
+    <PageSection title="Your library on Mac" headingId="your-library-on-the-desktop" layout="index" class="reference-section">
       <p slot="intro">Browse <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a>, <a href="/emby/">Emby</a> and <a href="/silo/">Silo</a> alongside <a href="/network-shares/">shared folders</a> and <a href="/live-tv/">live channels</a>.</p>
       <ul class="proof">
-        <li><span>Desktop widgets</span><span>Pick up a show from Continue Watching or see what’s coming up without opening the app.</span></li>
-        <li><span>Offline downloads</span><span>Save movies and episodes on your Mac before you travel, when your source allows downloads.</span></li>
-        <li id="music"><span><a href="/features/#music">Music player</a></span><span>Browse albums, queue tracks and follow synced lyrics from your own library.</span></li>
+        <li><span>Desktop widgets</span><span>Resume a show or see what’s coming up.</span></li>
+        <li><span>Offline downloads</span><span>Save movies and episodes from supported sources.</span></li>
+        <li id="music"><span><a href="/features/#music">Music player</a></span><span>Queue albums and follow synced lyrics.</span></li>
         <li><span>Multiview</span><span>Watch up to four live channels at once.</span></li>
       </ul>
     </PageSection>

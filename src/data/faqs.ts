@@ -1,5 +1,5 @@
 import type copy from './home-copy.json';
-import { APP_STORE_URL, DISCORD_URL, GITHUB_URL } from './site';
+import { APP_STORE_URL } from './site';
 
 type CopyField = keyof typeof copy;
 type Faq = {
@@ -26,6 +26,4 @@ export const faqs: Faq[] = [
   { question: 'faqVersionsQuestion', answer: 'faqVersionsAnswer' },
   { question: 'faqProfilesQuestion', answer: 'faqProfilesAnswer' },
   { question: 'faqSubscriptionsQuestion', answer: 'faqSubscriptionsAnswer' },
-  { question: 'faqCommunityQuestion', answer: 'faqCommunityAnswer', links: [{ field: 'faqCommunityLink', href: DISCORD_URL }] },
-  { question: 'faqIssuesQuestion', answer: 'faqIssuesAnswer', links: [{ field: 'faqIssuesLink', href: `${GITHUB_URL}/issues` }] },
 ];

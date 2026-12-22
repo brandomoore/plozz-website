@@ -22,11 +22,11 @@ const description = "Plozz is a free, open-source NAS player for Apple TV, Mac, 
 const compatibility = [
   {
     "name": "SMB",
-    "value": "Use SMB3 to connect to a shared folder on your NAS or Windows PC."
+    "value": "SMB3 shares on a NAS or Windows PC."
   },
   {
     "name": "SFTP",
-    "value": "Sign in with a username and password, not an SSH key."
+    "value": "Use a username and password, not an SSH key."
   },
   {
     "name": "FTP and FTPS",
@@ -34,7 +34,7 @@ const compatibility = [
   },
   {
     "name": "NFS",
-    "value": "Browse an NFSv3 export using its access rules."
+    "value": "NFSv3 export access rules apply."
   },
   {
     "name": "WebDAV",
@@ -62,42 +62,39 @@ const compatibility = [
     <Showcase
       title="Browse your NAS by folder or poster"
       headingId="can-a-folder-look-like-a-library"
-      detail="Plozz adds artwork, cast and descriptions to matched movies and shows. Switch back to your original folders anytime."
+      detail="Plozz adds artwork, cast and descriptions without moving your files."
       demo
     >
       <LibraryPreview folders />
       <ul class="feature-notes" slot="notes">
-        <li><span>Personal videos</span><span>Keep home movies in their original folders without matching.</span></li>
-        <li><span>Local metadata</span><span>Use the NFO files and artwork beside your videos.</span></li>
-        <li><span>Library scans</span><span>Scan changed folders while Plozz is open, with a daily deep scan.</span></li>
+        <li><span>Personal videos</span><span>Skip matching for home movies.</span></li>
+        <li><span>Local metadata</span><span>Use your NFO files and artwork.</span></li>
+        <li><span>Library scans</span><span>Keep Plozz open to scan <a href={`${DOCS_URL}/network-shares/#connect-a-folder`}>shared folders</a>.</span></li>
       </ul>
     </Showcase>
 
     <PageSection id="trailers-before-playback" layout="showcase" class="showcase showcase-reverse"
       headingId="do-i-need-a-media-server" title="Pre-roll trailers from your NAS">
-      <Fragment slot="intro">
-        <p>Play local trailers before movies and episodes. Plozz finds matching files beside the movie or in a Trailers folder. No media server needed.</p>
-        <p>Browse <a href={`${DOCS_URL}/network-shares/#connect-a-folder`}>shared folders</a> alongside your other libraries and <a href="/live-tv/">IPTV channels</a>.</p>
-      </Fragment>
+      <p slot="intro">Play local trailers before movies and episodes. No media server needed.</p>
       <FilmPreview mode="preroll" {...clips.sintel} movie={clips.helheim} />
     </PageSection>
 
     <Showcase
-      title="Dual subtitles from your own files"
+      title="Dual subtitles"
       headingId="can-i-make-the-subtitles-readable"
-      detail="Watch in two languages at once. Plozz finds SRT, ASS, SSA and VTT files beside the movie or in a Subs folder."
+      detail="Use SRT, ASS, SSA or VTT files beside the movie or in a Subs folder."
       flip
     >
       <CaptionSample control="files" />
       <ul slot="notes" id="what-about-subtitles-and-up-next" class="feature-notes">
-        <li><span>Up Next</span><span>Choose when to show the next episode, from 15 to 60 seconds before the end.</span></li>
+        <li><span>Up Next</span><span>Show the next episode 15–60 seconds before the end.</span></li>
         <li><span>Resume</span><span><a href={`${DOCS_URL}/network-shares/#keep-your-place`}>Pick up where you left off</a> on this device.</span></li>
       </ul>
     </Showcase>
 
     <FactSection
       title="Compatibility"
-      lead="AetherEngine plays the original file on your device, so your NAS doesn’t have to transcode it."
+      lead="AetherEngine decodes the original file on your device."
       facts={compatibility}
     />
 

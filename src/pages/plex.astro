@@ -50,7 +50,7 @@ const compatibility = [
   },
   {
     "name": "One library",
-    "value": "Merges with Jellyfin, Emby, Silo and network shares, or keeps its own rows."
+    "value": "Combine sources or keep separate Plex rows."
   }
 ];
 ---
@@ -62,35 +62,34 @@ const compatibility = [
   <main>
     <PageHero
       art="plex"
-      title="A native Plex player. Free forever."
-      lead="Keep your shared libraries and movie pre-rolls. Plozz is an open-source Plex client for Apple TV, Mac, iPhone and iPad."
+      title="A free Plex client."
+      lead="Keep your shared libraries with Plozz, an open-source player for Apple TV, Mac, iPhone and iPad."
     />
 
     <Showcase
       title="Plex Cinema Trailers on Apple TV"
       id="trailers-before-playback"
-      detail="Play your custom Plex pre-roll on its own or show up to five trailers before the movie. For TV episodes, Plozz can pick trailers from your libraries."
+      detail="Play a custom Plex pre-roll alone or up to five trailers before the movie. For episodes, Plozz can pick library trailers."
       flip
     >
       <FilmPreview mode="preroll" {...clips.sintel} movie={clips.artemis} />
     </Showcase>
 
     <Showcase
-      title="Plex direct play at original quality"
+      title="Plex direct play"
       headingId="does-it-play-the-original"
-      detail="Stream compatible files without transcoding. Mobile quality limits can request conversion instead. Plex settings and entitlements still apply."
+      detail="Play compatible files without transcoding, subject to Plex settings and permissions."
     >
       <ul class="proof">
         <li><span>Dolby Digital Plus</span><span>Original E-AC-3 JOC stream on compatible native paths</span></li>
         <li><span>TrueHD and DTS-HD MA</span><span>Channel-based surround, lossless FLAC or <a href="/apple-tv-audio-passthrough/">experimental HDMI passthrough in the Apple TV beta</a></span></li>
-        <li><span>Your server</span><span>Direct play when possible, conversion when needed</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      title="Custom subtitles for Plex"
+      title="Dual subtitles"
       headingId="can-i-make-the-subtitles-readable"
-      detail="Give dialogue a bold outline or its own background. Pair two languages with dual subtitles, and fine-tune the position in 0.5% steps."
+      detail="Pair two languages and adjust subtitle position in 0.5% steps."
     >
       <CaptionSample control="style" />
     </Showcase>
@@ -98,25 +97,25 @@ const compatibility = [
     <Showcase
       title="Plex and Jellyfin in one library"
       headingId="what-if-i-have-the-same-movie-on-plex-and-jellyfin"
-      detail="See one poster for matching copies and choose which server to play from. Unmatched copies may still appear twice."
+      detail="Matching copies share one poster. Unmatched copies may appear twice."
     >
       <ul class="proof">
-        <li><span>Before playback</span><span>Choose the <a href={`${DOCS_URL}/combined-libraries/#choose-among-copies`}>server or version</a> you want</span></li>
-        <li><span>During playback</span><span>Switch versions on the same account, not between servers</span></li>
+        <li><span>Before playback</span><span>Choose a <a href={`${DOCS_URL}/combined-libraries/#choose-among-copies`}>server or version</a></span></li>
+        <li><span>During playback</span><span>Switch versions on the same server account</span></li>
         <li><span>Watch history</span><span><a href={`${DOCS_URL}/profiles-and-sync/#keep-watch-history-separate`}>Sync across servers</a> or keep progress separate</span></li>
         <li><span>Plex Home</span><span><a href={`${DOCS_URL}/downloads/#browse-only-your-downloads`}>Offline Mode</a> shows only the current user’s completed downloads</span></li>
       </ul>
     </Showcase>
 
     <Showcase
-      title="Age guidance alongside reviews"
+      title="Age guidance and ratings"
       headingId="is-that-an-age-recommendation-or-a-review-score"
-      detail="Show Common Sense Media’s recommended age on Plex movies and shows, even when you hide review scores."
+      detail="Keep age guidance visible when you hide scores."
     >
       <ul class="proof">
-        <li><span>Recommended age</span><span>Plex-provided Common Sense Media guidance</span></li>
+        <li><span>Recommended age</span><span>Common Sense Media via Plex</span></li>
         <li><span>Topic details</span><span>Requires an eligible active Plex user with Plex Pass access</span></li>
-        <li><span>Review scores</span><span>Choose sources, priority and the number shown</span></li>
+        <li><span>Review scores</span><span>Choose sources and order</span></li>
       </ul>
     </Showcase>
 
@@ -126,12 +125,12 @@ const compatibility = [
       title="More ways to watch"
       columns
       facts={[
-        { name: 'Mobile quality', value: 'Set separate resolution and bitrate limits for home, remote Wi-Fi and cellular on iPhone and iPad.' },
-        { name: 'Server conversion', value: 'Hardware transcoding generally requires Plex Pass. Conversion can change HDR and audio.' },
-        { name: 'Offline downloads', value: 'Save movies and episodes on Mac, iPhone and iPad if your Plex server allows downloads.' },
-        { name: 'Intro skipping', value: 'Skip the opening sequence when Plex supplies markers.' },
-        { name: 'Collections and extras', value: 'Browse a collection or go behind the scenes with bonus videos.' },
-        { name: 'Playback stats', value: 'See the current resolution, codec and audio when available, separate from the original file.' },
+        { name: 'Mobile quality', value: 'Limit resolution and bitrate by network on iPhone and iPad.' },
+        { name: 'Server conversion', value: 'Hardware transcoding generally requires Plex Pass. HDR and audio may change.' },
+        { name: 'Offline downloads', value: 'Mac, iPhone and iPad, with server permission.' },
+        { name: 'Intro skipping', value: 'Skip when Plex supplies markers.' },
+        { name: 'Collections and extras', value: 'Browse related titles and bonus videos.' },
+        { name: 'Playback stats', value: 'Check stream resolution, codec and audio when available.' },
       ]}
     />
 

@@ -18,19 +18,19 @@ const description =
 const faqs = [
   {
     q: 'Does Plozz play MKV on Apple TV?',
-    a: 'Yes. Plozz can open Matroska files on the device itself. Mobile streaming-quality limits can request a server conversion instead of the original file.',
+    a: 'Yes. Plozz opens MKV files directly on Apple TV.',
   },
   {
     q: 'How does Plozz play surround sound?',
-    a: 'Compatible native playback can keep the original Dolby Digital Plus stream, including JOC metadata. Software playback decodes it to PCM. By default, TrueHD and DTS-HD MA play as channel-based audio. With experimental HDMI passthrough in the Apple TV beta, you choose which formats your receiver decodes.',
+    a: 'Compatible native playback preserves Dolby Digital Plus, including JOC metadata. Software playback decodes it to PCM. TrueHD and DTS-HD MA default to channel-based audio. The Apple TV beta adds experimental HDMI passthrough.',
   },
   {
     q: 'Does it cost anything?',
-    a: 'Plozz is free and open source under GPL-3.0, with no paid format tier. Hardware compatibility and any server-side requirements still apply.',
+    a: 'All formats are free. Hardware and server requirements still apply.',
   },
   {
     q: 'Does Plozz play HDR10+?',
-    a: 'Plozz supports HDR10+ metadata in compatible playback paths. Actual output depends on the device, display and stream; an HDR10+ source badge is not proof of HDMI output.',
+    a: 'Yes, on compatible devices and displays. A source badge doesn’t confirm HDMI output.',
   },
   {
     q: 'Can it play Blu-ray and DVD images?',
@@ -56,7 +56,6 @@ const faqLd = {
   <main>
     <PageHero
       title="Supported formats"
-      lead="Video, audio, subtitles and disc images, with device and playback-path requirements."
     />
 
     <PageNav label="Format categories" links={[...groups.map(({ id, group }) => ({ id, label: group })), { id: 'caveats', label: 'Limitations' }]} />
@@ -64,7 +63,7 @@ const faqLd = {
       <PageSection class="reference-section" layout="index" headingId={section.id}>
         <Fragment slot="title">{section.group}</Fragment>
         {section.group === 'Audio' && (
-          <p slot="intro"><a href="/apple-tv-audio-passthrough/">Test HDMI passthrough on Apple TV</a> for AC-3, E-AC-3, DTS core, DTS-HD and TrueHD. Enable each format independently in the beta.</p>
+          <p slot="intro"><a href="/apple-tv-audio-passthrough/">Test HDMI passthrough</a> in the Apple TV beta (experimental).</p>
         )}
         <ul class="fmt-rows">
           {section.rows.map((row) => (

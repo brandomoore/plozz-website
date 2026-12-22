@@ -18,23 +18,23 @@ const description = 'Bring your IPTV to Apple TV, Mac, iPhone and iPad. M3U play
 const faqs = [
   {
     q: 'Do I need Plex, Jellyfin or Emby to use IPTV?',
-    a: 'No. An M3U playlist or Xtream account can be used on its own, without a media-server account. You need an authorized source of channels; Plozz does not provide a channel catalog or subscription.',
+    a: 'No. Bring your own M3U playlist or Xtream account. Plozz does not provide a channel catalog or subscription.',
   },
   {
     q: 'Which IPTV sources and guides can I add?',
-    a: 'Use a playlist URL or an Xtream server, username and password. You can also import an M3U file through Files on iPhone and iPad. Add an XMLTV guide or use guide data from a supported source. Imported playlist files remain on the importing device; use a URL for a source that can refresh on multiple devices.',
+    a: 'Use M3U or Xtream with XMLTV or your provider’s guide. Imported playlist files remain on the importing device. Use a URL to refresh across devices.',
   },
   {
     q: 'Can I watch more than one channel at once?',
-    a: 'Yes. Multiview supports up to four channels, layout changes and audio selection. You can save favorite compositions on the device. Your source must allow the simultaneous streams; provider connection limits and device performance still apply.',
+    a: 'Yes. Multiview supports up to four channels, subject to device performance and your provider’s stream limits.',
   },
   {
     q: 'Can my own movie and TV library become channels?',
-    a: 'Yes. Plozz channels can build a lineup from accessible Plex, Jellyfin and Emby movie and TV libraries. Automatic lineups use your real library metadata; custom channels are also available. This is your own media arranged as a schedule, not a supplied TV service.',
+    a: 'Yes. Build a custom schedule or let Plozz group movies and shows from Plex, Jellyfin or Emby by theme.',
   },
   {
     q: 'Can I rewind live TV or replay an earlier program?',
-    a: 'On supported channels, Plozz keeps up to 30 minutes of video while you watch full screen. To replay an earlier program from the guide, you need IPTV catch-up and matching listings from your provider. Neither option saves a recording. Plozz doesn’t manage DVR recordings. Live TV is marked Experimental during setup.',
+    a: 'Rewind up to 30 minutes of full-screen viewing on supported channels. Replay requires IPTV catch-up and matching listings. Neither option saves a recording.',
   },
 ];
 const faqLd = {
@@ -54,7 +54,7 @@ const faqLd = {
   <main>
     <PageHero
       title="A free IPTV player with Multiview."
-      lead="Put your channels and your library side by side on Apple TV, Mac, iPhone and iPad. Plozz is open source, with every feature included."
+      lead="Watch your own channels alongside your library on Apple TV, Mac, iPhone and iPad."
     >
       <LiveGuide slot="artwork" compact />
     </PageHero>
@@ -62,7 +62,7 @@ const faqLd = {
     <Showcase
       title="Up to four channels on one screen"
       headingId="watch-up-to-four-channels-together"
-      detail="Keep the main event big and the other games in view. Switch layouts, pick a channel for sound and save the mix on your device."
+      detail="Choose the audio source and save your layout on this device."
       flip
     >
       <Multiview />
@@ -71,21 +71,21 @@ const faqLd = {
     <Showcase
       title="M3U, Xtream and server channels"
       headingId="start-with-the-channels-you-already-have"
-      detail="Use your own IPTV subscription without a media server, or bring in channels from Plex, Jellyfin and Emby."
+      detail="Bring your own channels. Live TV setup is marked Experimental."
     >
       <ul class="proof">
-        <li><span>M3U playlists</span><span>Connect a playlist URL; import a playlist file on iPhone or iPad</span></li>
-        <li><span>Xtream accounts</span><span>Use your provider’s server address and account credentials</span></li>
-        <li><span>XMLTV guides</span><span>Program listings from your chosen guide or supported provider</span></li>
-        <li><span>Media-server channels</span><span>Authorized Plex, Jellyfin and Emby sources, subject to server capabilities</span></li>
+        <li><span>M3U playlists</span><span>Use a URL, or import a file on iPhone and iPad</span></li>
+        <li><span>Xtream accounts</span><span>Provider address and sign-in</span></li>
+        <li><span>XMLTV guides</span><span>Your guide or provider listings</span></li>
+        <li><span>Server channels</span><span>Authorized Plex, Jellyfin and Emby streams</span></li>
       </ul>
     </Showcase>
 
     <PageSection title="Live TV guide and replay" layout="demo" headingId="more-than-a-channel-list">
-      <p slot="intro">Search across sources, rewind live TV or jump back to an earlier program on supported channels.</p>
+      <p slot="intro">Search all your channels in one guide.</p>
       <PreviewSelector name="program" label="Preview live TV and replay" views={[
-        { id: 'live', title: 'Live now', detail: 'On supported channels, rewind up to 30 minutes of what you’ve watched in full screen.' },
-        { id: 'replay', title: 'Earlier today', detail: 'Replay a past program with IPTV catch-up and matching listings from your provider.' },
+        { id: 'live', title: 'Live now', detail: 'Rewind up to 30 minutes of full-screen viewing on supported channels.' },
+        { id: 'replay', title: 'Earlier today', detail: 'Requires IPTV catch-up and matching listings.' },
       ]}>
         <div slot="live" class="program">
           <img src="/films/spring.webp" alt="" loading="lazy" />
@@ -99,9 +99,9 @@ const faqLd = {
         </div>
       </PreviewSelector>
       <ul class="feature-notes">
-        <li id="favorites-and-recents"><span>Favorites and recents</span><span>Each profile can show its favorite and recently watched channels on Home, with favorites first.</span></li>
-        <li id="missed-a-show"><span>IPTV catch-up</span><span><a href={`${DOCS_URL}/live-tv-replay/#replay-a-program`}>Replay from the guide</a> is for compatible IPTV sources, not Plex, Emby, Jellyfin or library channels.</span></li>
-        <li id="turn-your-library-into-a-lineup"><span>Turn your library into a lineup</span><span>Schedule movies and shows from Plex, Jellyfin and Emby. Use automatic themes or pick the mix yourself.</span></li>
+        <li id="favorites-and-recents"><span>Favorites and recents</span><span>Show each profile’s channels on Home.</span></li>
+        <li id="missed-a-show"><span>IPTV catch-up</span><span><a href={`${DOCS_URL}/live-tv-replay/#replay-a-program`}>Replay from the guide</a> excludes server and library channels.</span></li>
+        <li id="turn-your-library-into-a-lineup"><span>Library channels</span><span>Schedule movies and shows from Plex, Jellyfin or Emby.</span></li>
       </ul>
     </PageSection>
 
