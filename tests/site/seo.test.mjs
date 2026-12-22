@@ -119,6 +119,7 @@ test('refreshed screenshot credits include cover sources and TMDB attribution', 
     'Sintel (2010)', 'Elephants Dream (2006)', 'Sprite Fright (2021)',
     'The Daily Dweebs (2017)', 'Hero (2018)', 'Big Buck Bunny (2008)',
     'Caminandes: Llama Drama (2013)', 'Caminandes: Llamigos (2016)',
+    '© 2008, Blender Foundation | www.bigbuckbunny.org', 'isolated from the title card and converted to white',
     'CC BY 2.5', 'high-contrast white',
     'This product uses the TMDB API but is not endorsed or certified by TMDB.',
     'not a blanket grant for every cover variant or title graphic',
@@ -892,7 +893,7 @@ test('native Mac features are discoverable without mislabeling the App Store dow
   const native = structured(mac).find(item => item['@type'] === 'SoftwareApplication');
   assert.equal(native.installUrl, 'https://plozz.app/testflight/#mac');
   assert.equal(native.downloadUrl, native.installUrl);
-  assert.match(plain(built('testflight/index.html')), /Apple silicon.*macOS 15.*native macOS beta.*iPad app.*Intel Mac release notes/i);
+  assert.match(plain(built('testflight/index.html')), /Apple silicon.*macOS 15.*native macOS beta.*iPad app.*Intel Macs.*Mac downloads and checksums/i);
   assert.doesNotMatch(mac + built('testflight/index.html'), /href="[^"]*\.dmg"/i);
   assert.match(home, /href="\/mac\/"/);
   assert.match(home, /aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad"/);

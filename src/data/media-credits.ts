@@ -88,10 +88,11 @@ export const MEDIA_CREDITS: readonly MediaCredit[] = [
   },
   {
     title: 'Big Buck Bunny (2008)',
-    creator: 'Blender Foundation | peach.blender.org',
+    creator: '© 2008, Blender Foundation | www.bigbuckbunny.org',
+    project: 'https://peach.blender.org/about/',
     source: 'https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm',
     license: 'CC BY 3.0',
-    material: 'Frames from the released film.',
+    material: 'Film frames and original title lettering. The lettering was isolated from the title card and converted to white.',
   },
   {
     title: 'Elephants Dream (2006)',
