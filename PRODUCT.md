@@ -101,7 +101,7 @@ The whole site uses the same layout system, including the utility pages:
   Reserve the larger gaps for the boundaries between groups. Set section
   titles at roughly twice the size of feature labels rather than shrinking body copy.
 - Pair a real library view with a device sync diagram. Give Apple TV profiles
-  their own section with a small row of full-bleed profile photos on the page background.
+  their own section with a small row of full-bleed avatars and photos on the page background.
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
   opt into reopening their last-used Plozz profile; this is not an iCloud
   setting or a permanent server-user assignment. Follow with a short introduction
