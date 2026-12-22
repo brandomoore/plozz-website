@@ -373,7 +373,7 @@ test('homepage links to the format finder and explains playback limits without c
   assert.match(links.get('av1'), /Apple TV decodes AV1 in software/i);
   assert.match(links.get('high-dynamic-range'), /Dolby Vision.*Profile 7 plays in HDR10/);
   const audio = section.match(/<a\b[^>]*href="\/apple-tv-audio-passthrough\/"[^>]*>([\s\S]*?)<\/a>/)?.[1];
-  assert.match(plain(audio ?? ''), /HDMI audio passthrough.*receiver.*TrueHD.*DTS-HD MA.*Experimental.*Apple TV beta/i);
+  assert.match(plain(audio ?? ''), /Lossless HDMI audio passthrough.*compatible receiver.*TrueHD.*DTS-HD MA.*Experimental.*Apple TV beta/i);
   assert.match(links.get('subtitles'), /Dual subtitles.*SRT/);
   assert.match(section, /<video\b[^>]*preload="none"[^>]*muted/);
   assert.match(section, /aria-label="Play H\.264 preview"/);
