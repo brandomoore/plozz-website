@@ -58,7 +58,7 @@ const softwareLd = {
     "Dual subtitles, themes, per-profile settings and circadian mode",
     "IPTV via M3U playlists or Xtream accounts, XMLTV guides, authorized server channels and scheduled library channels",
     "Live TV guide, search, favorites, recently watched channels and up to four-channel Multiview",
-    "Music from Plex, Jellyfin and Emby with a playback queue and synced lyrics on Apple TV, Mac and the iPhone and iPad beta",
+    "Music from Plex, Jellyfin and Emby with a playback queue and synced lyrics on Apple TV, Mac, iPhone and iPad",
     "Native macOS player with local files and desktop widgets",
   ],
   image: `${SITE}${SOCIAL_IMAGE_PATH}`,
@@ -345,4 +345,13 @@ const faqLd = {
   <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd).replaceAll('<', '\\u003c')} />
   <SiteScripts />
+  <script>
+    // Keep the layers of each illustration in sync when it returns to view.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting);
+      }
+    }, { rootMargin: '120px' });
+    document.querySelectorAll('.animated-mark, .confluence-stage, .sky-slab').forEach(el => observer.observe(el));
+  </script>
 </Layout>

@@ -68,16 +68,16 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
   let active = 0;
   let preview = !motion.matches;
   let visible = false;
-  let animation = 0;
+  let timer = 0;
   let previewStart = 0;
   let displayedSecond = -1;
 
   const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-  function centerLine(animate = false) {
-    const line = cues[active].line;
+  function centerLine(line: HTMLElement, animate = false) {
+    const offset = line.offsetTop + line.offsetHeight * .34;
     lines.classList.toggle('advancing', animate);
-    lines.style.transform = `translateY(-${line.offsetTop + line.offsetHeight * .34}px)`;
+    lines.style.transform = `translate3d(0, -${offset}px, 0)`;
   }
 
   function paint(time: number) {
@@ -91,18 +91,18 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
       remaining.textContent = `−${clock(duration - second)}`;
       seek.setAttribute('aria-valuetext', `${clock(second)} of ${clock(duration)}`);
     }
-    if (position >= cues[active].time && position < (cues[active + 1]?.time ?? Infinity)) return;
     const next = Math.max(0, cues.findLastIndex(cue => cue.time <= position));
     if (next === active) return;
     const advance = Math.abs(next - active) === 1 || (preview && next < active);
+    centerLine(cues[next].line, advance);
     cues[active].line.removeAttribute('aria-current');
     active = next;
     cues[active].line.setAttribute('aria-current', 'true');
     cues.forEach(({ line }, i) => {
-      const distance = String(Math.min(4, Math.abs(i - active)));
+      const steps = Math.abs(i - active);
+      const distance = steps > 7 ? 'offscreen' : String(Math.min(4, steps));
       if (line.dataset.distance !== distance) line.dataset.distance = distance;
     });
-    centerLine(advance);
   }
 
   function sync() {
@@ -110,21 +110,25 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
     toggle.classList.toggle('playing', playing);
     toggle.ariaLabel = preview ? 'Pause lyrics preview' : `${playing ? 'Pause' : 'Play'} Crumbling Castle`;
     listen.textContent = audio.paused ? 'Play with sound' : 'Pause';
-    cancelAnimationFrame(animation);
+    clearTimeout(timer);
     if (visible && !document.hidden && playing && !audio.error) {
       previewStart = performance.now() - (position - previewFrom) * 1000;
-      animation = requestAnimationFrame(tick);
+      tick();
     }
   }
 
   // Loop a verse silently, avoiding long instrumental breaks. Once requested,
   // the full song drives the lyrics directly, including during buffering and seeks.
-  function tick(now: number) {
-    paint(preview ? previewFrom + Math.max(0, now - previewStart) / 1000 % previewLength : audio.currentTime);
-    animation = requestAnimationFrame(tick);
+  function tick() {
+    const elapsed = (performance.now() - previewStart) / 1000;
+    paint(preview ? previewFrom + elapsed % previewLength : audio.currentTime);
+    // CSS handles the in-between frames. Wake only for a cue or clock change.
+    const next = Math.min(displayedSecond + 1, cues[active + 1]?.time ?? Infinity);
+    timer = window.setTimeout(tick, Math.max(16, (next - position) * 1000));
   }
 
   function stopPreview() {
+    if (!preview) return;
     preview = false;
     sync();
   }
@@ -158,8 +162,8 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
     paint(seek.valueAsNumber);
     if (audio.src) audio.currentTime = position;
   };
-  audio.onseeked = () => paint(audio.currentTime);
-  audio.onplay = sync;
+  audio.onseeked = () => { paint(audio.currentTime); sync(); };
+  audio.onplay = audio.onplaying = sync;
   audio.onpause = () => { paint(audio.currentTime); sync(); };
   audio.onerror = unavailable;
   motion.onchange = () => { if (motion.matches) stopPreview(); };
@@ -168,7 +172,7 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
     visible = entry.isIntersecting;
     sync();
   }).observe(root.querySelector('.tablet')!);
-  new ResizeObserver(() => centerLine()).observe(lines);
+  new ResizeObserver(() => centerLine(cues[active].line)).observe(lines);
   paint(position);
   controls.hidden = listen.hidden = false;
   sync();
@@ -191,6 +195,7 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
     border-radius: 2% / 2.9%; color: white; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
   .lyrics {
+    contain: layout paint;
     position: absolute; inset: 5% 2% 10% 52%; overflow: hidden;
     mask-image: linear-gradient(transparent, black 9%, black 89%, transparent);
   }
@@ -203,10 +208,11 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
   .lines [data-distance="2"] { filter: blur(.09cqi); opacity: .7; }
   .lines [data-distance="3"] { filter: blur(.18cqi); opacity: .5; }
   .lines [data-distance="4"] { filter: blur(.28cqi); opacity: .5; }
+  .lines [data-distance="offscreen"] { opacity: 0; transform: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .lines.advancing { transition: transform .62s cubic-bezier(.22, .86, .28, 1.03); }
+    .lines.advancing { transition: transform .6s cubic-bezier(.3, .08, .22, 1); }
     /* Only the current lyric gets white text. Animate depth, not the highlight. */
-    .lines.advancing span { transition: opacity .38s, filter .46s, transform .46s; }
+    .lines.advancing span { transition: opacity .38s, transform .46s; }
   }
   .toggle {
     position: absolute; left: 25%; top: 85.6%; transform: translate(-50%, -50%);

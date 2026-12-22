@@ -856,7 +856,7 @@ test('music is a cross-platform feature on Home, Features and supported server p
   for (const html of [home, features, ...['jellyfin', 'plex', 'emby'].map(name => built(`${name}/index.html`))]) {
     const music = html.match(/<section\b[^>]*id="music"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert(music);
-    assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
+    assert.match(plain(music), /synced lyrics.*Apple TV, Mac, iPhone and iPad/i);
     const audio = music.match(/<audio\b[^>]*>/)?.[0];
     assert.match(audio, /preload="none"/);
     assert.match(audio, /data-src="https:\/\/archive\.org\/download\/polygondwanaland\/[^"]+\.mp3"/);

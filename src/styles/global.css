@@ -688,7 +688,8 @@ h3 {
     animation: hero-ink-x 10.7s ease-in-out -5.35s infinite alternate,
                hero-ink-y 7.9s ease-in-out -3.95s infinite alternate;
   }
-  body:has(.studio-motion[data-paused="true"]) .animated-mark::after {
+  body:has(.studio-motion[data-paused="true"]) .animated-mark::after,
+  .animated-mark[data-offscreen]::after {
     animation-play-state: paused;
   }
 }
@@ -2145,6 +2146,8 @@ a.cell:hover .cell-arrow {
 .luminous-word { isolation: isolate; }
 .source-beam, .ink-pulse, .flowing-ink, .ink-sheen { opacity: 0; }
 .source-beam { stroke-dasharray: var(--length) 200px; }
+
+:is(.confluence-stage, .sky-slab)[data-offscreen] * { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .source-beam {
