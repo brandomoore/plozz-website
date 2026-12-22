@@ -35,8 +35,7 @@ import { faqs } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH } from "../data/brand";
 
 const included = [
-  ['surround', 'ph:speaker-hifi'], ['airplay', 'ph:airplay'],
-  ['offline', 'ph:download-simple'], ['subtitles', 'ph:subtitles'],
+  ['airplay', 'ph:airplay'], ['offline', 'ph:download-simple'],
 ] as const;
 
 const softwareLd = {
@@ -210,6 +209,7 @@ const faqLd = {
     </PageSection>
 
     <PageSection id="format-support" headingId="plays-heading">
+      <Copy slot="title" field="formatsTitle" />
       <FormatPlate />
     </PageSection>
 
@@ -235,7 +235,7 @@ const faqLd = {
           <h2 id="nopay-heading"><Copy field="includedTitle" /></h2>
         </div>
 
-        <ul class="slab" style="--cols: 4">
+        <ul class="slab" style="--cols: 2">
           {
             included.map(([key, icon]) => (
               <li class="cell">

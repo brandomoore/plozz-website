@@ -32,7 +32,7 @@ export const MEDIA_CREDITS: readonly MediaCredit[] = [
     creator: '© Netflix Inc.',
     source: 'https://s3.amazonaws.com/download.opencontent.netflix.com/Nocturne/creative-commons-attribution-4-intl-public-license.txt',
     license: 'CC BY 4.0',
-    material: 'Project-root master frames converted for standard displays, stills and a silent video excerpt.',
+    material: 'Project-root master frames converted for standard displays, stills, a filmstrip and a silent video excerpt cropped for the portrait preview.',
   },
   {
     title: 'Sparks (2017)',

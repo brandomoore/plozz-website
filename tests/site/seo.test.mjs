@@ -368,8 +368,14 @@ test('homepage links to the format finder and explains playback limits without c
     assert(formats.includes(`id="${id}"`), id);
     links.set(id, plain(body));
   }
-  assert.match(links.get('av1'), /AV1.*software decoding on Apple TV/i);
+  assert.match(links.get('mkv'), /4K Blu-ray remuxes.*MKV/);
+  assert.match(links.get('av1'), /Apple TV decodes AV1 in software/i);
   assert.match(links.get('high-dynamic-range'), /Dolby Vision.*Profile 7 plays in HDR10/);
+  assert.match(links.get('audio'), /5\.1 and 7\.1.*compatible equipment/);
+  assert.match(links.get('subtitles'), /Dual subtitles.*SRT/);
+  assert.match(section, /<video\b[^>]*preload="none"[^>]*muted/);
+  assert.match(section, /aria-label="Play H\.264 preview"/);
+  assert.doesNotMatch(section, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<button\b/);
   assert.match(section, /href="\/formats\/"/);
   assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
 });

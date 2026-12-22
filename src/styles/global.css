@@ -1928,6 +1928,7 @@ a.cell:hover .cell-arrow {
 #trackers h2 { max-width: 34ch; margin-inline: auto; font-size: 2rem; }
 #trackers .logo-grid { margin: 0 var(--rail); }
 #format-support > .section-frame { padding-inline: var(--inset); }
+#format-support .section-intro { text-align: center; }
 .feature-grid .logo-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 0; list-style: none;

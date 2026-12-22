@@ -105,8 +105,8 @@ The whole site uses the same layout system, including the utility pages:
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
   opt into reopening their last-used Plozz profile; this is not an iCloud
   setting or a permanent server-user assignment. Follow with a short introduction
-  to lossless audio passthrough and a compact index for formats. Keep
-  compatibility notes visible alongside the format names.
+  to lossless audio passthrough and five visual playback examples. Show the
+  tracks in an MKV beside a playable clip, then HDR, audio and subtitles.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Lead with what sets the free native player apart. Save questions for actual FAQs.
 - Real option names belong inside a demo, not in a table of their own.

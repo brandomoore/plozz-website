@@ -1,22 +1,68 @@
 ---
 import { Icon } from 'astro-icon/components';
+import strip from '../assets/nocturne-strip.webp';
+import { clips } from '../data/previewClips';
 import Copy from './HomeCopy.astro';
+import FilmPreview from './FilmPreview.astro';
 ---
 
 <div class="format-lookup">
-  <img src="/films/spring.webp" alt="" width="1120" height="470" loading="lazy" />
-  <div class="section-intro">
-    <h2 id="plays-heading"><Copy field="formatsTitle" /></h2>
-    <form action="/formats/" role="search" aria-label="Playback formats" hidden>
-      <Icon name="ph:magnifying-glass" aria-hidden="true" />
-      <input type="search" placeholder="MKV, HEVC, AV1…" aria-label="Search formats"
-        maxlength="80" autocomplete="off" spellcheck="false" />
-      <button type="submit">Find</button>
-    </form>
-    <a href="/formats/#av1"><strong>AV1</strong> <span><Copy field="av1Note" /></span></a>
-    <a href="/formats/#high-dynamic-range"><strong>Dolby Vision</strong> <span><Copy field="dolbyVisionBody" /></span></a>
-    <a class="control-link" href="/formats/"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+  <form action="/formats/" role="search" aria-label="Playback formats" hidden>
+    <Icon name="ph:magnifying-glass" aria-hidden="true" />
+    <input type="search" placeholder="MKV, HEVC, AV1…" aria-label="Search formats"
+      maxlength="80" autocomplete="off" spellcheck="false" />
+    <button type="submit">Find</button>
+  </form>
+  <a class="control-link" href="/formats/"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+</div>
+
+<div class="examples">
+  <a class="remux" href="/formats/#mkv">
+    <h3><Copy field="formatFilesTitle" /></h3>
+    <p><Copy field="formatFilesBody" /></p>
+    <div class="timeline" aria-hidden="true">
+      <div class="time">{['0:00', '0:01', '0:02', '0:03', '0:04', '0:05'].map(time => <span>{time}</span>)}</div>
+      <img src={strip.src} width={strip.width} height={strip.height} loading="lazy" alt="" />
+      <div class="soundtrack"><Icon name="ph:waveform" />English · 7.1</div>
+      <div class="subtrack"><Icon name="ph:subtitles" />English · PGS</div>
+    </div>
+  </a>
+  <div class="video-card">
+    <a href="/formats/#av1">
+      <h3><Copy field="formatVideoTitle" /></h3>
+      <p><Copy field="formatVideoBody" /> <Copy field="av1Note" /></p>
+    </a>
+    <div class="portrait">
+      <FilmPreview mode="codec" {...clips.nocturne} label="Nocturne: a dancer on a blue-lit stage" />
+    </div>
   </div>
+  <a href="/formats/#high-dynamic-range">
+    <h3><Copy field="formatHdrTitle" /></h3>
+    <p><Copy field="dolbyVisionBody" /></p>
+    <div class="stills">
+      {['charge', 'sintel'].map(film => (
+        <img src={`/films/${film}.webp`} loading="lazy" alt="" />
+      ))}
+    </div>
+  </a>
+  <a href="/formats/#audio">
+    <h3><Copy field="formatAudioTitle" /></h3>
+    <p><Copy field="formatAudioBody" /></p>
+    <div class="tracks">
+      <div><Icon name="ph:waveform" aria-hidden="true" />TrueHD <span>7.1</span></div>
+      <div><Icon name="ph:speaker-high" aria-hidden="true" />DTS-HD MA <span>5.1</span></div>
+      <div><Icon name="ph:speaker-high" aria-hidden="true" />AAC <span>Stereo</span></div>
+    </div>
+  </a>
+  <a href="/formats/#subtitles">
+    <h3><Copy field="formatSubsTitle" /></h3>
+    <p><Copy field="formatSubsBody" /></p>
+    <div class="dual" aria-hidden="true">
+      <img src={clips.dialogue.poster} alt="" loading="lazy" />
+      <span lang="da">Kender du stedet?</span>
+      <span lang="en">You know it?</span>
+    </div>
+  </a>
 </div>
 
 <script>
@@ -34,57 +80,86 @@ import Copy from './HomeCopy.astro';
 
 <style>
   .format-lookup {
-    position: relative; isolation: isolate; overflow: hidden;
-    background: var(--tile); border-radius: var(--r-lg); container-type: inline-size;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 8px 24px; margin-bottom: var(--guide-stage);
   }
-  img {
-    position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; height: 100%;
-    object-fit: cover; object-position: 65% center;
-    mask-image: linear-gradient(to right, transparent, #0003 26%, black 62%);
-  }
-  .section-intro { width: min(52%, 32rem); margin: clamp(32px, 5cqi, 72px); }
-  .section-intro h2 { margin-bottom: 24px; }
   form:not([hidden]) {
-    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
-    background: var(--bg-card); border: 1px solid var(--text-dim);
-    padding-inline: 16px 4px; border-radius: var(--r-sm);
+    display: flex; align-items: center; gap: 10px; width: min(100%, 20rem);
+    background: var(--bg-card); border: 1px solid var(--border-bright);
+    padding-inline: 16px 4px; border-radius: var(--r-pill);
   }
   form svg { width: 20px; height: 20px; flex: none; color: var(--text-muted); }
   input, button { border: none; background: none; font: inherit; color: var(--text); }
-  input { flex: 1; min-width: 0; padding: 0; min-height: 50px; appearance: none; }
+  input { flex: 1; min-width: 0; padding: 0; min-height: 44px; appearance: none; }
   input::placeholder { color: var(--text-muted); opacity: 1; }
   button { min-height: 44px; padding-inline: 14px; font-weight: var(--w-strong); cursor: pointer; }
-  button:hover, a:hover strong { text-decoration: underline; text-underline-offset: .25em; }
+  button:hover, .examples a:hover h3 { text-decoration: underline; text-underline-offset: .25em; }
   a:focus-visible, button:focus-visible, form:has(input:focus-visible) {
     outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--r-sm);
   }
+  form:has(input:focus-visible) { border-radius: var(--r-pill); }
   form:has(input:focus-visible) input { outline: none; }
-  a:not(.control-link) {
-    display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; gap: 2px 14px;
-    min-height: 44px; padding-block: 10px; font-size: .9375rem; line-height: 1.5;
-  }
-  strong { font-weight: var(--w-strong); }
-  a:not(.control-link) span { color: var(--text-muted); }
   .control-link { min-height: 44px; }
-  @container (width < 44rem) {
-    img {
-      width: 100%; height: auto; inset: 0 0 auto;
-      mask-image: linear-gradient(black 40%, transparent);
-    }
-    .section-intro { width: auto; margin: 34cqi var(--text-inset) 14px; }
+  .examples {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap);
+    --pad: clamp(20px, 2vw, 30px);
   }
-  @container (width < 28rem) {
-    .section-intro { margin-inline: 16px; }
-    .section-intro h2 { font-size: 1.625rem; margin-bottom: 18px; }
-    form:not([hidden]) { gap: 6px; padding-inline-start: 10px; }
-    button { padding-inline: 9px; }
-    a:not(.control-link) { grid-template-columns: 5.75rem minmax(0, 1fr); gap: 2px 10px; font-size: .875rem; }
+  .examples > * {
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    border-radius: var(--guide-radius); background: var(--bg-card);
+    padding: var(--pad); min-height: clamp(360px, 32vw, 465px);
   }
-  @container (width < 17rem) {
-    a:not(.control-link) { grid-template-columns: 1fr; }
+  .examples a { color: var(--text); text-decoration: none; }
+  h3 { margin: 0; font: var(--w-regular) clamp(1.25rem, 1.9vw, 1.625rem)/1.2 var(--font); letter-spacing: var(--track-heading); }
+  p { color: var(--text-muted); line-height: 1.5; margin: 14px 0 32px; text-wrap: pretty; }
+  .examples > .remux {
+    grid-column: span 2; container-type: inline-size; min-height: clamp(380px, 39vw, 496px);
   }
-  @media (forced-colors: active) {
-    img { display: none; }
-    .section-intro { margin-top: var(--text-inset); }
+  .remux p { max-width: 26ch; }
+  .timeline {
+    position: absolute; top: 70%; left: 44%; width: 106%; transform-origin: 50% 0;
+    transform: translateX(-50%) matrix(.866, -.5, .866, .5, 0, 0);
+    color: var(--text-muted); font: var(--w-strong) clamp(12px, 2.4cqi, 18px)/1.2 var(--font);
+  }
+  .time { display: flex; justify-content: space-between; border-top: 1px solid var(--border-bright); padding-block: 1.3cqi; }
+  .timeline img { display: block; width: 100%; height: auto; border-radius: 1.2cqi; }
+  .soundtrack, .subtrack {
+    display: flex; align-items: center; gap: 1cqi; margin-top: .8cqi;
+    background: var(--border); padding: 1.2cqi 2cqi; border-radius: 1.2cqi;
+  }
+  .soundtrack { margin-left: 35%; }
+  .subtrack { margin-left: 48%; width: 31%; white-space: nowrap; }
+  .timeline svg, .tracks svg { width: 1.4em; height: 1.4em; }
+  .portrait {
+    margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 5% 22% 0;
+    background: var(--bg-elev);
+  }
+  .stills, .tracks, .dual { margin-block: auto 6%; height: clamp(150px, 14vw, 198px); }
+  .stills { display: flex; gap: 10px; }
+  .stills img { width: 55%; flex: none; object-fit: cover; border-radius: var(--r-sm); }
+  .tracks { display: grid; align-content: center; font-size: .9375rem; }
+  .tracks div { display: flex; align-items: center; gap: 12px; padding: 14px; }
+  .tracks div:first-child { background: var(--border); border-radius: var(--r-sm); }
+  .tracks div:last-child { border-top: var(--divider-subtle); }
+  .tracks span { margin-left: auto; color: var(--text-muted); }
+  .dual {
+    position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
+    justify-content: end; padding-bottom: 5%; font-weight: var(--w-bold); text-shadow: 0 1px 4px black;
+    border-radius: var(--r-sm); overflow: hidden; background: black; color: white;
+  }
+  .dual img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(black 35%, #0003); }
+  .dual span:first-of-type { color: #ffe483; }
+  @media (width < 900px) {
+    .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .examples > .remux { min-height: 56vw; }
+    .portrait { padding-inline: 26%; }
+  }
+  @media (width < 640px) {
+    .examples { grid-template-columns: minmax(0, 1fr); }
+    .examples > * { min-height: 0; }
+    .examples > .remux { grid-column: auto; min-height: 0; padding-bottom: 56%; }
+    .timeline { top: auto; bottom: 4cqi; width: 124%; }
+    .portrait { padding-inline: 24%; }
+    .stills, .tracks, .dual { height: clamp(140px, 48vw, 220px); margin-bottom: 0; }
   }
 </style>
