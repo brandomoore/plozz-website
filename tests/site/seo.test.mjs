@@ -359,10 +359,17 @@ test('published pages and social artwork stay within the audio editorial scope',
   }
 });
 
-test('homepage links to the format finder and explains playback limits without certification badges', () => {
+test('the closing download callout leaves GitHub in the footer', () => {
+  const closer = formats.match(/<section\b[^>]*aria-labelledby="closer-heading"[\s\S]*?<\/section>/)[0];
+  assert.match(closer, /apps\.apple\.com/);
+  assert.match(closer, /href="\/features\/"/);
+  assert.doesNotMatch(closer, /github\.com|Read the source/i);
+  assert.match(formats.match(/<footer\b[\s\S]*?<\/footer>/)[0], /href="https:\/\/github\.com\/brandomoore\/Plozz"/);
+});
+
+test('homepage links directly to playback details without a search form or certification badges', () => {
   const section = home.match(/<section\b[^>]*id="format-support"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.match(section, /<form\b[^>]*action="\/formats\/"[^>]*role="search"/);
-  assert.match(section, /<input\b[^>]*type="search"[^>]*aria-label="Search formats"/);
+  assert.doesNotMatch(section, /<form\b|type="search"/);
   assert.doesNotMatch(section, /simple-icons:(dolby|dts)|logo-grid|class="mark\b/);
   const links = new Map();
   for (const [, id, body] of section.matchAll(/<a\b[^>]*href="\/formats\/#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
@@ -395,14 +402,14 @@ test('homepage serves the original PQ image only for HDR displays and keeps an S
   assert.match(plain(built('media-credits/index.html')), /Venice Sunset.*Greg Zaal.*CC0/);
 });
 
-test('format lookup keeps common aliases and device limits with their visible results', () => {
-  const results = formats.match(/<div id="format-results"[^>]*>([\s\S]*?)<section\b[^>]*aria-labelledby="caveats"/)[1];
-  const rows = [...results.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/g)];
-  const resultFor = alias => plain(rows.find(([, attrs]) => attrs.includes(`data-aliases="`) &&
-    attrs.match(/data-aliases="([^"]+)"/)[1].split(' ').includes(alias))?.[2] ?? '');
-  assert.match(resultFor('x265'), /HEVC.*H\.265/);
-  assert.match(resultFor('DD+'), /Dolby Digital Plus.*E-AC-3/);
-  assert.match(resultFor('dav1d'), /AV1.*[Ss]oftware decoding.*Apple TV 4K \(1st gen\).*4K files may stutter/);
+test('formats guide exposes categories and device limits without search', () => {
+  assert.doesNotMatch(formats, /<search\b|type="search"|data-aliases=/);
+  const nav = formats.match(/<nav\b[^>]*aria-label="Format categories"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  for (const id of ['containers-and-sources', 'video', 'high-dynamic-range', 'audio', 'subtitles', 'caveats']) {
+    assert(nav.includes(`href="#${id}"`) && formats.includes(`id="${id}"`), id);
+  }
+  const av1 = formats.match(/<li\b[^>]*id="av1"[^>]*>([\s\S]*?)<\/li>/)[1];
+  assert.match(plain(av1), /AV1.*[Ss]oftware decoding.*Apple TV 4K \(1st gen\).*4K files may stutter/);
   assert.doesNotMatch(plain(formats), /No Apple TV chip has AV1/);
 });
 

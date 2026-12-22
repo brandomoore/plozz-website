@@ -112,8 +112,9 @@ The whole site uses the same layout system, including the utility pages:
 - Real option names belong inside a demo, not in a table of their own.
 - Reserve the logo grid for connected services. Use plain text for format names,
   not Dolby logos, certification badges or invented marks. Keep AV1 and Dolby
-  Vision limits beside their names in the homepage format finder.
-  The searchable `/formats/` guide owns the full list and device limits.
+  Vision limits beside their names on the homepage playback cards.
+  Link to categories in `/formats/` for the full list and device limits.
+  Keep both pages free of format search fields.
 - One keyline. Text inside a panel sits on the same vertical line as text
   outside one, so panels pull outward by their own inset plus their border
   rather than sitting inside the text column. --panel-inset owns both numbers,

@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Icon } from 'astro-icon/components';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
@@ -15,7 +14,6 @@ const title = 'Supported formats — Plozz for Apple TV, Mac, iPhone and iPad';
 const description =
   'Video, audio, subtitle and disc formats for Apple TV, Mac, iPhone and iPad, including experimental TrueHD and DTS-HD passthrough in the Apple TV beta.';
 
-/** Answers the "does it play X" queries people actually type. */
 const faqs = [
   {
     q: 'Does Plozz play MKV on Apple TV?',
@@ -54,20 +52,10 @@ const faqLd = {
   <SiteHeader />
 
   <main class="format-guide">
-    <PageHero title="Supported formats">
-      <search hidden>
-        <div class="search-field">
-          <Icon name="ph:magnifying-glass" aria-hidden="true" />
-          <input type="search" aria-label="Find a format" placeholder="Find a format: MKV, AV1…"
-            aria-controls="format-results" spellcheck="false" autocomplete="off" />
-          <button type="button" hidden>Clear</button>
-        </div>
-        <span role="status"></span>
-      </search>
-    </PageHero>
+    <PageHero title="Supported formats" />
 
     <PageNav label="Format categories" links={[...FORMAT_TABLE.map(({ id, group }) => ({ id, label: group })), { id: 'caveats', label: 'Limitations' }]} />
-    <div id="format-results">
+    <div class="format-categories">
       {FORMAT_TABLE.map((section) => (
         <PageSection class="reference-section" layout="index" headingId={section.id}>
           <Fragment slot="title">{section.group}</Fragment>
@@ -76,7 +64,7 @@ const faqLd = {
           )}
           <ul class="fmt-rows">
             {section.rows.map((row) => (
-              <li id={'id' in row ? row.id : undefined} data-aliases={'aliases' in row ? row.aliases : undefined}>
+              <li id={'id' in row ? row.id : undefined}>
                 <span class="fmt-name">{row.name}</span>
                 {row.note && <span class="fmt-note">{row.note}</span>}
               </li>
@@ -109,94 +97,15 @@ const faqLd = {
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>
 
-<script>
-  const search = document.querySelector('.format-guide search')!;
-  const field = search.querySelector('input')!;
-  const clear = search.querySelector('button')!;
-  const status = search.querySelector('[role="status"]')!;
-  const nav = document.querySelector<HTMLElement>('.format-guide .page-nav')!;
-  const words = (text: string): string[] => text.toLowerCase().replace(/[.-]/g, '').match(/[a-z0-9+]+/g) ?? [];
-  const groups = [...document.querySelectorAll<HTMLElement>('#format-results section')].map(section => {
-    const category = section.querySelector('h2')!.textContent;
-    const rows = [...section.querySelectorAll('li')].map(row => {
-      const text = [...row.children].map(span => span.textContent).join(' ');
-      const terms = `${category} ${text} ${row.dataset.aliases ?? ''}`;
-      // Match both “DTS-HD” and “DTS HD”, without matching “ASS” inside “passthrough”.
-      return { row, keys: words(`${terms} ${terms.replaceAll('-', ' ')}`) };
-    });
-    return { section, rows };
-  });
-
-  function filter() {
-    const query = field.value.trim();
-    const terms = words(query);
-    let count = 0;
-    for (const { section, rows } of groups) {
-      const before = count;
-      for (const { row, keys } of rows) {
-        row.hidden = !!query && (!terms.length || !terms.every(term => keys.some(key => key.startsWith(term))));
-        if (!row.hidden) count++;
-      }
-      section.hidden = count === before;
-    }
-    nav.hidden = !!query;
-    clear.hidden = !field.value;
-    status.textContent = !query ? '' : count ? `${count} ${count === 1 ? 'match' : 'matches'}` :
-      'No match in this list. Try a file extension or codec.';
-  }
-
-  function reset() {
-    field.value = '';
-    updateSearch();
-    field.focus();
-  }
-  // Keep searches in the URL fragment so queries never go to the server.
-  function readSearch() {
-    field.value = new URLSearchParams(location.hash.slice(1)).get('q') ?? '';
-    filter();
-  }
-  function updateSearch() {
-    if (location.hash.startsWith('#q=')) history.replaceState(history.state, '', location.pathname + location.search);
-    filter();
-  }
-  field.addEventListener('input', updateSearch);
-  window.addEventListener('hashchange', readSearch);
-  field.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && field.value) {
-      event.preventDefault();
-      reset();
-    }
-  });
-  clear.addEventListener('click', reset);
-  search.removeAttribute('hidden');
-  readSearch();
-</script>
-
 <style>
   .format-guide :global(.page-hero) { padding-bottom: var(--guide-inset); }
   .format-guide :global(.page-hero .hero-copy) {
     max-width: none; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
   }
   .format-guide :global(.page-hero-cta) { margin: 0; }
-  .format-guide :global([hidden]) { display: none; }
-  #format-results :global(.reference-section) { padding-block: var(--guide-group); }
-  #format-results li { padding-block: 14px; scroll-margin-top: calc(var(--site-header-height) + 24px); }
-  #format-results li:target .fmt-name { text-decoration: underline; text-underline-offset: .25em; }
-  #format-results li:has(.fmt-name:only-child) { grid-template-columns: 1fr; }
-  #format-results li:nth-child(1 of :not([hidden])) { padding-top: 0; border: none; }
-  search { margin-top: var(--guide-inset); }
-  .search-field {
-    display: flex; align-items: center; gap: 12px; padding-inline: 16px 6px;
-    border: 1px solid var(--text-dim); border-radius: var(--r-sm); background: var(--bg-elev);
-  }
-  .search-field:focus-within { outline: 2px solid var(--text); outline-offset: 3px; }
-  .search-field svg { width: 20px; height: 20px; flex: none; color: var(--text-muted); }
-  input, button { color: var(--text); font: inherit; border: none; background: none; }
-  input { min-width: 0; flex: 1; min-height: 52px; padding: 0; appearance: none; outline: none; }
-  input::placeholder { opacity: 1; color: var(--text-muted); }
-  input::-webkit-search-cancel-button { display: none; }
-  button { border-radius: var(--r-sm); padding: 0 12px; min-height: 44px; cursor: pointer; }
-  button:hover { background: var(--border); }
-  button:focus-visible { outline: 2px solid currentColor; }
-  [role=status]:not(:empty) { display: block; margin-top: 14px; color: var(--text-muted); }
+  .format-categories :global(.reference-section) { padding-block: var(--guide-group); }
+  .format-categories li { padding-block: 14px; scroll-margin-top: calc(var(--site-header-height) + 24px); }
+  .format-categories li:target .fmt-name { text-decoration: underline; text-underline-offset: .25em; }
+  .format-categories li:has(.fmt-name:only-child) { grid-template-columns: 1fr; }
+  .format-categories li:first-child { padding-top: 0; }
 </style>

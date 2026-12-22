@@ -2,34 +2,27 @@
 import { Icon } from "astro-icon/components";
 import PageSection from "./PageSection.astro";
 import DownloadButton from "./DownloadButton.astro";
-import { GITHUB_URL, DOCS_URL } from "../data/site";
+import { DOCS_URL } from "../data/site";
 
-export interface Props {
-  /** The second button. Defaults to the GitHub source link. */
-  secondaryHref?: string;
-  secondaryLabel?: string;
-  downloadOnly?: boolean;
-}
+export type Props =
+  | { secondaryHref: string; secondaryLabel: string }
+  | { secondaryHref?: never; secondaryLabel?: never };
 
-const { secondaryHref = GITHUB_URL, secondaryLabel = "Read the source", downloadOnly = false } =
-  Astro.props;
-const external = secondaryHref.startsWith("http");
-const github = secondaryHref.startsWith("https://github.com/");
-const docs = secondaryHref === DOCS_URL || secondaryHref.startsWith(`${DOCS_URL}/`);
+const { secondaryHref, secondaryLabel } = Astro.props;
+const external = secondaryHref?.startsWith("http");
+const docs = secondaryHref === DOCS_URL || secondaryHref?.startsWith(`${DOCS_URL}/`);
 ---
 
 <PageSection class="closer" layout="pair" headingId="closer-heading">
   <Fragment slot="title">Free forever. Open source.</Fragment>
-  {!downloadOnly && !github && <p slot="intro"><a href={GITHUB_URL} target="_blank" rel="noopener">Read the source on GitHub</a></p>}
   <div class="closer-cta">
     <DownloadButton />
-    {!downloadOnly && <a
+    {secondaryHref && <a
       class="btn btn-light btn-lg"
       href={secondaryHref}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener" : undefined}
     >
-      {github && <Icon name="simple-icons:github" />}
       {docs && <Icon name="ph:book-open" />}
       {secondaryLabel}
     </a>}

@@ -9,16 +9,6 @@ import Copy from './HomeCopy.astro';
 import FilmPreview from './FilmPreview.astro';
 ---
 
-<div class="format-lookup">
-  <form action="/formats/" role="search" aria-label="Playback formats" hidden>
-    <Icon name="ph:magnifying-glass" aria-hidden="true" />
-    <input type="search" placeholder="MKV, HEVC, AV1…" aria-label="Search formats"
-      maxlength="80" autocomplete="off" spellcheck="false" />
-    <button type="submit">Find</button>
-  </form>
-  <a class="control-link" href="/formats/"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
-</div>
-
 <div class="examples">
   <a class="remux" href="/formats/#mkv">
     <h3><Copy field="formatFilesTitle" /></h3>
@@ -65,41 +55,9 @@ import FilmPreview from './FilmPreview.astro';
   </a>
 </div>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>('.format-lookup form')!;
-  const input = form.querySelector('input')!;
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const guide = new URL(form.action);
-    const query = input.value.trim();
-    if (query) guide.hash = new URLSearchParams({ q: query }).toString();
-    location.assign(guide);
-  });
-  form.hidden = false;
-</script>
-
 <style>
-  .format-lookup {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-    gap: 8px 24px; margin-bottom: var(--chapter-space);
-  }
-  form:not([hidden]) {
-    display: flex; align-items: center; gap: 10px; width: min(100%, 20rem);
-    background: var(--bg-card); border: 1px solid var(--border-bright);
-    padding-inline: 16px 4px; border-radius: var(--r-pill);
-  }
-  form svg { width: 20px; height: 20px; flex: none; color: var(--text-muted); }
-  input, button { border: none; background: none; font: inherit; color: var(--text); }
-  input { flex: 1; min-width: 0; padding: 0; min-height: 44px; appearance: none; }
-  input::placeholder { color: var(--text-muted); opacity: 1; }
-  button { min-height: 44px; padding-inline: 14px; font-weight: var(--w-strong); cursor: pointer; }
-  button:hover, .examples a:hover h3 { text-decoration: underline; text-underline-offset: .25em; }
-  a:focus-visible, button:focus-visible, form:has(input:focus-visible) {
-    outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--r-sm);
-  }
-  form:has(input:focus-visible) { border-radius: var(--r-pill); }
-  form:has(input:focus-visible) input { outline: none; }
-  .control-link { min-height: 44px; margin-block: 0; }
+  a:hover h3 { text-decoration: underline; text-underline-offset: .25em; }
+  a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--r-sm); }
   .examples {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap);
     container-type: inline-size;
@@ -149,7 +107,6 @@ import FilmPreview from './FilmPreview.astro';
   .dual img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(black 35%, #0003); }
   .dual span:first-of-type { color: #ffe483; }
   @media (width >= 900px) {
-    .format-lookup { margin-bottom: clamp(96px, 11vw, 152px); }
     .examples > * { min-height: 50.4cqi; }
     .examples > :is(.remux, .video-card) { min-height: 46cqi; }
   }

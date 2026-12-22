@@ -1930,9 +1930,9 @@ a.cell:hover .cell-arrow {
 #trackers .logo-grid { margin: 0 var(--rail); }
 #format-support > .section-frame { padding-inline: var(--inset); }
 #format-support .section-intro { text-align: center; }
+#format-support .control-link { min-height: 44px; }
 @media (width >= 900px) {
   #format-support > .section-frame { margin-inline: var(--guide-rail); padding-inline: var(--guide-inset); }
-  #format-support .section-intro + * { margin-top: 16px; }
 }
 .feature-grid .logo-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));

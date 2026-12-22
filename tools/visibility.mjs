@@ -70,7 +70,7 @@ export function inspect({ server, html, headers = '', robots, sitemap, homepageL
   if (canonical.length !== 1 || attr(canonical[0], 'href') !== url) missing.push('self-canonical URL');
   if (!title.includes(`${server} client`)) missing.push('server client title');
   if (!elements(main, 'h1').some(n => visibleText(n).includes(server))) missing.push('server heading');
-  if (!bodyLinks.includes('https://github.com/brandomoore/Plozz')) missing.push('source link');
+  if (!links(page).includes('https://github.com/brandomoore/Plozz')) missing.push('source link');
   if (!bodyLinks.some(h => h.startsWith('https://apps.apple.com/') && h.endsWith('/id6782668147'))) missing.push('install link');
   if (!bodyLinks.some(h => h.startsWith('https://docs.plozz.app/servers/'))) missing.push('setup guide');
   const identity = ['Plozz', 'free', 'open source', `${server} client`];
