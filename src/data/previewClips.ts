@@ -1,5 +1,4 @@
 import { readdirSync } from 'node:fs';
-import lyricsPoster from '../assets/music/ipad-lyrics.webp';
 
 const files = readdirSync('public/videos');
 function video(name: string) {
@@ -13,7 +12,6 @@ function clip(name: string, label: string, poster: string) {
 }
 
 export const clips = {
-  lyrics: clip('ipad-lyrics', 'Plozz on iPad scrolls through synced lyrics for If I Was Alone by Lorenzo’s Music', lyricsPoster.src),
   cinema: clip('cinema', 'Ambient Mode preview: a drive to the coast', '/films/interior.webp'),
   dialogue: clip('dialogue', 'Movie dialogue with customizable English captions', '/films/dialogue.webp'),
   narration: clip('narration', 'Aurora over North America, with a reading of Walt Whitman’s When I Heard the Learn’d Astronomer', '/aurora.webp'),

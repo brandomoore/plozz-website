@@ -380,6 +380,19 @@ test('homepage links to the format finder and explains playback limits without c
   assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
 });
 
+test('homepage serves the original PQ image only for HDR displays and keeps an SDR fallback', () => {
+  const picture = home.match(/<picture\b[^>]*>\s*<source\b[^>]*media="\(dynamic-range: high\)"[^>]*>[\s\S]*?<\/picture>/)?.[0];
+  assert(picture);
+  const hdr = picture.match(/srcset="([^"]+\.avif)"/)?.[1];
+  const sdr = picture.match(/<img\b[^>]*src="([^"]+\.webp)"/)?.[1];
+  assert(hdr && sdr);
+  // Re-encoding through the standard image pipeline can strip the PQ transfer characteristics.
+  assert.deepEqual(readFileSync(new URL(`../../dist${hdr}`, import.meta.url)),
+    readFileSync(new URL('../../src/assets/formats/venice-hdr.avif', import.meta.url)));
+  assert(readFileSync(new URL(`../../dist${sdr}`, import.meta.url)).length);
+  assert.match(plain(built('media-credits/index.html')), /Venice Sunset.*Greg Zaal.*CC0/);
+});
+
 test('format lookup keeps common aliases and device limits with their visible results', () => {
   const results = formats.match(/<div id="format-results"[^>]*>([\s\S]*?)<section\b[^>]*aria-labelledby="caveats"/)[1];
   const rows = [...results.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/g)];
@@ -844,23 +857,17 @@ test('music is a cross-platform feature on Home, Features and supported server p
     const music = html.match(/<section\b[^>]*id="music"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert(music);
     assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
-    const player = music.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
-    assert(player);
+    assert.doesNotMatch(music, /<(?:audio|video)\b/);
+    const tablet = music.match(/<img\b[^>]*src="([^"]*ipad-album\.[^"]+)"[^>]*alt="Crumbling Castle[^"]*iPad[^"]*Polygondwanaland[^"]*queue/);
+    assert(tablet);
+    assert(readFileSync(new URL(`../../dist${tablet[1]}`, import.meta.url)).length);
     assert.match(music, /<img\b[^>]*src="[^"]*iphone-album\.[^"]+"[^>]*alt="Crumbling Castle[^"]*iPhone[^"]*Polygondwanaland/);
-    assert.match(player, /aria-label="Plozz on iPad scrolls through synced lyrics for If I Was Alone/);
-    assert.match(player, /preload="none"[^>]*muted[^>]*loop[^>]*playsinline/);
-    assert.doesNotMatch(player, /\bautoplay\b/);
-    assert.match(player, /\/videos\/ipad-lyrics\.[a-f0-9]{12}\.mp4/);
-    assert.match(music, /aria-label="Play synced lyrics preview"/);
-    const poster = player.match(/poster="([^"]+)"/)[1];
-    assert(readFileSync(new URL(`../../dist${poster}`, import.meta.url)).length);
     if (html !== features) assert.match(music, /href="\/features\/#music"/);
   }
   assert.match(plain(features), /Apple Music.*Jellyfin.*Plex.*Emby.*Navidrome.*Subsonic.*Mac setup is still in development/);
   assert.doesNotMatch(built('silo/index.html'), /id="music"/);
   const credits = plain(built('media-credits/index.html'));
-  assert.match(credits, /Crumbling Castle.*Polygondwanaland.*King Gizzard.*Jason Galea.*public-domain cover art/);
-  assert.match(credits, /If I Was Alone.*Lorenzo’s Music.*silent loop.*CC BY-SA 4\.0/);
+  assert.match(credits, /iPad and iPhone.*Crumbling Castle.*Polygondwanaland.*King Gizzard.*Jason Galea.*public-domain cover art/);
 });
 
 test('native Mac features are discoverable without mislabeling the App Store download', () => {

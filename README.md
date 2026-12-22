@@ -394,6 +394,13 @@ from [`src/data/previewClips.ts`](src/data/previewClips.ts). Distinguish server
 pre-rolls from trailers Plozz picks across libraries, including Silo and shares.
 Keep the film credits and adaptation notes on `/media-credits/`.
 
+The homepage HDR card uses the same crop of Greg Zaal’s [Venice Sunset](https://polyhaven.com/a/venice_sunset)
+([CC0](https://polyhaven.com/license)) for both displays. Serve the 10-bit Rec. 2020 PQ AVIF
+unchanged on HDR-capable browsers and the tone-mapped WebP otherwise. This is a
+photograph, not a Dolby Vision output test. The surround image is an offscreen
+render of Plozz’s [native speaker test](https://github.com/brandomoore/Plozz/blob/b237dd1e3e4d5137334e17bd85e450f89ad7f59b/Sources/FeatureSettings/SpatialStageView.swift)
+using `SpatialStage.metal` and the `Room-lpcm.rms` 7.1 levels at 20.96 seconds.
+
 On [`/network-shares/`](src/pages/network-shares.astro), `ShareLibrary` lets
 visitors select a sample MKV to preview a credited film still. The thumbnail
 and backdrop share one image URL. The subtitle demo uses the actual WebVTT filenames as
@@ -636,16 +643,14 @@ Replace both older files when recutting. These URLs cache for a year.
 Only `/videos/*` runs Worker-first for Safari byte ranges; keep each clip
 under 3 MB because the Worker buffers the asset for partial responses.
 
-The `ipad-lyrics` clips and `src/assets/music/` show native Plozz players at
-revision `125ae1d21e38a26f21952460d01ba2806a12b5b5`. The iPhone Now Playing
-still uses “Crumbling Castle” from [Polygondwanaland](https://kinggizzardandthelizardwizard.com/polygondwanaland)
-and Jason Galea’s [original public-domain cover](https://commons.wikimedia.org/wiki/File:Polygondwanaland.jpg),
-resized without cropping. The King Gizzard recording and lyrics are not included.
-The landscape iPad Pro (11-inch) lyrics preview used a muted clock, [If I Was Alone](https://lorenzosmusic.bandcamp.com/track/if-i-was-alone)
-lyrics with demonstration timing and the [original EP cover](https://faircamp.lorenzosmusic.com/if-i-was-alone-ep/).
-The excerpt and resized artwork © 2024 Lorenzo’s Music, the silent loop and its
-poster are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-Keep the artist credit and license on `/media-credits/` with the preview.
+The native Now Playing stills in `src/assets/music/` show “Crumbling Castle”
+from King Gizzard & the Lizard Wizard’s [Polygondwanaland](https://kinggizzardandthelizardwizard.com/polygondwanaland).
+The landscape 11-inch iPad Pro simulator capture uses Plozz revision
+`b237dd1e3e4d5137334e17bd85e450f89ad7f59b`, the native queue and a muted
+fixture playing silence. The iPhone capture uses `125ae1d21e38a26f21952460d01ba2806a12b5b5`.
+Both show Jason Galea’s [original public-domain cover](https://commons.wikimedia.org/wiki/File:Polygondwanaland.jpg)
+resized without cropping. Neither includes the recording or lyrics.
+Keep the artwork credit on `/media-credits/`.
 
 Pristine masters live in [`screenshots-src/`](screenshots-src/) and are **not**
 shipped as-is — Astro serves the re-encoded ladders under `public/screenshots/`.

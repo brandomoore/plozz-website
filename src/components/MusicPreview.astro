@@ -1,12 +1,12 @@
 ---
+import tabletAlbum from '../assets/music/ipad-album.webp';
 import phoneAlbum from '../assets/music/iphone-album.webp';
-import { clips } from '../data/previewClips';
-import FilmPreview from './FilmPreview.astro';
 ---
 
 <div class="music-preview">
   <div class="tablet">
-    <FilmPreview mode="lyrics" {...clips.lyrics} />
+    <img src={tabletAlbum.src} width={tabletAlbum.width} height={tabletAlbum.height} loading="lazy"
+      alt="Crumbling Castle open in Plozz on iPad alongside the Polygondwanaland track queue" />
   </div>
   <div class="phone">
     <img src={phoneAlbum.src} width={phoneAlbum.width} height={phoneAlbum.height} loading="lazy"
@@ -25,7 +25,9 @@ import FilmPreview from './FilmPreview.astro';
   }
   .tablet { border-radius: 4.1% / 5.8%; }
   .phone { border-radius: 16% / 7.6%; }
-  img { display: block; width: 100%; height: auto; border-radius: 14.5% / 6.7%; }
+  img { width: 100%; height: auto; }
+  .tablet img { border-radius: 2% / 2.9%; }
+  .phone img { border-radius: 14.5% / 6.7%; }
   @media (width < 768px) {
     .music-preview { display: contents; }
     .tablet { grid-column: 1 / -1; }

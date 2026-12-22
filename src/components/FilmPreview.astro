@@ -3,12 +3,12 @@ import { Icon } from 'astro-icon/components';
 
 import type { Clip } from '../data/previewClips';
 type Props = Clip & (
-  | { mode: 'cinema' | 'dialogue' | 'guide' | 'lyrics' | 'codec' }
+  | { mode: 'cinema' | 'dialogue' | 'guide' | 'codec' }
   | { mode: 'preroll'; movie: Clip }
 );
 const { src, small, poster, label, mode } = Astro.props;
 const cinema = mode === 'cinema';
-const subject = mode === 'lyrics' ? 'synced lyrics preview' : mode === 'codec' ? 'H.264 preview' : 'preview';
+const subject = mode === 'codec' ? 'H.264 preview' : 'preview';
 const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
 ---
 
@@ -242,9 +242,6 @@ const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
   }
   .cinema .transport { inset: auto 3% 3% 2%; gap: clamp(8px, 2cqi, 24px); }
   .preroll { aspect-ratio: 16/9; }
-  .lyrics { aspect-ratio: 2420/1668; border-radius: 2% / 2.9%; }
-  .lyrics::before { content: none; }
-  .lyrics .transport { top: auto; bottom: 12%; right: 3%; }
   .codec { aspect-ratio: 4/5; border-radius: var(--r-sm) var(--r-sm) 0 0; }
   .codec video { object-position: 41% center; }
   .codec .transport { inset: 0; justify-content: center; }
@@ -275,20 +272,20 @@ const movie = Astro.props.mode === 'preroll' ? Astro.props.movie : undefined;
   button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
   button svg { width: 20px; height: 20px; filter: drop-shadow(0 2px 4px #000b); }
   .guide .transport { position: static; }
-  :is(.guide, .lyrics, .codec) .play {
+  :is(.guide, .codec) .play {
     border-radius: 50%; border: 1px solid rgb(255 255 255 / .3);
     background: rgb(0 0 0 / .5);
   }
-  :is(.guide, .lyrics, .codec) .play:hover { color: white; background: rgb(0 0 0 / .75); }
-  :is(.guide, .lyrics, .codec) .play svg { width: 16px; height: 16px; }
+  :is(.guide, .codec) .play:hover { color: white; background: rgb(0 0 0 / .75); }
+  :is(.guide, .codec) .play svg { width: 16px; height: 16px; }
   .play, .sound { position: relative; }
   :is(.play, .sound):is(:hover, :focus-visible)::after {
     content: attr(aria-label); position: absolute; top: 100%; left: 0; z-index: 1;
     width: max-content; padding: 4px 8px; color: white; background: var(--bg-card);
     font-size: .8125rem; border-radius: 6px;
   }
-  :is(.cinema, .preroll, .lyrics) .play::after { top: auto; bottom: 100%; }
-  :is(.dialogue, .lyrics) button::after { left: auto; right: 0; }
+  :is(.cinema, .preroll) .play::after { top: auto; bottom: 100%; }
+  .dialogue button::after { left: auto; right: 0; }
   .codec .play::after { left: 50%; transform: translateX(-50%); }
   .ambient {
     display: flex; gap: 10px; font-size: .875rem; font-weight: var(--w-strong); white-space: nowrap;
