@@ -23,6 +23,20 @@ including compact contexts. Do not use the former square logo.
 
 Gradient-heavy SaaS pages, dense marketing-section stacks, excessive accent colors, glassmorphism, generic card grids, and navigation or copy that distracts from the primary actions.
 
+## Site-wide copy and SEO
+
+- Cut before adding. On every page, remove repetition and shorten existing copy
+  before adding a new line. If the heading, control or demo already says it, stop.
+- Show the feature working. Default to a short heading and, only if needed,
+  one sentence about the benefit. Link directly to setup instructions in the
+  docs instead of adding walkthroughs to marketing pages.
+- Put optional detail in a relevant, expandable FAQ or a linked reference page.
+  Keep install choices, material limits, warnings and required disclosures visible
+  where people make decisions. Preserve accessible names and text alternatives.
+- For search, use specific page titles, accurate descriptions, descriptive links
+  and structured data that matches what visitors can read. Never hide keywords
+  in CSS, offscreen text, alt text or accessibility labels.
+
 ## Design Principles
 
 The whole site uses the same layout system, including the utility pages:
@@ -76,7 +90,6 @@ The whole site uses the same layout system, including the utility pages:
   NAS alongside the Plozz library on Apple TV. Use clips only when they
   demonstrate a player feature, such as pre-rolls or dual subtitles.
 - Use authentic provider assets without altering their artwork.
-- Make every visible word earn its place; prefer short labels over explanatory copy.
 - Vary section treatment by importance instead of repeating the same container pattern.
 - On the homepage, use faint outer rails and occasional full-width chapter
   rules. Leave space between rounded media and link surfaces; align plain
@@ -95,16 +108,11 @@ The whole site uses the same layout system, including the utility pages:
   to lossless audio passthrough and a compact index for formats. Keep
   compatibility notes visible alongside the format names.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
-- Lead with what sets the free native player apart. Name the feature in the
-  heading, explain the benefit in one line and show it working. Save questions
-  for actual FAQs.
+- Lead with what sets the free native player apart. Save questions for actual FAQs.
 - Real option names belong inside a demo, not in a table of their own.
 - A grid of identical chips is a data dump wearing rounded corners. On the home
   page, show a short row of two-tone badges (the shape used in the Plozz README)
   and send anyone who wants the full list to /formats.
-- Reference material belongs on its own page. A list nobody reads in a marketing
-  section is a page that ranks on its own.
-- Subtext must change the answer. If a line only restates the heading, cut it.
 - One keyline. Text inside a panel sits on the same vertical line as text
   outside one, so panels pull outward by their own inset plus their border
   rather than sitting inside the text column. --panel-inset owns both numbers,
