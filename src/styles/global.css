@@ -1918,17 +1918,16 @@ a.cell:hover .cell-arrow {
   border-block: 1px solid var(--rule);
 }
 .feature-grid .band, .source-grid { padding: 0; }
-:is(#trackers, #format-support), :is(#trackers, #format-support) > .section-frame { padding: 0; }
-:is(#trackers, #format-support) > .section-frame { margin-inline: 0; }
-:is(#trackers, #format-support) .section-intro {
+#trackers, #trackers > .section-frame { padding: 0; }
+#trackers > .section-frame { margin-inline: 0; }
+#trackers .section-intro {
   padding: min(var(--chapter-space), 114px) var(--text-inset);
   text-align: center;
   border-bottom: 1px solid var(--rule);
 }
-:is(#trackers, #format-support) h2 { max-width: 34ch; margin-inline: auto; font-size: 2rem; }
-#format-support { margin-bottom: var(--chapter-space); border-bottom: 1px solid var(--rule); }
-#format-support .section-intro { padding-block: var(--column-space); }
-:is(#trackers, #format-support) .logo-grid { margin: 0 var(--rail); }
+#trackers h2 { max-width: 34ch; margin-inline: auto; font-size: 2rem; }
+#trackers .logo-grid { margin: 0 var(--rail); }
+#format-support > .section-frame { padding-inline: var(--inset); }
 .feature-grid .logo-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 0; list-style: none;
@@ -1948,11 +1947,10 @@ a.cell:hover .cell-arrow {
 .logo-grid .mark {
   display: inline-flex; align-items: center; gap: .38em;
   letter-spacing: var(--track-heading);
-  filter: grayscale(1) invert(var(--invert, 0)) brightness(var(--mono, 1)); opacity: .6;
+  filter: grayscale(1) brightness(var(--mono, 1)); opacity: .6;
 }
-.logo-grid a:is(:hover, :focus-visible, :active) .mark { opacity: 1; }
-#trackers .logo-grid a:is(:hover, :focus-visible, :active) .mark {
-  filter: grayscale(0) brightness(var(--color, 1));
+.logo-grid a:is(:hover, :focus-visible, :active) .mark {
+  filter: grayscale(0) brightness(var(--color, 1)); opacity: 1;
 }
 .logo-grid a:focus-visible { outline: 2px solid currentColor; }
 @media (width > 800px) {

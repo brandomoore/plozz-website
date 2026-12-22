@@ -147,10 +147,20 @@ const faqLd = {
 
   function reset() {
     field.value = '';
-    filter();
+    updateSearch();
     field.focus();
   }
-  field.addEventListener('input', filter);
+  // Keep searches in the URL fragment so queries never go to the server.
+  function readSearch() {
+    field.value = new URLSearchParams(location.hash.slice(1)).get('q') ?? '';
+    filter();
+  }
+  function updateSearch() {
+    if (location.hash.startsWith('#q=')) history.replaceState(history.state, '', location.pathname + location.search);
+    filter();
+  }
+  field.addEventListener('input', updateSearch);
+  window.addEventListener('hashchange', readSearch);
   field.addEventListener('keydown', event => {
     if (event.key === 'Escape' && field.value) {
       event.preventDefault();
@@ -159,7 +169,7 @@ const faqLd = {
   });
   clear.addEventListener('click', reset);
   search.removeAttribute('hidden');
-  filter();
+  readSearch();
 </script>
 
 <style>
