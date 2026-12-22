@@ -110,8 +110,9 @@ The whole site uses the same layout system, including the utility pages:
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Lead with what sets the free native player apart. Save questions for actual FAQs.
 - Real option names belong inside a demo, not in a table of their own.
-- Show one format category at a time on Home, with original illustrations
-  and real text labels. Keep AV1 and Dolby Vision limits with their badges.
+- Use the same quiet, monochrome grid for featured formats and services on
+  Home. Use real format marks or plain names, not invented illustrations.
+  Keep AV1 and Dolby Vision limits beside their marks.
   The searchable `/formats/` guide owns the full list and device limits.
 - One keyline. Text inside a panel sits on the same vertical line as text
   outside one, so panels pull outward by their own inset plus their border

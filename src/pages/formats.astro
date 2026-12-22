@@ -76,7 +76,7 @@ const faqLd = {
           )}
           <ul class="fmt-rows">
             {section.rows.map((row) => (
-              <li data-aliases={'aliases' in row ? row.aliases : undefined}>
+              <li id={'id' in row ? row.id : undefined} data-aliases={'aliases' in row ? row.aliases : undefined}>
                 <span class="fmt-name">{row.name}</span>
                 {row.note && <span class="fmt-note">{row.note}</span>}
               </li>
@@ -170,7 +170,8 @@ const faqLd = {
   .format-guide :global(.page-hero-cta) { margin: 0; }
   .format-guide :global([hidden]) { display: none; }
   #format-results :global(.reference-section) { padding-block: var(--guide-group); }
-  #format-results li { padding-block: 14px; }
+  #format-results li { padding-block: 14px; scroll-margin-top: calc(var(--site-header-height) + 24px); }
+  #format-results li:target .fmt-name { text-decoration: underline; text-underline-offset: .25em; }
   #format-results li:has(.fmt-name:only-child) { grid-template-columns: 1fr; }
   #format-results li:nth-child(1 of :not([hidden])) { padding-top: 0; border: none; }
   search { margin-top: var(--guide-inset); }

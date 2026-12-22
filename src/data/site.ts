@@ -53,11 +53,10 @@ export const SERVER_LINKS = [
 export const FORMAT_TABLE = [
   {
     id: 'containers-and-sources', group: 'Files and discs',
-    preview: { key: 'files', marks: ['Mkv', 'Mp4', 'Mov', 'Webm', 'Iso'] },
     rows: [
-      { name: 'MKV', aliases: 'Matroska', note: '4K Blu-ray remuxes, multiple audio tracks and subtitles' },
+      { id: 'mkv', name: 'MKV', aliases: 'Matroska', note: '4K Blu-ray remuxes, multiple audio tracks and subtitles' },
       { name: 'MP4, M4V, MOV', note: '' },
-      { name: 'WebM, AVI, OGG, OGV, FLV', note: '' },
+      { id: 'webm', name: 'WebM, AVI, OGG, OGV, FLV', note: '' },
       { name: 'MPEG-TS', note: 'TS, M2TS, MTS, M2T' },
       { name: 'MPEG-PS', note: 'MPG, VOB' },
       { name: '3GP, 3G2, ASF, WMV, RM, RMVB', aliases: 'RealMedia', note: '' },
@@ -66,11 +65,10 @@ export const FORMAT_TABLE = [
   },
   {
     id: 'video', group: 'Video codecs',
-    preview: { key: 'codecs', marks: ['Hevc', 'Avc', 'Av1', 'Vp9'], note: 'av1Note' },
     rows: [
-      { name: 'AV1 on Apple TV', aliases: 'av01 dav1d first generation', note: 'Software decoding on all models, including Apple TV 4K (1st gen). Demanding 4K files may stutter.' },
+      { id: 'av1', name: 'AV1 on Apple TV', aliases: 'av01 dav1d first generation', note: 'Software decoding on all models, including Apple TV 4K (1st gen). Demanding 4K files may stutter.' },
       { name: 'AV1 on Mac, iPhone and iPad', aliases: 'av01', note: 'Main profile uses hardware decoding where available. High and Professional use software.' },
-      { name: 'HEVC / H.265', aliases: 'x265 hvc1 hev1 10-bit', note: 'Main and Main 10' },
+      { id: 'hevc', name: 'HEVC / H.265', aliases: 'x265 hvc1 hev1 10-bit', note: 'Main and Main 10' },
       { name: 'H.264 / AVC', aliases: 'x264 avc1', note: 'Includes interlaced, 10-bit, 4:2:2 and 4:4:4 video' },
       { name: 'VP9, VP8, MPEG-2, VC-1', note: '' },
       { name: 'MPEG-4 Part 2', note: 'Xvid and DivX' },
@@ -80,24 +78,22 @@ export const FORMAT_TABLE = [
   },
   {
     id: 'high-dynamic-range', group: 'HDR',
-    preview: { key: 'hdr', marks: ['Vision', 'Hdr', 'Plus', 'Hlg'], note: 'dolbyVisionBody' },
     rows: [
       { name: 'Dolby Vision', aliases: 'DV DoVi', note: 'Profiles 5, 8.1, 8.4 and AV1 10.1 on compatible devices and displays.' },
       { name: 'Dolby Vision Profile 7', aliases: 'DV DoVi P7', note: 'MEL and FEL play in HDR10, not Dolby Vision.' },
       { name: 'Dolby Vision on AV1', aliases: 'DV DoVi', note: 'Profiles 10.0 and 10.4 need hardware AV1 decoding. On Apple TV and other software decoders, 10.4 plays in HLG and 10.0 won’t play correctly.' },
       { name: 'Dolby Vision in SDR', aliases: 'DV DoVi', note: 'Profiles 8.2 and AV1 10.2 play in SDR.' },
-      { name: 'HDR10, HDR10+, HLG', note: 'HDR10+ preserves dynamic metadata on compatible setups.' },
+      { id: 'hdr10-plus', name: 'HDR10, HDR10+, HLG', note: 'HDR10+ preserves dynamic metadata on compatible setups.' },
     ],
   },
   {
     id: 'audio', group: 'Audio',
-    preview: { key: 'audio', marks: ['TrueHd', 'Dts', 'Eac3', 'Flac', 'Aac'] },
     rows: [
       { name: 'Dolby Digital Plus (E-AC-3)', aliases: 'DD+ DDP EC-3', note: 'Compatible native playback keeps the original stream, including JOC metadata.' },
-      { name: 'Dolby TrueHD and MLP', aliases: 'True HD', note: 'Channel-based playback or lossless FLAC. TrueHD passthrough in the Apple TV beta.' },
-      { name: 'DTS, DTS-HD MA', aliases: 'DTS-HD Master Audio', note: 'Channel-based playback or lossless FLAC. Separate DTS core and DTS-HD passthrough in the Apple TV beta.' },
+      { id: 'truehd', name: 'Dolby TrueHD and MLP', aliases: 'True HD', note: 'Channel-based playback or lossless FLAC. TrueHD passthrough in the Apple TV beta.' },
+      { id: 'dts-hd', name: 'DTS, DTS-HD MA', aliases: 'DTS-HD Master Audio', note: 'Channel-based playback or lossless FLAC. Separate DTS core and DTS-HD passthrough in the Apple TV beta.' },
       { name: 'Dolby Digital (AC-3)', note: 'Copied without re-encoding on compatible paths' },
-      { name: 'FLAC and ALAC', note: 'Copied without re-encoding' },
+      { id: 'flac', name: 'FLAC and ALAC', note: 'Copied without re-encoding' },
       { name: 'AAC, HE-AAC, HE-AACv2', note: '' },
       { name: 'MP3, MP2, Opus, Vorbis, PCM, LPCM', note: 'Includes G.711' },
       { name: 'WMA', note: 'Standard, Pro, Lossless and Voice' },
@@ -108,7 +104,6 @@ export const FORMAT_TABLE = [
   },
   {
     id: 'subtitles', group: 'Subtitles',
-    preview: { key: 'captions', marks: ['Srt', 'Ass', 'Ssa', 'Pgs', 'Vtt'] },
     rows: [
       { name: 'SRT, ASS, SSA, WebVTT', aliases: 'SubRip SubStation Alpha VTT', note: 'Text subtitles with styling and positioning' },
       { name: 'PGS', note: 'Blu-ray image subtitles, rendered on device' },

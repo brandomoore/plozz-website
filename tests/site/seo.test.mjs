@@ -358,28 +358,25 @@ test('published pages and social artwork stay within the audio editorial scope',
   }
 });
 
-test('homepage format picker opens on video and links each illustrated group to its guide', () => {
+test('homepage format marks link to the relevant guide entries and qualify playback', () => {
   const section = home.match(/<section\b[^>]*id="format-support"[^>]*>([\s\S]*?)<\/section>/)[1];
-  const choices = [...section.matchAll(/<input\b[^>]*name="format"[^>]*>/g)].map(([tag]) => tag);
-  assert.equal(choices.length, 5);
-  assert.deepEqual(choices.filter(tag => tag.includes(' checked')).map(tag => tag.match(/value="([^"]+)"/)[1]), ['video']);
-  for (const choice of choices) {
-    const id = choice.match(/aria-controls="([^"]+)"/)[1];
-    const panel = section.split(`id="${id}"`)[1].split('</a>')[0];
-    assert(panel.includes(`href="/formats/#${choice.match(/value="([^"]+)"/)[1]}"`));
-    for (const [, item] of panel.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)) {
-      assert.match(item, /<svg\b[^>]*aria-hidden="true"/);
-      assert(plain(item).trim(), 'Format names must be text, not just artwork');
+  const links = new Map();
+  for (const [, id, body] of section.matchAll(/<a\b[^>]*href="\/formats\/#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    assert(formats.includes(`id="${id}"`), id);
+    const image = body.match(/<img\b[^>]*src="([^"]+)"[^>]*alt="([^"]+)"[^>]*>/);
+    if (image) {
+      assert(readFileSync(new URL(`../../dist${image[1]}`, import.meta.url)).length, image[1]);
     }
+    const label = (image?.[2] ?? '') + plain(body).trim();
+    assert(label, `Missing format name for ${id}`);
+    links.set(id, label);
   }
-  const links = new Map([...section.matchAll(/<a\b[^>]*href="\/formats\/#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
-    .map(([, id, body]) => [id, plain(body)]));
-  for (const id of links.keys()) assert(formats.includes(`id="${id}"`), id);
-  assert.match(links.get('containers-and-sources'), /MKV.*MP4/);
-  assert.match(links.get('video'), /HEVC.*AV1.*Apple TV.*software decoding/i);
+  assert.match(links.get('mkv'), /MKV/);
+  assert.match(links.get('hevc'), /HEVC.*H\.265/);
+  assert.match(links.get('av1'), /AV1.*software decoding on Apple TV/i);
   assert.match(links.get('high-dynamic-range'), /Dolby Vision.*Profile 7 plays in HDR10/);
-  assert.match(links.get('audio'), /TrueHD.*DTS-HD MA/);
-  assert.match(links.get('subtitles'), /SRT.*PGS/);
+  assert.match(links.get('truehd'), /TrueHD/);
+  assert.match(links.get('dts-hd'), /DTS-HD MA/);
   assert.match(section, /href="\/formats\/"/);
   assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
 });

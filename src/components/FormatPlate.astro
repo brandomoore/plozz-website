@@ -1,117 +1,84 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { FORMAT_TABLE } from '../data/site';
-import { spectrum } from '../data/heroDevices';
 import Copy from './HomeCopy.astro';
-import FormatMark from './FormatMark.astro';
+import av1 from '../assets/formats/av1.png';
+import flac from '../assets/formats/flac.png';
+import hdr from '../assets/formats/hdr10plus.png';
+import mkv from '../assets/formats/matroska.png';
+import webm from '../assets/formats/webm.png';
 ---
 
-<svg width="0" height="0" class="paints" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="format-edge" x1="0" y1="0" x2="1" y2=".85">
-      {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
-    </linearGradient>
-    <linearGradient id="format-lines" href="#format-edge" gradientUnits="userSpaceOnUse" x1="16" y1="16" x2="144" y2="112" />
-    <linearGradient id="format-glass" x1=".2" y1="0" x2=".7" y2="1">
-      <stop stop-color="#fff" stop-opacity=".3" />
-      <stop offset=".45" stop-color="#bcc7ff" stop-opacity=".05" />
-      <stop offset="1" stop-color="#11111c" stop-opacity=".72" />
-    </linearGradient>
-    <linearGradient id="format-pearl" x1="0" y1="0" x2=".9" y2="1">
-      <stop stop-color="#fff" /><stop offset=".4" stop-color="#fff" stop-opacity="0" />
-      <stop offset=".72" stop-color="#fff" stop-opacity=".15" /><stop offset="1" stop-color="#fff" />
-    </linearGradient>
-  </defs>
-</svg>
-<fieldset>
-  <legend class="sr-only">Choose a format category</legend>
-  <div class="picker">
-    {FORMAT_TABLE.map(({ id, preview }) => (
-      <>
-        <label>
-          <input type="radio" name="format" value={id} checked={id === 'video'} aria-controls={`formats-${id}`} />
-          <span><Copy field={`${preview.key}Title`} /></span>
-        </label>
-        <a class="showroom" id={`formats-${id}`} href={`/formats/#${id}`}>
-          <ul role="list">
-            {preview.marks.map(mark => (
-              <li>
-                <FormatMark {mark} />
-                <strong><Copy field={`format${mark}`} /></strong>
-                {mark === 'Hevc' && <small>H.265</small>}
-                {mark === 'Avc' && <small>H.264</small>}
-              </li>
-            ))}
-          </ul>
-          {'note' in preview && <p><Copy field={preview.note} /></p>}
-        </a>
-      </>
-    ))}
-  </div>
-</fieldset>
-<a class="finder" href="/formats/">
-  <Icon name="ph:magnifying-glass" aria-hidden="true" />
-  <Copy field="formatListLink" />
-  <span class="cell-arrow" aria-hidden="true"></span>
-</a>
+<ul class="logo-grid formats" role="list">
+  <li>
+    <a href="/formats/#mkv">
+      <img class="mark mkv" src={mkv.src} width={mkv.width} height={mkv.height} loading="lazy" alt="Matroska (MKV)" />
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#hevc">
+      <span class="mark hevc">HEVC <span>H.265</span></span>
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#av1">
+      <img class="mark av1" src={av1.src} width={av1.width} height={av1.height} loading="lazy" alt="AV1" />
+      <small><Copy field="av1Note" /></small>
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#high-dynamic-range">
+      <span class="mark"><Icon name="simple-icons:dolby" aria-hidden="true" />Dolby Vision</span>
+      <small><Copy field="dolbyVisionBody" /></small>
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#hdr10-plus">
+      <img class="mark hdr" src={hdr.src} width={hdr.width} height={hdr.height} loading="lazy" alt="HDR10+" />
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#webm">
+      <img class="mark webm" src={webm.src} width={webm.width} height={webm.height} loading="lazy" alt="WebM" />
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#flac">
+      <img class="mark flac" src={flac.src} width={flac.width} height={flac.height} loading="lazy" alt="FLAC" />
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#dts-hd">
+      <span class="mark dts"><Icon name="simple-icons:dts" aria-hidden="true" /><span class="sr-only">DTS</span>-HD MA</span>
+    </a>
+  </li>
+  <li>
+    <a href="/formats/#truehd">
+      <span class="mark"><Icon name="simple-icons:dolby" aria-hidden="true" />Dolby TrueHD</span>
+    </a>
+  </li>
+</ul>
 
 <style>
-  .paints { position: absolute; }
-  fieldset { min-width: 0; padding: 0; margin: var(--heading-gap) 0 0; border: 0; container-type: inline-size; }
-  .picker { display: grid; grid-template-columns: 1fr repeat(5, auto) 1fr; }
-  .picker::before { content: ''; }
-  label { position: relative; display: grid; align-items: center; min-height: 44px; padding: 3px 2px; }
-  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  label > span {
-    display: block; padding: 9px clamp(9px, 2cqi, 20px); border-radius: var(--r-pill);
-    font: var(--w-strong) .9375rem/1.3 var(--font); color: var(--text-muted);
-  }
-  input:hover + span { color: var(--text); background: var(--bg-card); }
-  input:checked + span { color: var(--bg); background: var(--text); }
-  input:focus-visible + span, a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .showroom {
-    grid-area: 2 / 1 / 3 / -1; align-self: center; min-width: 0; visibility: hidden;
-    margin: clamp(24px, 4cqi, 48px) 0 0;
-    text-align: center; border-radius: var(--r-md); color: var(--text); text-decoration: none;
-  }
-  label:has(:checked) + .showroom { visibility: visible; }
-  ul {
-    display: flex; justify-content: center; flex-wrap: wrap; align-items: start;
-    max-width: 960px; margin: auto; padding: 0; list-style: none; row-gap: 20px;
-  }
-  li { flex: 1; min-width: 0; }
-  strong { display: block; margin-top: 8px; font-size: clamp(1rem, 2.25cqi, 1.5rem); letter-spacing: var(--track-heading); }
-  small, p { font-size: .9375rem; color: var(--text-muted); }
-  p { margin: clamp(20px, 3.6cqi, 38px) 0 0; text-wrap: balance; }
-  .finder {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 44px; width: fit-content; margin: 12px auto 0; padding-inline: 12px;
-    color: var(--text); font-size: .9375rem; border-radius: var(--r-pill); text-decoration: none;
-  }
-  .finder svg { width: 18px; height: 18px; }
-  .finder:hover, .finder:focus-visible { background: var(--bg-card); }
-  .showroom li:hover strong, .showroom:focus-visible strong { text-decoration: underline; text-underline-offset: .2em; }
-  @media (prefers-reduced-motion: no-preference) {
-    label:has(:checked) + .showroom li { animation: reveal .32s ease-out backwards; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
-  }
-  @container (width < 36rem) {
-    li { flex: 0 0 50%; }
-    ul:has(:nth-child(5)) li { flex-basis: 33.333%; }
-    label > span { font-size: .875rem; }
-    small, p { font-size: .875rem; }
-  }
-  @container (width < 24rem) {
-    label { padding-inline: 0; }
-    label > span { padding-inline: 1.9cqi; font-size: .8125rem; }
-  }
-  @container (width < 16rem) {
-    .picker { display: flex; flex-wrap: wrap; justify-content: center; }
-    .showroom { display: none; order: 1; flex: 0 0 100%; }
-    label:has(:checked) + .showroom { display: block; }
-    strong { overflow-wrap: anywhere; }
+  .formats a { grid-template-rows: 1fr auto 1fr; padding: 10px 8px; text-align: center; }
+  .mark { grid-row: 2; }
+  img { height: auto; max-width: 90%; }
+  .mkv { width: 2.65em; }
+  .av1 { width: 3.4em; --mono: 2.4; }
+  .hdr { width: 4.6em; }
+  .webm { width: 5.3em; --mono: 1.4; }
+  .flac { width: 4em; }
+  .mkv, .av1, .hdr, .webm { --invert: 1; }
+  .mark svg { width: 1.35em; height: 1.35em; }
+  .hevc { font-size: 1.18em; }
+  .hevc span { border-left: 1px solid; padding-left: .55em; font-size: .75em; font-weight: var(--w-regular); }
+  .dts { gap: .1em; }
+  .dts svg { width: 2.6em; height: 2.6em; }
+  small {
+    grid-row: 3; align-self: start; margin-top: 6px; color: var(--text-muted);
+    font: var(--w-regular) .8125rem/1.4 var(--font); text-wrap: balance;
   }
   @media (forced-colors: active) {
-    input:checked + span { outline: 2px solid Highlight; text-decoration: underline; }
+    .formats img.mark { forced-color-adjust: none; filter: none; background: #fff; }
+    .formats img.flac { background: #000; }
   }
 </style>
