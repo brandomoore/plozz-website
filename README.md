@@ -650,7 +650,10 @@ The landscape 11-inch iPad Pro simulator capture uses Plozz revision
 fixture playing silence. The iPhone capture uses `125ae1d21e38a26f21952460d01ba2806a12b5b5`.
 Both show Jason Galea’s [original public-domain cover](https://commons.wikimedia.org/wiki/File:Polygondwanaland.jpg)
 resized without cropping. Neither includes the recording or lyrics.
-Keep the artwork credit on `/media-credits/`.
+`MusicPreview` loads the band’s [unmodified track](https://kinggizzard.bandcamp.com/track/crumbling-castle)
+in a separate Bandcamp player only on request. Keep the direct link for visitors
+without JavaScript, and the [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)
+and artwork credits on `/media-credits/`.
 
 Pristine masters live in [`screenshots-src/`](screenshots-src/) and are **not**
 shipped as-is — Astro serves the re-encoded ladders under `public/screenshots/`.

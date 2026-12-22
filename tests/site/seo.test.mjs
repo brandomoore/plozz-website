@@ -858,6 +858,10 @@ test('music is a cross-platform feature on Home, Features and supported server p
     assert(music);
     assert.match(plain(music), /synced lyrics.*Apple TV.*Mac.*beta on iPhone and iPad/i);
     assert.doesNotMatch(music, /<(?:audio|video)\b/);
+    assert.match(music, /href="https:\/\/kinggizzard\.bandcamp\.com\/track\/crumbling-castle"/);
+    const embed = music.match(/<template\b[^>]*>([\s\S]*?)<\/template>/)?.[1];
+    assert.match(embed, /<iframe\b[^>]*src="https:\/\/bandcamp\.com\/EmbeddedPlayer\/track=4074053307\//);
+    assert.doesNotMatch(music.replace(embed, ''), /<iframe\b/);
     const tablet = music.match(/<img\b[^>]*src="([^"]*ipad-album\.[^"]+)"[^>]*alt="Crumbling Castle[^"]*iPad[^"]*Polygondwanaland[^"]*queue/);
     assert(tablet);
     assert(readFileSync(new URL(`../../dist${tablet[1]}`, import.meta.url)).length);
@@ -868,6 +872,7 @@ test('music is a cross-platform feature on Home, Features and supported server p
   assert.doesNotMatch(built('silo/index.html'), /id="music"/);
   const credits = plain(built('media-credits/index.html'));
   assert.match(credits, /iPad and iPhone.*Crumbling Castle.*Polygondwanaland.*King Gizzard.*Jason Galea.*public-domain cover art/);
+  assert.match(credits, /Crumbling Castle.*King Gizzard.*CC BY-ND 4\.0/);
 });
 
 test('native Mac features are discoverable without mislabeling the App Store download', () => {
