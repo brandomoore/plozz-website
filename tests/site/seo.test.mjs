@@ -358,8 +358,20 @@ test('published pages and social artwork stay within the audio editorial scope',
   }
 });
 
-test('homepage format groups link to the guide and keep playback limits beside the formats', () => {
+test('homepage format picker opens on video and links each illustrated group to its guide', () => {
   const section = home.match(/<section\b[^>]*id="format-support"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const choices = [...section.matchAll(/<input\b[^>]*name="format"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(choices.length, 5);
+  assert.deepEqual(choices.filter(tag => tag.includes(' checked')).map(tag => tag.match(/value="([^"]+)"/)[1]), ['video']);
+  for (const choice of choices) {
+    const id = choice.match(/aria-controls="([^"]+)"/)[1];
+    const panel = section.split(`id="${id}"`)[1].split('</a>')[0];
+    assert(panel.includes(`href="/formats/#${choice.match(/value="([^"]+)"/)[1]}"`));
+    for (const [, item] of panel.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)) {
+      assert.match(item, /<svg\b[^>]*aria-hidden="true"/);
+      assert(plain(item).trim(), 'Format names must be text, not just artwork');
+    }
+  }
   const links = new Map([...section.matchAll(/<a\b[^>]*href="\/formats\/#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     .map(([, id, body]) => [id, plain(body)]));
   for (const id of links.keys()) assert(formats.includes(`id="${id}"`), id);

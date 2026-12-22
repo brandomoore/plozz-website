@@ -53,7 +53,7 @@ export const SERVER_LINKS = [
 export const FORMAT_TABLE = [
   {
     id: 'containers-and-sources', group: 'Files and discs',
-    preview: { key: 'files', icon: 'ph:file-video' },
+    preview: { key: 'files', marks: ['Mkv', 'Mp4', 'Mov', 'Webm', 'Iso'] },
     rows: [
       { name: 'MKV', aliases: 'Matroska', note: '4K Blu-ray remuxes, multiple audio tracks and subtitles' },
       { name: 'MP4, M4V, MOV', note: '' },
@@ -66,7 +66,7 @@ export const FORMAT_TABLE = [
   },
   {
     id: 'video', group: 'Video codecs',
-    preview: { key: 'codecs', icon: 'ph:film-strip', note: 'av1Note' },
+    preview: { key: 'codecs', marks: ['Hevc', 'Avc', 'Av1', 'Vp9'], note: 'av1Note' },
     rows: [
       { name: 'AV1 on Apple TV', aliases: 'av01 dav1d first generation', note: 'Software decoding on all models, including Apple TV 4K (1st gen). Demanding 4K files may stutter.' },
       { name: 'AV1 on Mac, iPhone and iPad', aliases: 'av01', note: 'Main profile uses hardware decoding where available. High and Professional use software.' },
@@ -80,7 +80,7 @@ export const FORMAT_TABLE = [
   },
   {
     id: 'high-dynamic-range', group: 'HDR',
-    preview: { key: 'hdr', icon: 'ph:sun-horizon', note: 'dolbyVisionBody' },
+    preview: { key: 'hdr', marks: ['Vision', 'Hdr', 'Plus', 'Hlg'], note: 'dolbyVisionBody' },
     rows: [
       { name: 'Dolby Vision', aliases: 'DV DoVi', note: 'Profiles 5, 8.1, 8.4 and AV1 10.1 on compatible devices and displays.' },
       { name: 'Dolby Vision Profile 7', aliases: 'DV DoVi P7', note: 'MEL and FEL play in HDR10, not Dolby Vision.' },
@@ -91,7 +91,7 @@ export const FORMAT_TABLE = [
   },
   {
     id: 'audio', group: 'Audio',
-    preview: { key: 'audio', icon: 'ph:waveform' },
+    preview: { key: 'audio', marks: ['TrueHd', 'Dts', 'Eac3', 'Flac', 'Aac'] },
     rows: [
       { name: 'Dolby Digital Plus (E-AC-3)', aliases: 'DD+ DDP EC-3', note: 'Compatible native playback keeps the original stream, including JOC metadata.' },
       { name: 'Dolby TrueHD and MLP', aliases: 'True HD', note: 'Channel-based playback or lossless FLAC. TrueHD passthrough in the Apple TV beta.' },
@@ -108,7 +108,7 @@ export const FORMAT_TABLE = [
   },
   {
     id: 'subtitles', group: 'Subtitles',
-    preview: { key: 'captions', icon: 'ph:subtitles' },
+    preview: { key: 'captions', marks: ['Srt', 'Ass', 'Ssa', 'Pgs', 'Vtt'] },
     rows: [
       { name: 'SRT, ASS, SSA, WebVTT', aliases: 'SubRip SubStation Alpha VTT', note: 'Text subtitles with styling and positioning' },
       { name: 'PGS', note: 'Blu-ray image subtitles, rendered on device' },

@@ -2249,6 +2249,7 @@ a.cell:hover .cell-arrow {
   color: var(--text); text-decoration: none;
 }
 .control-link:hover, .control-link:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+#format-support .section-intro { text-align: center; }
 
 .mission-note {
   display: grid; gap: var(--heading-gap); max-width: 48ch;
