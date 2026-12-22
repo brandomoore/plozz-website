@@ -378,7 +378,9 @@ test('homepage links directly to playback details without a search form or certi
   }
   assert.match(links.get('mkv'), /4K Blu-ray remuxes.*MKV/);
   assert.match(links.get('av1'), /Apple TV decodes AV1 in software/i);
-  assert.match(links.get('high-dynamic-range'), /Dolby Vision.*Profile 7 plays in HDR10/);
+  assert.match(links.get('high-dynamic-range'), /Dolby Vision and HDR/);
+  const hdr = formats.match(/<section\b[^>]*aria-labelledby="high-dynamic-range"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(plain(hdr), /Dolby Vision Profile 7.*MEL and FEL play in HDR10, not Dolby Vision/);
   const audio = section.match(/<a\b[^>]*href="\/apple-tv-audio-passthrough\/"[^>]*>([\s\S]*?)<\/a>/)?.[1];
   assert.match(plain(audio ?? ''), /Lossless HDMI audio passthrough.*compatible receiver.*TrueHD.*DTS-HD MA.*Experimental.*Apple TV beta/i);
   assert.match(links.get('subtitles'), /Dual subtitles.*SRT/);
@@ -760,7 +762,7 @@ test('privacy distinguishes public MDBList access from playback reporting and wa
 test('Apple TV passthrough links to indexed setup instructions and qualifies lossless output', () => {
   const path = '/apple-tv-audio-passthrough/';
   const section = home.match(/<section\b[^>]*id="playback"[^>]*>([\s\S]*?)<\/section>/)[1];
-  for (const term of ['Lossless audio passthrough on Apple TV', 'TrueHD', 'DTS-HD Master Audio', 'compatible AV receiver', 'experimental']) {
+  for (const term of ['Lossless audio passthrough on Apple TV', 'Dolby TrueHD', 'DTS-HD Master Audio', 'compatible AV receiver']) {
     assert(plain(section).toLowerCase().includes(term.toLowerCase()), term);
   }
   for (const html of [section, formats, built('features/index.html')]) {
@@ -769,6 +771,7 @@ test('Apple TV passthrough links to indexed setup instructions and qualifies los
   assert(built('sitemap-0.xml').includes(`<loc>https://plozz.app${path}</loc>`));
   const guide = built('apple-tv-audio-passthrough/index.html');
   const content = plain(guide.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
+  assert.match(content, /Experimental.*Apple TV beta/i);
   assert.match(content, /Lower the volume.*loud static.*Enhance Dialogue.*Reduce Loud Sounds.*Continuous Audio Connection.*Troubleshooting.*Start test/);
   assert.match(content, /5\.1 sample.*input display.*Enable.*off by default.*any combination/);
   assert.doesNotMatch(content, /Standard \+ lossless/);
