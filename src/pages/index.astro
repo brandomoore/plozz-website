@@ -11,6 +11,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
 import SiteScripts from "../components/SiteScripts.astro";
 import Confluence from "../components/Confluence.astro";
+import FormatPlate from "../components/FormatPlate.astro";
 import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
@@ -36,11 +37,6 @@ import { SOCIAL_IMAGE_PATH } from "../data/brand";
 const included = [
   ['surround', 'ph:speaker-hifi'], ['airplay', 'ph:airplay'],
   ['offline', 'ph:download-simple'], ['subtitles', 'ph:subtitles'],
-] as const;
-
-const formatIndex = [
-  ['dolbyVision', 'ph:aperture'], ['hdr', 'ph:sun-horizon'],
-  ['audio', 'ph:waveform'], ['codecs', 'ph:film-strip'],
 ] as const;
 
 const softwareLd = {
@@ -213,25 +209,11 @@ const faqLd = {
       </div>
     </PageSection>
 
-    <section id="format-support" class="band chapter-start" aria-labelledby="plays-heading">
-      <SectionFrame>
-        <div class="format-index">
-          <div class="band-head"><h2 id="plays-heading"><Copy field="formatsTitle" /></h2></div>
-          <ul class="format-specs">
-            {formatIndex.map(([key, icon]) => (
-              <li><Icon name={icon} aria-hidden="true" />
-                <div><h3><Copy field={`${key}Title`} /></h3><p><Copy field={`${key}Body`} /></p></div>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <a class="format-guide" href="/formats/">
-          <Icon name="ph:book-open" aria-hidden="true" />
-          <div><strong><Copy field="formatListTitle" /></strong><p><Copy field="formatListBody" /></p></div>
-          <span class="guide-action"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-        </a>
-      </SectionFrame>
-    </section>
+    <PageSection id="format-support" layout="index" headingId="plays-heading">
+      <Copy slot="title" field="formatsTitle" />
+      <a slot="intro" class="control-link" href="/formats/"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+      <FormatPlate />
+    </PageSection>
 
     <section id="circadian" class="band" aria-labelledby="circadian-heading">
       <SectionFrame>

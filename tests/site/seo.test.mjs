@@ -358,12 +358,29 @@ test('published pages and social artwork stay within the audio editorial scope',
   }
 });
 
-test('homepage distinguishes Dolby Vision playback from Profile 7 fallback and links the format guide', () => {
+test('homepage format groups link to the guide and keep playback limits beside the formats', () => {
   const section = home.match(/<section\b[^>]*id="format-support"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.match(section, /<h3>Dolby Vision<\/h3>/);
-  assert.match(plain(section), /Profile 7 plays in HDR10/);
+  const links = new Map([...section.matchAll(/<a\b[^>]*href="\/formats\/#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+    .map(([, id, body]) => [id, plain(body)]));
+  for (const id of links.keys()) assert(formats.includes(`id="${id}"`), id);
+  assert.match(links.get('containers-and-sources'), /MKV.*MP4/);
+  assert.match(links.get('video'), /HEVC.*AV1.*Apple TV.*software decoding/i);
+  assert.match(links.get('high-dynamic-range'), /Dolby Vision.*Profile 7 plays in HDR10/);
+  assert.match(links.get('audio'), /TrueHD.*DTS-HD MA/);
+  assert.match(links.get('subtitles'), /SRT.*PGS/);
   assert.match(section, /href="\/formats\/"/);
   assert.match(plain(formats), /Profiles 8\.2 and AV1 10\.2 play in SDR/);
+});
+
+test('format lookup keeps common aliases and device limits with their visible results', () => {
+  const results = formats.match(/<div id="format-results"[^>]*>([\s\S]*?)<section\b[^>]*aria-labelledby="caveats"/)[1];
+  const rows = [...results.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/g)];
+  const resultFor = alias => plain(rows.find(([, attrs]) => attrs.includes(`data-aliases="`) &&
+    attrs.match(/data-aliases="([^"]+)"/)[1].split(' ').includes(alias))?.[2] ?? '');
+  assert.match(resultFor('x265'), /HEVC.*H\.265/);
+  assert.match(resultFor('DD+'), /Dolby Digital Plus.*E-AC-3/);
+  assert.match(resultFor('dav1d'), /AV1.*[Ss]oftware decoding.*Apple TV 4K \(1st gen\).*4K files may stutter/);
+  assert.doesNotMatch(plain(formats), /No Apple TV chip has AV1/);
 });
 
 test('the NAS hero shows the Plozz library and leads into folder browsing, not a film picker', () => {

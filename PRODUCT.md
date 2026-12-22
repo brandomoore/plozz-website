@@ -110,9 +110,9 @@ The whole site uses the same layout system, including the utility pages:
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Lead with what sets the free native player apart. Save questions for actual FAQs.
 - Real option names belong inside a demo, not in a table of their own.
-- A grid of identical chips is a data dump wearing rounded corners. On the home
-  page, show a short row of two-tone badges (the shape used in the Plozz README)
-  and send anyone who wants the full list to /formats.
+- Group familiar file and codec names in compact linked rows on Home.
+  Keep AV1 decoding and Dolby Vision fallbacks beside the relevant names.
+  The searchable `/formats/` guide owns the full list and device limits.
 - One keyline. Text inside a panel sits on the same vertical line as text
   outside one, so panels pull outward by their own inset plus their border
   rather than sitting inside the text column. --panel-inset owns both numbers,

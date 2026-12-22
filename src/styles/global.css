@@ -1599,82 +1599,6 @@ button.btn {
 }
 
 
-/* ==========================================================================
-   Plays everything
-   The format list is the strongest single argument on the site, so it is set
-   as a plate rather than prose: grouped, dense, and scannable at a glance.
-   ========================================================================== */
-
-
-.plays-head h2 {
-  margin: 0;
-  font-family: var(--font);
-  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
-  font-weight: var(--w-strong);
-  letter-spacing: var(--track-heading);
-  line-height: 1.02;
-  color: var(--text);
-  text-wrap: balance;
-}
-
-.plays-head p {
-  max-width: 52ch;
-  margin: 18px 0 0;
-  font-size: 1.02rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-  text-wrap: pretty;
-}
-
-/* Two-tone badges, borrowed from the shields in the Plozz README. The label
-   side names the capability, the value side carries the specifics. */
-.badges {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: clamp(34px, 4vw, 48px) 0 0;
-  padding: 0;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: stretch;
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  overflow: hidden;
-  font-size: 0.86rem;
-  line-height: 1.2;
-}
-
-.badge-label {
-  padding: 9px 13px;
-  color: var(--text-dim);
-  background: #131316;
-}
-
-.badge-value {
-  padding: 9px 13px;
-  border-left: 1px solid var(--border);
-  font-weight: var(--w-strong);
-  color: var(--text);
-}
-
-@media (max-width: 560px) {
-  .badges {
-    gap: 8px;
-  }
-
-  .badge {
-    font-size: 0.8rem;
-  }
-
-  .badge-label,
-  .badge-value {
-    padding: 8px 11px;
-  }
-}
-
 .nopay {
   padding: clamp(28px, 3.5vw, 44px) 0;
 }
@@ -2325,39 +2249,6 @@ a.cell:hover .cell-arrow {
   color: var(--text); text-decoration: none;
 }
 .control-link:hover, .control-link:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
-.format-index {
-  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr);
-  gap: var(--tile-padding); padding-inline: var(--inset);
-}
-.feature-grid .format-index .band-head { padding: 0; margin: 0; max-width: none; }
-.format-specs {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px var(--tile-padding); margin: 0; padding: 0; list-style: none;
-}
-.format-specs li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
-.format-specs svg, .format-guide > svg { width: 24px; height: 24px; color: var(--text-muted); }
-.format-specs h3, .format-guide strong { margin: 0; font-size: 1rem; font-weight: var(--w-strong); }
-.format-specs p, .format-guide p { color: var(--text-muted); font-size: .9rem; line-height: 1.5; margin: 6px 0 0; }
-.format-guide {
-  display: flex; align-items: center; gap: 16px;
-  margin: clamp(24px, 4vw, 48px) var(--inset) 0;
-  padding: 16px 20px; border-radius: var(--r-sm);
-  color: var(--text); background: var(--tile); text-decoration: none;
-}
-.format-guide p { margin-top: 2px; }
-.guide-action {
-  display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto;
-  padding: 8px 14px; border-radius: var(--r-pill); background: #29292d; font-size: .85rem;
-}
-.format-guide:is(:hover, :focus-visible) .guide-action { background: var(--text); color: var(--bg); }
-@media (max-width: 900px) {
-  .format-index { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .format-specs { grid-template-columns: 1fr; gap: 20px; }
-  .format-guide { display: grid; grid-template-columns: 24px 1fr; gap: 10px 12px; }
-  .guide-action { grid-column: 2; justify-self: start; margin: 0; }
-}
 
 .mission-note {
   display: grid; gap: var(--heading-gap); max-width: 48ch;

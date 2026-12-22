@@ -1,13 +1,47 @@
 ---
-import { HEADLINE_BADGES } from '../data/site';
+import { Icon } from 'astro-icon/components';
+import { FORMAT_TABLE } from '../data/site';
+import Copy from './HomeCopy.astro';
 ---
 
-{/* Two-tone badges, the same shape as the ones in the Plozz repo README. */}
-<ul class="badges">
-  {HEADLINE_BADGES.map((badge) => (
-    <li class="badge">
-      <span class="badge-label">{badge.label}</span>
-      <span class="badge-value">{badge.value}</span>
+<ul role="list">
+  {FORMAT_TABLE.map(({ id, preview }) => (
+    <li>
+      <a href={`/formats/#${id}`}>
+        <span class="category">
+          <Icon name={preview.icon} aria-hidden="true" />
+          <Copy field={`${preview.key}Title`} />
+        </span>
+        <span class="formats">
+          <Copy field={`${preview.key}Body`} />
+          {'note' in preview && <small><Copy field={preview.note} /></small>}
+        </span>
+        <Icon name="ph:caret-right" aria-hidden="true" />
+      </a>
     </li>
   ))}
 </ul>
+
+<style>
+  ul { margin: 0; padding: 0; list-style: none; container-type: inline-size; }
+  li + li { border-top: var(--divider-subtle); }
+  a {
+    display: grid; grid-template-columns: 6.75rem minmax(0, 1fr) 1rem;
+    align-items: center; gap: 14px; min-height: 52px; padding-block: 12px;
+    color: var(--text); line-height: 1.55; text-decoration: none;
+  }
+  .category { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+  .category svg { width: 22px; height: 22px; flex: none; }
+  .formats { font-weight: var(--w-strong); text-wrap: pretty; }
+  small { display: block; color: var(--text-muted); font-weight: var(--w-regular); font-size: .875rem; }
+  a > svg { width: 1rem; height: 1rem; color: var(--text-muted); }
+  a:is(:hover, :focus-visible) .category { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: var(--r-sm); }
+  @container (width < 26rem) {
+    a { grid-template-columns: minmax(0, 1fr) 1rem; gap: 6px 12px; }
+    .category { font-size: .875rem; gap: 6px; }
+    .category svg { width: 18px; height: 18px; }
+    a > svg { grid-area: 1 / 2; }
+    .formats { grid-column: 1 / -1; }
+  }
+</style>

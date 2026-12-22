@@ -46,58 +46,71 @@ export const SERVER_LINKS = [
 
 /**
  * Read from Plozz's supported formats and AetherEngine's format matrix.
- * https://github.com/brandomoore/Plozz#supported-formats
- * https://github.com/superuser404notfound/AetherEngine/blob/main/docs/formats.md
+ * https://github.com/brandomoore/Plozz/blob/55ff1d9c0834f83f4ddf76760df34fc92f525c0b/README.md
+ * https://github.com/superuser404notfound/AetherEngine/blob/7fb9cfa0f5eb913eb1127746662a4b6d778131ff/docs/formats.md#av1
  * Nothing here is claimed beyond what those docs support.
  */
-export const HEADLINE_BADGES = [
-  { label: 'HDR', value: 'Dolby Vision · HDR10 · HDR10+ · HLG' },
-  { label: 'Video', value: 'HEVC · H.264 · AV1 · VP9' },
-  { label: 'Lossless audio', value: 'TrueHD · DTS-HD MA' },
-  { label: 'Discs', value: 'DVD · Blu-ray ISO' },
-];
-
 export const FORMAT_TABLE = [
   {
-    group: 'Video',
+    id: 'containers-and-sources', group: 'Files and discs',
+    preview: { key: 'files', icon: 'ph:file-video' },
     rows: [
-      { name: 'HEVC / H.265', note: 'Main and Main10, hardware decoded' },
-      { name: 'H.264 / AVC', note: 'Including interlaced and High 4:2:2, 4:4:4 and 10-bit' },
-      { name: 'AV1', note: 'Hardware where the chip has it, software everywhere else' },
-      { name: 'VP9 and VP8', note: '' },
-      { name: 'MPEG-2', note: 'DVD rips and broadcast recordings' },
-      { name: 'MPEG-4 Part 2', note: 'XVID and DIVX' },
-      { name: 'VC-1', note: '' },
+      { name: 'MKV', aliases: 'Matroska', note: '4K Blu-ray remuxes, multiple audio tracks and subtitles' },
+      { name: 'MP4, M4V, MOV', note: '' },
+      { name: 'WebM, AVI, OGG, OGV, FLV', note: '' },
+      { name: 'MPEG-TS', note: 'TS, M2TS, MTS, M2T' },
+      { name: 'MPEG-PS', note: 'MPG, VOB' },
+      { name: '3GP, 3G2, ASF, WMV, RM, RMVB', aliases: 'RealMedia', note: '' },
+      { name: 'Blu-ray and DVD', note: 'Decrypted ISO images and Blu-ray folders, with titles and chapters' },
     ],
   },
   {
-    group: 'High dynamic range',
+    id: 'video', group: 'Video codecs',
+    preview: { key: 'codecs', icon: 'ph:film-strip', note: 'av1Note' },
     rows: [
-      { name: 'Dolby Vision', note: 'Profiles 5, 8.1, 8.4 and AV1 10.1 play in Dolby Vision on compatible devices and displays.' },
-      { name: 'Dolby Vision with hardware AV1 decoding', note: 'AV1 profiles 10.0 and 10.4 also play in Dolby Vision if the device has a hardware AV1 decoder. Without one, 10.4 plays in HLG and 10.0 won’t play correctly.' },
-      { name: 'Dolby Vision fallbacks', note: 'Profile 7 (MEL and FEL) plays in HDR10, not Dolby Vision. Profiles 8.2 and AV1 10.2 play in SDR.' },
-      { name: 'HDR10', note: '' },
-      { name: 'HDR10+', note: 'Per-frame ST 2094-40 metadata passed through' },
-      { name: 'HLG', note: '' },
+      { name: 'AV1 on Apple TV', aliases: 'av01 dav1d first generation', note: 'Software decoding on all models, including Apple TV 4K (1st gen). Demanding 4K files may stutter.' },
+      { name: 'AV1 on Mac, iPhone and iPad', aliases: 'av01', note: 'Main profile uses hardware decoding where available. High and Professional use software.' },
+      { name: 'HEVC / H.265', aliases: 'x265 hvc1 hev1 10-bit', note: 'Main and Main 10' },
+      { name: 'H.264 / AVC', aliases: 'x264 avc1', note: 'Includes interlaced, 10-bit, 4:2:2 and 4:4:4 video' },
+      { name: 'VP9, VP8, MPEG-2, VC-1', note: '' },
+      { name: 'MPEG-4 Part 2', note: 'Xvid and DivX' },
+      { name: 'WMV 1–3, MS-MPEG4 v1–3, H.263, VP6, Theora', note: '' },
+      { name: 'QuickTime RLE, FLV1, RealVideo 1–4', note: 'FLV1 is also called Sorenson Spark.' },
     ],
   },
   {
-    group: 'Audio',
+    id: 'high-dynamic-range', group: 'HDR',
+    preview: { key: 'hdr', icon: 'ph:sun-horizon', note: 'dolbyVisionBody' },
     rows: [
-      { name: 'Dolby Digital Plus (E-AC-3)', note: 'Compatible native playback preserves the original stream, including JOC metadata' },
-      { name: 'Dolby TrueHD and MLP', note: 'Channel-based playback to surround or lossless FLAC. Optional TrueHD passthrough in the Apple TV beta.' },
-      { name: 'DTS, DTS-HD MA', note: 'Channel-based playback to surround or lossless FLAC. Separate DTS core and DTS-HD passthrough options in the Apple TV beta.' },
+      { name: 'Dolby Vision', aliases: 'DV DoVi', note: 'Profiles 5, 8.1, 8.4 and AV1 10.1 on compatible devices and displays.' },
+      { name: 'Dolby Vision Profile 7', aliases: 'DV DoVi P7', note: 'MEL and FEL play in HDR10, not Dolby Vision.' },
+      { name: 'Dolby Vision on AV1', aliases: 'DV DoVi', note: 'Profiles 10.0 and 10.4 need hardware AV1 decoding. On Apple TV and other software decoders, 10.4 plays in HLG and 10.0 won’t play correctly.' },
+      { name: 'Dolby Vision in SDR', aliases: 'DV DoVi', note: 'Profiles 8.2 and AV1 10.2 play in SDR.' },
+      { name: 'HDR10, HDR10+, HLG', note: 'HDR10+ preserves dynamic metadata on compatible setups.' },
+    ],
+  },
+  {
+    id: 'audio', group: 'Audio',
+    preview: { key: 'audio', icon: 'ph:waveform' },
+    rows: [
+      { name: 'Dolby Digital Plus (E-AC-3)', aliases: 'DD+ DDP EC-3', note: 'Compatible native playback keeps the original stream, including JOC metadata.' },
+      { name: 'Dolby TrueHD and MLP', aliases: 'True HD', note: 'Channel-based playback or lossless FLAC. TrueHD passthrough in the Apple TV beta.' },
+      { name: 'DTS, DTS-HD MA', aliases: 'DTS-HD Master Audio', note: 'Channel-based playback or lossless FLAC. Separate DTS core and DTS-HD passthrough in the Apple TV beta.' },
       { name: 'Dolby Digital (AC-3)', note: 'Copied without re-encoding on compatible paths' },
       { name: 'FLAC and ALAC', note: 'Copied without re-encoding' },
       { name: 'AAC, HE-AAC, HE-AACv2', note: '' },
-      { name: 'MP3, MP2, Opus, Vorbis, PCM', note: '' },
+      { name: 'MP3, MP2, Opus, Vorbis, PCM, LPCM', note: 'Includes G.711' },
+      { name: 'WMA', note: 'Standard, Pro, Lossless and Voice' },
+      { name: 'RealAudio', note: 'Cook, ATRAC3, Sipro, Lossless, 14.4 and 28.8' },
+      { name: 'AMR-NB, AMR-WB, Speex, Nellymoser, ADPCM-SWF', note: '' },
       { name: '5.1 and 7.1', note: 'Channel layout preserved' },
     ],
   },
   {
-    group: 'Subtitles',
+    id: 'subtitles', group: 'Subtitles',
+    preview: { key: 'captions', icon: 'ph:subtitles' },
     rows: [
-      { name: 'SRT, ASS, SSA, WebVTT', note: 'Styling and positioning honoured' },
+      { name: 'SRT, ASS, SSA, WebVTT', aliases: 'SubRip SubStation Alpha VTT', note: 'Text subtitles with styling and positioning' },
       { name: 'PGS', note: 'Blu-ray image subtitles, rendered on device' },
       { name: 'DVB and DVD', note: 'Image subtitles' },
       { name: 'CEA-608', note: 'Broadcast closed captions, including captions buried in the video stream' },
@@ -105,31 +118,17 @@ export const FORMAT_TABLE = [
       { name: 'Sidecar files', note: 'Picked up from the same folder or a Subs folder beside it' },
     ],
   },
-  {
-    group: 'Containers and sources',
-    rows: [
-      { name: 'MKV', note: 'Including 4K Blu-ray remuxes with multiple audio and subtitle tracks' },
-      { name: 'MP4 and MOV', note: '' },
-      { name: 'WebM, AVI, OGG, FLV', note: '' },
-      { name: 'MPEG-TS', note: 'Including live broadcast' },
-      { name: 'DVD and Blu-ray images', note: 'Decrypted ISO, with titles and chapters' },
-    ],
-  },
-];
+] as const;
 
 /** Stated plainly, because a support list nobody can trust is worth nothing. */
 export const FORMAT_CAVEATS = [
   {
     name: 'Output depends on the whole playback chain',
-    note: 'The file, device, display and audio equipment all matter. Format badges describe media, not proof of HDMI output. A server conversion can change HDR, codecs and audio.',
+    note: 'Badges identify the file, not HDMI output. Your device, display and audio equipment matter.',
   },
   {
     name: 'Quality limits can ask your server to transcode',
-    note: 'On iPhone and iPad, movie and episode quality controls keep the original when it fits and request conversion when needed. Server capabilities, settings and entitlements still apply.',
-  },
-  {
-    name: 'AV1 is software decoded on Apple TV',
-    note: 'No Apple TV chip has AV1 in hardware yet. It plays, but it works the processor harder than HEVC does.',
+    note: 'iPhone and iPad can request conversion for movies and episodes if the server allows it. HDR and audio may change.',
   },
 ];
 
