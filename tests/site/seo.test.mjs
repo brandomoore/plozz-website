@@ -48,6 +48,16 @@ test('all pages, including standalone account screens, load the shared design st
   for (const href of stylesheets) assert(built(new URL(href, 'https://plozz.app').pathname.slice(1)).trim(), href);
 });
 
+test('Community Insights offers public data and keeps examples out of the initial results', () => {
+  const page = built('stats/index.html');
+  const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.match(main, /href="\/stats\/weekly.json"/);
+  assert.match(main, /href="\/privacy\/#diagnostics"/);
+  assert.match(main, /id="dashboard"[^>]*hidden/);
+  assert.match(main, /<summary[^>]*>How these numbers work<\/summary>/);
+  assert.match(plain(main), /no published figure, not zero use/);
+});
+
 test('privacy paragraphs retain spaces around inline links and emphasis', () => {
   const content = plain(built('privacy/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
   for (const phrase of [
@@ -320,7 +330,7 @@ test('internal page links point directly to sitemap URLs, including links with f
       const canonical = url.origin + url.pathname;
       assert(!pages.has(`${canonical}/`), `${page} links to ${href} without its trailing slash`);
     }
-    if (/^https:\/\/plozz\.app\/(features|formats|live-tv|network-shares|roadmap)\/$/.test(page)) {
+    if (/^https:\/\/plozz\.app\/(features|formats|live-tv|network-shares|roadmap|stats)\/$/.test(page)) {
       assert(html.includes(`href="${new URL(page).pathname}" aria-current="page"`), page);
     }
   }
@@ -336,7 +346,7 @@ test('resource pages share one disclosure while Features stays directly reachabl
     const disclosure = nav.match(/<details\b[^>]*>[\s\S]*?<\/details>/)[0];
     assert.match(disclosure, /<summary>\s*Resources\s*<\/summary>/);
     assert.deepEqual([...disclosure.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href).sort(),
-      ['/formats/', '/live-tv/', '/network-shares/', '/roadmap/', 'https://docs.plozz.app']);
+      ['/formats/', '/live-tv/', '/network-shares/', '/roadmap/', '/stats/', 'https://docs.plozz.app']);
     const direct = nav.replace(disclosure, '');
     assert.match(direct, /href="\/features\/"/);
     assert.equal([...direct.matchAll(/<a\b/g)].length, file === 'index.html' ? 1 : 2, file);

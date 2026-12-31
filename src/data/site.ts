@@ -33,6 +33,7 @@ export const RESOURCE_GROUPS = [
   { label: 'Project', links: [
     { href: DOCS_URL, label: 'Docs' },
     { href: '/roadmap/', label: 'Roadmap' },
+    { href: '/stats/', label: 'Community Insights' },
   ] },
 ];
 export const NAV_LINKS = [FEATURES_LINK, ...RESOURCE_GROUPS.flatMap(group => group.links)];

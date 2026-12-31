@@ -1,72 +1,173 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
+import SectionFrame from '../components/SectionFrame.astro';
+import { groups } from '../../shared/insights.js';
+
+const devices = { tv: 'television', iphone: 'device-mobile', ipad: 'device-tablet', mac: 'desktop' };
+const logos = { plex: 'plex.svg', jellyfin: 'jellyfin.svg', emby: 'emby.png', silo: 'silo.svg' };
+const panels = [
+  ['Features', ['video', 'music', 'live', 'downloads', 'trackers', 'dual']],
+  ['Media sources', Object.keys(groups.Sources)],
+  ['Playback methods', ['direct', 'transcode']],
+  ['Video formats', ['hevc', 'h264']],
+] as const;
+const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
 ---
-<Layout title="Community Insights — Plozz" description="Weekly platform, source and feature usage from participating Plozz installations.">
+<Layout title="Community Insights — Plozz" description="Explore the devices, sources and features people use in Plozz, based on optional weekly reports.">
   <SiteHeader />
-  <main>
-    <h1>Community Insights</h1>
-    <p id="status" role="status">Loading weekly totals…</p>
-    <div id="results"></div>
-    <h2>How to read this</h2>
-    <p>Adoption is the share of participating installations reporting a feature that week.
-      Frequency is average uses among adopters as a percentage of the weekly cap of 20.
-      Sources and features can overlap. These voluntary reports aren’t a census of viewers.</p>
-    <p>Weeks start Monday UTC and close after a further week for delivery. We publish once,
-      rounded to five percentage points, with at least 100 reports and 20 on each side of
-      a percentage. Missing values aren’t zeros. No individual reports or filters are public.</p>
-    <a href="/privacy/#diagnostics">Privacy and sharing controls</a>
+  <main class="insights">
+    <SectionFrame>
+      <header class="page-hero">
+        <h1>Community Insights</h1>
+        <p class="page-hero-lead">How people use Plozz, based on optional weekly reports.</p>
+      </header>
+      <div id="notice">
+        <div role="status">
+          <h2 id="status">Weekly reports</h2>
+          <p id="message">Results appear once enough people have shared.</p>
+        </div>
+        <button id="preview" hidden>Preview dashboard</button>
+      </div>
+      <noscript>Enable JavaScript for the charts or download the weekly data below.</noscript>
+      <div id="dashboard" hidden>
+        <section id="trends">
+          <div class="heading">
+            <h2>Weekly adoption</h2>
+            <label>Week of <select id="week" aria-label="Week starting"></select></label>
+          </div>
+          <div id="legend">
+            {['video', 'music', 'live'].map((key) => (
+              <span data-series={key}><i></i>{names[key]} <b></b></span>
+            ))}
+          </div>
+          <div id="plot" aria-hidden="true">
+            {[0, 25, 50, 75, 100].map(n => <span style={`bottom:${n}%`}>{n}%</span>)}
+            <svg viewBox="0 0 600 120" preserveAspectRatio="none"></svg>
+            <div id="cursor"></div>
+          </div>
+          <div id="axis" aria-hidden="true"></div>
+        </section>
+        <div id="weekly">
+          <div class="heading">
+            <h2 id="period"></h2>
+            <div id="measure" role="group" aria-label="Compare weekly reports">
+              <button aria-pressed="true">Adoption</button>
+              <button aria-pressed="false">Frequency</button>
+            </div>
+          </div>
+          <p id="definition"></p>
+          <div class="panels">
+            {panels.map(([title, keys]) => (
+              <section data-panel>
+                <h3>{title}</h3>
+                <div class="rows">
+                  {keys.map(key => (
+                    <div data-metric={key}>
+                      <span>
+                        {key in logos ? <img src={`/providers/${logos[key as keyof typeof logos]}`} alt={key === 'silo' ? '' : names[key]} /> : names[key]}
+                        {key === 'silo' && 'Silo'}
+                      </span>
+                      <div class="track"><i></i></div>
+                      <b></b>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          <section id="platforms">
+            <h3>Devices</h3>
+            <div id="band" aria-hidden="true"></div>
+            <div id="devices">
+              {Object.entries(devices).map(([key, icon]) => (
+                <span data-device={key}><Icon name={`ph:${icon}`} />{groups.Platforms[key as keyof typeof devices]} <b></b></span>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+      <details>
+        <summary>How these numbers work</summary>
+        <p>Adoption shows how many weekly reports included each feature. Frequency shows how often it was used by those who used it, as a percentage of the 20 uses counted per week. Devices always show adoption.</p>
+        <p>One installation can use several features and sources. These figures represent volunteers, not everyone who uses Plozz. They never include what anyone watched.</p>
+        <p>Weeks start on Monday (UTC). We allow another week for reports to arrive and show the last 13 closed weeks. Percentages are rounded to the nearest five points, so totals may differ from 100%.</p>
+        <p>We need 100 reports and at least 20 on each side of a percentage. Device shares appear only when all four qualify. A gap means there’s no published figure, not zero use.</p>
+      </details>
+      <div class="links">
+        <a href="/privacy/#diagnostics">Privacy and sharing</a>
+        <a href="/stats/weekly.json" type="application/json">Weekly data (JSON)</a>
+      </div>
+    </SectionFrame>
   </main>
   <SiteFooter />
   <SiteScripts />
 </Layout>
 <script>
-  import {groups} from '../../shared/insights.js';
-  const status = document.querySelector('#status')!;
-  const results = document.querySelector('#results')!;
-  type Week = {date:string, metrics:Record<string, [number,number]>};
-  async function render() {
-    const response = await fetch('/stats/weekly.json');
-    if (!response.ok) throw Error();
-    const weeks: Week[] = await response.json();
-    const latest = weeks.at(-1)!;
-    status.textContent = `Week of ${latest.date} · ` + (Object.keys(latest.metrics).length
-      ? 'Adoption / frequency' : 'Not enough reports to publish this week.');
-    function row(label:string, value:number, suffix:string) {
-      const line = document.createElement('p');
-      const bar = document.createElement('progress');
-      bar.max = 100;
-      bar.value = value;
-      bar.setAttribute('aria-label', label);
-      line.append(label, bar, `${value}%${suffix}`);
-      results.append(line);
-    }
-    for (const [title,labels] of Object.entries(groups)) {
-      if (!Object.keys(labels).some(k => latest.metrics[k])) continue;
-      results.append(Object.assign(document.createElement('h2'), {textContent:title}));
-      for (const [key,label] of Object.entries(labels)) {
-        const pair = latest.metrics[key];
-        if (pair) row(label, pair[0], title === 'Platforms' ? '' : ` / ${pair[1]}%`);
-      }
-    }
-    results.append(Object.assign(document.createElement('h2'), {textContent:'Video adoption · 90 days'}));
-    if (!weeks.some(week => week.metrics.video)) {
-      results.append('No publishable video trend yet.');
-      return;
-    }
-    for (const week of weeks) {
-      if (week.metrics.video) row(week.date, week.metrics.video[0], '');
-      else results.append(Object.assign(document.createElement('p'), {textContent:`${week.date} —`}));
-    }
-  }
-  render().catch(() => { status.textContent = 'Weekly totals are unavailable.'; });
+  import '../scripts/insights';
 </script>
 <style>
-  main { max-width: 46rem; margin: 8rem auto; padding: 0 1.25rem; line-height: 1.6; }
-  h1 { font-size: clamp(2rem, 6vw, 4rem); }
-  main :global(h2) { margin-top: 2rem; }
-  #results :global(p) { display: flex; gap: 1rem; align-items: center; font-variant-numeric: tabular-nums; }
-  #results :global(progress) { flex: 1; min-width: 2rem; accent-color: #907ade; }
+  .insights::before, :global(body:has(.insights) .site-footer::before) { display: none; }
+  .insights { --iris: #b7b5f3; --mint: #b8e6ce; --sand: #ffe3a9; --sky: #a2dfec; padding-bottom: var(--guide-space); font-variant-numeric: tabular-nums; }
+  .insights [hidden] { display: none !important; }
+  .insights section { padding: 0; }
+  .page-hero { padding-block: var(--guide-stage) 36px; }
+  .page-hero-lead { margin-top: 12px; }
+  h2 { font-size: 1.25rem; letter-spacing: var(--track-heading); }
+  h3 { font-size: 1.05rem; margin-bottom: 20px; }
+  p, label, .links, #axis { color: var(--text-muted); font-size: .9375rem; line-height: 1.6; }
+  button, select { cursor: pointer; color: var(--text); font: 600 .875rem var(--font); border: 1px solid var(--border-bright); background: var(--bg-card); border-radius: var(--r-pill); padding: 10px 16px; }
+  button:hover, select:hover { border-color: var(--text-muted); }
+  select { color-scheme: dark; margin-left: 4px; }
+  #notice, .heading, #legend, #devices, .links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+  #notice, .heading { justify-content: space-between; }
+  #notice, #trends { background: var(--bg-elev); padding: var(--tile-padding); border: 1px solid var(--border); border-radius: var(--guide-radius); }
+  #notice p, #definition { margin-top: 8px; }
+  #notice p:empty { display: none; }
+  #notice[data-state="sample"] { color: var(--sand); position: sticky; top: var(--site-header-height); z-index: 2; }
+  #notice[data-state="live"] { padding: 0; background: none; border: 0; }
+  #notice[data-state="live"] h2 { font-size: 1rem; color: var(--text-muted); }
+  #preview, #measure [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  #trends { margin-top: 20px; }
+  #legend { margin: 20px 0 30px; }
+  #legend span, #devices span { display: flex; align-items: center; gap: 7px; font-size: .9rem; }
+  #legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+  [data-series="video"], [data-device="tv"] { --ink: var(--iris); }
+  [data-series="music"], [data-device="iphone"] { --ink: var(--mint); }
+  [data-series="live"], [data-device="ipad"] { --ink: var(--sand); }
+  [data-device="mac"] { --ink: var(--sky); }
+  #plot { height: clamp(140px, 19vw, 220px); margin-inline: 46px 8px; position: relative; cursor: crosshair; touch-action: pan-y; }
+  #plot span { position: absolute; width: 100%; border-bottom: 1px dashed var(--border); color: var(--text-muted); text-indent: -44px; font-size: .75rem; line-height: 0; }
+  #plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #cursor { position: absolute; height: 100%; border-left: 1px solid var(--text-muted); }
+  #axis { display: flex; justify-content: space-between; margin: 14px 0 0 40px; font-size: .8rem; }
+  #weekly { margin-top: 36px; }
+  #measure { display: flex; border-radius: var(--r-pill); padding: 3px; background: var(--bg-card); }
+  #measure button { padding: 8px 14px; border: none; }
+  .panels { display: grid; gap: 36px var(--column-space); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+  .rows { display: flex; flex-direction: column; gap: 15px; }
+  [data-metric] { display: grid; grid-template-columns: minmax(94px, 30%) 1fr 44px; gap: 10px; align-items: center; font-size: .9rem; }
+  [data-metric] b { text-align: right; }
+  [data-metric] img { width: 78px; height: 20px; object-fit: contain; object-position: left; }
+  [data-metric="silo"] span { display: flex; gap: 4px; align-items: center; }
+  [data-metric="silo"] img { width: 20px; }
+  .track, #band { background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
+  .track i { height: 8px; display: block; background: var(--iris); border-radius: inherit; }
+  [data-panel]:nth-child(even) i { background: var(--mint); }
+  #platforms { margin-top: 36px; }
+  #band { display: flex; height: 16px; gap: 3px; margin-bottom: 18px; background: transparent; }
+  #devices { justify-content: space-between; }
+  #devices svg { color: var(--ink); width: 22px; height: 22px; }
+  details { margin-top: 40px; border-top: 1px solid var(--border); }
+  summary { cursor: pointer; padding: 20px 0; font-weight: 600; }
+  details p { max-width: var(--reading-width); margin-bottom: 1em; }
+  .links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  @media (width < 700px) {
+    .panels { grid-template-columns: 1fr; }
+    #devices { display: grid; grid-template-columns: 1fr 1fr; }
+    #legend { gap: 10px 16px; }
+  }
 </style>

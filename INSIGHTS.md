@@ -4,6 +4,12 @@ The existing site Worker serves `/stats/weekly.json` and `/stats/overview.svg`.
 Both use the same closed UTC weeks. The Astro dashboard is `/stats`. No scheduled
 Git commits, analytics SDK or browser identifiers are needed.
 
+`GET https://plozz.app/stats/weekly.json` needs no credentials. It returns 13
+Monday dates in ascending order: `{date, metrics: {key: [adoptionPercent,
+frequencyPercent]}}`. Keys are in `shared/insights.js`. Ignore the second value
+for platforms. Omitted metrics are unavailable, not zero. The dashboard’s
+example values exist only in the client preview and never enter this feed.
+
 ## Operations
 
 The `INSIGHTS` binding uses the dedicated `plozz-community-insights` D1 database
