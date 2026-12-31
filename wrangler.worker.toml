@@ -6,6 +6,11 @@ main = "worker/index.js"
 compatibility_date = "2026-08-18"
 keep_vars = true
 
+[[d1_databases]]
+binding = "INSIGHTS"
+database_name = "plozz-community-insights"
+database_id = "fa67c120-f6e2-4702-8c32-26afa775dbc1"
+
 [observability]
 enabled = false
 

@@ -4,19 +4,17 @@ The existing site Worker serves `/stats/weekly.json` and `/stats/overview.svg`.
 Both use the same closed UTC weeks. The Astro dashboard is `/stats`. No scheduled
 Git commits, analytics SDK or browser identifiers are needed.
 
-## Before enabling
+## Operations
 
-Keep submissions disabled until the privacy policy, consent UI, App Store
-disclosures, processor settings and operating budget have been reviewed.
-Provision a dedicated D1 database only with approval. Apply `worker/insights.sql`
-and bind it as `INSIGHTS` in the production Worker configuration. Confirm the
-Monday UTC retention trigger is installed. Without that binding the overview
+The `INSIGHTS` binding uses the dedicated `plozz-community-insights` D1 database
+initialized with `worker/insights.sql`. Verify the Monday UTC retention trigger
+separately from Worker version deployment. Without that binding the overview
 is empty; without `INSIGHTS_ENABLED=yes` POST always returns 503. Keep the app's
-`PlozzInsightsPolicyReady` Boolean absent until those checks are complete.
+`PlozzInsightsPolicyReady` Boolean off if the service is unavailable for rollout.
 Do not enable request tracing, payload sampling, SQL parameter logging or
-IP-bearing access logs. Verify edge, proxy, security-event and D1 backup
-retention with Cloudflare before enabling; Worker code cannot guarantee those
-settings. Do not enable collection if IP retention cannot be excluded.
+IP-bearing access logs. Plozz does not store IPs. Cloudflare separately processes
+network data for security as disclosed in the privacy policy. D1 Time Travel
+can retain aggregate backups for an additional 7 or 30 days depending on plan.
 
 ## Measurement
 
