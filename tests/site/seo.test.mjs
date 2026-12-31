@@ -52,13 +52,13 @@ test('privacy paragraphs retain spaces around inline links and emphasis', () => 
   const content = plain(built('privacy/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
   for (const phrase of [
     'The app code and website code are public.',
-    'choose Share Diagnostics or Don’t Share.',
-    'With sharing enabled, “Send to Developer” sends filtered technical details',
-    'Sentry processes and stores reports for Plozz',
-    'a pre-filled GitHub issue with app, device',
-    'under GitHub’s privacy policy. For private feedback, email feedback@plozz.app.',
-    'Cloudflare hosts this website',
-    'requests, email feedback@plozz.app.',
+    'I also publish community statistics so anyone can help improve Plozz.',
+    'anytime in Settings → Help & Diagnostics → Share Diagnostics.',
+    'Sentry stores reports in the United States.',
+    'before posting a GitHub issue.',
+    'public under GitHub’s privacy policy.',
+    'Cloudflare hosts this site',
+    'Questions? Get in touch.',
   ]) {
     assert(content.includes(phrase), `Missing whitespace in rendered privacy text: ${phrase}`);
   }
@@ -69,14 +69,15 @@ test('privacy copy describes current diagnostics and sync boundaries', () => {
   const content = plain(privacy.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
   for (const phrase of [
     'iCloud Keychain',
-    'Apple TV doesn’t use that path',
-    'fresh labels instead of saved account or media identifiers',
-    'Your message stays attached to the report and is sent as written',
-    'This policy describes the current version of Plozz',
-    'configured to expire after ten minutes',
-    'temporarily count requests by IP address',
+    'on iPhone and iPad, not Apple TV',
+    'temporary labels instead of account or media identifiers',
+    'Your message is sent as written',
+    'Totals expire after 15 weeks. Backups may last up to 30 more days.',
+    'temporary IP counts used to prevent abuse expire after ten minutes',
+    'may keep it for network security',
+    'Plozz doesn’t store individual submissions or IP addresses',
     'PublicMetaDB browser pairing encrypts your key before sending it',
-    'removed after completion or cancellation',
+    'removes it when you finish or cancel',
     'saved device identifier',
     'independently of Plozz’s iCloud Sync setting',
     'Silo must pair again',
@@ -97,17 +98,25 @@ test('privacy copy describes current diagnostics and sync boundaries', () => {
 
 test('privacy policy stays concise and distinguishes public code from private data', () => {
   const html = built('privacy/index.html');
-  const content = plain(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
-  assert(content.split(/\s+/).length <= 850, 'Keep the policy readable without restoring implementation detail');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const content = plain(main);
+  assert.equal(main.match(/<details\b/g)?.length, 1);
+  assert.doesNotMatch(main, /<details\b[^>]*\bopen\b/);
+  assert.match(main, /<summary\b[^>]*>How your information is handled<\/summary>/);
+  const summary = plain(main.split('<details')[0]);
+  assert(summary.split(/\s+/).length <= 150);
+  assert.match(summary, /Even if you share diagnostics, I don’t collect your viewing history, what you search for or the contents of your library/);
+  assert.match(summary, /Sharing is off by default/);
+  assert.match(summary, /Your data will never be sold/);
+  assert.match(main.split('<details')[0], /href="mailto:feedback@plozz.app"/);
+  assert(content.split(/\s+/).length <= 850);
   assert.match(html, /href="https:\/\/github\.com\/brandomoore\/Plozz"/);
   assert.match(html, /href="https:\/\/github\.com\/brandomoore\/plozz-website"/);
   for (const phrase of [
-    'This doesn’t make your media or private reports public',
-    'Crash reporting is optional. I’ll never sell your data.',
-    'Automatic crash reports omit your identity, IP address, server addresses and media titles.',
-    'You can send an in-app bug report anonymously.',
-    'only to investigate problems, fix bugs and improve Plozz',
-    'not for advertising, marketing, profiling users or selling their data',
+    'Your media and in-app reports aren’t.',
+    'They omit your identity, IP address, server addresses and media titles.',
+    'I use reports only to fix problems and improve Plozz, never for advertising or profiling.',
+    'Turning sharing off stops automatic reports, disables in-app submissions and clears pending counts.',
   ]) assert(content.includes(phrase));
   assert.doesNotMatch(content, /sign-in and security records|redemption secret|public keys|no data collected|never leaves your device/i);
 });
