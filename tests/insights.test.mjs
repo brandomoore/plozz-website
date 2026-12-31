@@ -29,6 +29,16 @@ test("rejects extra data, stale weeks, uncapped or unknown counters", () => {
     assert.equal(validate({...body,...change},10),null);
   }
 });
+test("share protocols are optional, bounded by share usage and independently suppressed", () => {
+  const body = {platform:"mac",week:9,counts:{mediaShare:3}};
+  assert.ok(validate(body,10));
+  assert.ok(validate({...body, counts:{mediaShare:3,smb:2,webDAV:1}},10));
+  assert.equal(validate({...body, counts:{mediaShare:1,nfs:2}},10),null);
+  assert.equal(validate({...body, counts:{smb:1}},10),null);
+  const rows = [["total",200],["mediaShare",60],["smb",30],["webDAV",19]]
+    .map(([metric,adoption])=>({week:8,metric,adoption,uses:adoption*2}));
+  assert.deepEqual(publish(rows,10).at(-1).metrics,{mediaShare:[30,10],smb:[15,10]});
+});
 test("does not expose partial weeks, rare cells or complementary platform shares", () => {
   const rows = [["total",100],["video",42],["dual",19],["mac",70],["music",81]]
     .map(([metric,adoption])=>({week:8,metric,adoption,uses:adoption*2}));

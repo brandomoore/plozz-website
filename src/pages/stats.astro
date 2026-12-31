@@ -8,14 +8,15 @@ import SectionFrame from '../components/SectionFrame.astro';
 import { groups } from '../../shared/insights.js';
 
 const devices = { tv: 'television', iphone: 'device-mobile', ipad: 'device-tablet', mac: 'desktop' };
-const logos = { plex: 'plex.svg', jellyfin: 'jellyfin.svg', emby: 'emby.png', silo: 'silo.svg' };
+const logos = { plex: 'plex.svg', jellyfin: 'jellyfin.svg', emby: 'emby.png' };
 const panels = [
   ['Features', ['video', 'music', 'live', 'downloads', 'trackers', 'dual']],
   ['Media sources', Object.keys(groups.Sources)],
   ['Playback methods', ['direct', 'transcode']],
   ['Video formats', ['hevc', 'h264']],
+  ['Network protocols', Object.keys(groups.Protocols)],
 ] as const;
-const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
+const names: Record<string, string> = { ...groups.Features, ...groups.Sources, ...groups.Protocols };
 ---
 <Layout title="Community Insights — Plozz" description="Explore the devices, sources and features people use in Plozz, based on optional weekly reports.">
   <SiteHeader />
@@ -67,9 +68,9 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
                 <div class="rows">
                   {keys.map(key => (
                     <div data-metric={key}>
-                      <span>
-                        {key in logos ? <img src={`/providers/${logos[key as keyof typeof logos]}`} alt={key === 'silo' ? '' : names[key]} /> : names[key]}
-                        {key === 'silo' && 'Silo'}
+                      <span class="source-wordmark">
+                        {key === 'silo' ? <span class="source-shares silo-lockup"><img src="/providers/silo.svg" alt="" /><span>Silo</span></span>
+                          : key in logos ? <img src={`/providers/${logos[key as keyof typeof logos]}`} alt={names[key]} /> : names[key]}
                       </span>
                       <div class="track"><i></i></div>
                       <b></b>
@@ -78,21 +79,22 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
                 </div>
               </section>
             ))}
+            <section id="platforms">
+              <h3>Devices</h3>
+              <div id="band" aria-hidden="true"></div>
+              <div id="devices">
+                {Object.entries(devices).map(([key, icon]) => (
+                  <span data-device={key}><Icon name={`ph:${icon}`} />{groups.Platforms[key as keyof typeof devices]} <b></b></span>
+                ))}
+              </div>
+            </section>
           </div>
-          <section id="platforms">
-            <h3>Devices</h3>
-            <div id="band" aria-hidden="true"></div>
-            <div id="devices">
-              {Object.entries(devices).map(([key, icon]) => (
-                <span data-device={key}><Icon name={`ph:${icon}`} />{groups.Platforms[key as keyof typeof devices]} <b></b></span>
-              ))}
-            </div>
-          </section>
         </div>
       </div>
       <details>
         <summary>How these numbers work</summary>
         <p>Adoption shows how many weekly reports included each feature. Frequency shows how often it was used by those who used it, as a percentage of the 20 uses counted per week. Devices always show adoption.</p>
+        <p>Network protocols show which types of media shares people used. Adoption is a share of all reports. Protocols can overlap, and older versions report only the total.</p>
         <p>One installation can use several features and sources. These figures represent volunteers, not everyone who uses Plozz. They never include what anyone watched.</p>
         <p>Weeks start on Monday (UTC). We allow another week for reports to arrive and show the last 13 closed weeks. Percentages are rounded to the nearest five points, so totals may differ from 100%.</p>
         <p>We need 100 reports and at least 20 on each side of a percentage. Device shares appear only when all four qualify. A gap means there’s no published figure, not zero use.</p>
@@ -111,7 +113,7 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
 </script>
 <style>
   .insights::before, :global(body:has(.insights) .site-footer::before) { display: none; }
-  .insights { --iris: #b7b5f3; --mint: #b8e6ce; --sand: #ffe3a9; --sky: #a2dfec; padding-bottom: var(--guide-space); font-variant-numeric: tabular-nums; }
+  .insights { --iris: #aa8aff; --mint: #49dfbf; --sand: #ffbf69; --sky: #64b8ff; padding-bottom: var(--guide-space); font-variant-numeric: tabular-nums; }
   .insights [hidden] { display: none !important; }
   .insights section { padding: 0; }
   .page-hero { padding-block: var(--guide-stage) 36px; }
@@ -136,8 +138,8 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
   #legend span, #devices span { display: flex; align-items: center; gap: 7px; font-size: .9rem; }
   #legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
   [data-series="video"], [data-device="tv"] { --ink: var(--iris); }
-  [data-series="music"], [data-device="iphone"] { --ink: var(--mint); }
-  [data-series="live"], [data-device="ipad"] { --ink: var(--sand); }
+  [data-series="music"], [data-device="iphone"], [data-metric="music"] { --ink: var(--mint); }
+  [data-series="live"], [data-device="ipad"], [data-metric="live"] { --ink: var(--sand); }
   [data-device="mac"] { --ink: var(--sky); }
   #plot { height: clamp(140px, 19vw, 220px); margin-inline: 46px 8px; position: relative; cursor: crosshair; touch-action: pan-y; }
   #plot span { position: absolute; width: 100%; border-bottom: 1px dashed var(--border); color: var(--text-muted); text-indent: -44px; font-size: .75rem; line-height: 0; }
@@ -151,15 +153,19 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
   .rows { display: flex; flex-direction: column; gap: 15px; }
   [data-metric] { display: grid; grid-template-columns: minmax(94px, 30%) 1fr 44px; gap: 10px; align-items: center; font-size: .9rem; }
   [data-metric] b { text-align: right; }
-  [data-metric] img { width: 78px; height: 20px; object-fit: contain; object-position: left; }
-  [data-metric="silo"] span { display: flex; gap: 4px; align-items: center; }
-  [data-metric="silo"] img { width: 20px; }
+  .source-wordmark { --logo-h: 24px; display: flex; align-items: center; min-height: 26px; }
+  [data-metric="plex"] { --ink: var(--sand); }
+  [data-metric="emby"] { --ink: #8ddd74; }
+  [data-metric="silo"] { --ink: var(--sky); }
+  [data-metric="jellyfin"] { --ink: #d296ff; }
+  [data-panel]:nth-child(even) { --ink: var(--mint); }
+  [data-panel]:has([data-metric="smb"]) { --ink: var(--sky); }
   .track, #band { background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
-  .track i { height: 8px; display: block; background: var(--iris); border-radius: inherit; }
-  [data-panel]:nth-child(even) i { background: var(--mint); }
-  #platforms { margin-top: 36px; }
+  .track i { height: 8px; display: block; background: var(--ink, var(--iris)); border-radius: inherit; }
+  #platforms { grid-column: 1 / -1; }
+  [data-panel]:not([hidden]):has([data-metric="smb"]) + #platforms { grid-column: auto; }
   #band { display: flex; height: 16px; gap: 3px; margin-bottom: 18px; background: transparent; }
-  #devices { justify-content: space-between; }
+  #devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
   #devices svg { color: var(--ink); width: 22px; height: 22px; }
   details { margin-top: 40px; border-top: 1px solid var(--border); }
   summary { cursor: pointer; padding: 20px 0; font-weight: 600; }
@@ -167,7 +173,6 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources };
   .links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   @media (width < 700px) {
     .panels { grid-template-columns: 1fr; }
-    #devices { display: grid; grid-template-columns: 1fr 1fr; }
     #legend { gap: 10px 16px; }
   }
 </style>

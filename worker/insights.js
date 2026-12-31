@@ -4,8 +4,9 @@ const week = 604800000;
 const epoch = Date.UTC(1970, 0, 5);
 const platforms = Object.keys(groups.Platforms);
 const sources = Object.keys(groups.Sources);
+const protocols = Object.keys(groups.Protocols);
 const features = Object.keys(groups.Features);
-const allowed = new Set([...sources, ...features]);
+const allowed = new Set([...sources, ...features, ...protocols]);
 const round = n => Math.round(n / 5) * 5;
 
 export function validate(body, current) {
@@ -15,6 +16,7 @@ export function validate(body, current) {
   const entries = Object.entries(body.counts);
   if (!entries.length || entries.some(([key, n]) =>
     !allowed.has(key) || !Number.isInteger(n) || n < 1 || n > 20)) return null;
+  if (protocols.some(key => body.counts[key] > (body.counts.mediaShare ?? 0))) return null;
   return [["total", 1], [body.platform, 1], ...entries];
 }
 
@@ -29,7 +31,8 @@ export function publish(rows, current) {
       return total >= 100 && n >= 20 && total - n >= 20;
     };
     const metrics = {};
-    for (const key of [...(platforms.every(visible) ? platforms : []), ...sources, ...features]) {
+    for (const key of [...(platforms.every(visible) ? platforms : []), ...sources, ...features,
+      ...(visible("mediaShare") ? protocols : [])]) {
       if (!visible(key)) continue;
       const cell = cells.get(key);
       metrics[key] = [round(100 * cell.adoption / total), round(100 * cell.uses / (20 * cell.adoption))];

@@ -26,7 +26,8 @@ function example(): Week[] {
       downloads: [20, 15], trackers: [30, 70], dual: [10, 25],
       direct: [65, 50], transcode: [20, 35], hevc: [45, 50], h264: [40, 35],
       iphone: [30, 5], ipad: [20, 5], mac: [10, 5], tv: [40, 5],
-      plex: [55, 55], jellyfin: [40, 50], emby: [20, 45], silo: [15, 25], mediaShare: [10, 15],
+      plex: [55, 55], jellyfin: [40, 50], emby: [20, 45], silo: [15, 25], mediaShare: [25, 40],
+      smb: [20, 30], webDAV: [15, 15], nfs: [10, 10], sftp: [5, 10], ftp: [5, 5],
     },
   }));
 }

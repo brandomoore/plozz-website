@@ -742,7 +742,7 @@ h3 {
   flex: none;
 }
 
-.source-node .silo-lockup img {
+.source-node .silo-lockup img, .source-wordmark .silo-lockup img {
   width: 32px;
   height: 32px;
   /* The mark occupies only the middle 224 of the SVG's 720 units. */
@@ -2223,7 +2223,7 @@ a.cell:hover .cell-arrow {
 
 .source-node a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-.source-node img {
+.source-node img, .source-wordmark img {
   display: block;
   width: auto;
   height: var(--logo-h);
