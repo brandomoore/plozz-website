@@ -116,7 +116,7 @@ test('privacy policy stays concise and distinguishes public code from private da
   const summary = plain(main.split('<details')[0]);
   assert(summary.split(/\s+/).length <= 150);
   assert.match(summary, /Even if you share diagnostics, I don’t collect your viewing history, what you search for or the contents of your library/);
-  assert.match(summary, /Sharing is off by default/);
+  assert.match(summary, /Sharing is opt-in\. You can change your choice anytime in Settings/);
   assert.match(summary, /Your data will never be sold/);
   assert.match(main.split('<details')[0], /href="mailto:feedback@plozz.app"/);
   assert(content.split(/\s+/).length <= 850);
