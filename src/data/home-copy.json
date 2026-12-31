@@ -78,7 +78,7 @@
   "faqServerQuestion": "Do I need a media server?",
   "faqServerAnswer": "No. Connect directly over SMB, NFS, WebDAV, SFTP or FTP, or use your own IPTV playlist. Plozz doesn’t provide media.",
   "faqPrivacyQuestion": "Does Plozz collect my data or track me?",
-  "faqPrivacyAnswer": "No Plozz account or usage analytics. Diagnostics and iCloud sync are optional. Connected services receive requests and account activity for the features you use.",
+  "faqPrivacyAnswer": "No Plozz account. Private diagnostics and weekly feature counts are opt-in. Only grouped percentages are public. iCloud sync is optional. Connected services receive requests for features you use.",
   "faqPrivacyLink": "Read the privacy policy.",
   "faqInstallQuestion": "How do I install it?",
   "faqInstallAnswer": "Get the native Mac app separately. Apple silicon Macs can also run the iPad app from the App Store.",

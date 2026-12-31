@@ -9,7 +9,7 @@ import { GITHUB_URL } from '../data/site';
 const CONTACT_EMAIL = 'feedback@plozz.app';
 const SENTRY_PRIVACY_URL = 'https://sentry.io/privacy/';
 const GITHUB_PRIVACY_URL = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
-const LAST_UPDATED = 'December 19, 2026';
+const LAST_UPDATED = 'December 30, 2026';
 ---
 
 <Layout
@@ -23,7 +23,7 @@ const LAST_UPDATED = 'December 19, 2026';
       <p class="legal-updated">Last updated: {LAST_UPDATED}</p>
 
       <p>
-        There’s no Plozz account or usage analytics. Crash reporting is
+        There’s no Plozz account. Crash reporting and weekly feature counts are
         optional. I’ll never sell your data.
         This policy describes the current version of Plozz.
       </p>
@@ -42,6 +42,15 @@ const LAST_UPDATED = 'December 19, 2026';
         <strong>Share Diagnostics</strong> or <strong>Don’t Share</strong>.
         Either choice lets you use the app. Sharing stays off until you agree.
         You can change this device’s choice in Help &amp; Diagnostics.
+        Previous participants must agree again. Turning sharing off clears pending counts.
+      </p>
+      <p>
+        To improve Plozz, Cloudflare processes a weekly platform category and capped
+        feature and source counts. No titles, viewing history, searches, URLs, account or device
+        identifiers are included. Network delivery exposes your IP to Cloudflare; Plozz
+        does not store it or individual submissions. Weekly totals expire after 15 weeks.
+        Only delayed, rounded <a href="/stats">community percentages</a> are published.
+        Turning sharing off cannot remove contributions already combined into totals.
       </p>
       <p>
         Automatic crash reports omit your identity, IP address, server

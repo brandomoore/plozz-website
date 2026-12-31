@@ -9,6 +9,7 @@ import { handlePairing } from "../functions/_lib/publicmetadb-pairing.js";
 import { handleRoadmap } from "./roadmap.js";
 import { handleRoadmapEditor } from "./roadmap-editor.js";
 import { serveVideo } from "./video.js";
+import { insights } from "./insights.js";
 
 const ROUTES = {
   "/anilist": anilist,
@@ -28,9 +29,16 @@ const HANDLERS = {
 };
 
 export default {
+  async scheduled(event, env) {
+    const current = Math.floor((event.scheduledTime - Date.UTC(1970, 0, 5)) / 604800000);
+    if (env.INSIGHTS) await env.INSIGHTS.prepare("DELETE FROM weekly WHERE week < ?").bind(current - 14).run();
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (["/stats/submit", "/stats/overview.svg", "/stats/weekly.json"].includes(path)) {
+      return insights(request, env, path);
+    }
     if (url.pathname.startsWith("/videos/")) return serveVideo(request, env.ASSETS);
     if (path === "/api/roadmap") return handleRoadmap(request, ctx);
     if (path.startsWith("/api/roadmap/editor/") || path.startsWith("/auth/roadmap/")) {

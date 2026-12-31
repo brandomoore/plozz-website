@@ -6,6 +6,12 @@ main = "worker/index.js"
 compatibility_date = "2026-08-18"
 keep_vars = true
 
+[observability]
+enabled = false
+
+[triggers]
+crons = ["0 0 * * MON"]
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"

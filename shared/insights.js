@@ -1,0 +1,8 @@
+export const groups = {
+  Platforms: {iphone:"iPhone", ipad:"iPad", mac:"Mac", tv:"Apple TV"},
+  Sources: {plex:"Plex", emby:"Emby", jellyfin:"Jellyfin", silo:"Silo", subsonic:"Subsonic", mediaShare:"Media shares", iptv:"IPTV"},
+  Features: {
+    video:"Video", music:"Music", downloads:"Downloads", live:"Live TV", trackers:"Trackers",
+    dual:"Dual subtitles", direct:"Direct play", transcode:"Transcoding", hevc:"HEVC", h264:"H.264"
+  }
+};

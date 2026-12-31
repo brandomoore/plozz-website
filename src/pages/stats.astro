@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteScripts from '../components/SiteScripts.astro';
+---
+<Layout title="Community Insights — Plozz" description="Weekly platform, source and feature usage from participating Plozz installations.">
+  <SiteHeader />
+  <main>
+    <h1>Community Insights</h1>
+    <p id="status" role="status">Loading weekly totals…</p>
+    <div id="results"></div>
+    <h2>How to read this</h2>
+    <p>Adoption is the share of participating installations reporting a feature that week.
+      Frequency is average uses among adopters as a percentage of the weekly cap of 20.
+      Sources and features can overlap. These voluntary reports aren’t a census of viewers.</p>
+    <p>Weeks start Monday UTC and close after a further week for delivery. We publish once,
+      rounded to five percentage points, with at least 100 reports and 20 on each side of
+      a percentage. Missing values aren’t zeros. No individual reports or filters are public.</p>
+    <a href="/privacy#diagnostics">Privacy and sharing controls</a>
+  </main>
+  <SiteFooter />
+  <SiteScripts />
+</Layout>
+<script>
+  import {groups} from '../../shared/insights.js';
+  const status = document.querySelector('#status')!;
+  const results = document.querySelector('#results')!;
+  type Week = {date:string, metrics:Record<string, [number,number]>};
+  async function render() {
+    const response = await fetch('/stats/weekly.json');
+    if (!response.ok) throw Error();
+    const weeks: Week[] = await response.json();
+    const latest = weeks.at(-1)!;
+    status.textContent = `Week of ${latest.date} · ` + (Object.keys(latest.metrics).length
+      ? 'Adoption / frequency' : 'Not enough reports to publish this week.');
+    function row(label:string, value:number, suffix:string) {
+      const line = document.createElement('p');
+      const bar = document.createElement('progress');
+      bar.max = 100;
+      bar.value = value;
+      bar.setAttribute('aria-label', label);
+      line.append(label, bar, `${value}%${suffix}`);
+      results.append(line);
+    }
+    for (const [title,labels] of Object.entries(groups)) {
+      if (!Object.keys(labels).some(k => latest.metrics[k])) continue;
+      results.append(Object.assign(document.createElement('h2'), {textContent:title}));
+      for (const [key,label] of Object.entries(labels)) {
+        const pair = latest.metrics[key];
+        if (pair) row(label, pair[0], title === 'Platforms' ? '' : ` / ${pair[1]}%`);
+      }
+    }
+    results.append(Object.assign(document.createElement('h2'), {textContent:'Video adoption · 90 days'}));
+    if (!weeks.some(week => week.metrics.video)) {
+      results.append('No publishable video trend yet.');
+      return;
+    }
+    for (const week of weeks) {
+      if (week.metrics.video) row(week.date, week.metrics.video[0], '');
+      else results.append(Object.assign(document.createElement('p'), {textContent:`${week.date} —`}));
+    }
+  }
+  render().catch(() => { status.textContent = 'Weekly totals are unavailable.'; });
+</script>
+<style>
+  main { max-width: 46rem; margin: 8rem auto; padding: 0 1.25rem; line-height: 1.6; }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); }
+  main :global(h2) { margin-top: 2rem; }
+  #results :global(p) { display: flex; gap: 1rem; align-items: center; font-variant-numeric: tabular-nums; }
+  #results :global(progress) { flex: 1; min-width: 2rem; accent-color: #907ade; }
+</style>

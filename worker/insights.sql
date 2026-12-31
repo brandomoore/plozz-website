@@ -1,0 +1,7 @@
+CREATE TABLE weekly (
+  week INTEGER NOT NULL,
+  metric TEXT NOT NULL,
+  adoption INTEGER NOT NULL,
+  uses INTEGER NOT NULL,
+  PRIMARY KEY (week, metric)
+) WITHOUT ROWID;
