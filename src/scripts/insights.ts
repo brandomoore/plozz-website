@@ -1,19 +1,15 @@
-import { groups } from '../../shared/insights.js';
-
-type Week = { date: string; metrics: Record<string, [number, number]> };
+type Week = { date: string; metrics: Record<string, number> };
 const get = (id: string) => document.getElementById(id)!;
 const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector));
 const select = document.querySelector<HTMLSelectElement>('#week')!;
 const preview = get('preview');
 const plot = get('plot');
 const series = all('[data-series]');
-const measures = all('#measure button');
 const date = (week: Week) => new Date(`${week.date}T00:00:00Z`).toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });
 let reports: Week[] = [];
 let weeks: Week[] = [];
-let frequency = false;
 let sample = false;
 
 function example(): Week[] {
@@ -22,12 +18,12 @@ function example(): Week[] {
   const live = [25, 20, 25, 25, 30, 20, 20, 25, 30, 25, 30, 35, 30];
   return reports.map(({date}, i) => ({
     date, metrics: {
-      video: [video[i], 55], music: [music[i], 40], live: [live[i], 60],
-      downloads: [20, 15], trackers: [30, 70], dual: [10, 25],
-      direct: [65, 50], transcode: [20, 35], hevc: [45, 50], h264: [40, 35],
-      iphone: [30, 5], ipad: [20, 5], mac: [10, 5], tv: [40, 5],
-      plex: [55, 55], jellyfin: [40, 50], emby: [20, 45], silo: [15, 25], mediaShare: [25, 40],
-      smb: [20, 30], webDAV: [15, 15], nfs: [10, 10], sftp: [5, 10], ftp: [5, 5],
+      video: video[i], music: music[i], live: live[i],
+      downloads: 20, trackers: 30, dual: 10,
+      direct: 65, transcode: 20, hevc: 45, h264: 40,
+      iphone: 30, ipad: 20, mac: 10, tv: 40,
+      plex: 55, jellyfin: 40, emby: 20, silo: 15, mediaShare: 25,
+      smb: 20, webDAV: 15, nfs: 10, sftp: 5, ftp: 5,
     },
   }));
 }
@@ -38,18 +34,15 @@ function showWeek(index: number) {
   const {metrics} = week;
   get('cursor').style.left = `${index / (weeks.length - 1) * 100}%`;
   for (const item of series) {
-    const value = metrics[item.dataset.series!]?.[0];
+    const value = metrics[item.dataset.series!];
     item.querySelector('b')!.textContent = value == null ? '—' : `${value}%`;
   }
   const empty = !Object.keys(metrics).length;
   get('period').textContent = `Week of ${date(week)}`;
-  get('measure').hidden = empty || Object.keys(metrics).every(key => key in groups.Platforms);
   get('definition').textContent = empty ? 'No published figures for this week.'
-    : get('measure').hidden ? 'Share of weekly reports by device.'
-    : frequency ? 'Average weekly uses among participants who used each feature, as a share of 20 uses.'
-    : 'Share of weekly reports that included each item.';
+    : 'Share of active devices that used each item that week.';
   for (const row of all('[data-metric]')) {
-    const value = metrics[row.dataset.metric!]?.[frequency ? 1 : 0];
+    const value = metrics[row.dataset.metric!];
     row.hidden = value == null;
     if (row.hidden) continue;
     row.style.order = String(100 - value);
@@ -64,7 +57,7 @@ function showWeek(index: number) {
   get('band').replaceChildren();
   if (!get('platforms').hidden) {
     for (const item of devices) {
-      const value = metrics[item.dataset.device!][0];
+      const value = metrics[item.dataset.device!];
       item.querySelector('b')!.textContent = `${value}%`;
       const segment = document.createElement('i');
       segment.style.flex = String(value);
@@ -78,7 +71,7 @@ function drawTrend() {
   const svg = plot.querySelector('svg')!;
   svg.replaceChildren();
   for (const item of series) {
-    const values = weeks.map(w => w.metrics[item.dataset.series!]?.[0]);
+    const values = weeks.map(w => w.metrics[item.dataset.series!]);
     item.hidden = !values.some(value => value != null);
     if (item.hidden) continue;
     const path = document.createElementNS(svg.namespaceURI!, 'path');
@@ -129,23 +122,14 @@ function selectPoint(event: PointerEvent) {
 }
 plot.onpointermove = selectPoint;
 plot.onpointerdown = selectPoint;
-measures.forEach((button, i) => {
-  button.onclick = () => {
-    frequency = i === 1;
-    measures.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
-    showWeek(select.selectedIndex);
-  };
-});
-
 async function load() {
   const response = await fetch('/stats/weekly.json');
   if (!response.ok) throw new Error(`Weekly results: ${response.status}`);
   reports = await response.json();
   if (!Array.isArray(reports) || reports.length !== 13 || reports.some(w =>
     !Number.isFinite(Date.parse(w.date)) || !w.metrics || Array.isArray(w.metrics) ||
-    typeof w.metrics !== 'object' || Object.values(w.metrics).some(pair =>
-      !Array.isArray(pair) || pair.length !== 2 ||
-      pair.some(n => !Number.isInteger(n) || n < 0 || n > 100 || n % 5 !== 0))
+    typeof w.metrics !== 'object' || Object.values(w.metrics).some(n =>
+      !Number.isInteger(n) || n < 0 || n > 100 || n % 5 !== 0)
   )) throw new Error('Invalid weekly report');
   render();
 }

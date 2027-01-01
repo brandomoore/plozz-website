@@ -82,7 +82,7 @@ test('privacy copy describes current diagnostics and sync boundaries', () => {
     'on iPhone and iPad, not Apple TV',
     'temporary labels instead of account or media identifiers',
     'Your message is sent as written',
-    'Weekly totals expire after 15 weeks and monthly device totals after 13 months. Backups may last up to 30 more days.',
+    'Weekly totals expire after 15 weeks and monthly totals after 13 months. Backups may last up to 30 more days.',
     'temporary IP counts used to prevent abuse expire after ten minutes',
     'may keep it for network security',
     'Plozz doesn’t store individual submissions or IP addresses',

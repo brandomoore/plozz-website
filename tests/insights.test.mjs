@@ -5,120 +5,111 @@ import {readFileSync} from "node:fs";
 import {validate, publish, insights, monthNumber} from "../worker/insights.js";
 import worker from "../worker/index.js";
 
-test("two legacy batches increment only marginal totals, never storing a submission", async () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(readFileSync(new URL("../worker/insights.sql", import.meta.url), "utf8"));
-  const env = {INSIGHTS_ENABLED:"yes", INSIGHTS:{
-    prepare: sql => ({bind:(...params) => () => db.prepare(sql).run(...params)}),
-    batch: statements => statements.forEach(run => run())
-  }};
-  for (const video of [1, 3]) {
-    const body = JSON.stringify({platform:"ipad",week:9,counts:{video}});
-    const request = new Request("https://plozz.app/stats/submit", {method:"POST",body,
-      headers:{"Content-Type":"application/json","Content-Length":String(body.length)}});
-    assert.equal((await insights(request,env,"/stats/submit",Date.UTC(1970,0,5)+10*604800000)).status,204);
-  }
-  assert.deepEqual(db.prepare("SELECT * FROM weekly ORDER BY metric").all().map(Object.values),
-    [[9,"ipad",2,2],[9,"total",2,2],[9,"video",2,4]]);
-  db.close();
-});
+const epoch = Date.UTC(1970,0,5);
+const now = Date.UTC(2027,0,27,12);
+const week = Math.floor((now - epoch) / 604800000);
+const month = monthNumber(now);
 
-test("same-week deltas increment total and adoption once while accumulating uses", async () => {
+function service() {
   const db = new DatabaseSync(":memory:");
   db.exec(readFileSync(new URL("../worker/insights.sql", import.meta.url), "utf8"));
   const env = {INSIGHTS_ENABLED:"yes", INSIGHTS:{
-    prepare: sql => ({bind:(...params) => () => db.prepare(sql).run(...params)}),
-    batch: statements => statements.forEach(run => run())
+    prepare: sql => ({bind:(...params) => ({
+      run: () => db.prepare(sql).run(...params),
+      all: () => ({results: db.prepare(sql).all(...params)}),
+    })}),
+    batch: statements => {
+      if (!statements.length) throw new Error("D1 rejects empty batches");
+      statements.forEach(s => s.run());
+    },
   }};
-  const now = Date.UTC(1970,0,5) + 10 * 604800000 + 3600000;
-  for (const payload of [
-    {platform:"iphone",week:10,first:true,adopted:["plex","video"],counts:{plex:1,video:2}},
-    {platform:"iphone",week:10,first:false,adopted:["music"],counts:{music:1,video:1}},
-    {platform:"iphone",week:10,first:false,adopted:[],counts:{video:20}},
-    {platform:"iphone",week:10,first:false,adopted:[],counts:{live:5}},
-  ]) {
+  const send = async (payload, at = now) => {
     const body = JSON.stringify(payload);
-    const request = new Request("https://plozz.app/stats/submit", {method:"POST",body,
-      headers:{"Content-Type":"application/json","Content-Length":String(body.length)}});
-    assert.equal((await insights(request,env,"/stats/submit",now)).status,204);
-  }
-  assert.deepEqual(db.prepare("SELECT * FROM weekly ORDER BY metric").all().map(Object.values),
-    [[10,"iphone",1,1],[10,"music",1,1],[10,"plex",1,1],[10,"total",1,1],[10,"video",1,20]]);
-  db.close();
-});
-
-test("opening counts one device per week and month, and expires monthly totals after a year", async () => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(readFileSync(new URL("../worker/insights.sql", import.meta.url), "utf8"));
-  const env = {INSIGHTS_ENABLED:"yes", INSIGHTS:{
-    prepare: sql => ({bind:(...params) => () => db.prepare(sql).run(...params)}),
-    batch: statements => statements.forEach(run => run())
-  }};
-  const now = Date.UTC(2027,0,31,23);
-  const week = Math.floor((now - Date.UTC(1970,0,5)) / 604800000);
-  const send = async (change, at = now) => {
-    const body = JSON.stringify({platform:"tv",week,first:true,adopted:[],counts:{},newMonth:true,...change});
     return (await insights(new Request("https://plozz.app/stats/submit", {method:"POST",body,
       headers:{"Content-Type":"application/json","Content-Length":String(body.length)}}),env,"/stats/submit",at)).status;
   };
-  assert.equal(await send({}), 204);
-  assert.equal(await send({platform:"mac",adopted:["video"],counts:{video:2}}), 204);
-  assert.equal(await send({first:false}, now + 7200000), 204);
-  assert.equal(await send({first:false,newMonth:false}), 400);
-  assert.equal(await send({newMonth:"yes"}), 400);
-  const month = monthNumber(now);
-  assert.deepEqual(db.prepare("SELECT * FROM monthly").all().map(Object.values),
-    [[month,"mac",1],[month,"tv",1],[month+1,"tv",1]]);
-  assert.deepEqual(db.prepare("SELECT metric,adoption FROM weekly ORDER BY metric").all().map(Object.values),
-    [["mac",1],["total",2],["tv",1],["video",1]]);
-  await worker.scheduled({scheduledTime:Date.UTC(2028,1,7)}, env);
-  assert.deepEqual(db.prepare("SELECT month FROM monthly").all().map(r => r.month), [month+1]);
-  db.close();
+  const rows = () => db.prepare("SELECT * FROM active ORDER BY period, start, metric").all().map(Object.values);
+  return {db, env, send, rows};
+}
+
+test("counts active devices per week and month, keeping no submission", async () => {
+  const {send, rows} = service();
+  assert.equal(await send({platform:"tv",week,weekly:["navTopBar","open"],month,monthly:["navTopBar","open"]}), 204);
+  assert.equal(await send({platform:"mac",week,weekly:["open","video"],month,monthly:["open","video"]}), 204);
+  assert.equal(await send({platform:"tv",week,weekly:["video"],month,monthly:["video"]}), 204);
+  assert.equal(await send({platform:"tv",week,weekly:[],month:month+1,monthly:["open"]}, Date.UTC(2027,1,1)), 204);
+  assert.deepEqual(rows(), [
+    ["month",month,"mac",1],["month",month,"navTopBar",1],["month",month,"total",2],["month",month,"tv",1],["month",month,"video",2],
+    ["month",month+1,"total",1],["month",month+1,"tv",1],
+    ["week",week,"mac",1],["week",week,"navTopBar",1],["week",week,"total",2],["week",week,"tv",1],["week",week,"video",2],
+  ]);
 });
 
-test("rejects extra data, stale weeks, prototype keys, invalid deltas, uncapped or unknown counters", () => {
-  const legacy = {platform:"mac",week:9,counts:{video:1}};
-  assert.equal(validate(legacy,10).updates.length,3);
-  for (const change of [{account:"x"},{week:8},{week:10},{counts:{video:21}},{counts:{query:1}},{platform:"other"}]) {
-    assert.equal(validate({...legacy,...change},10),null);
-  }
-  const delta = {platform:"mac",week:10,first:true,adopted:["video"],counts:{video:1}};
-  assert.equal(validate(delta,10).updates.length,3);
+test("reports from released apps still count devices and drop use counts", async () => {
+  const {send, rows} = service();
+  const delta = {platform:"ipad",week,first:true,adopted:["plex","video"],counts:{plex:1,video:9}};
+  assert.equal(await send(delta), 204);
+  assert.equal(await send({...delta,first:false,adopted:["music"],counts:{music:1,video:20}}), 204);
+  assert.equal(await send({...delta,first:false,adopted:[],counts:{video:4}}), 204);
+  assert.equal(await send({platform:"ipad",week:week-1,counts:{video:3}}), 204);
+  assert.deepEqual(rows(), [
+    ["week",week-1,"ipad",1],["week",week-1,"total",1],["week",week-1,"video",1],
+    ["week",week,"ipad",1],["week",week,"music",1],["week",week,"plex",1],["week",week,"total",1],["week",week,"video",1],
+  ]);
+});
+
+test("a full report fits the size limit", async () => {
+  const {groups, settings} = await import("../shared/insights.js");
+  const {Platforms, ...rest} = groups;
+  const all = ["open", ...Object.values({...rest, ...settings}).flatMap(Object.keys)];
+  assert.equal(await service().send({platform:"iphone",week,weekly:all,month,monthly:all}), 204);
+});
+
+test("rejects unknown, duplicated, stale or extra data", () => {
+  const report = {platform:"mac",week,weekly:["open"],month,monthly:["open"]};
+  assert.ok(validate(report, week, month));
+  assert.ok(validate({...report, week:week-1, month:month-1}, week, month));
   for (const change of [
-    {week:8},{week:11},{first:"yes"},{adopted:[]},{adopted:["music"]},
-    {adopted:["toString"]},{adopted:["__proto__"]},{adopted:["video","video"]},
-  ]) {
-    assert.equal(validate({...delta,...change},10),null);
-  }
-  assert.ok(validate({platform:"mac",week:10,first:false,adopted:[],counts:{webDAV:1}},10));
-  assert.equal(validate({platform:"mac",week:10,first:false,adopted:["toString"],counts:{video:1}},10),null);
-});
-test("share protocols are optional, bounded by share usage and independently suppressed", () => {
-  const body = {platform:"mac",week:9,counts:{mediaShare:3}};
-  assert.ok(validate(body,10));
-  assert.ok(validate({...body, counts:{mediaShare:3,smb:2,webDAV:1}},10));
-  assert.equal(validate({...body, counts:{mediaShare:1,nfs:2}},10),null);
-  assert.equal(validate({...body, counts:{smb:1}},10),null);
-  const rows = [["total",200],["mediaShare",60],["smb",30],["webDAV",19]]
-    .map(([metric,adoption])=>({week:10,metric,adoption,uses:adoption*2}));
-  assert.deepEqual(publish(rows,10).at(-1).metrics,{mediaShare:[30,10],smb:[15,10]});
-});
-test("publishes current week once thresholds are met, clamps frequency and falls back in overview.svg", async () => {
-  const rows = [["total",100],["video",42],["dual",19],["mac",70],["music",81]]
-    .map(([metric,adoption])=>({week:10,metric,adoption,uses:adoption*25}));
-  assert.deepEqual(publish(rows,10).at(-1).metrics,{video:[40,100]});
-  const small = rows.map(r => r.metric === "total" ? {...r, adoption: 99} : r);
-  assert.deepEqual(publish(small,10).at(-1).metrics,{});
+    {account:"x"},{platform:"other"},{platform:"toString"},{week:week-2},{week:week+1},{month:month-2},{month:month+1},
+    {weekly:["total"]},{weekly:["tv"]},{weekly:["toString"]},{weekly:["open","open"]},{weekly:"open"},{weekly:[],monthly:[]},
+  ]) assert.equal(validate({...report,...change}, week, month), null, JSON.stringify(change));
 
-  const db = new DatabaseSync(":memory:");
-  db.exec(readFileSync(new URL("../worker/insights.sql", import.meta.url), "utf8"));
-  for (const r of rows) db.prepare("INSERT INTO weekly VALUES (?,?,?,?)").run(9, r.metric, r.adoption, r.adoption * 2);
-  const env = {INSIGHTS:{prepare: sql => ({bind:(...params) => ({all:()=>({results:db.prepare(sql).all(...params)})})})}};
-  const res = await insights(new Request("https://plozz.app/stats/overview.svg"), env, "/stats/overview.svg", Date.UTC(1970,0,5)+10*604800000);
-  assert.match(await res.text(), /Video 40%/);
-  db.close();
+  const delta = {platform:"mac",week,first:true,adopted:["video"],counts:{video:1}};
+  for (const change of [
+    {week:week-2},{first:"yes"},{adopted:["music"]},{adopted:["toString"]},{adopted:["video","video"]},{counts:{}},{counts:{query:1}},
+  ]) assert.equal(validate({...delta,...change}, week, month), null, JSON.stringify(change));
+  assert.equal(validate({platform:"mac",week,counts:{video:1}}, week, month), null);
 });
-test("unconfigured service presents empty state and refuses collection",async()=>{
+
+test("expires weeks after 15 and months after 13", async () => {
+  const {db, env, rows} = service();
+  const add = db.prepare("INSERT INTO active VALUES (?,?,'total',1)");
+  for (const age of [14, 15]) add.run("week", week - age);
+  for (const age of [12, 13]) add.run("month", month - age);
+  await worker.scheduled({scheduledTime: now}, env);
+  assert.deepEqual(rows().map(r => r.slice(0, 2)), [["month",month-12],["week",week-14]]);
+});
+
+const published = cells => Object.entries(cells).map(([metric,devices]) => ({period:"week",start:week,metric,devices}));
+
+test("publishes rounded shares only when groups are large enough on both sides", () => {
+  const cells = {total:100,video:42,dual:19,mac:70,music:81,navPinned:50};
+  assert.deepEqual(publish(published(cells), week).at(-1).metrics, {video:40});
+  assert.deepEqual(publish(published({...cells,total:99}), week).at(-1).metrics, {});
+  assert.deepEqual(publish(published({total:200,mediaShare:60,smb:30,webDAV:19}), week).at(-1).metrics, {mediaShare:30,smb:15});
+  assert.deepEqual(publish(published({total:200,smb:30}), week).at(-1).metrics, {});
+});
+
+test("the overview falls back to the last published week and never reads monthly rows", async () => {
+  const {db, env} = service();
+  const add = db.prepare("INSERT INTO active VALUES (?,?,?,?)");
+  for (const [metric, n] of [["total",100],["video",42]]) add.run("week", week - 1, metric, n);
+  for (const [metric, n] of [["total",900],["video",800]]) add.run("month", week, metric, n);
+  const res = await insights(new Request("https://plozz.app/stats/overview.svg"), env, "/stats/overview.svg", now);
+  assert.match(await res.text(), /Video 40%/);
+});
+
+test("unconfigured service presents empty state and refuses collection", async () => {
   const request = new Request("https://plozz.app/stats/submit",{method:"POST"});
   assert.equal((await insights(request,{},"/stats/submit")).status,503);
   assert.match(await (await insights(new Request("https://plozz.app/stats/overview.svg"),{},"/stats/overview.svg")).text(),/Not enough/);

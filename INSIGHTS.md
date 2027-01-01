@@ -5,9 +5,8 @@ Both use the same 13 UTC weeks through the current week. The Astro dashboard is 
 Git commits, analytics SDK or browser identifiers are needed.
 
 `GET https://plozz.app/stats/weekly.json` needs no credentials. It returns 13
-Monday dates in ascending order: `{date, metrics: {key: [adoptionPercent,
-frequencyPercent]}}`. Keys are in `shared/insights.js`. Ignore the second value
-for platforms. Omitted metrics are unavailable, not zero. The dashboard’s
+Monday dates in ascending order: `{date, metrics: {key: percent}}`. Keys are in
+`shared/insights.js`. Omitted metrics are unavailable, not zero. The dashboard’s
 example values exist only in the client preview and never enter this feed.
 
 ## Operations
@@ -24,36 +23,30 @@ can retain aggregate backups for an additional 7 or 30 days depending on plan.
 
 ## Measurement
 
-Small JSON delta reports per participating installation for the active UTC week,
-flushed on app background, launch, or week rollover (plus legacy prior-week
-rollover batches from older builds). Week zero starts 1970-01-05 UTC.
-Each device tracks what it already reported for the week so adoption and total
-are incremented at most once per week per installation while uses accumulate
-incrementally up to 20. Opening the app is enough to send a report, so adoption
-divides by active installations. Builds before this change reported only after
-a feature was used. The app marks counts sent before transmission and never
-retries uncertain writes. No identity or deduplication key: reinstalls, clock
-changes, forged reports and network failures can skew results. This is not a
-count of people. A single D1 transaction increments only marginal sums; no
-submission table or combinations of categories. Weekly expiry keeps the last
-15 weeks, deleting older rows at Monday rollover.
+Each installation sends `{platform, week, weekly, month, monthly}`. The two lists
+hold allowlisted keys it has used for the first time that UTC week or month.
+`open` means Plozz was opened and raises `total` and the platform. The device
+remembers what it already sent, so every counter rises at most once per device
+per period, without an identifier. Week zero starts 1970-01-05. Months are
+`year * 12 + month`, with January as 0. Current and previous periods are accepted.
 
-`monthly` holds one sum per UTC month and platform. A report with `newMonth`
-adds one, using the Worker's clock. Each device sets it once a month, so weekly
-totals never need to be added together. The last 13 months are kept.
+One `active` table holds `(period, start, metric, devices)`. A D1 transaction
+raises only those sums. No submission or combination of keys is stored. Use
+counts sent by apps through 82.7 are discarded, and those apps report no months,
+settings or opens without feature use. Weeks expire after 15, months after 13.
 
-`npm run insights:active` prints exact weekly and monthly active installations
-for the maintainer. It needs Cloudflare access. Never publish these totals.
+No deduplication key exists: reinstalls, toggling sharing, clock changes, forged
+reports and network failures can skew results. These are devices that opted in,
+not people. Attribution depends on available provider and codec metadata.
 
-Each newly adopted counter adds one to adoption and 1–20 to uses; follow-up
-deltas in the same week add only to uses. Adoption divides by all reports;
-frequency divides uses by 20 times adoption. Video starts, music starts,
-completed downloads, live starts, tracker deliveries and secondary subtitle
-selections are different actions, not comparable durations. Attribution depends
-on available provider and codec metadata. No cross-tabs, query filters or exact
-totals. The full platform group is withheld if any platform fails the threshold.
-The public feed exposes the last 13 weeks including the current week (cached
-for one hour) once thresholds are met. Rounding and thresholds reduce disclosure
-risk but are not differential privacy. Never use these figures for marketing.
+The public feed shows shares of active devices for the last 13 weeks, cached for
+an hour, once thresholds are met. It has no cross-tabs, query filters, settings,
+months or exact totals. All platforms are withheld if any fails the threshold.
+Rounding and thresholds reduce disclosure risk but are not differential privacy.
+Never use these figures for marketing.
+
+`npm run insights:active` prints exact weekly and monthly active devices, overall
+and per feature and setting, for the maintainer. It needs Cloudflare access.
+Never publish its output.
 
 Run `npm test` and `npm run build` locally. Use synthetic data only.

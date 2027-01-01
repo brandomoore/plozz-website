@@ -55,10 +55,6 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources, .
         <div id="weekly">
           <div class="heading">
             <h2 id="period"></h2>
-            <div id="measure" role="group" aria-label="Compare weekly reports">
-              <button aria-pressed="true">Adoption</button>
-              <button aria-pressed="false">Frequency</button>
-            </div>
           </div>
           <p id="definition"></p>
           <div class="panels">
@@ -93,11 +89,11 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources, .
       </div>
       <details>
         <summary>How these numbers work</summary>
-        <p>Adoption shows how many weekly reports included each feature. Frequency shows how often it was used by those who used it, as a percentage of the 20 uses counted per week. Devices always show adoption.</p>
-        <p>Network protocols show which types of media shares people used. Adoption is a share of all reports. Protocols can overlap, and older versions report only the total.</p>
-        <p>One installation can use several features and sources. These figures represent volunteers, not everyone who uses Plozz. They never include what anyone watched.</p>
+        <p>Each percentage is the share of active devices that used something at least once that week. A device counts once, however often it’s used.</p>
+        <p>Network protocols show which types of media shares people used. Protocols can overlap, and older versions report only the total.</p>
+        <p>One device can use several features and sources. These figures represent volunteers, not everyone who uses Plozz. They never include what anyone watched.</p>
         <p>Weeks start on Monday (UTC), and the dashboard shows the last 13 weeks including the current week as reports arrive. Percentages are rounded to the nearest five points, so totals may differ from 100%.</p>
-        <p>We need 100 reports and at least 20 on each side of a percentage. Device shares appear only when all four qualify. A gap means there’s no published figure, not zero use.</p>
+        <p>We need 100 devices and at least 20 on each side of a percentage. Device shares appear only when all four qualify. A gap means there’s no published figure, not zero use.</p>
       </details>
       <div class="links">
         <a href="/privacy/#diagnostics">Privacy and sharing</a>
@@ -132,7 +128,7 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources, .
   #notice[data-state="sample"] { color: var(--sand); position: sticky; top: var(--site-header-height); z-index: 2; }
   #notice[data-state="live"] { padding: 0; background: none; border: 0; }
   #notice[data-state="live"] h2 { font-size: 1rem; color: var(--text-muted); }
-  #preview, #measure [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  #preview { background: var(--text); color: var(--bg); }
   #trends { margin-top: 20px; }
   #legend { margin: 20px 0 30px; }
   #legend span, #devices span { display: flex; align-items: center; gap: 7px; font-size: .9rem; }
@@ -147,8 +143,6 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources, .
   #cursor { position: absolute; height: 100%; border-left: 1px solid var(--text-muted); }
   #axis { display: flex; justify-content: space-between; margin: 14px 0 0 40px; font-size: .8rem; }
   #weekly { margin-top: 36px; }
-  #measure { display: flex; border-radius: var(--r-pill); padding: 3px; background: var(--bg-card); }
-  #measure button { padding: 8px 14px; border: none; }
   .panels { display: grid; gap: 36px var(--column-space); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
   .rows { display: flex; flex-direction: column; gap: 15px; }
   [data-metric] { display: grid; grid-template-columns: minmax(94px, 30%) 1fr 44px; gap: 10px; align-items: center; font-size: .9rem; }

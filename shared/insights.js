@@ -7,3 +7,11 @@ export const groups = {
     dual:"Dual subtitles", direct:"Direct play", transcode:"Transcoding", hevc:"HEVC", h264:"H.264"
   }
 };
+
+export const settings = {
+  Navigation: {navPinned:"Pinned Sidebar", navSidebar:"Sidebar", navTopBar:"Top Bar"},
+  Theme: {themeSystem:"System", themeLight:"Light", themeDark:"Dark", themeBlack:"Pure Black"},
+  Home: {heroCarousel:"Carousel", heroFollowsFocus:"Follows focus", heroShowcase:"Showcase", heroOff:"Off"},
+  Cards: {cardsFramed:"Framed", cardsBorderless:"Borderless"},
+  Options: {circadian:"Circadian Mode", spoilers:"Spoiler protection", themeMusic:"Theme music"},
+};
