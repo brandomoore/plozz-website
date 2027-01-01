@@ -36,7 +36,7 @@ export function validate(body, current) {
   if (typeof body.first !== "boolean" || !Array.isArray(body.adopted)) return null;
   const adopted = new Set(body.adopted);
   if (adopted.size !== body.adopted.length) return null;
-  if (body.adopted.some(key => typeof key !== "string" || !(key in body.counts))) return null;
+  if (body.adopted.some(key => typeof key !== "string" || !Object.hasOwn(body.counts, key))) return null;
   if (body.first) {
     if (adopted.size !== entries.length) return null;
     if (protocols.some(key => body.counts[key] > (body.counts.mediaShare ?? 0))) return null;
@@ -65,7 +65,10 @@ export function publish(rows, current) {
       ...(visible("mediaShare") ? protocols : [])]) {
       if (!visible(key)) continue;
       const cell = cells.get(key);
-      metrics[key] = [round(100 * cell.adoption / total), round(100 * cell.uses / (20 * cell.adoption))];
+      metrics[key] = [
+        Math.min(100, round(100 * cell.adoption / total)),
+        Math.min(100, round(100 * cell.uses / (20 * cell.adoption))),
+      ];
     }
     reports.push({ date, metrics });
   }
@@ -73,7 +76,7 @@ export function publish(rows, current) {
 }
 
 function svg(reports) {
-  const { date, metrics } = reports.at(-1);
+  const { date, metrics } = reports.findLast(r => Object.keys(r.metrics).length > 0) ?? reports.at(-1);
   const lines = [`Plozz Community Insights · Week of ${date}`];
   for (const [title, labels] of Object.entries(groups)) {
     const values = Object.keys(labels).filter(k => metrics[k]).map(k => `${labels[k]} ${metrics[k][0]}%`);
@@ -101,10 +104,14 @@ export async function insights(request, env, path, now = Date.now()) {
         !/^[1-9]\d{0,2}$/.test(request.headers.get("content-length") ?? "")) return status(400);
     const parsed = validate(await request.json().catch(() => null), current);
     if (!parsed) return status(400);
-    await env.INSIGHTS.batch(parsed.updates.map(([key, adoption, uses]) => env.INSIGHTS.prepare(
-      `INSERT INTO weekly VALUES (?, ?, ?, ?)
-       ON CONFLICT(week,metric) DO UPDATE SET adoption=adoption+excluded.adoption, uses=uses+excluded.uses`
-    ).bind(parsed.week, key, adoption, uses)));
+    await env.INSIGHTS.batch(parsed.updates.map(([key, adoption, uses]) => adoption > 0
+      ? env.INSIGHTS.prepare(
+        `INSERT INTO weekly VALUES (?, ?, ?, ?)
+         ON CONFLICT(week,metric) DO UPDATE SET adoption=adoption+excluded.adoption, uses=MIN(uses+excluded.uses, 20*(adoption+excluded.adoption))`
+      ).bind(parsed.week, key, adoption, uses)
+      : env.INSIGHTS.prepare(
+        `UPDATE weekly SET uses = MIN(uses + ?, 20 * adoption) WHERE week = ? AND metric = ?`
+      ).bind(uses, parsed.week, key)));
     return status(204);
   }
   if (request.method !== "GET") return status(405);

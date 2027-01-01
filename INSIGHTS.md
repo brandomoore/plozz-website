@@ -1,7 +1,7 @@
 # Community Insights
 
 The existing site Worker serves `/stats/weekly.json` and `/stats/overview.svg`.
-Both use the same closed UTC weeks. The Astro dashboard is `/stats`. No scheduled
+Both use the same 13 UTC weeks through the current week. The Astro dashboard is `/stats`. No scheduled
 Git commits, analytics SDK or browser identifiers are needed.
 
 `GET https://plozz.app/stats/weekly.json` needs no credentials. It returns 13

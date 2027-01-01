@@ -33,6 +33,8 @@ test("same-week deltas increment total and adoption once while accumulating uses
   for (const payload of [
     {platform:"iphone",week:10,first:true,adopted:["plex","video"],counts:{plex:1,video:2}},
     {platform:"iphone",week:10,first:false,adopted:["music"],counts:{music:1,video:1}},
+    {platform:"iphone",week:10,first:false,adopted:[],counts:{video:20}},
+    {platform:"iphone",week:10,first:false,adopted:[],counts:{live:5}},
   ]) {
     const body = JSON.stringify(payload);
     const request = new Request("https://plozz.app/stats/submit", {method:"POST",body,
@@ -40,11 +42,11 @@ test("same-week deltas increment total and adoption once while accumulating uses
     assert.equal((await insights(request,env,"/stats/submit",now)).status,204);
   }
   assert.deepEqual(db.prepare("SELECT * FROM weekly ORDER BY metric").all().map(Object.values),
-    [[10,"iphone",1,1],[10,"music",1,1],[10,"plex",1,1],[10,"total",1,1],[10,"video",1,3]]);
+    [[10,"iphone",1,1],[10,"music",1,1],[10,"plex",1,1],[10,"total",1,1],[10,"video",1,20]]);
   db.close();
 });
 
-test("rejects extra data, stale weeks, invalid deltas, uncapped or unknown counters", () => {
+test("rejects extra data, stale weeks, prototype keys, invalid deltas, uncapped or unknown counters", () => {
   const legacy = {platform:"mac",week:9,counts:{video:1}};
   assert.equal(validate(legacy,10).updates.length,3);
   for (const change of [{account:"x"},{week:8},{week:10},{counts:{video:21}},{counts:{query:1}},{platform:"other"}]) {
@@ -52,9 +54,14 @@ test("rejects extra data, stale weeks, invalid deltas, uncapped or unknown count
   }
   const delta = {platform:"mac",week:10,first:true,adopted:["video"],counts:{video:1}};
   assert.equal(validate(delta,10).updates.length,3);
-  for (const change of [{week:8},{week:11},{first:"yes"},{adopted:[]},{adopted:["music"]},{adopted:["video","video"]}]) {
+  for (const change of [
+    {week:8},{week:11},{first:"yes"},{adopted:[]},{adopted:["music"]},
+    {adopted:["toString"]},{adopted:["__proto__"]},{adopted:["video","video"]},
+  ]) {
     assert.equal(validate({...delta,...change},10),null);
   }
+  assert.ok(validate({platform:"mac",week:10,first:false,adopted:[],counts:{webDAV:1}},10));
+  assert.equal(validate({platform:"mac",week:10,first:false,adopted:["toString"],counts:{video:1}},10),null);
 });
 test("share protocols are optional, bounded by share usage and independently suppressed", () => {
   const body = {platform:"mac",week:9,counts:{mediaShare:3}};
@@ -66,12 +73,20 @@ test("share protocols are optional, bounded by share usage and independently sup
     .map(([metric,adoption])=>({week:10,metric,adoption,uses:adoption*2}));
   assert.deepEqual(publish(rows,10).at(-1).metrics,{mediaShare:[30,10],smb:[15,10]});
 });
-test("publishes current week once thresholds are met while suppressing rare cells and incomplete platforms", () => {
+test("publishes current week once thresholds are met, clamps frequency and falls back in overview.svg", async () => {
   const rows = [["total",100],["video",42],["dual",19],["mac",70],["music",81]]
-    .map(([metric,adoption])=>({week:10,metric,adoption,uses:adoption*2}));
-  assert.deepEqual(publish(rows,10).at(-1).metrics,{video:[40,10]});
+    .map(([metric,adoption])=>({week:10,metric,adoption,uses:adoption*25}));
+  assert.deepEqual(publish(rows,10).at(-1).metrics,{video:[40,100]});
   const small = rows.map(r => r.metric === "total" ? {...r, adoption: 99} : r);
   assert.deepEqual(publish(small,10).at(-1).metrics,{});
+
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("../worker/insights.sql", import.meta.url), "utf8"));
+  for (const r of rows) db.prepare("INSERT INTO weekly VALUES (?,?,?,?)").run(9, r.metric, r.adoption, r.adoption * 2);
+  const env = {INSIGHTS:{prepare: sql => ({bind:(...params) => ({all:()=>({results:db.prepare(sql).all(...params)})})})}};
+  const res = await insights(new Request("https://plozz.app/stats/overview.svg"), env, "/stats/overview.svg", Date.UTC(1970,0,5)+10*604800000);
+  assert.match(await res.text(), /Video 40%/);
+  db.close();
 });
 test("unconfigured service presents empty state and refuses collection",async()=>{
   const request = new Request("https://plozz.app/stats/submit",{method:"POST"});
