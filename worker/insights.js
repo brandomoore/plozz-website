@@ -10,19 +10,49 @@ const allowed = new Set([...sources, ...features, ...protocols]);
 const round = n => Math.round(n / 5) * 5;
 
 export function validate(body, current) {
-  if (!body || Object.keys(body).sort().join() !== "counts,platform,week" ||
-      body.week !== current - 1 || !platforms.includes(body.platform) ||
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const keys = Object.keys(body).sort().join();
+  const isDelta = keys === "adopted,counts,first,platform,week";
+  const isLegacy = keys === "counts,platform,week";
+  if (!isDelta && !isLegacy) return null;
+  if (!platforms.includes(body.platform) ||
       !body.counts || Array.isArray(body.counts) || typeof body.counts !== "object") return null;
+  const validWeek = isDelta
+    ? (body.week === current || body.week === current - 1)
+    : (body.week === current - 1);
+  if (!validWeek) return null;
   const entries = Object.entries(body.counts);
   if (!entries.length || entries.some(([key, n]) =>
     !allowed.has(key) || !Number.isInteger(n) || n < 1 || n > 20)) return null;
-  if (protocols.some(key => body.counts[key] > (body.counts.mediaShare ?? 0))) return null;
-  return [["total", 1], [body.platform, 1], ...entries];
+
+  if (isLegacy) {
+    if (protocols.some(key => body.counts[key] > (body.counts.mediaShare ?? 0))) return null;
+    return {
+      week: body.week,
+      updates: [["total", 1, 1], [body.platform, 1, 1], ...entries.map(([key, n]) => [key, 1, n])],
+    };
+  }
+
+  if (typeof body.first !== "boolean" || !Array.isArray(body.adopted)) return null;
+  const adopted = new Set(body.adopted);
+  if (adopted.size !== body.adopted.length) return null;
+  if (body.adopted.some(key => typeof key !== "string" || !(key in body.counts))) return null;
+  if (body.first) {
+    if (adopted.size !== entries.length) return null;
+    if (protocols.some(key => body.counts[key] > (body.counts.mediaShare ?? 0))) return null;
+  }
+  return {
+    week: body.week,
+    updates: [
+      ...(body.first ? [["total", 1, 1], [body.platform, 1, 1]] : []),
+      ...entries.map(([key, n]) => [key, adopted.has(key) ? 1 : 0, n]),
+    ],
+  };
 }
 
 export function publish(rows, current) {
   const reports = [];
-  for (let w = current - 14; w <= current - 2; w++) {
+  for (let w = current - 12; w <= current; w++) {
     const cells = new Map(rows.filter(r => r.week === w).map(r => [r.metric, r]));
     const total = cells.get("total")?.adoption ?? 0;
     const date = new Date(epoch + w * week).toISOString().slice(0, 10);
@@ -69,18 +99,18 @@ export async function insights(request, env, path, now = Date.now()) {
     if (!env.INSIGHTS || env.INSIGHTS_ENABLED !== "yes") return status(503);
     if (request.headers.get("content-type") !== "application/json" ||
         !/^[1-9]\d{0,2}$/.test(request.headers.get("content-length") ?? "")) return status(400);
-    const entries = validate(await request.json().catch(() => null), current);
-    if (!entries) return status(400);
-    await env.INSIGHTS.batch(entries.map(([key, count]) => env.INSIGHTS.prepare(
-      `INSERT INTO weekly VALUES (?, ?, 1, ?)
-       ON CONFLICT(week,metric) DO UPDATE SET adoption=adoption+1, uses=uses+excluded.uses`
-    ).bind(current - 1, key, count)));
+    const parsed = validate(await request.json().catch(() => null), current);
+    if (!parsed) return status(400);
+    await env.INSIGHTS.batch(parsed.updates.map(([key, adoption, uses]) => env.INSIGHTS.prepare(
+      `INSERT INTO weekly VALUES (?, ?, ?, ?)
+       ON CONFLICT(week,metric) DO UPDATE SET adoption=adoption+excluded.adoption, uses=uses+excluded.uses`
+    ).bind(parsed.week, key, adoption, uses)));
     return status(204);
   }
   if (request.method !== "GET") return status(405);
   const rows = env.INSIGHTS ? (await env.INSIGHTS.prepare(
     "SELECT * FROM weekly WHERE week BETWEEN ? AND ?"
-  ).bind(current - 14, current - 2).all()).results : [];
+  ).bind(current - 12, current).all()).results : [];
   const reports = publish(rows, current);
   const headers = {"Cache-Control": "public, max-age=3600"};
   return path.endsWith(".svg")

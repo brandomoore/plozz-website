@@ -24,23 +24,27 @@ can retain aggregate backups for an additional 7 or 30 days depending on plan.
 
 ## Measurement
 
-One small JSON body per participating installation per active week, submitted
-on its next measured use in the following week. Week zero starts 1970-01-05 UTC.
-The app rotates before transmission, drops stale weeks and never retries uncertain
-writes. No identity or deduplication key: reinstalls, clock changes, forged
-reports, intermittent use and network failures can skew results. This is not a
+Small JSON delta reports per participating installation for the active UTC week,
+flushed on app background, launch, or week rollover (plus legacy prior-week
+rollover batches from older builds). Week zero starts 1970-01-05 UTC.
+Each device tracks what it already reported for the week so adoption and total
+are incremented at most once per week per installation while uses accumulate
+incrementally up to 20. The app marks counts sent before transmission and never
+retries uncertain writes. No identity or deduplication key: reinstalls, clock
+changes, forged reports and network failures can skew results. This is not a
 count of people. A single D1 transaction increments only marginal sums; no
 submission table or combinations of categories. Weekly expiry keeps the last
-13 closed weeks and the delivery window, deleting older rows at Monday rollover.
+15 weeks, deleting older rows at Monday rollover.
 
-Each nonzero counter adds one to adoption and 1–20 to uses. Adoption divides by
-all reports; frequency divides uses by 20 times adoption. Video starts, music
-starts, completed downloads, live starts, tracker deliveries and secondary
-subtitle selections are different actions, not comparable durations. Attribution
-depends on available provider and codec metadata. No cross-tabs, query filters,
-live partials or exact totals. The full platform group is withheld if any
-platform fails the threshold. Weeks freeze before publication; later POSTs
-cannot change a published week. Rounding and thresholds reduce disclosure
+Each newly adopted counter adds one to adoption and 1–20 to uses; follow-up
+deltas in the same week add only to uses. Adoption divides by all reports;
+frequency divides uses by 20 times adoption. Video starts, music starts,
+completed downloads, live starts, tracker deliveries and secondary subtitle
+selections are different actions, not comparable durations. Attribution depends
+on available provider and codec metadata. No cross-tabs, query filters or exact
+totals. The full platform group is withheld if any platform fails the threshold.
+The public feed exposes the last 13 weeks including the current week (cached
+for one hour) once thresholds are met. Rounding and thresholds reduce disclosure
 risk but are not differential privacy. Never use these figures for marketing.
 
 Run `npm test` and `npm run build` locally. Use synthetic data only.
