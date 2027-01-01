@@ -29,12 +29,21 @@ flushed on app background, launch, or week rollover (plus legacy prior-week
 rollover batches from older builds). Week zero starts 1970-01-05 UTC.
 Each device tracks what it already reported for the week so adoption and total
 are incremented at most once per week per installation while uses accumulate
-incrementally up to 20. The app marks counts sent before transmission and never
+incrementally up to 20. Opening the app is enough to send a report, so adoption
+divides by active installations. Builds before this change reported only after
+a feature was used. The app marks counts sent before transmission and never
 retries uncertain writes. No identity or deduplication key: reinstalls, clock
 changes, forged reports and network failures can skew results. This is not a
 count of people. A single D1 transaction increments only marginal sums; no
 submission table or combinations of categories. Weekly expiry keeps the last
 15 weeks, deleting older rows at Monday rollover.
+
+`monthly` holds one sum per UTC month and platform. A report with `newMonth`
+adds one, using the Worker's clock. Each device sets it once a month, so weekly
+totals never need to be added together. The last 13 months are kept.
+
+`npm run insights:active` prints exact weekly and monthly active installations
+for the maintainer. It needs Cloudflare access. Never publish these totals.
 
 Each newly adopted counter adds one to adoption and 1–20 to uses; follow-up
 deltas in the same week add only to uses. Adoption divides by all reports;

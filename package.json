@@ -16,6 +16,7 @@
     "worker:check": "wrangler deploy --config wrangler.pairing.toml --dry-run && wrangler deploy --config wrangler.bugs.toml --dry-run && wrangler versions upload --config wrangler.worker.toml --dry-run",
     "worker:upload": "npm run build && npm test && wrangler versions upload --config wrangler.worker.toml --keep-vars",
     "worker:deploy": "wrangler versions deploy --config wrangler.worker.toml",
+    "insights:active": "node tools/active-devices.mjs",
     "preview": "astro preview",
     "images": "node tools/build-images.mjs",
     "check:images": "node tools/screenshot-provenance.mjs",

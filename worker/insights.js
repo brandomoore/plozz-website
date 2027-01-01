@@ -9,10 +9,16 @@ const features = Object.keys(groups.Features);
 const allowed = new Set([...sources, ...features, ...protocols]);
 const round = n => Math.round(n / 5) * 5;
 
+export const monthNumber = time => {
+  const date = new Date(time);
+  return date.getUTCFullYear() * 12 + date.getUTCMonth();
+};
+
 export function validate(body, current) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
   const keys = Object.keys(body).sort().join();
-  const isDelta = keys === "adopted,counts,first,platform,week";
+  const countsMonth = keys === "adopted,counts,first,newMonth,platform,week";
+  const isDelta = countsMonth || keys === "adopted,counts,first,platform,week";
   const isLegacy = keys === "counts,platform,week";
   if (!isDelta && !isLegacy) return null;
   if (!platforms.includes(body.platform) ||
@@ -22,7 +28,9 @@ export function validate(body, current) {
     : (body.week === current - 1);
   if (!validWeek) return null;
   const entries = Object.entries(body.counts);
-  if (!entries.length || entries.some(([key, n]) =>
+  if (countsMonth && typeof body.newMonth !== "boolean") return null;
+  const openOnly = countsMonth && (body.first || body.newMonth);
+  if ((!entries.length && !openOnly) || entries.some(([key, n]) =>
     !allowed.has(key) || !Number.isInteger(n) || n < 1 || n > 20)) return null;
 
   if (isLegacy) {
@@ -43,6 +51,8 @@ export function validate(body, current) {
   }
   return {
     week: body.week,
+    platform: body.platform,
+    newMonth: body.newMonth === true,
     updates: [
       ...(body.first ? [["total", 1, 1], [body.platform, 1, 1]] : []),
       ...entries.map(([key, n]) => [key, adopted.has(key) ? 1 : 0, n]),
@@ -104,14 +114,19 @@ export async function insights(request, env, path, now = Date.now()) {
         !/^[1-9]\d{0,2}$/.test(request.headers.get("content-length") ?? "")) return status(400);
     const parsed = validate(await request.json().catch(() => null), current);
     if (!parsed) return status(400);
-    await env.INSIGHTS.batch(parsed.updates.map(([key, adoption, uses]) => adoption > 0
+    const writes = parsed.updates.map(([key, adoption, uses]) => adoption > 0
       ? env.INSIGHTS.prepare(
         `INSERT INTO weekly VALUES (?, ?, ?, ?)
          ON CONFLICT(week,metric) DO UPDATE SET adoption=adoption+excluded.adoption, uses=MIN(uses+excluded.uses, 20*(adoption+excluded.adoption))`
       ).bind(parsed.week, key, adoption, uses)
       : env.INSIGHTS.prepare(
         `UPDATE weekly SET uses = MIN(uses + ?, 20 * adoption) WHERE week = ? AND metric = ?`
-      ).bind(uses, parsed.week, key)));
+      ).bind(uses, parsed.week, key));
+    if (parsed.newMonth) writes.push(env.INSIGHTS.prepare(
+      `INSERT INTO monthly VALUES (?, ?, 1)
+       ON CONFLICT(month,platform) DO UPDATE SET devices=devices+1`
+    ).bind(monthNumber(now), parsed.platform));
+    await env.INSIGHTS.batch(writes);
     return status(204);
   }
   if (request.method !== "GET") return status(405);

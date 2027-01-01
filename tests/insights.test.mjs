@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
-import {validate, publish, insights} from "../worker/insights.js";
+import {validate, publish, insights, monthNumber} from "../worker/insights.js";
+import worker from "../worker/index.js";
 
 test("two legacy batches increment only marginal totals, never storing a submission", async () => {
   const db = new DatabaseSync(":memory:");
@@ -43,6 +44,35 @@ test("same-week deltas increment total and adoption once while accumulating uses
   }
   assert.deepEqual(db.prepare("SELECT * FROM weekly ORDER BY metric").all().map(Object.values),
     [[10,"iphone",1,1],[10,"music",1,1],[10,"plex",1,1],[10,"total",1,1],[10,"video",1,20]]);
+  db.close();
+});
+
+test("opening counts one device per week and month, and expires monthly totals after a year", async () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("../worker/insights.sql", import.meta.url), "utf8"));
+  const env = {INSIGHTS_ENABLED:"yes", INSIGHTS:{
+    prepare: sql => ({bind:(...params) => () => db.prepare(sql).run(...params)}),
+    batch: statements => statements.forEach(run => run())
+  }};
+  const now = Date.UTC(2027,0,31,23);
+  const week = Math.floor((now - Date.UTC(1970,0,5)) / 604800000);
+  const send = async (change, at = now) => {
+    const body = JSON.stringify({platform:"tv",week,first:true,adopted:[],counts:{},newMonth:true,...change});
+    return (await insights(new Request("https://plozz.app/stats/submit", {method:"POST",body,
+      headers:{"Content-Type":"application/json","Content-Length":String(body.length)}}),env,"/stats/submit",at)).status;
+  };
+  assert.equal(await send({}), 204);
+  assert.equal(await send({platform:"mac",adopted:["video"],counts:{video:2}}), 204);
+  assert.equal(await send({first:false}, now + 7200000), 204);
+  assert.equal(await send({first:false,newMonth:false}), 400);
+  assert.equal(await send({newMonth:"yes"}), 400);
+  const month = monthNumber(now);
+  assert.deepEqual(db.prepare("SELECT * FROM monthly").all().map(Object.values),
+    [[month,"mac",1],[month,"tv",1],[month+1,"tv",1]]);
+  assert.deepEqual(db.prepare("SELECT metric,adoption FROM weekly ORDER BY metric").all().map(Object.values),
+    [["mac",1],["total",2],["tv",1],["video",1]]);
+  await worker.scheduled({scheduledTime:Date.UTC(2028,1,7)}, env);
+  assert.deepEqual(db.prepare("SELECT month FROM monthly").all().map(r => r.month), [month+1]);
   db.close();
 });
 

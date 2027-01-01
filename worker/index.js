@@ -9,7 +9,7 @@ import { handlePairing } from "../functions/_lib/publicmetadb-pairing.js";
 import { handleRoadmap } from "./roadmap.js";
 import { handleRoadmapEditor } from "./roadmap-editor.js";
 import { serveVideo } from "./video.js";
-import { insights } from "./insights.js";
+import { insights, monthNumber } from "./insights.js";
 
 const ROUTES = {
   "/anilist": anilist,
@@ -31,7 +31,10 @@ const HANDLERS = {
 export default {
   async scheduled(event, env) {
     const current = Math.floor((event.scheduledTime - Date.UTC(1970, 0, 5)) / 604800000);
-    if (env.INSIGHTS) await env.INSIGHTS.prepare("DELETE FROM weekly WHERE week < ?").bind(current - 14).run();
+    if (env.INSIGHTS) await env.INSIGHTS.batch([
+      env.INSIGHTS.prepare("DELETE FROM weekly WHERE week < ?").bind(current - 14),
+      env.INSIGHTS.prepare("DELETE FROM monthly WHERE month < ?").bind(monthNumber(event.scheduledTime) - 12),
+    ]);
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
