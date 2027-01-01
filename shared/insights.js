@@ -13,5 +13,6 @@ export const settings = {
   Theme: {themeSystem:"System", themeLight:"Light", themeDark:"Dark", themeBlack:"Pure Black"},
   Home: {heroCarousel:"Carousel", heroFollowsFocus:"Follows focus", heroShowcase:"Showcase", heroOff:"Off"},
   Cards: {cardsFramed:"Framed", cardsBorderless:"Borderless"},
+  "Live TV preview": {livePreviewBehind:"Behind guide", livePreviewCorner:"Top right", livePreviewOff:"Off"},
   Options: {circadian:"Circadian Mode", spoilers:"Spoiler protection", themeMusic:"Theme music"},
 };
