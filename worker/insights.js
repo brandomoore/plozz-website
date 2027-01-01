@@ -1,4 +1,5 @@
-import {groups, settings} from "../shared/insights.js";
+import {groups} from "../shared/insights.js";
+import {settingNames} from "../shared/insight-settings.js";
 
 const week = 604800000;
 const epoch = Date.UTC(1970, 0, 5);
@@ -7,7 +8,8 @@ const sources = Object.keys(groups.Sources);
 const protocols = Object.keys(groups.Protocols);
 const features = Object.keys(groups.Features);
 const legacy = new Set([...sources, ...features, ...protocols]);
-const allowed = new Set(["open", ...legacy, ...Object.values(settings).flatMap(Object.keys)]);
+const weeklyNames = new Set(["open", ...legacy]);
+const monthlyNames = new Set([...weeklyNames, ...settingNames]);
 const round = n => Math.round(n / 5) * 5;
 
 export const monthNumber = time => {
@@ -15,40 +17,45 @@ export const monthNumber = time => {
   return date.getUTCFullYear() * 12 + date.getUTCMonth();
 };
 
-const subset = (list, set) => Array.isArray(list) && new Set(list).size === list.length &&
-  list.every(key => set.has(key));
+const names = list => Array.isArray(list) && new Set(list).size === list.length &&
+  list.every(name => typeof name === "string");
 const recent = (value, current) => value === current || value === current - 1;
 
-// Returns the counters to raise by one. Older apps also send use counts, which are discarded.
+// Returns the counters to raise by one, skipping names this site doesn't know yet.
+// Older apps also send use counts, which are discarded.
 export function validate(body, week, month) {
   if (!body || typeof body !== "object" || Array.isArray(body) || !platforms.includes(body.platform)) return null;
-  const rows = (period, start, keys) => keys
-    .flatMap(key => key === "open" ? ["total", body.platform] : [key])
-    .map(metric => [period, start, metric]);
+  const counter = (period, start, list, known) => ({period, start, metrics: list.filter(name => known.has(name))});
 
   const shape = Object.keys(body).sort().join();
   if (shape === "month,monthly,platform,week,weekly") {
     const {weekly, monthly} = body;
-    if (!subset(weekly, allowed) || !subset(monthly, allowed) || !(weekly.length + monthly.length)) return null;
+    if (!names(weekly) || !names(monthly) || !(weekly.length + monthly.length)) return null;
     if (weekly.length && !recent(body.week, week) || monthly.length && !recent(body.month, month)) return null;
-    return [...rows("week", body.week, weekly), ...rows("month", body.month, monthly)];
+    return [counter("week", body.week, weekly, weeklyNames), counter("month", body.month, monthly, monthlyNames)];
   }
 
   const isDelta = shape === "adopted,counts,first,platform,week";
   if (!isDelta && shape !== "counts,platform,week") return null;
-  if (!body.counts || typeof body.counts !== "object" || !subset(Object.keys(body.counts), legacy) ||
-      !Object.keys(body.counts).length) return null;
-  if (!isDelta) return body.week === week - 1 ? rows("week", body.week, ["open", ...Object.keys(body.counts)]) : null;
+  if (!body.counts || typeof body.counts !== "object") return null;
+  const used = Object.keys(body.counts);
+  if (!used.length || !used.every(key => legacy.has(key))) return null;
+  if (!isDelta) return body.week === week - 1 ? [counter("week", body.week, ["open", ...used], weeklyNames)] : null;
   if (!recent(body.week, week) || typeof body.first !== "boolean" ||
-      !subset(body.adopted, new Set(Object.keys(body.counts)))) return null;
-  return rows("week", body.week, [...(body.first ? ["open"] : []), ...body.adopted]);
+      !names(body.adopted) || !body.adopted.every(key => used.includes(key))) return null;
+  return [counter("week", body.week, [...(body.first ? ["open"] : []), ...body.adopted], weeklyNames)];
 }
 
 export function publish(rows, current) {
   const reports = [];
   for (let w = current - 12; w <= current; w++) {
-    const cells = new Map(rows.filter(r => r.start === w).map(r => [r.metric, r.devices]));
-    const total = cells.get("total") ?? 0;
+    const cells = new Map();
+    const add = (key, devices) => cells.set(key, (cells.get(key) ?? 0) + devices);
+    for (const {platform, metric, devices} of rows.filter(r => r.start === w)) {
+      add(metric, devices);
+      if (metric === "open") add(platform, devices);
+    }
+    const total = cells.get("open") ?? 0;
     const date = new Date(epoch + w * week).toISOString().slice(0, 10);
     const visible = key => {
       const n = cells.get(key) ?? 0;
@@ -91,17 +98,19 @@ export async function insights(request, env, path, now = Date.now()) {
     if (!env.INSIGHTS || env.INSIGHTS_ENABLED !== "yes") return status(503);
     if (request.headers.get("content-type") !== "application/json" ||
         !/^[1-9]\d{0,3}$/.test(request.headers.get("content-length") ?? "")) return status(400);
-    const counters = validate(await request.json().catch(() => null), current, monthNumber(now));
+    const body = await request.json().catch(() => null);
+    const counters = validate(body, current, monthNumber(now));
     if (!counters) return status(400);
-    if (counters.length) await env.INSIGHTS.batch(counters.map(counter => env.INSIGHTS.prepare(
-      `INSERT INTO active VALUES (?, ?, ?, 1)
-       ON CONFLICT(period,start,metric) DO UPDATE SET devices=devices+1`
-    ).bind(...counter)));
+    const filled = counters.filter(counter => counter.metrics.length);
+    if (filled.length) await env.INSIGHTS.batch(filled.map(({period, start, metrics}) => env.INSIGHTS.prepare(
+      `INSERT INTO active_devices SELECT ?, ?, ?, value, 1 FROM json_each(?) WHERE true
+       ON CONFLICT(period,start,platform,metric) DO UPDATE SET devices=devices+1`
+    ).bind(period, start, body.platform, JSON.stringify(metrics))));
     return status(204);
   }
   if (request.method !== "GET") return status(405);
   const rows = env.INSIGHTS ? (await env.INSIGHTS.prepare(
-    "SELECT * FROM active WHERE period = 'week' AND start BETWEEN ? AND ?"
+    "SELECT * FROM active_devices WHERE period = 'week' AND start BETWEEN ? AND ?"
   ).bind(current - 12, current).all()).results : [];
   const reports = publish(rows, current);
   const headers = {"Cache-Control": "public, max-age=3600"};

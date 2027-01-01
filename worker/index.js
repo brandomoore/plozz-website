@@ -32,8 +32,8 @@ export default {
   async scheduled(event, env) {
     const current = Math.floor((event.scheduledTime - Date.UTC(1970, 0, 5)) / 604800000);
     if (env.INSIGHTS) await env.INSIGHTS.batch([
-      env.INSIGHTS.prepare("DELETE FROM active WHERE period = 'week' AND start < ?").bind(current - 14),
-      env.INSIGHTS.prepare("DELETE FROM active WHERE period = 'month' AND start < ?").bind(monthNumber(event.scheduledTime) - 12),
+      env.INSIGHTS.prepare("DELETE FROM active_devices WHERE period = 'week' AND start < ?").bind(current - 14),
+      env.INSIGHTS.prepare("DELETE FROM active_devices WHERE period = 'month' AND start < ?").bind(monthNumber(event.scheduledTime) - 12),
     ]);
   },
   async fetch(request, env, ctx) {

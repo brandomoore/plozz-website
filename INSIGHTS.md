@@ -24,14 +24,19 @@ can retain aggregate backups for an additional 7 or 30 days depending on plan.
 ## Measurement
 
 Each installation sends `{platform, week, weekly, month, monthly}`. The two lists
-hold allowlisted keys it has used for the first time that UTC week or month.
-`open` means Plozz was opened and raises `total` and the platform. The device
+hold keys it has used for the first time that UTC week or month. `open` means
+Plozz was opened. Settings appear only in `monthly`: an id means it differs from
+the default, `id=choice` names the choice, and `settings` counts reporting devices.
+`shared/insight-settings.js` lists them. Unknown names are skipped, so add new
+ones here before the app ships them. The device
 remembers what it already sent, so every counter rises at most once per device
 per period, without an identifier. Week zero starts 1970-01-05. Months are
 `year * 12 + month`, with January as 0. Current and previous periods are accepted.
 
-One `active` table holds `(period, start, metric, devices)`. A D1 transaction
-raises only those sums. No submission or combination of keys is stored. Use
+One `active_devices` table holds `(period, start, platform, metric, devices)`. A
+D1 transaction raises only those sums. Rows copied from before platforms were
+split out have platform `unknown`. A first monthly report writes about 50 rows,
+so check D1's daily write limit before opted-in devices reach the thousands. No submission or combination of keys is stored. Use
 counts sent by apps through 82.7 are discarded, and those apps report no months,
 settings or opens without feature use. Weeks expire after 15, months after 13.
 
@@ -45,8 +50,9 @@ months or exact totals. All platforms are withheld if any fails the threshold.
 Rounding and thresholds reduce disclosure risk but are not differential privacy.
 Never use these figures for marketing.
 
-`npm run insights:active` prints exact weekly and monthly active devices, overall
-and per feature and setting, for the maintainer. It needs Cloudflare access.
+`npm run insights:active` prints exact weekly and monthly active devices per
+feature for the maintainer, and settings per platform for the last two months.
+Platforms with fewer than five reporting devices are left out of settings. It needs Cloudflare access.
 Never publish its output.
 
 Run `npm test` and `npm run build` locally. Use synthetic data only.
