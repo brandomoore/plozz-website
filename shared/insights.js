@@ -14,5 +14,6 @@ export const settings = {
   Home: {heroCarousel:"Carousel", heroFollowsFocus:"Follows focus", heroShowcase:"Showcase", heroOff:"Off"},
   Cards: {cardsFramed:"Framed", cardsBorderless:"Borderless"},
   "Live TV preview": {livePreviewBehind:"Behind guide", livePreviewCorner:"Top right", livePreviewOff:"Off"},
+  "App icon": {iconDefault:"Default", iconPlozzy:"Plozzy", iconClassic:"Classic"},
   Options: {circadian:"Circadian Mode", spoilers:"Spoiler protection", themeMusic:"Theme music"},
 };
