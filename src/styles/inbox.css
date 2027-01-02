@@ -12,7 +12,6 @@
   flex-direction: column;
   font-size: .925rem;
 }
-#inbox::before { display: none; }
 #inbox .brief { padding: 24px 0 16px; border-top: var(--divider-subtle); overflow-wrap: anywhere; }
 #inbox .brief h3 { font-size: .9rem; font-weight: var(--w-bold); color: var(--ice); }
 #inbox .brief > p { line-height: 1.65; }
@@ -37,7 +36,7 @@
 #inbox :is(a, button, select, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--ice); outline-offset: -2px; }
 #inbox :is(header, .tools, .choices, .meta, #views) { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 #inbox header { padding: 18px 0; gap: 4px; font-size: .82rem; color: var(--text-muted); }
-#inbox h1 { font-size: 1.5rem; color: var(--text); letter-spacing: var(--track-heading); margin-right: auto; }
+#inbox h1 { font: 500 var(--guide-heading) var(--font); color: var(--text); letter-spacing: var(--track-heading); margin-right: auto; }
 #inbox header button { padding: 0 4px; }
 #inbox :is(#undo:hover, article a:not(.icon-action):hover) { text-decoration: underline; color: var(--text); }
 #inbox .source-links { display: flex; margin-left: auto; }

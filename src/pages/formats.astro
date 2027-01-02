@@ -52,7 +52,7 @@ const faqLd = {
   <SiteHeader />
 
   <main class="format-guide">
-    <PageHero title="Supported formats" />
+    <PageHero category="Playback" title="Supported formats" />
 
     <PageNav label="Format categories" links={[...FORMAT_TABLE.map(({ id, group }) => ({ id, label: group })), { id: 'caveats', label: 'Limitations' }]} />
     <div class="format-categories">
@@ -99,10 +99,6 @@ const faqLd = {
 
 <style>
   .format-guide :global(.page-hero) { padding-bottom: var(--guide-inset); }
-  .format-guide :global(.page-hero .hero-copy) {
-    max-width: none; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
-  }
-  .format-guide :global(.page-hero-cta) { margin: 0; }
   .format-categories :global(.reference-section) { padding-block: var(--guide-group); }
   .format-categories li { padding-block: 14px; scroll-margin-top: calc(var(--site-header-height) + 24px); }
   .format-categories li:target .fmt-name { text-decoration: underline; text-underline-offset: .25em; }

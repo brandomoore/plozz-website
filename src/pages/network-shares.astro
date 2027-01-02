@@ -49,6 +49,7 @@ const compatibility = [
 
   <main class="shares">
     <PageHero
+      category="Network shares"
       title="Stream straight from your NAS."
       lead="Play 4K Blu-ray remuxes over SMB, NFS or WebDAV without a media server."
     >
@@ -106,14 +107,8 @@ const compatibility = [
 </Layout>
 
 <style>
-  .shares :global(.page-hero) { padding-block: var(--guide-group); }
-  .shares :global(h1) { font-size: clamp(2.25rem, 4.1vw, 3.5rem); line-height: 1.07; max-width: 15ch; }
-  .shares :global(.page-hero-lead) { max-width: 36ch; }
   .shares :global(.page-hero-cta) { flex-direction: column; align-items: start; gap: 12px; }
   .availability { color: var(--text-muted); font-size: .875rem; }
-  @media (768px <= width < 1024px) {
-    .shares :global(.page-hero .section-frame) { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
-  }
   #what-about-subtitles-and-up-next { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (width < 768px) {
     #what-about-subtitles-and-up-next { grid-template-columns: 1fr; }

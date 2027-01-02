@@ -3,7 +3,7 @@
   max-width: 1640px;
   margin: 0 auto;
   padding: var(--tile-padding) var(--text-inset) 12px;
-  height: calc(100dvh - 76px);
+  height: calc(100dvh - var(--site-header-height));
   min-height: 480px;
   display: flex;
   flex-direction: column;
@@ -38,7 +38,7 @@
 .roadmap-heading h1 {
   font-size: var(--section-title);
   line-height: 1.15;
-  font-weight: var(--w-regular);
+  font-weight: 500;
   letter-spacing: var(--track-display);
 }
 .roadmap-heading h1 span { color: var(--text-dim); }
@@ -207,7 +207,6 @@
   .roadmap-about[open] { left: 14px; right: 14px; }
 }
 @media (max-width: 560px) {
-  .roadmap-shell { height: calc(100dvh - 68px); min-height: 480px; }
   .roadmap-search { flex: 1; width: auto; min-width: 0; padding-inline: 8px; gap: 6px; }
   .roadmap-kinds span { padding-inline: 8px; }
   .roadmap-kinds span:has(svg) { font-size: 0; gap: 0; }

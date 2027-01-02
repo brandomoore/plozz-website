@@ -1,6 +1,7 @@
 ---
 import SectionFrame from './SectionFrame.astro';
-import { APP_STORE_URL, FEATURES_LINK, RESOURCE_GROUPS } from '../data/site';
+import { APP_STORE_URL, FEATURES_LINK, GITHUB_URL, RESOURCE_GROUPS } from '../data/site';
+import { Icon } from 'astro-icon/components';
 import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
 interface Props { wordmarkPaint?: string }
@@ -9,7 +10,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => path === href ? 'page' : undefined;
 ---
 
-<header class="site-header" data-auto-hide={path !== '/' || undefined}>
+<header class="site-header" data-auto-hide>
   <SectionFrame class="header-row">
     <a class="site-brand" href="/" aria-label="Plozz home" aria-current={current('/')}>
       <span class:list={['brand-mark', { 'animated-mark': wordmarkPaint }]}
@@ -19,6 +20,7 @@ const current = (href: string) => path === href ? 'page' : undefined;
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a class="nav-link" href={FEATURES_LINK.href} aria-current={current(FEATURES_LINK.href)}>{FEATURES_LINK.label}</a>
+      <a class="nav-link" href="/mac/" aria-current={current('/mac/')}>Mac</a>
       <details class="nav-resources">
         <summary>Resources</summary>
         <div class="resource-panel">
@@ -32,8 +34,16 @@ const current = (href: string) => path === href ? 'page' : undefined;
           ))}
         </div>
       </details>
-      {path !== '/' && <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">App Store</a>}
     </nav>
+    {path === '/' ? (
+      <a class="header-project" href={GITHUB_URL} target="_blank" rel="noopener" aria-label="GitHub">
+        <Icon name="simple-icons:github" aria-hidden="true" /><span>GitHub</span>
+      </a>
+    ) : (
+      <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener" aria-label="App Store">
+        <Icon name="simple-icons:appstore" aria-hidden="true" /><span>App Store</span>
+      </a>
+    )}
   </SectionFrame>
 </header>
 

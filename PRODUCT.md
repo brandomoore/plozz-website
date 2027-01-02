@@ -57,8 +57,10 @@ The whole site uses the same layout system, including the utility pages:
   without loading the marketing shell or client scripts.
 
 - Give each viewport one dominant idea.
-- Pair the gradient wordmark with a plain
-  description of the free, open-source player and one App Store download button.
+- Use `HeroIntro` for a small category label with the wordmark’s spectrum,
+  a short headline on the left and one supporting sentence on the right.
+  Stack them on phones. Put the action under the headline, then the demo.
+  On Home, keep the free, open-source description and one App Store button.
   Keep the download action a white pill. Layer iPhone and iPad in front of the
   lower corners of the TV, with the box and remote visible between them.
   Let the front arc extend below the remote. Keep the sides in place and the edge gently rising and falling.
@@ -75,7 +77,7 @@ The whole site uses the same layout system, including the utility pages:
 - Use the supplied filled wordmark at the upper left of the navbar. Let its homepage
   pastel bands and pearly highlights meander gently in two dimensions inside
   the fixed letters. Keep some pastel and some pearl visible throughout the drift.
-  Keep the original still artwork for reduced motion. Show Features directly
+  Keep the original still artwork for reduced motion. Show Features and Mac directly
   and group the secondary pages under Resources.
 - Use rich black, white, and neutral gray as the foundation.
 - In the server diagram, bring feathered white paths to one point. A faint
@@ -91,10 +93,9 @@ The whole site uses the same layout system, including the utility pages:
   demonstrate a player feature, such as pre-rolls or dual subtitles.
 - Use authentic provider assets without altering their artwork.
 - Vary section treatment by importance instead of repeating the same container pattern.
-- On the homepage, use faint outer rails and occasional full-width chapter
-  rules. Leave space between rounded media and link surfaces; align plain
-  text to the grid without drawing borders around it. Carry these same rails
-  through the donation row, FAQ, download callout and footer.
+- Use one content width from navigation to footer. Start chapters with a
+  hairline between the text edges and a short, light mark at the left.
+  Leave space between rounded demos and keep plain text unboxed.
 - Keep each heading closer to what it introduces than to the previous section.
   Align group headings with the first column’s text. For a single demonstration,
   put the title and explanation beside the visual, or directly above it on mobile.

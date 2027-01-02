@@ -1,4 +1,5 @@
 ---
+import HeroIntro from '../components/HeroIntro.astro';
 import { Icon } from 'astro-icon/components';
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -23,8 +24,9 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources, .
   <main class="insights">
     <SectionFrame>
       <header class="page-hero">
-        <h1>Community Insights</h1>
-        <p class="page-hero-lead">How people use Plozz, based on optional weekly reports.</p>
+        <HeroIntro category="Project" lead="How people use Plozz, based on optional weekly reports.">
+          <Fragment slot="title">Community Insights</Fragment>
+        </HeroIntro>
       </header>
       <div id="notice">
         <div role="status">
@@ -108,12 +110,10 @@ const names: Record<string, string> = { ...groups.Features, ...groups.Sources, .
   import '../scripts/insights';
 </script>
 <style>
-  .insights::before, :global(body:has(.insights) .site-footer::before) { display: none; }
   .insights { --iris: #aa8aff; --mint: #49dfbf; --sand: #ffbf69; --sky: #64b8ff; padding-bottom: var(--guide-space); font-variant-numeric: tabular-nums; }
   .insights [hidden] { display: none !important; }
   .insights section { padding: 0; }
-  .page-hero { padding-block: var(--guide-stage) 36px; }
-  .page-hero-lead { margin-top: 12px; }
+  .page-hero { padding-bottom: var(--guide-group); }
   h2 { font-size: 1.25rem; letter-spacing: var(--track-heading); }
   h3 { font-size: 1.05rem; margin-bottom: 20px; }
   p, label, .links, #axis { color: var(--text-muted); font-size: .9375rem; line-height: 1.6; }

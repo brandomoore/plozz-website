@@ -23,7 +23,7 @@ export const wordmarkPaint = `data:image/svg+xml,${encodeURIComponent(paint)}`;
 export const poster = {
   src: medium.src,
   srcset: [small, medium, large].map(image => `${image.src} ${image.width}w`).join(', '),
-  sizes: '(max-width: 700px) 100vw, min(100vw - 48px, clamp(540px, 92svh, 1000px))',
+  sizes: '(max-width: 700px) 100vw, min(89vw, clamp(540px, 92svh, 1000px))',
   width: large.width,
   height: large.height,
 };

@@ -26,7 +26,7 @@ const mac = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(mac)} />
   <SiteHeader />
   <main class="mac">
-    <PageHero title="Plozz for Mac"
+    <PageHero category="Desktop" title="Plozz for Mac"
       lead="A free, open-source macOS player for local files, NAS libraries and live TV.">
       <Fragment slot="actions">
         <a class="btn btn-primary btn-lg" href="/testflight/#mac">Get Plozz for Mac</a>
@@ -34,7 +34,7 @@ const mac = {
       </Fragment>
       <Shot slot="artwork" name="plozz-demo-mac-detail" class="mac-window"
         alt="Movie details and playback controls in the native Plozz Mac app"
-        sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) min(760px, 85vw), min(51vw, 645px)"
+        sizes="(max-width: 639px) calc(100vw - 40px), min(89vw, 960px)"
         loading="eager" fetchpriority="high" />
     </PageHero>
 
@@ -53,10 +53,8 @@ const mac = {
 </Layout>
 
 <style>
-  .mac :global(.page-hero) { padding-block: var(--guide-stage); }
-  .mac :global(h1) { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.06; }
   .mac :global(.mac-window) {
-    display: block; width: 100%; max-width: 760px; height: auto; margin-inline: auto;
+    display: block; width: 100%; height: auto;
     border-radius: var(--guide-radius); outline: 1px solid var(--border-bright); outline-offset: -1px;
     box-shadow: 0 18px 44px #0009;
   }

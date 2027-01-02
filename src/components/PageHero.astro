@@ -1,24 +1,25 @@
 ---
 import PageSection from './PageSection.astro';
+import HeroIntro from './HeroIntro.astro';
 import DownloadButton from './DownloadButton.astro';
 import ProductArt, { type Artwork } from './ProductArt.astro';
 
 export interface Props {
   art?: Artwork;
+  category: string;
   title: string;
   lead?: string;
   cta?: boolean;
 }
 
-const { art, title, lead, cta = true } = Astro.props;
+const { art, category, title, lead, cta = true } = Astro.props;
 ---
 
-<PageSection class={art || Astro.slots.has('artwork') ? 'page-hero illustrated' : 'page-hero'}>
-  <div class="hero-copy">
-    <h1>{title}</h1>
-    {lead && <p class="page-hero-lead">{lead}</p>}
-    {cta && <div class="page-hero-cta"><slot name="actions"><DownloadButton /></slot></div>}
-  </div>
+<PageSection class="page-hero">
+  <HeroIntro {category} {lead}>
+    <Fragment slot="title">{title}</Fragment>
+    {cta && <slot name="actions"><DownloadButton /></slot>}
+  </HeroIntro>
   <slot name="artwork">{art && <ProductArt {art} />}</slot>
   <slot />
 </PageSection>

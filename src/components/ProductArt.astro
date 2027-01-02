@@ -13,7 +13,7 @@ const providers = {
 export type Artwork = keyof typeof providers | 'audio' | 'hardware';
 interface Props { art: Artwork }
 const { art } = Astro.props;
-const sizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) min(620px, 85vw), (max-width: 1306px) 46vw, 600px';
+const sizes = '(max-width: 639px) calc(100vw - 40px), min(89vw, 760px)';
 ---
 
 <div class:list={['product-art', art]} aria-hidden="true">

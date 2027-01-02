@@ -336,7 +336,7 @@ test('internal page links point directly to sitemap URLs, including links with f
   }
 });
 
-test('resource pages share one disclosure while Features stays directly reachable', () => {
+test('resource pages share one disclosure while Features and Mac stay directly reachable', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
@@ -349,7 +349,8 @@ test('resource pages share one disclosure while Features stays directly reachabl
       ['/formats/', '/live-tv/', '/network-shares/', '/roadmap/', '/stats/', 'https://docs.plozz.app']);
     const direct = nav.replace(disclosure, '');
     assert.match(direct, /href="\/features\/"/);
-    assert.equal([...direct.matchAll(/<a\b/g)].length, file === 'index.html' ? 1 : 2, file);
+    assert.match(direct, /href="\/mac\/"/);
+    assert.equal([...direct.matchAll(/<a\b/g)].length, 2, file);
   }
 });
 
@@ -501,7 +502,8 @@ test('all six source guides identify the same free app and link to relevant inst
 
 test('the hero introduces the player with three device home screens and one download action', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), homeCopy.hero);
+  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), homeCopy.heroTitle);
+  assert.equal(plain(hero.match(/<p\b[^>]*class="page-hero-lead"[^>]*>([\s\S]*?)<\/p>/)[1]), homeCopy.hero);
   assert.match(plain(hero), /free, open-source media player for Apple TV, Mac, iPhone and iPad/i);
   assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
   const stage = hero.match(/<div\b[^>]*class="studio-stage"[^>]*>/)[0];

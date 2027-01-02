@@ -16,6 +16,7 @@ import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
 import HeroDevices from "../components/HeroDevices.astro";
+import HeroIntro from "../components/HeroIntro.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
 import MusicPreview from "../components/MusicPreview.astro";
@@ -118,13 +119,14 @@ const faqLd = {
   <SiteHeader {wordmarkPaint} />
   <main class="homepage-content">
     <section class="hero">
-      <div class="container">
-        <div class="hero-intro">
-          <h1><Copy field="hero" /></h1>
+      <SectionFrame>
+        <HeroIntro category="Overview">
+          <Copy slot="title" field="heroTitle" />
+          <Copy slot="lead" field="hero" />
           <DownloadButton />
-        </div>
+        </HeroIntro>
         <HeroDevices />
-      </div>
+      </SectionFrame>
     </section>
 
     <div class="feature-grid">
@@ -189,7 +191,7 @@ const faqLd = {
       </SectionFrame>
     </section>
 
-    <section id="profiles" class="band chapter-start household-band" aria-labelledby="household-heading">
+    <section id="profiles" class="band household-band" aria-labelledby="household-heading">
       <SectionFrame>
         <div class="band-head">
           <h2 id="household-heading"><Copy field="householdTitle" /></h2>
