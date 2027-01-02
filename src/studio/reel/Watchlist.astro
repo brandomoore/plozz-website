@@ -15,9 +15,6 @@ const first = saved[0];
     <div class="explanation">
       <h2 id="watchlist-caption">One Watchlist,<br />every screen.</h2>
       <p>iCloud can sync your Watchlist, profiles and Home layout.</p>
-      <button class="choose" type="button" data-view="add">
-        <Icon name="ph:plus-bold" aria-hidden="true" /> Add a title
-      </button>
     </div>
     <div class="device" role="group" aria-label="iPhone Watchlist preview">
       <div class="phone">
@@ -41,7 +38,13 @@ const first = saved[0];
           <Transport film={first} saved />
         </div>
         <div class="saves">
-          <h3>Watchlist</h3>
+          <div class="shelf-title">
+            <h3>Watchlist</h3>
+            <button class="choose" type="button" data-view="add" aria-haspopup="dialog"
+              aria-label="Add a title to Watchlist" title="Add a title">
+              <Icon name="ph:plus-bold" aria-hidden="true" />
+            </button>
+          </div>
           <div class="strip" data-strip>
             {saved.map(film => (
               <button type="button" data-watch={film.id} aria-label={film.title} aria-pressed={film === first}>
@@ -99,26 +102,9 @@ const first = saved[0];
     line-height:1.48;
     font-weight:470;
     max-width:19em;
-    margin-block:1.25em .85em;
+    margin-top:1.25em;
     text-wrap:pretty;
   }
-  .choose {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:.6em;
-    min-height:46px;
-    padding-inline:21px;
-    border-radius:var(--action-radius);
-    font-size:15px;
-    font-weight:630;
-    background:#fff;
-    color:#111213;
-    transition:transform .2s,opacity .2s;
-  }
-  .choose:hover { opacity:.91;transform:translateY(-2px) }
-  .choose:focus-visible { outline-color:white }
-  .choose :global(svg) { width:1em;height:auto }
   .device {
     position:relative;
     width:clamp(264px,22.5vw,362px);
@@ -224,7 +210,12 @@ const first = saved[0];
     text-shadow:0 1px 5px #0007;
   }
   .saves { margin-top:auto;padding-bottom:11cqw }
-  h3 { font-size:5.7cqw;line-height:1.2;letter-spacing:-.03em;margin:0 5cqw 1.6cqw }
+  .shelf-title { display:flex;align-items:center;justify-content:space-between;margin-inline:5cqw 2cqw }
+  h3 { font-size:5.7cqw;line-height:1.2;letter-spacing:-.03em }
+  .choose { display:grid;place-items:center;width:44px;height:44px;border-radius:50% }
+  .choose :global(svg) { width:28px;height:28px;padding:6px;border-radius:50%;background:#ffffff21 }
+  .choose:hover :global(svg) { background:#ffffff40 }
+  .choose:focus-visible { outline-color:white;outline-offset:-3px }
   .strip {
     display:flex;
     padding:2.25cqw 5cqw;

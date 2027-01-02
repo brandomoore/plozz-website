@@ -106,6 +106,8 @@ The whole site uses the same layout system, including the utility pages:
   setting or a permanent server-user assignment.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Lead with what sets the free native player apart. Save questions for actual FAQs.
+- Keep app actions on the screen or title they affect. Label controls outside
+  the demo as previews so they don't look like website actions.
 - Real option names belong inside a demo, not in a table of their own.
 - Reserve the logo grid for connected services. Use plain text for format names,
   not Dolby logos, certification badges or invented marks. Keep AV1 and Dolby

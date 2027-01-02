@@ -15,6 +15,8 @@ const resume = find<HTMLButtonElement>('.resume');
 const seek = find<HTMLInputElement>('.seek');
 const toggle = find<HTMLButtonElement>('.toggle-play');
 const tour = document.querySelector<HTMLButtonElement>('#tour')!;
+const tourLabel = tour.querySelector('span')!;
+const tourStart = tourLabel.textContent;
 const suggestion = document.querySelector<HTMLButtonElement>('[data-save]')!;
 const covers = document.querySelector<HTMLElement>('#watch-covers')!;
 const saved = [...covers.querySelectorAll('img')].map(img => img.dataset.id!);
@@ -62,7 +64,7 @@ function paintSave() {
   save.setAttribute('aria-label', `Watchlist: ${selected.title}`);
   const added = saved.includes(suggestion.dataset.save!);
   suggestion.setAttribute('aria-pressed', String(added));
-  suggestion.querySelector('span')!.textContent = added ? 'Remove' : 'Save';
+  suggestion.title = added ? 'Remove from Watchlist' : 'Add to Watchlist';
 }
 
 function toggleSaved(id: string) {
@@ -322,7 +324,7 @@ function stopTour(reset: boolean) {
     step = 0;
     home.button.classList.remove('highlight');
   }
-  tour.querySelector('span')!.textContent = step ? 'Resume search demo' : 'Search across servers';
+  tourLabel.textContent = step ? 'Resume search demo' : tourStart;
 }
 function advance() {
   const [delay, action] = steps[step];
@@ -342,7 +344,7 @@ tour.addEventListener('click', () => {
   }
   if (!step) home.source = home.sources[0];
   tour.setAttribute('data-running', '');
-  tour.querySelector('span')!.textContent = 'Pause search demo';
+  tourLabel.textContent = 'Pause search demo';
   advance();
 });
 function takeOver() {

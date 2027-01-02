@@ -54,13 +54,8 @@ const suggestion = media[10];
         <div class="sync-text">
           <h2 id="sync-title">One Watchlist on every screen</h2>
           <p>iCloud can sync your Watchlist, profiles, selected sources and preferences.</p>
-          <button class="pill primary-action try-save" data-save={suggestion.id} aria-pressed="false">
-            <Icon name="ph:bookmark-simple" />
-            <Icon name="ph:check-bold" />
-            <span>Save</span> {suggestion.title}
-          </button>
         </div>
-        <figure class="meadow" aria-label="Plozz Watchlist on iPhone">
+        <figure class="meadow" aria-label="Plozz Watchlist preview on iPhone">
           <img class="still" loading="lazy" src={suggestion.backdrop} alt="" />
           <div class="phone">
             <div class="status" aria-hidden="true">
@@ -68,6 +63,15 @@ const suggestion = media[10];
               <Icon name="ph:cell-signal-full-fill" />
               <Icon name="ph:wifi-high" />
               <Icon name="ph:battery-full-fill" />
+            </div>
+            <div class="featured">
+              <img class="art" src={suggestion.thumb} loading="lazy" alt="" />
+              <img class="title" src={suggestion.logo} loading="lazy" alt={suggestion.title} />
+              <button type="button" class="bookmark" data-save={suggestion.id} aria-pressed="false"
+                aria-label={`Watchlist: ${suggestion.title}`} aria-controls="watch-covers" title="Add to Watchlist">
+                <Icon name="ph:bookmark-simple-bold" aria-hidden="true" />
+                <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+              </button>
             </div>
             <div class="phone-title">Watchlist</div>
             <div id="watch-covers">
@@ -157,22 +161,14 @@ const suggestion = media[10];
   .skip:focus { top: 8px; }
   h1, h2, h3 { font-weight: 560; letter-spacing: -.047em; line-height: 1.12; text-wrap: balance; }
   h2 { font-size: var(--display); }
-  .wordmark, .pill, .colophon, nav a, .more-title a {
+  .wordmark, .colophon, nav a, .more-title a {
     display: flex; align-items: center;
   }
   .wordmark { min-height: 44px; width: 76px; }
   nav a, .more-title a { min-height: 44px; gap: 4px; transition: color .2s; }
   nav a:hover, .more-title a:hover { color: var(--muted); }
   nav a :global(svg), .more-title a :global(svg) { width: 12px; height: 12px; }
-  .pill {
-    border-radius: 100px;
-    gap: 6px; justify-content: center; min-height: 44px; padding: 0 19px;
-    font-size: 14px; letter-spacing: -.016em; font-weight: 580;
-    transition: background-color .2s, transform .25s var(--ease);
-  }
-  .pill:hover, main :global(.studio-actions.light summary:hover) { background-color: #eaeaea; }
-  .pill:active { transform: scale(.97); }
-  .pill :global(svg) { width: 16px; height: 16px; }
+  main :global(.studio-actions.light summary:hover) { background-color: #eaeaea; }
   .heading { text-align: center; margin: clamp(36px, 5svh, 90px) auto clamp(32px, 4svh, 64px); padding-inline: var(--gutter); }
   h1 { font-size: clamp(45px, 4.75vw, 78px); letter-spacing: -.048em; font-weight: 555; }
   .heading p { font-size: clamp(16px, 1.2vw, 19px); margin-block: 18px 26px; text-wrap: balance; }
@@ -185,10 +181,7 @@ const suggestion = media[10];
   .sync { display: grid; grid-template-columns: 1.95fr 1fr; gap: clamp(28px, 4vw, 72px); align-items: end; }
   .sync-text { grid-area: 1/2; padding-bottom: 5px; }
   .sync-text h2 { max-width: 12em; font-size: clamp(28px, 2.55vw, 42px); text-wrap: pretty; }
-  .sync-text p { margin: 18px 0 26px; max-width: 25em; text-wrap: pretty; }
-  .try-save { display: inline-flex; flex-wrap: wrap; padding-block: 10px; }
-  .try-save[aria-pressed="false"] :global(svg:nth-of-type(2)),
-  .try-save[aria-pressed="true"] :global(svg:first-of-type) { display: none; }
+  .sync-text p { margin-top: 18px; max-width: 25em; text-wrap: pretty; }
   .meadow { position: relative; overflow: hidden; border-radius: 9px; aspect-ratio: 16/10; container-type: inline-size; }
   .still { width: 100%; height: 100%; object-fit: cover; }
   .phone {
@@ -201,6 +194,26 @@ const suggestion = media[10];
   .status::before { content: ''; position: absolute; left: 50%; width: 9cqw; height: 2.3cqw; transform: translateX(-50%); background: #000; border-radius: 99px; }
   .status :global(svg) { width: 1.6cqw; height: 1.6cqw; }
   .status :global(svg:first-child) { margin-left: auto; }
+  .featured {
+    position: relative; isolation: isolate; display: flex; align-items: end; justify-content: space-between;
+    aspect-ratio: 1.9; margin-top: 1.5cqw; padding: 0 3%;
+  }
+  .art {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover;
+    border-radius: 2cqw; mask-image: linear-gradient(black 33%, transparent);
+  }
+  .title { width: 54%; filter: drop-shadow(0 1px 3px #0009); }
+  .bookmark {
+    position: relative; display: grid; place-items: center; width: clamp(28px, 4.5cqw, 44px); aspect-ratio: 1;
+    background: #161617cc; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff47;
+  }
+  .bookmark::after { content: ""; position: absolute; width: 44px; height: 44px; }
+  .bookmark:hover { background: #444; }
+  .bookmark:focus-visible { outline-color: white; }
+  .bookmark[aria-pressed=true] { color: #111; background: white; }
+  .bookmark :global(svg) { width: 50%; height: 50%; }
+  .bookmark[aria-pressed=false] :global(svg:last-child),
+  .bookmark[aria-pressed=true] :global(svg:first-child) { display: none; }
   .phone-title { font-weight: 730; font-size: 2.94cqw; letter-spacing: -.045em; margin: 2.9cqw 0 1.3cqw; }
   #watch-covers { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
   #watch-covers :global(img) { width: 100%; object-fit: cover; aspect-ratio: 2/3; border-radius: .9cqw; }
@@ -250,7 +263,7 @@ const suggestion = media[10];
     main :global(.studio-actions.light > a), main :global(.studio-actions.light summary) { padding-inline: 13px; }
     .sync { display: flex; gap: 24px; flex-direction: column; align-items: start; }
     .sync-text h2 { max-width: 100%; }
-    .sync-text p { font-size: 15px; margin: 12px 0 18px; }
+    .sync-text p { font-size: 15px; margin-top: 12px; }
     .meadow { width: 100%; }
     .still { object-position: 68% center; }
     .phone { border-radius: 7.5cqw; font-size: 2.5cqw; padding: 2cqw; }

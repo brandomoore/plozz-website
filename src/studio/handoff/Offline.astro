@@ -15,13 +15,10 @@ const Title = Astro.params.topic ? 'h1' : 'h2';
     <div class="content">
       <Title id="offline-title">Watch offline.</Title>
       <p>Download movies and episodes on iPhone, iPad and Mac.</p>
-      <button type="button" role="switch" aria-checked="false" aria-controls="downloads" aria-label="Preview Offline Mode on iPhone">
-        Offline Mode <span></span>
-      </button>
       <a class="learn" href={`${DOCS_URL}/downloads/`}>About downloads <Icon name="ph:caret-right-bold" aria-hidden="true" /></a>
     </div>
 
-    <div class="phones" id="downloads" data-handoff-product role="img" aria-label="Plozz Home and Movies on iPhone. Offline Mode filters Movies to downloaded titles.">
+    <div class="phones" data-handoff-product role="group" aria-label="iPhone preview. Offline Mode shows only downloaded movies.">
       <div class="back" aria-hidden="true">
         <Device kind="iphone">
           <AppChrome kind="iphone" />
@@ -38,7 +35,7 @@ const Title = Astro.params.topic ? 'h1' : 'h2';
           </div>
         </Device>
       </div>
-      <div class="front" aria-hidden="true">
+      <div class="front">
         <Device kind="iphone">
           <AppChrome kind="iphone" library />
           <div class="browser">
@@ -46,13 +43,11 @@ const Title = Astro.params.topic ? 'h1' : 'h2';
               <span><Icon name="ph:caret-left-bold" /></span>
               Movies
             </div>
-            <div class="filters"><span>Browse</span> Recommended <span>Collections</span></div>
-            <div class="sort">
-              <span><Icon name="ph:sort-ascending" />Sort: Date Added</span>
-              <span><Icon name="ph:sliders-horizontal" />Filter</span>
-            </div>
-            <div class="notice"><Icon name="ph:wifi-slash-bold" />Offline Mode</div>
-            <div class="covers">
+            <div class="filters" aria-hidden="true"><span>Browse</span> Recommended <span>Collections</span></div>
+            <button class="mode" type="button" role="switch" aria-checked="false" aria-controls="downloads">
+              <Icon name="ph:wifi-slash-bold" aria-hidden="true" />Offline Mode<span></span>
+            </button>
+            <div class="covers" id="downloads">
               {movies.map((movie, index) => {
                 const saved = local.indexOf(movie.id);
                 return (
@@ -74,7 +69,11 @@ const Title = Astro.params.topic ? 'h1' : 'h2';
 <script>
   const offline = document.querySelector<HTMLButtonElement>('[aria-controls="downloads"]')!;
   offline.addEventListener('click', () => {
-    offline.setAttribute('aria-checked', String(offline.getAttribute('aria-checked') !== 'true'));
+    const enabled = offline.getAttribute('aria-checked') !== 'true';
+    offline.setAttribute('aria-checked', String(enabled));
+    for (const movie of document.querySelectorAll('#downloads .card:not([data-local])')) {
+      movie.setAttribute('aria-hidden', String(enabled));
+    }
   });
 </script>
 
@@ -87,47 +86,13 @@ const Title = Astro.params.topic ? 'h1' : 'h2';
     gap: 9%;
   }
   .content { grid-column: 2; grid-row: 1; }
-  .content p { max-width: 22rem; text-wrap: pretty; margin-block: 1.1rem 1.9rem; }
-  .content button {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    min-height: 44px;
-    font-size: 1.12rem;
-    font-weight: 570;
-    letter-spacing: -.017em;
-    color: inherit;
-  }
-  .content button span {
-    position: relative;
-    display: block;
-    width: 54px;
-    height: 32px;
-    border-radius: 100vw;
-    background: #86868b;
-    transition: background .21s ease;
-  }
-  .content button span::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 2px;
-    width: 28px;
-    height: 28px;
-    border-radius: 100vw;
-    background: white;
-    box-shadow: 0 1px 4px #0003, 0 2px 1px #0001;
-    transition: transform .26s var(--ease);
-  }
-  .content button[aria-checked="true"] span { background: #168144; }
-  .content button[aria-checked="true"] span::before { transform: translateX(22px); }
+  .content p { max-width: 22rem; text-wrap: pretty; margin-top: 1.1rem; }
   .learn { margin-top: .92rem; }
   .phones {
     position: relative;
     width: min(100%,32rem);
     margin-left: auto;
     aspect-ratio: .91;
-    pointer-events: none;
     user-select: none;
     color: #fafafa;
     font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -152,25 +117,47 @@ const Title = Astro.params.topic ? 'h1' : 'h2';
   .heading { position: relative; display: grid; place-items: center; height: 11cqw; font-size: 4.4cqw; font-weight: 600; }
   .heading span { position: absolute; inset: 0 auto 0 -.8cqw; display: grid; place-items: center; width: 11cqw; background: #1d1d1f; border-radius: 50%; }
   .heading :global(svg) { width: 5cqw; }
-  .filters, .sort, .sort span, .notice { display: flex; align-items: center; }
-  .filters { margin-block: 5cqw 6cqw; color: #aaa; justify-content: space-between; }
+  .filters { display: flex; align-items: center; margin-block: 5cqw 4cqw; color: #aaa; justify-content: space-between; }
   .filters span:first-child { color: white; padding: 2.9cqw 4.7cqw; background: #1b1b1d; border-radius: 15cqw; }
-  .sort { gap: 8cqw; }
-  .sort span, .notice { gap: 1.6cqw; }
-  .sort :global(svg), .notice :global(svg) { width: 5cqw; height: 5cqw; }
-  .notice {
-    position: absolute;
-    inset: auto 5cqw;
-    top: 45.8cqw;
-    border-radius: 8cqw;
-    padding: 2.35cqw 3.8cqw;
-    color: #eee;
-    background: #262629;
-    font-size: 3.46cqw;
-    opacity: 0;
-    transition: opacity .18s;
+  .mode {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 2cqw;
+    width: 100%;
+    padding: 2.2cqw 3.4cqw;
+    background: #212124;
+    border-radius: 4cqw;
+    font-size: max(10px, 4.5cqw);
+    font-weight: 550;
   }
-  .covers { position: relative; margin-top: 6cqw; }
+  .mode::after { content: ""; position: absolute; inset-inline: 0; height: 44px; }
+  .mode:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  .mode :global(svg) { width: 1.15em; height: 1.15em; }
+  @container (width < 145px) {
+    .mode :global(svg) { display: none; }
+  }
+  .mode span {
+    width: 3.2em;
+    padding: .18em;
+    margin-left: auto;
+    border-radius: 2em;
+    background: #626266;
+    transition: background .21s ease;
+  }
+  .mode span::before {
+    content: "";
+    display: block;
+    width: 1.55em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: white;
+    transition: translate .26s var(--ease);
+  }
+  .mode[aria-checked=true] span { background: #168144; }
+  .mode[aria-checked=true] span::before { translate: 1.29em; }
+  .covers { position: relative; margin-top: 4cqw; }
   .card {
     position: absolute;
     width: 27.8cqw;
@@ -181,16 +168,14 @@ const Title = Astro.params.topic ? 'h1' : 'h2';
   .card span, .card small { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
   .card span { margin-top: 1.46cqw; font-size: 3.05cqw; font-weight: 560; }
   .card small { font-size: 2.75cqw; margin-top: .48cqw; color: #a9a9ae; }
-  .handoff-line:has([aria-checked=true]) .card:not([data-local]) { opacity: 0; }
-  .handoff-line:has([aria-checked=true]) .card[data-local] { transform: translate(calc(var(--saved-x) * 31cqw),calc(var(--saved-y) * 54.35cqw)); }
-  .handoff-line:has([aria-checked=true]) .notice { opacity: 1; }
-  .handoff-line:has([aria-checked=true]) .sort { visibility: hidden; }
+  .card[aria-hidden=true] { opacity: 0; }
+  .mode[aria-checked=true] + .covers .card[data-local] { transform: translate(calc(var(--saved-x) * 31cqw),calc(var(--saved-y) * 54.35cqw)); }
   @media (max-width: 51rem) {
     .handoff-line { grid-template-columns: 1fr 1fr; gap: 7%; }
   }
   @media (max-width: 42rem) {
     .handoff-line { display: flex; flex-direction: column; align-items: flex-start; gap: 2.2rem; }
-    .content p { margin-block: .84rem 1.2rem; }
+    .content p { margin-top: .84rem; }
     .learn { margin-top: .3rem; }
     .phones { width: min(97%,23rem); margin-inline: auto; }
   }

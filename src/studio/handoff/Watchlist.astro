@@ -17,15 +17,15 @@ const screens = [
 ] as const;
 const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3: '27%' };
 ---
-<figure class:list={['family', { paired }]} data-family>
-  <div class="stage" role="img" id="screens" aria-label="Plozz Home on Apple TV, iPad, Mac and iPhone. Each screen has a Watchlist row.">
+<figure class:list={['family', { paired }]} data-family aria-label="Plozz Home on Apple TV, iPad, Mac and iPhone">
+  <div class="stage">
     {screens.map(({ kind, initial }) => (
-      <div class:list={['position', kind]} data-device={kind} data-idle={initial} aria-hidden="true">
+      <div class:list={['position', kind]} data-device={kind} data-idle={initial} aria-hidden={kind !== 'tv'}>
         <Device {kind}>
           <div class="home">
             <AppChrome {kind} />
             {picks.map(title => (
-              <div class="feature" data-feature={title.id} data-current={title.id === initial || undefined}
+              <div class="feature" aria-hidden="true" data-feature={title.id} data-current={title.id === initial || undefined}
                 data-title={kind === 'tv' ? title.title : undefined}>
                 <div class="art">
                   <img src={kind === 'tv' && title.id === initial ? title.backdrop : title.thumb}
@@ -39,12 +39,28 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
                 </div>
               </div>
             ))}
-            <div class="tools">
-              <span><Icon name="ph:play-fill" />Play</span>
-              <span class="mark"><Icon name="ph:bookmark-simple" /><Icon name="ph:bookmark-simple-fill" /></span>
-              {kind === 'tv' && <span><Icon name="ph:info-bold" /></span>}
-            </div>
-            <div class="watch">
+            {kind === 'tv' ? (
+              <div class="tools" data-watch-controls role="group" aria-label="Apple TV Watchlist preview">
+                <button type="button" class="save mark" aria-pressed="false"
+                  aria-label={`Save ${media[initial].title} to Watchlist`} title={`Add ${media[initial].title} to Watchlist`}>
+                  <Icon name="ph:bookmark-simple-bold" aria-hidden="true" />
+                  <Icon name="ph:check-bold" aria-hidden="true" />
+                  <span>Save</span>
+                </button>
+                <button type="button" data-step="-1" aria-label="Previous title" title="Previous title">
+                  <Icon name="ph:caret-left-bold" aria-hidden="true" />
+                </button>
+                <button type="button" data-step="1" aria-label="Next title" title="Next title">
+                  <Icon name="ph:caret-right-bold" aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <div class="tools">
+                <span><Icon name="ph:play-fill" />Play</span>
+                <span class="mark"><Icon name="ph:bookmark-simple" /><Icon name="ph:bookmark-simple-fill" /></span>
+              </div>
+            )}
+            <div class="watch" aria-hidden="true">
               <strong>Watchlist</strong>
               <div class="covers">
                 {[...shelf, ...picks].map((title, i) => (
@@ -71,18 +87,6 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     </div>
   </div>
   <figcaption>
-    <div class="remote" data-watch-controls role="group" aria-label="Try Watchlist on Apple TV" aria-controls="screens">
-      <button type="button" data-step="-1" aria-label="Previous title" title="Previous title">
-        <Icon name="ph:caret-left-bold" aria-hidden="true" />
-      </button>
-      <button type="button" class="save" aria-pressed="false" aria-label={`Add to Watchlist: ${media[screens[0].initial].title} (preview)`}>
-        <span><Icon name="ph:bookmark-simple-bold" aria-hidden="true" />Add to Watchlist</span>
-        <span><Icon name="ph:check-bold" aria-hidden="true" />In Watchlist</span>
-      </button>
-      <button type="button" data-step="1" aria-label="Next title" title="Next title">
-        <Icon name="ph:caret-right-bold" aria-hidden="true" />
-      </button>
-    </div>
     <p>With <a href={`${DOCS_URL}/profiles-and-sync/`}>iCloud Sync</a>, your Watchlist follows you.</p>
     <span class="sr-only" role="status"></span>
   </figcaption>
@@ -125,7 +129,8 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     }
     for (const detail of macDetails) detail.hidden = detail.dataset.macDetail !== list[0];
     save.setAttribute('aria-pressed', String(active));
-    save.setAttribute('aria-label', `${active ? 'In Watchlist' : 'Add to Watchlist'}: ${title} (preview)`);
+    save.querySelector('span')!.textContent = active ? 'Saved' : 'Save';
+    save.setAttribute('aria-label', active ? `Saved to Watchlist: ${title}` : `Save ${title} to Watchlist`);
     save.title = active ? `Remove ${title} from Watchlist` : `Add ${title} to Watchlist`;
     status.textContent = `${title}. ${active ? 'In Watchlist on all four screens.' : 'Not in Watchlist.'}`;
   }
@@ -159,8 +164,8 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     position: relative;
     isolation: isolate;
     user-select: none;
-    pointer-events: none;
   }
+  .stage img { pointer-events: none; }
   .stage::before {
     content: "";
     position: absolute;
@@ -237,7 +242,7 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     font-size: calc(var(--action) * .39);
     font-weight: 650;
   }
-  .tools span {
+  .tools > span, .tools button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -247,12 +252,44 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     box-shadow: inset 0 0 0 .06em #ffffff42;
     border-radius: 10em;
   }
-  .tools span:first-child { width: auto; padding: 0 1.34em; gap: .47em; color: #111; background: #fafafa; }
+  .tools > :first-child { width: auto; padding: 0 1.34em; gap: .47em; color: #111; background: #fafafa; }
   .tools :global(svg) { width: 1.1em; height: 1.1em; }
   .mark { transition: color .16s,background .16s; }
-  .mark :global(svg:last-child), [data-saved] .mark :global(svg:first-child) { display: none; }
-  [data-saved] .mark :global(svg:last-child) { display: block; }
+  .mark :global(svg:last-of-type), [data-saved] .mark :global(svg:first-of-type) { display: none; }
+  [data-saved] .mark :global(svg:last-of-type) { display: block; }
   [data-saved] .mark { background: #fff; color: #101012; }
+  .tv .home { --action: clamp(26px, 4.7cqw, 42px); }
+  .tv .tools {
+    z-index: 1;
+    font-size: max(11px, calc(var(--action) * .38));
+    gap: max(calc(var(--action) * .26), 46px - var(--action));
+  }
+  .tv .tools .save { width: 6.5em; padding: 0; }
+  .tools button {
+    position: relative;
+    touch-action: manipulation;
+    transition: scale .2s var(--ease), background .2s;
+  }
+  .tools button::after {
+    content: "";
+    position: absolute;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+  }
+  .tools button:focus-visible { outline: 2px solid white; outline-offset: 3px; box-shadow: 0 0 0 3px #0009; }
+  @media (hover: hover) {
+    .tools button:hover { scale: 1.07; }
+    .tools button[data-step]:hover { background: #353539; }
+  }
+  .tools button:active { scale: .94; }
+  @container (width < 510px) {
+    .tv .home { --action: clamp(22px, 6.5cqw, 27px); --bottom: 2.4cqw; }
+    .tv .details { width: 37%; }
+    .tv .details .logo { height: 12cqw; }
+    .tv .details p { font-size: max(6px, 1.5cqw); white-space: nowrap; }
+    .tv .tools { top: 0; right: max(13px, 3cqw); justify-content: flex-end; font-size: 10px; }
+    .tv .tools .save { position: absolute; left: 0; bottom: 0; }
+  }
   .watch, .movies { position: absolute; left: var(--left); right: 0; bottom: 0; height: var(--shelf); }
   .watch strong, .movies strong { display: block; font-size: var(--heading); font-weight: 640; letter-spacing: -.02em; }
   .covers, .movies > div { position: relative; margin-top: calc(var(--heading) * .67); }
@@ -308,26 +345,7 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
   .iphone .details p { margin-top: 3.8cqw; font-size: 3.5cqw; }
   .iphone .tools { left: 50%; transform: translateX(-50%); }
   figcaption { margin-top: clamp(1.25rem,3.4svh,2.6rem); }
-  .remote { display: flex; align-items: center; justify-content: center; gap: .75rem; }
-  .remote button {
-    min-height: 2.875rem;
-    min-width: 2.875rem;
-    display: grid;
-    place-items: center;
-    border-radius: 3rem;
-    background: #e6e6e9;
-    color: #232326;
-    transition: background .18s, transform .24s var(--ease);
-  }
-  .remote button:hover { background: #dcdcdf; }
-  .remote .save { background: var(--primary-fill); color: var(--primary-text); box-shadow: 0 0 0 1px #0002, 0 2px 6px #0001; padding-inline: 1.45rem; font-weight: 600; letter-spacing: -.018em; }
-  .remote .save:hover { background: #f4f4f5; }
-  .remote .save[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px #222; }
-  .remote button:active { transform: scale(.955); transition-duration: .09s; }
-  .remote :global(svg) { width: 1.14rem; height: 1.14rem; }
-  .save span { display: inline-flex; gap: .52rem; align-items: center; grid-area: 1/1; }
-  .save[aria-pressed=false] span:last-child, .save[aria-pressed=true] span:first-child { visibility: hidden; }
-  figcaption p { margin: .86rem 1.2rem 0; font-size: .94rem; line-height: 1.42; color: #57575c; letter-spacing: -.01em; }
+  figcaption p { margin-inline: 1.2rem; font-size: .94rem; line-height: 1.42; color: #57575c; letter-spacing: -.01em; }
   figcaption a { color: inherit; padding-block: .85rem; text-decoration: underline; text-underline-offset: .2em; }
   .paired { overflow-x: clip; }
   .paired .stage { width:min(92vw, 103svh, 1060px);aspect-ratio:2.04 }
@@ -342,11 +360,9 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
   .paired .iphone {width:10%;bottom:3%;left:12.5%;right:auto;transform:perspective(80vw) rotateY(6deg) rotateZ(3deg)}
   .paired .accessories {width:22%;left:40%;bottom:3%}
   .paired .accessories img {width:100%;height:auto}
-  .paired .remote button:not(.save) {background:#ffffff12;color:white}
-  .paired .remote button:not(.save):hover {background:#ffffff25}
   .paired figcaption p {color:#acacb2}
   @media (width <= 672px) {
-    .paired .stage {width:94vw;aspect-ratio:1.38}
+    .paired .stage {width:94vw;aspect-ratio:1.1}
     .paired .tv {width:92%;left:4%}
     .paired .mac {width:63.5%;bottom:4%;right:0}
     .paired .ipad {width:30%;left:1%;bottom:8%}
@@ -367,8 +383,6 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     .mac { width: 68%; bottom: 4%; right: -.4%; }
     .iphone { width: 19.6%; bottom: 0; left: 24%; right: auto; }
     .accessories { display: none; }
-    .remote { gap: .55rem; font-size: .9375rem; }
-    .remote .save { padding-inline: 1.1rem; }
     .tv .home { --shelf: 19.2cqw; }
     figcaption { margin-top: 1.7rem; }
     figcaption p { max-width: 90%; margin-inline: auto; text-wrap: balance; }
@@ -378,10 +392,8 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     figcaption { margin-top: 1.05rem; }
   }
   @media (max-height: 40rem) and (min-width: 35rem) {
-    .family { display: contents; }
+    :global(#handoff) .family { display: contents; }
     .stage { grid-area: 1 / 2 / 4; width: min(100%, 136svh); }
-    .remote { gap: .3rem; font-size: .875rem; }
-    .remote .save { padding-inline: .8rem; }
     figcaption { grid-area: 3/1; margin-top: 0; align-self: start; }
     figcaption p { margin: .65rem auto 0; width: 90%; font-size: .84rem; text-wrap: balance; }
   }
