@@ -389,9 +389,10 @@ Primary install buttons and software structured data use `APP_STORE_URL` from
 the same file. Keep TestFlight explicitly secondary; do not redirect the beta
 page to the store or describe the released app as beta-only.
 
-[`src/pages/features.astro`](src/pages/features.astro) is the visual product tour.
-Keep incoming links to features and tracker entries working without an in-page
-jump menu. The full subtitle editor lives here; server pages show shorter examples.
+[`src/pages/features.astro`](src/pages/features.astro) groups the visual tour by
+the six user goals in the [app feature map](https://github.com/brandomoore/Plozz/blob/main/docs/features/README.md).
+Link to working demos or the relevant docs and preserve incoming feature and
+tracker anchors. The full subtitle editor lives here; server pages show shorter examples.
 Use real, credited media for playback and episode previews and original vector art
 for concepts such as decoding and network selection.
 The tour and all five video library guides pair different trailers and features

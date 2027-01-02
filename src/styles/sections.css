@@ -7,24 +7,23 @@
   margin-inline: var(--rail);
 }
 .page-section, .feature-grid > section, .site-footer { position: relative; }
-.page-section:not(:first-child)::before, .feature-grid > .band::before,
-.source-grid::before, .site-footer::before {
+.page-section:not(:first-child)::before, .feature-grid > .band::before, .site-footer::before {
   content: "";
   position: absolute;
   inset: 0 var(--rail) auto;
   height: 1px;
-  background: linear-gradient(to right, var(--text) 8px, var(--rule) 8px);
+  background: linear-gradient(to right, transparent, var(--rule) 15% 85%, transparent);
   pointer-events: none;
 }
-.page-section, .feature-grid > .band, .source-grid {
-  padding-block: 28px var(--chapter-space);
+.page-section, .feature-grid > .band {
+  padding-block: var(--guide-space);
 }
 .page-section[id], .page-section h2[id] { scroll-margin-top: var(--site-header-height); }
-.section-intro h2, .band-head h2, .reading-column > h2 {
+.section-intro h2, .band-head h2, .reading-column > h2, #setup-heading {
   margin: 0;
   color: var(--text);
-  font: 575 var(--guide-heading) var(--font);
-  letter-spacing: var(--track-heading);
+  font: 550 var(--guide-heading) var(--font);
+  letter-spacing: var(--track-display);
   text-wrap: balance;
 }
 .section-intro p {
@@ -66,7 +65,38 @@
   .layout-pair { grid-template-columns: minmax(0, 1fr); }
 }
 
-.hero, .page-hero, .notfound { padding-block: var(--guide-hero-space) var(--guide-space); }
+.hero {
+  padding: clamp(10px, 2svh, 40px) 0 var(--chapter-space);
+  background:
+    radial-gradient(ellipse 32% 36% at 42% 32%, #839fe715, transparent),
+    radial-gradient(ellipse 34% 34% at 57% 29%, #e8acc410, transparent);
+}
+.orbit-intro, #devices .section-intro, #setup-heading { text-align: center; }
+.orbit-intro h1 {
+  margin: clamp(28px, 4svh, 56px) auto 0; max-width: 28ch;
+  font: 550 clamp(1.7rem, 3.15vw, 2.875rem)/1.16 var(--font);
+  letter-spacing: var(--track-display); text-wrap: balance;
+}
+.orbit-intro > p { margin: 16px auto 0; color: var(--text-muted); text-wrap: balance; font-size: clamp(1rem, 1.4vw, 1.125rem); }
+.orbit-intro .page-hero-cta { justify-content: center; }
+.orbit-intro .mac-download { text-align: left; }
+@media (width < 520px) {
+  .orbit-intro h1 { font-size: clamp(1.375rem, 6.3vw, 1.7rem); }
+}
+@media (width < 365px) {
+  .orbit-intro .page-hero-cta { flex-direction: column; align-items: center; }
+  .orbit-intro :is(.btn, .mac-download) { width: 100%; max-width: 228px; }
+  .orbit-intro .mac-download .installers { inset-inline: 0; margin-inline: auto; }
+}
+#devices { padding-top: 0; }
+#devices .section-intro { margin-top: 24px; }
+#devices .section-intro p { margin-inline: auto; }
+#devices .layout-stack { display: flex; flex-direction: column-reverse; }
+#devices .hardware { width: min(100%, 940px); margin-block: 0; }
+@media (width < 701px) {
+  #devices .hardware { width: 100vw; max-width: none; }
+}
+.page-hero, .notfound { padding-block: var(--guide-hero-space) var(--guide-space); }
 .hero-copy {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -85,10 +115,6 @@
   letter-spacing: var(--track-display); text-wrap: balance;
 }
 .hero-copy h1 { max-width: 16ch; }
-.hero .hero-copy h1 { max-width: none; hyphens: none; }
-.hero { padding-bottom: clamp(88px, 10.25vw, 136px); }
-.source-grid { padding-block: 24px var(--guide-gap); }
-.hero .page-hero-lead strong { color: var(--text); font-weight: 500; }
 .hero-copy:not(:last-child) { margin-bottom: clamp(40px, 5vw, 80px); }
 .page-hero .layout-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
 .page-hero .product-art { max-width: 760px; justify-self: center; }
@@ -115,21 +141,16 @@
   .page-hero-cta { margin-top: 24px; }
 }
 @media (width < 540px) {
-  .hero .hero-copy h1 { font-size: clamp(1.875rem, 9.6vw, 2.75rem); }
   .hero .page-hero-cta, .closer-cta:has(.mac-download) { gap: 6px; }
   :is(.hero, .closer) .btn-lg { padding-inline: 12px; font-size: .8125rem; gap: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *, .source-spread > :not(h2), .examples > :is(.video-card, .remux) {
+  .hero-copy > *, .orbit-intro {
     animation: enter .46s cubic-bezier(.2,.75,.25,1) backwards;
   }
   .hero-copy h1 { animation-delay: .04s; }
   .page-hero-lead { animation-delay: .08s; }
   .page-hero-cta { animation-delay: .12s; }
-  .source-spread > :nth-child(2) { animation-delay: .14s; }
-  .source-spread > :nth-child(3) { animation-delay: .19s; }
-  .source-spread > :nth-child(4) { animation-delay: .24s; }
-  .examples > :is(.video-card, .remux) { animation-delay: .28s; }
   @keyframes enter { from { opacity: 0; translate: 0 9px; } }
 }
 .layout-demo {

@@ -1,4 +1,22 @@
 .features :where(article, div, p)[id] { scroll-margin-top: calc(var(--site-header-height) + 20px); }
+.features .page-hero { padding-bottom: var(--guide-group); }
+.feature-map { margin-bottom: var(--chapter-space); }
+.feature-map > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  align-items: baseline; gap: 4px var(--column-space); border-top: 1px solid var(--rule);
+  padding-block: 14px;
+}
+.feature-map h2 { font: 550 clamp(1.125rem, 1.6vw, 1.375rem)/1.35 var(--font); letter-spacing: var(--track-heading); }
+.feature-map ul { display: flex; gap: 0 24px; flex-wrap: wrap; list-style: none; }
+.feature-map a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: .9375rem; color: var(--text-muted); text-underline-offset: .35em;
+}
+.feature-map a:is(:hover,:focus-visible) { color: var(--text); text-decoration: underline; }
+@media (width < 900px) {
+  .feature-map > div { grid-template-columns: 1fr; padding-block: 20px 12px; }
+  .feature-map ul { gap: 0 18px; }
+}
 @media (width >= 1024px) and (height < 870px) {
   .features #playback { --guide-stage: var(--guide-group); }
 }

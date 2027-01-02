@@ -4,8 +4,6 @@ import { APP_STORE_URL, FEATURES_LINK, GITHUB_URL, PLAYBACK_LINKS, RESOURCE_GROU
 import { Icon } from 'astro-icon/components';
 import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
-interface Props { wordmarkPaint?: string }
-const { wordmarkPaint } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => path === href ? 'page' : undefined;
 const direct = [FEATURES_LINK, ...PLAYBACK_LINKS];
@@ -15,10 +13,7 @@ const groups = [{ label: 'Servers', links: SERVER_LINKS }, { label: 'Playback', 
 <header class="site-header">
   <SectionFrame class="header-row">
     <a class="site-brand" href="/" aria-label="Plozz home" aria-current={current('/')}>
-      <span class:list={['brand-mark', { 'animated-mark': wordmarkPaint }]}
-        style={wordmarkPaint && `--mark-mask:url('${WORDMARK_PATH}');--mark-paint:url("${wordmarkPaint}")`}>
-        <img src={WORDMARK_PATH} alt="" {...WORDMARK_SIZE} />
-      </span>
+      <img src={WORDMARK_PATH} alt="" {...WORDMARK_SIZE} />
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       {direct.map(({ href, label }) => (

@@ -1,0 +1,164 @@
+---
+import { Icon } from 'astro-icon/components';
+import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
+import { wordmarkPaint } from '../data/heroDevices';
+import { SERVER_LINKS } from '../data/site';
+
+const sources = [
+  ...SERVER_LINKS,
+  { label: 'Shares', href: '/network-shares/', icon: 'ph:folders' },
+  { label: 'Live TV', href: '/live-tv/', icon: 'ph:broadcast' },
+  { label: 'Navidrome', href: '/features/#music' },
+];
+---
+
+<div class="orbit">
+  <svg class="tracks" viewBox="0 0 1100 460" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="light" x1="0" x2="1" y1=".12" y2=".88">
+        <stop stop-color="#e3e6ff" stop-opacity=".06" />
+        <stop offset=".28" stop-color="#c1d9eb" stop-opacity=".44" />
+        <stop offset=".54" stop-color="#fff" stop-opacity=".08" />
+        <stop offset=".8" stop-color="#ebd7f2" stop-opacity=".42" />
+        <stop offset="1" stop-color="#fff" stop-opacity=".06" />
+      </linearGradient>
+    </defs>
+    <g stroke="url(#light)">
+      <ellipse cx="550" cy="230" rx="624" ry="210" transform="rotate(-7 550 230)" opacity=".32" />
+      <ellipse cx="550" cy="230" rx="449" ry="177" transform="rotate(-7 550 230)" />
+      <ellipse cx="550" cy="230" rx="332" ry="132" transform="rotate(-7 550 230)" opacity=".65" />
+      <ellipse cx="550" cy="230" rx="322" ry="126" transform="rotate(-7 550 230)" opacity=".55" stroke-dasharray="1 7" />
+    </g>
+    <g transform="rotate(-7 550 230)" stroke-linecap="round" stroke="#e7edff">
+      <ellipse class="glint" cx="550" cy="230" rx="449" ry="177" pathLength="1000" stroke-dasharray="1 999" stroke-width="3" />
+      <ellipse class="glint inner" cx="550" cy="230" rx="332" ry="132" pathLength="1000" stroke-dasharray="1 999" stroke-width="3" />
+    </g>
+  </svg>
+  <div class="center animated-mark" style={`--mark-mask:url('${WORDMARK_PATH}');--mark-paint:url("${wordmarkPaint}")`}>
+    <img src={WORDMARK_PATH} {...WORDMARK_SIZE} alt="Plozz" fetchpriority="high" />
+  </div>
+  <ul class="orbit-sources" aria-label="Sources Plozz brings together">
+    {sources.map((source, index) => (
+      <li class={source.label.toLowerCase().replace(' ', '-')} style={`--delay:${index * -2300}ms`}>
+        <a href={source.href}>
+          {'icon' in source && source.icon ? (
+            <><Icon name={source.icon} aria-hidden="true" />{source.label}</>
+          ) : source.label === 'Silo' ? (
+            <span class="silo-lockup"><img src="/providers/silo.svg" alt="" />Silo</span>
+          ) : source.label === 'Navidrome' ? (
+            <><img src="/providers/navidrome-logo.svg" alt="" />Navidrome <small>Beta</small></>
+          ) : (
+            <img src={`/providers/${source.label.toLowerCase()}.${source.label === 'Emby' ? 'png' : 'svg'}`} alt={source.label} />
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <button class="motion" type="button" aria-label="Pause animation" hidden>
+    <Icon name="ph:pause-fill" aria-hidden="true" />
+    <Icon name="ph:play-fill" aria-hidden="true" />
+  </button>
+</div>
+
+<script>
+  const orbit = document.querySelector<HTMLElement>('.orbit')!;
+  const motion = orbit.querySelector('button')!;
+  motion.hidden = false;
+  motion.onclick = () => {
+    const paused = orbit.toggleAttribute('data-paused');
+    motion.ariaLabel = paused ? 'Play animation' : 'Pause animation';
+  };
+</script>
+
+<style>
+  .orbit {
+    isolation: isolate; position: relative; container-type: inline-size;
+    width: min(100%, 1120px); height: clamp(330px, min(43vw, 54svh), 510px);
+    margin-inline: auto;
+  }
+  .tracks {
+    position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+    mask-image: radial-gradient(ellipse 60% 62%, black 62%, transparent);
+    pointer-events: none;
+  }
+  .glint { stroke-dashoffset: -90; filter: drop-shadow(0 0 6px #cbdfff); }
+  .glint.inner { stroke-dashoffset: 390; }
+  .center {
+    position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+    width: clamp(120px, 24cqi, 264px);
+    filter: drop-shadow(0 12px 22px #0008);
+  }
+  .center img { width: 100%; height: auto; }
+  .orbit-sources { margin: 0; padding: 0; list-style: none; }
+  li {
+    position: absolute; width: max-content; top: var(--y); left: var(--x); translate: -50% -50%;
+    font: 550 clamp(.875rem, 1.9cqi, 1.28rem)/1.2 var(--font);
+    white-space: nowrap; letter-spacing: -.03em;
+  }
+  a {
+    display: flex; align-items: center; gap: .4em; min-height: 48px;
+    padding: 8px 12px; border-radius: 14px; color: #e3e4e9;
+    text-shadow: 0 0 7px var(--bg);
+    transition: scale .22s, color .22s;
+  }
+  a::before {
+    content: ''; position: absolute; inset: -6px -12px; z-index: -1;
+    background: radial-gradient(ellipse, var(--bg) 24%, transparent 70%); pointer-events: none;
+  }
+  a:hover, a:focus-visible { color: white; scale: 1.07; }
+  a:focus-visible { outline: 2px solid white; }
+  a > img { width: auto; height: 1.55em; max-width: none; }
+  a :global(svg) { flex: none; width: 1.22em; height: 1.22em; }
+  .silo-lockup { font-size: 1.24em; gap: .34em; }
+  .silo-lockup img { height: 1.42em; width: 1.42em; margin-inline: -.48em; }
+  small { font: 500 max(11px, .62em)/1 var(--font); color: var(--text-muted); letter-spacing: 0; align-self: center; }
+  .plex { --x: 30%; --y: 20%; }
+  .plex img { height: 1.8em; }
+  .jellyfin { --x: 66%; --y: 9.8%; }
+  .emby { --x: 89.5%; --y: 49%; }
+  .silo { --x: 12%; --y: 47%; }
+  .shares { --x: 23%; --y: 83%; }
+  .live-tv { --x: 73%; --y: 78%; }
+  .navidrome { --x: 48%; --y: 90%; }
+  .navidrome img { height: 1.25em; filter: invert(1); }
+  .motion {
+    display: none; position: absolute; bottom: 0; right: 1%;
+    width: 44px; height: 44px; place-items: center; color: var(--text-dim);
+    cursor: pointer; background: none; border: 0; border-radius: 50%;
+  }
+  .motion:hover, .motion:focus-visible { background: var(--tile); color: white; }
+  .motion :global(svg) { width: 15px; height: 15px; }
+  .orbit:not([data-paused]) .motion :global(svg:last-child),
+  [data-paused] .motion :global(svg:first-child) { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion:not([hidden]) { display: grid; }
+    li { animation: drift 9s var(--delay) ease-in-out infinite alternate; }
+    li:is(:hover, :focus-within) { animation-play-state: paused; }
+    .glint { animation: circuit 42s linear infinite; }
+    .inner { animation-name: inner-circuit; animation-duration: 29s; }
+    .orbit:is([data-paused], [data-offscreen]) :is(li, .glint),
+    .orbit:is([data-paused], [data-offscreen]) .center::after { animation-play-state: paused; }
+  }
+  @keyframes circuit { to { stroke-dashoffset: -1090; } }
+  @keyframes inner-circuit { to { stroke-dashoffset: 1390; } }
+  @keyframes drift {
+    0% { transform: translate(-5px, 4px); }
+    48% { transform: translate(2px, -6px); }
+    100% { transform: translate(6px, 3px); }
+  }
+  @container (width < 600px) {
+    .tracks { transform: scaleX(.94); }
+    .silo { --x: 14%; }
+    .emby { --x: 85%; }
+    .navidrome { --x: 49%; --y: 93%; }
+    .shares { --x: 18%; --y: 76%; }
+    .live-tv { --x: 79%; --y: 73%; }
+    .plex { --x: 25%; --y: 19%; }
+    .jellyfin { --x: 70%; --y: 14%; }
+    a { padding-inline: 6px; }
+    .center { width: 35cqi; }
+  }
+  @media (width < 600px) {
+    .orbit { height: clamp(290px, 38svh, 370px); }
+  }
+</style>

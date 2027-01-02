@@ -180,7 +180,7 @@ test('every page uses the current image revision for Open Graph and Twitter', ()
     assert.equal(metadata(html, 'og:image:width'), String(png.readUInt32BE(16)));
     assert.equal(metadata(html, 'og:image:height'), String(png.readUInt32BE(20)));
     assert.equal(metadata(html, 'og:image:alt'), metadata(html, 'twitter:image:alt'));
-    assert(metadata(html, 'og:image:alt').includes(homeCopy.hero));
+    assert(metadata(html, 'og:image:alt').includes(plain(homeCopy.hero)));
   }
   assert.equal(structured(home).find((item) => item['@type'] === 'SoftwareApplication').image, url);
 });
@@ -207,7 +207,7 @@ test('social card embeds the site wordmark, iPad home screen, Manrope and homepa
   assert.match(svg, /xmlns:xlink="http:\/\/www.w3.org\/1999\/xlink"/);
   const ipad = readFileSync(new URL('../../src/assets/hero/ipad-home.webp', import.meta.url)).toString('base64');
   assert(svg.includes(`data:image/webp;base64,${ipad}`));
-  assert.equal([...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(([, line]) => plain(line)).join(' '), homeCopy.hero);
+  assert.equal([...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(([, line]) => plain(line)).join(' '), plain(homeCopy.hero));
 });
 
 test('every page uses the supplied wordmark for site identity and its favicon', () => {
@@ -463,18 +463,22 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('one source grid immediately follows the player and distinguishes servers, shares and live TV', () => {
+test('the opening links all seven source families and leads into device sync', () => {
   const sections = [...home.matchAll(/<section\b([^>]*)>/g)].map(([, attrs]) => attrs);
   assert.match(sections[0], /class="hero"/);
-  assert.match(sections[1], /id="sources"/);
+  assert.match(sections[0], /id="sources"/);
+  assert.match(sections[1], /id="devices"/);
   assert.doesNotMatch(home, /hero-sources|data-home-copy|home-copy-editor|__home-copy/);
   const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.equal(plain(sources.match(/<div class="source-intro">[\s\S]*?<p>(.*?)<\/p>/)[1]), homeCopy.libraryBody);
+  assert(plain(sources).includes(homeCopy.libraryBody));
   for (const name of ['Plex', 'Jellyfin', 'Emby']) assert(sources.includes(`alt="${name}"`), name);
-  for (const name of ['Silo', 'Shares', 'Live TV', 'SMB', 'NFS', 'WebDAV', 'SFTP', 'FTP']) {
+  for (const name of ['Silo', 'Shares', 'Live TV', 'Navidrome', 'Beta']) {
     assert(plain(sources).includes(name), name);
   }
   assert.match(sources, /href="\/network-shares\/"/);
+  assert.match(sources, /href="\/features\/#music"/);
+  assert.match(sources, /aria-label="Pause animation"/);
+  assert.match(plain(home), /SMB, NFS, WebDAV, SFTP or FTP/);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for (const route of ['/network-shares/', '/plex/', '/jellyfin/', '/emby/', '/silo/', '/live-tv/']) {
     assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);
@@ -486,7 +490,7 @@ test('one source grid immediately follows the player and distinguishes servers, 
 test('all six source guides identify the same free app and link to relevant instructions', async () => {
   const app = structured(home).find(item => item['@type'] === 'SoftwareApplication');
   assert.equal(app['@id'], 'https://plozz.app/#app');
-  const sources = home.match(/<ul class="confluence-sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const sources = home.match(/<ul class="orbit-sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
   const servers = await audit(false);
   for (const page of servers) {
     assert.deepEqual([...page.missing, ...page.deviceGaps], [], page.url);
@@ -502,9 +506,9 @@ test('all six source guides identify the same free app and link to relevant inst
   }
 });
 
-test('the hero describes the player and its platforms before the illustrated source links', () => {
+test('the hero describes the free player alongside the source links and download choices', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), plain(homeCopy.heroTitle));
+  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), plain(homeCopy.hero));
   assert.match(plain(hero), /free, open[-‑]source media player/i);
   assert.match(plain(hero), /Apple TV, Mac, iPhone and iPad/);
   assert.match(plain(hero), /movies, music and live TV/i);
@@ -629,9 +633,13 @@ test('feature and source pages name the features visitors can try', () => {
   }
 });
 
-test('the feature tour keeps incoming links without a jump menu or a text accordion', () => {
+test('the feature map and incoming links lead to unique destinations in the feature tour', () => {
   const main = built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  assert.doesNotMatch(main, /<a\b[^>]+href="#|<details\b|No Plozz account required|north-sound-/);
+  assert.doesNotMatch(main, /<details\b|No Plozz account required|north-sound-/);
+  const map = main.match(/<nav\b[^>]*class="feature-map"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  for (const [, page, fragment] of map.matchAll(/href="(\/?)#([^"]+)"/g)) {
+    assert((page ? home : main).includes(`id="${fragment}"`), fragment);
+  }
   const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, 'Illustrations must not shadow selector or section IDs');
   for (const [, fragment] of home.matchAll(/href="\/features\/#([^"]+)"/g)) {

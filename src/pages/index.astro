@@ -11,7 +11,8 @@ import FaqSection from "../components/FaqSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
 import SiteScripts from "../components/SiteScripts.astro";
-import Confluence from "../components/Confluence.astro";
+import SourceOrbit from "../components/SourceOrbit.astro";
+import HeroDevices from "../components/HeroDevices.astro";
 import FormatPlate from "../components/FormatPlate.astro";
 import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
@@ -19,8 +20,8 @@ import Shot from "../components/Shot.astro";
 import MusicPreview from "../components/MusicPreview.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
-import { clips } from "../data/previewClips";
-import HeroIntro from "../components/HeroIntro.astro";
+import Multiview from "../components/Multiview.astro";
+import ShareLibrary from "../components/ShareLibrary.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import TrackerList from "../components/TrackerList.astro";
 import { trackers } from "../data/trackers";
@@ -29,9 +30,7 @@ import SyncTVBox from "../icons/sync-tv-box.svg";
 import SyncPhone from "../icons/sync-phone.svg";
 import SyncTablet from "../icons/sync-tablet.svg";
 import { SETUP_DEMO } from "../data/imageSizes";
-import { wordmarkPaint } from "../data/heroDevices";
-import { DONATION_AMOUNTS } from "../data/site";
-import { GITHUB_URL, DONATE_URL, DISCORD_URL, SITE, SOFTWARE_LD } from "../data/site";
+import { DONATION_AMOUNTS, GITHUB_URL, DONATE_URL, DISCORD_URL, DOCS_URL, SITE, SOFTWARE_LD } from "../data/site";
 import copy from "../data/home-copy.json";
 import { faqs } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH } from "../data/brand";
@@ -108,73 +107,27 @@ const faqLd = {
   title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad"
   description="Play movies, music and IPTV / Live TV on Apple TV, Mac, iPhone and iPad. Stream 4K MKV remuxes from a NAS, Plex, Jellyfin, Emby or Silo. Free and open source."
 >
-  <SiteHeader {wordmarkPaint} />
+  <SiteHeader />
   <main class="homepage-content">
-    <section class="hero">
-      <SectionFrame>
-        <HeroIntro category="Apple TV, Mac, iPhone and iPad">
-          <Copy slot="title" field="heroTitle" />
-          <Fragment slot="lead"><strong><Copy field="heroMedia" /></strong> <Copy field="heroSources" /></Fragment>
-          <DownloadButton />
-          <MacDownload />
-        </HeroIntro>
+    <section class="hero" id="sources" aria-labelledby="intro-heading">
+      <SourceOrbit />
+      <SectionFrame class="orbit-intro">
+        <h1 id="intro-heading"><Copy field="hero" /></h1>
+        <p><Copy field="libraryBody" /></p>
+        <div class="page-hero-cta"><DownloadButton /><MacDownload /></div>
       </SectionFrame>
     </section>
 
     <div class="feature-grid">
-    <section id="sources" class="source-grid" aria-labelledby="merge-heading">
-      <SectionFrame class="source-spread">
-        <h2 class="chapter-label" id="merge-heading"><Copy field="sourcesTitle" /></h2>
-        <div class="source-figure">
-          <div class="source-intro">
-            <h3><Copy field="libraryTitle" /><span>Home</span></h3>
-            <Copy field="libraryBody" optionalTag="p" />
-          </div>
-          <Confluence />
-        </div>
-        <a class="source-detail" href="/network-shares/">
-          <h3><Copy field="sharesTitle" /><span>NAS</span></h3>
-          <Copy field="sharesBody" optionalTag="p" />
-          <div class="source-visual">
-            <div class="share-path" aria-hidden="true">
-              <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
-              NAS <Icon name="ph:caret-right" /> Movies
-            </div>
-            <div class="file-track" aria-hidden="true">
-              <Icon name="ph:file-video" />
-              <span>Sol Levante.mkv<small>4K · HDR</small></span>
-              <Icon name="ph:play-fill" />
-            </div>
-            <small>SMB · NFS · WebDAV · SFTP · FTP</small>
-          </div>
-          <span class="source-link"><Copy field="sharesLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></span>
-        </a>
-        <a class="source-detail" href="/live-tv/">
-          <h3><Copy field="liveTitle" /><span>IPTV</span></h3>
-          <Copy field="liveBody" optionalTag="p" />
-          <div class="source-visual" aria-hidden="true">
-            <div class="channel-caption"><Icon name="ph:squares-four" /> Multiview</div>
-            <div class="channel-grid">
-              {[clips.artemis, clips.helheim, clips.aurora, clips.poralia].map(({ poster }, index) => (
-                <div>
-                  <img src={poster} alt="" loading="lazy" />
-                  {index === 0 && <Icon name="ph:speaker-high-fill" />}
-                </div>
-              ))}
-            </div>
-          </div>
-          <span class="source-link"><Copy field="liveLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></span>
-        </a>
-      </SectionFrame>
-    </section>
-
-    <PageSection id="format-support" headingId="plays-heading">
-      <FormatPlate />
+    <PageSection id="devices" headingId="devices-heading">
+      <Copy slot="title" field="syncTitle" />
+      <Copy slot="intro" field="syncBody" optionalTag="p" />
+      <HeroDevices />
     </PageSection>
 
     <section id="setup" class="band" aria-labelledby="setup-heading">
       <SectionFrame>
-        <h2 class="chapter-label" id="setup-heading"><Copy field="syncTitle" /></h2>
+        <h2 id="setup-heading"><Copy field="personalTitle" /></h2>
         <div class="setup-spread">
           <details name="setup" open>
             <summary><Copy field="profilesTitle" /></summary>
@@ -233,6 +186,43 @@ const faqLd = {
       </SectionFrame>
     </section>
 
+    <PageSection id="discovery" headingId="discover-heading" layout="index">
+      <Copy slot="title" field="discoverTitle" />
+      <div class="discover-links">
+        <a href={`${DOCS_URL}/discover/`}><Copy field="discoverSearch" /><Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        <a href={`${DOCS_URL}/upcoming/`}><Copy field="discoverUpcoming" /><Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        <a href={`${DOCS_URL}/media-requests/`}><Copy field="discoverRequests" /><Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+      </div>
+    </PageSection>
+
+    <PageSection id="trackers" headingId="trackers-heading" layout="index">
+      <Copy slot="title" field="trackersTitle" />
+      <Copy slot="intro" field="trackersBody" optionalTag="p" />
+      <TrackerList />
+    </PageSection>
+
+    <PageSection id="shares" headingId="shares-heading" layout="showcase" class="showcase">
+      <Copy slot="title" field="sharesTitle" />
+      <Fragment slot="intro">
+        <Copy field="sharesBody" optionalTag="p" />
+        <a class="control-link" href="/network-shares/"><Copy field="sharesLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      </Fragment>
+      <ShareLibrary />
+    </PageSection>
+
+    <PageSection id="format-support" headingId="plays-heading">
+      <FormatPlate />
+    </PageSection>
+
+    <PageSection id="live" headingId="live-heading" layout="showcase" class="showcase showcase-reverse">
+      <Copy slot="title" field="liveTitle" />
+      <Fragment slot="intro">
+        <Copy field="liveBody" optionalTag="p" />
+        <a class="control-link" href="/live-tv/"><Copy field="liveLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      </Fragment>
+      <Multiview />
+    </PageSection>
+
     <PageSection id="music" layout="demo" headingId="music-heading">
       <Fragment slot="title"><Copy field="musicTitle" /></Fragment>
       <div slot="intro">
@@ -240,11 +230,6 @@ const faqLd = {
         <a class="control-link" href="/features/#music"><Copy field="musicLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
       </div>
       <MusicPreview />
-    </PageSection>
-
-    <PageSection id="trackers" headingId="trackers-heading" layout="index">
-      <Copy slot="title" field="trackersTitle" />
-      <TrackerList />
     </PageSection>
 
     <PageSection id="platforms" headingId="platforms-heading">
@@ -345,6 +330,6 @@ const faqLd = {
         entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting);
       }
     }, { rootMargin: '120px' });
-    document.querySelectorAll('.animated-mark, .confluence-stage, .sky-slab').forEach(el => observer.observe(el));
+    document.querySelectorAll('.orbit, .sky-slab').forEach(el => observer.observe(el));
   </script>
 </Layout>

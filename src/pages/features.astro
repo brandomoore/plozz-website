@@ -27,6 +27,33 @@ import '../styles/features.css';
 const title = 'Plozz features — Free native media player for Apple TV, Mac, iPhone and iPad';
 const description =
   'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. Stream music from Plex, Jellyfin or Emby. Free on Apple TV, Mac, iPhone and iPad.';
+// Viewer tasks from Plozz's docs/features/README.md. Link to demos first, then setup guides.
+const featureMap = [
+  ['Setup & connections', [
+    ['Media servers', `${DOCS_URL}/servers/`], ['Network shares', '/network-shares/'],
+    ['Music servers', '#music'], ['IPTV', '/live-tv/'], ['iCloud Sync', '#built-for-apple-tv-iphone-and-ipad'],
+  ]],
+  ['Profiles & personalization', [
+    ['Home rows', '/#setup'], ['Kids & PINs', `${DOCS_URL}/parental-controls/`],
+    ['Spoiler protection', '#will-it-spoil-the-next-episode'], ['Circadian mode', '/#circadian'],
+  ]],
+  ['Discovery & browsing', [
+    ['Search', `${DOCS_URL}/discover/`], ['Libraries', '#library'],
+    ['Requests', '#what-if-i-don-t-have-it-yet'], ['Upcoming', `${DOCS_URL}/upcoming/`],
+  ]],
+  ['Watch history, lists & tracking', [
+    ['Continue Watching', `${DOCS_URL}/browse-home-rows/`], ['Watchlist', `${DOCS_URL}/watchlist/`],
+    ['Trackers', '#requests'], ['Ratings', '#which-ratings-do-i-see'],
+  ]],
+  ['Playback & entertainment', [
+    ['Video & discs', '#playback'], ['Subtitles', '#dual-subtitles'], ['Live TV', '#can-i-bring-my-own-tv-channels'],
+    ['Plozz Channels', `${DOCS_URL}/library-channels/`], ['Music', '#music'], ['Downloads', '#can-i-watch-on-a-plane'],
+  ]],
+  ['Device integration & support', [
+    ['Siri & Shortcuts', `${DOCS_URL}/platform-controls/`], ['Mac widgets', '/mac/'],
+    ['Diagnostics', '/privacy/#diagnostics'], ['Troubleshooting', `${DOCS_URL}/troubleshooting/`],
+  ]],
+] as const;
 const playback = [
   { id: 'picture', title: '4K direct play', detail: 'Play MKV in Dolby Vision, HDR10+ or HLG on compatible displays.' },
   { id: 'audio', title: 'HDMI passthrough', detail: 'Receiver decoding for TrueHD and DTS-HD MA (experimental Apple TV beta).' },
@@ -40,11 +67,21 @@ const playback = [
   <main class="features">
     <PageHero
       category="Features"
-      title="One native player. Completely free."
+      title="A free, native player for your media."
       lead="Combine Plex, Jellyfin, Emby, Silo, network shares and IPTV on Apple TV, Mac, iPhone and iPad."
-    >
-      <FilmPreview mode="cinema" {...clips.cinema} />
-    </PageHero>
+    />
+    <SectionFrame>
+      <nav class="feature-map" aria-label="Explore features">
+        {featureMap.map(([group, links]) => (
+          <div>
+            <h2>{group}</h2>
+            <ul role="list">
+              {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </SectionFrame>
 
     <PageSection id="playback" layout="demo" headingId="does-everything-need-transcoding" title="Built for 4K Blu-ray remuxes">
       <p slot="intro"><a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes the original video on your device.</p>
@@ -57,6 +94,10 @@ const playback = [
         <a href="/formats/">Supported formats</a>
         <a href="/apple-tv-audio-passthrough/">Audio setup</a>
       </div>
+    </PageSection>
+
+    <PageSection id="ambient" headingId="ambient-heading" title="Ambient Mode">
+      <FilmPreview mode="cinema" {...clips.cinema} />
     </PageSection>
 
     <SectionFrame class="film-notes">
@@ -143,7 +184,7 @@ const playback = [
       <div class="library-tools">
         <div id="what-if-i-don-t-have-it-yet">
           <MediaArt type="request" />
-          <h3>Seerr requests</h3>
+          <h3>Seerr and Silo requests</h3>
           <p><a href={`${DOCS_URL}/media-requests/`}>Request a movie or missing season</a>.</p>
         </div>
         <div id="which-ratings-do-i-see">
