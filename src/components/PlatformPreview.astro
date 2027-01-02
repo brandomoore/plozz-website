@@ -1,5 +1,4 @@
 ---
-import { spectrum } from '../data/heroDevices';
 import '../styles/tv-frame.css';
 import tv from '../assets/hero/tv-screen.webp';
 import phone from '../assets/hero/iphone-screen.webp';
@@ -10,11 +9,6 @@ import scene from '../assets/hero/sol-preview.webp';
 const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
 ---
 <div class="platform-preview">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs><linearGradient id="device-spectrum" x2="1" y2=".5">
-      {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
-    </linearGradient></defs>
-  </svg>
   <div class="choices" role="group" aria-label="Preview a device">
     <button type="button" data-for="tv" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="1.5" y="6.5" width="16" height="15" rx="4"/><rect x="21" y="3" width="5.5" height="22" rx="2.3"/><circle cx="23.75" cy="7.5" r="1"/></svg>Apple TV</button>
     <button type="button" data-for="mac" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="3.8" y="5" width="20.4" height="15" rx="2"/><path d="M1 22.6h26"/></svg>Mac</button>
@@ -145,7 +139,6 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
   .choices button:hover { color: #dbdbe0; }
   .choices button[aria-pressed=true] { color: white; transform: translateX(.45em); }
   .choices button[aria-pressed=true]::after { content: ""; width: .32em; height: .32em; background: currentColor; border-radius: 50%; margin-left: .12em; }
-  .choices button[aria-pressed=true] svg { stroke: url(#device-spectrum); }
   figure { grid-area: 1/2/3; align-self: center; width: 100%; margin: 0; display: grid; place-items: center; position: relative; container-type: inline-size; aspect-ratio: 1.4; isolation: isolate; contain: layout size; }
   [data-frame=tv]::before { content: ""; position: absolute; pointer-events: none; inset: 72% 8% -6%; z-index: -1; background: radial-gradient(ellipse 36% 44% at 42% 53%,#77c9ed1a,transparent),radial-gradient(ellipse 22% 27% at 63% 59%,#abcfe811,transparent); }
   .device { position: absolute; background: #050507; border-radius: var(--radius); padding: var(--edge); box-shadow: 0 0 0 1px #3c3d42,0 0 0 2px #b9bbc0,0 0 0 3px #46484d,0 2cqw 3cqw #000a; }

@@ -517,7 +517,7 @@ test('the hero pairs a literal description and downloads with the real Apple TV 
   assert.match(plain(hero), /movies, music and live TV/i);
   assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
   assert.match(hero, /<img\b[^>]*src="\/screenshots\/plozz-demo-tv-library-[^"]+"[^>]*alt="[^"]*Apple TV library/);
-  assert.doesNotMatch(hero, /studio-stage|<video\b|type="radio"/);
+  assert.doesNotMatch(hero, /studio-stage|<video\b|type="radio"|\/build\/posters\/|class="covers"/);
   const beta = built('testflight/index.html');
   assert.match(beta, /class="studio-stage"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
   assert.match(beta, /aria-label="Pause animation"[^>]*hidden/);

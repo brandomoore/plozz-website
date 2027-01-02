@@ -57,16 +57,17 @@ The whole site uses the same layout system, including the utility pages:
   without loading the marketing shell or client scripts.
 
 - Give each viewport one dominant idea.
-- Use `HeroIntro` for a small category label with the wordmark’s spectrum,
+- Use `HeroIntro` for a small, text-only category label,
   a short headline on the left and one supporting sentence on the right.
   Stack them on phones. Put the action under the headline, then the demo.
   On Home, center the introduction above the library and pair the white
   App Store button with `MacDownload`. Offer the
   Apple silicon and Intel DMGs directly, with the macOS requirement and beta status.
   Lead with what Plozz is and where it runs, not a slogan or a demo selector.
-  Scroll the posters back into their positions in the Apple TV Browse capture.
-  Show that whole capture without motion when scroll timelines are unavailable
-  or reduced motion is requested. Keep the device montage on TestFlight
+  Show the unaltered Apple TV Browse capture rather than magnifying crops
+  of the screen. Local development can preview eight full posters in
+  `build/posters/1.webp` through `8.webp`; never publish personal artwork.
+  Keep the device montage on TestFlight
   with a pause control and a matching still for reduced motion.
   Immediately below the intro, show the supported servers once in the
   library diagram. Give NAS protocols and live TV their own links beside the NAS and Multiview demos.
