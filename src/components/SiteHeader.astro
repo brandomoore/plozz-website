@@ -1,6 +1,6 @@
 ---
 import SectionFrame from './SectionFrame.astro';
-import { APP_STORE_URL, FEATURES_LINK, GITHUB_URL, RESOURCE_GROUPS } from '../data/site';
+import { APP_STORE_URL, FEATURES_LINK, GITHUB_URL, PLAYBACK_LINKS, RESOURCE_GROUPS, SERVER_LINKS } from '../data/site';
 import { Icon } from 'astro-icon/components';
 import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
@@ -8,9 +8,11 @@ interface Props { wordmarkPaint?: string }
 const { wordmarkPaint } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => path === href ? 'page' : undefined;
+const direct = [FEATURES_LINK, ...PLAYBACK_LINKS];
+const groups = [{ label: 'Servers', links: SERVER_LINKS }, { label: 'Playback', links: direct }, ...RESOURCE_GROUPS];
 ---
 
-<header class="site-header" data-auto-hide>
+<header class="site-header">
   <SectionFrame class="header-row">
     <a class="site-brand" href="/" aria-label="Plozz home" aria-current={current('/')}>
       <span class:list={['brand-mark', { 'animated-mark': wordmarkPaint }]}
@@ -19,20 +21,18 @@ const current = (href: string) => path === href ? 'page' : undefined;
       </span>
     </a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href={FEATURES_LINK.href} aria-current={current(FEATURES_LINK.href)}>{FEATURES_LINK.label}</a>
-      <a class="nav-link wide-link" href="/live-tv/" aria-current={current('/live-tv/')}>Live TV</a>
-      <a class="nav-link wide-link" href="/formats/" aria-current={current('/formats/')}>Formats</a>
+      {direct.map(({ href, label }) => (
+        <a class="nav-link wide-link" href={href} aria-current={current(href)}>{label}</a>
+      ))}
       <details class="nav-resources">
-        <summary>Resources</summary>
+        <summary><span>Resources</span><span class="compact-link"><span class="sr-only">Menu</span></span></summary>
         <div class="resource-panel">
-          {RESOURCE_GROUPS.map(({ label, links }) => (
-            <div>
+          {groups.map(({ label, links }) => (
+            <div class:list={{ 'compact-link': links === direct }}>
               <p>{label}</p>
               <ul aria-label={label}>
                 {links.map(({ href, label }) => (
-                  <li class:list={{ 'compact-link': href === '/live-tv/' || href === '/formats/' }}>
-                    <a href={href} aria-current={current(href)}>{label}</a>
-                  </li>
+                  <li><a href={href} aria-current={current(href)}>{label}</a></li>
                 ))}
               </ul>
             </div>
@@ -45,9 +45,7 @@ const current = (href: string) => path === href ? 'page' : undefined;
         <Icon name="simple-icons:github" aria-hidden="true" /><span>GitHub</span>
       </a>
     ) : (
-      <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener" aria-label="App Store">
-        <Icon name="simple-icons:appstore" aria-hidden="true" /><span>App Store</span>
-      </a>
+      <a class="header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">App Store</a>
     )}
   </SectionFrame>
 </header>

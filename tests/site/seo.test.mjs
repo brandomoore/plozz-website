@@ -344,9 +344,9 @@ test('navigation is organized by feature rather than singling out a platform', (
     if (file === 'privacy/index.html') continue;
     const nav = html.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];
     const disclosure = nav.match(/<details\b[^>]*>[\s\S]*?<\/details>/)[0];
-    assert.match(disclosure, /<summary>\s*Resources\s*<\/summary>/);
+    assert.match(disclosure, /<summary>.*Resources.*Menu.*<\/summary>/);
     assert.deepEqual([...disclosure.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href).sort(),
-      ['/formats/', '/live-tv/', '/network-shares/', '/roadmap/', '/stats/', 'https://docs.plozz.app']);
+      ['/emby/', '/features/', '/formats/', '/jellyfin/', '/live-tv/', '/network-shares/', '/plex/', '/roadmap/', '/silo/', '/stats/', 'https://docs.plozz.app']);
     const direct = nav.replace(disclosure, '');
     assert.match(direct, /href="\/features\/"/);
     assert.match(direct, /href="\/live-tv\/"/);

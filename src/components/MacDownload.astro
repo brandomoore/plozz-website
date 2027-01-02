@@ -49,11 +49,9 @@ const { primary = false } = Astro.props;
   a :global(svg) { width: 18px; height: 18px; }
   a span { margin-left: auto; font-size: .75rem; color: var(--text-muted); }
   :global(.closer-cta) .installers { inset: auto 0 calc(100% + 8px) auto; }
-  @media (width < 1024px) {
-    :global(.closer-cta) .installers { inset-inline: 0 auto; }
-  }
   @media (width < 640px) {
     details { position: static; }
     :global(.page-hero-cta:has(.mac-download)), :global(.closer-cta:has(.mac-download)) { position: relative; }
+    :global(.closer-cta) .installers { inset-inline: 0; margin-inline: auto; width: min(288px, 100%); }
   }
 </style>

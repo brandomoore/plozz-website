@@ -10,6 +10,15 @@ import FilmPreview from './FilmPreview.astro';
 ---
 
 <div class="examples">
+  <div class="video-card">
+    <a href="/formats/#av1">
+      <h3><Copy field="formatVideoTitle" /></h3>
+      <p><Copy field="formatVideoBody" /> <Copy field="av1Note" /></p>
+    </a>
+    <div class="portrait">
+      <FilmPreview mode="codec" {...clips.nocturne} label="Nocturne: a dancer on a blue-lit stage" />
+    </div>
+  </div>
   <a class="remux" href="/formats/#mkv">
     <h3><Copy field="formatFilesTitle" /></h3>
     <p><Copy field="formatFilesBody" /></p>
@@ -20,14 +29,9 @@ import FilmPreview from './FilmPreview.astro';
       <div class="subtrack"><Icon name="ph:subtitles" />English · PGS</div>
     </div>
   </a>
-  <div class="video-card">
-    <a href="/formats/#av1">
-      <h3><Copy field="formatVideoTitle" /></h3>
-      <p><Copy field="formatVideoBody" /> <Copy field="av1Note" /></p>
-    </a>
-    <div class="portrait">
-      <FilmPreview mode="codec" {...clips.nocturne} label="Nocturne: a dancer on a blue-lit stage" />
-    </div>
+  <div class="format-intro">
+    <h2 id="plays-heading"><Copy field="formatsTitle" /></h2>
+    <a class="control-link" href="/formats/"><Copy field="formatListLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
   </div>
   <a href="/formats/#high-dynamic-range">
     <h3><Copy field="formatHdrTitle" /></h3>
@@ -61,44 +65,68 @@ import FilmPreview from './FilmPreview.astro';
   .examples {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap);
     container-type: inline-size;
-    --pad: 20px;
   }
-  .examples > * {
+  .format-intro {
+    display: flex; gap: 0 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    grid-column: 1 / -1; margin-top: calc(var(--chapter-space) - var(--guide-gap));
+    padding-top: 28px;
+    background: linear-gradient(to right, var(--text) 8px, var(--rule) 8px) top / 100% 1px no-repeat;
+  }
+  .format-intro h2 { font: 575 var(--guide-heading) var(--font); letter-spacing: var(--track-heading); }
+  .format-intro a { margin-top: 0; }
+  .format-intro svg { width: 16px; height: 16px; }
+  .examples > :not(.format-intro) {
     display: flex; flex-direction: column; position: relative; overflow: hidden;
-    border-radius: var(--guide-radius); background: var(--bg-card);
-    padding: var(--guide-inset) var(--pad);
+    border-radius: var(--guide-radius); background: var(--tile);
+    padding: var(--card-inset);
   }
   .examples a { color: var(--text); text-decoration: none; }
-  h3 { margin: 0; font: var(--w-regular) clamp(1.25rem, 1.9vw, 1.625rem)/1.2 var(--font); letter-spacing: var(--track-heading); }
-  p { color: var(--text-muted); line-height: 1.5; margin: 20px 0 32px; text-wrap: pretty; }
+  h3 { margin: 0; font: 550 1.5rem/1.15 var(--font); letter-spacing: var(--track-heading); }
+  p { color: var(--text-muted); font-size: .90625rem; line-height: 1.5; margin: 12px 0 28px; text-wrap: pretty; }
   .examples > .remux {
-    grid-column: span 2; container-type: inline-size; padding-inline: var(--guide-inset);
+    grid-column: span 2; container-type: inline-size;
+    border: 1px dashed var(--border-bright); background: none;
   }
-  .remux p { max-width: 24ch; }
+  .examples > .remux:hover { border-color: var(--text-dim); }
+  .remux p { max-width: 36ch; }
   .timeline {
-    position: absolute; top: 73%; left: 40%; width: 106%; transform-origin: 50% 0;
-    transform: translateX(-50%) matrix(.866, -.5, .866, .5, 0, 0);
-    color: var(--text-muted); font: var(--w-strong) clamp(12px, 2.4cqi, 18px)/1.2 var(--font);
+    position: relative; margin-block: auto 0; padding: 3cqi; width: 100%;
+    border: 1px solid var(--rule); border-radius: var(--r-sm); background: var(--bg-elev);
+    color: var(--text-muted); font: 500 clamp(11px, 2cqi, 14px)/1.2 var(--font);
   }
-  .time { display: flex; justify-content: space-between; border-top: 1px solid var(--border-bright); padding-block: 1.3cqi; }
+  .timeline::after {
+    content: ''; position: absolute; inset: 9% auto 6% 36%; width: 1px;
+    background: #fff; box-shadow: 0 0 6px #0009;
+  }
+  .timeline::before {
+    content: ''; position: absolute; top: 7%; left: 36%; translate: -50% 0;
+    border: 4px solid transparent; border-top: 7px solid white;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline::before, .timeline::after { transition: left .9s cubic-bezier(.15,.7,.2,1); }
+    .remux:is(:hover,:focus-visible) .timeline::before,
+    .remux:is(:hover,:focus-visible) .timeline::after { left: 72%; }
+  }
+  .time { display: flex; justify-content: space-between; padding-block: 0 2cqi; font-variant-numeric: tabular-nums; }
   .timeline img { display: block; width: 100%; height: auto; border-radius: 1.2cqi; }
   .soundtrack, .subtrack {
     display: flex; align-items: center; gap: 1cqi; margin-top: .8cqi;
-    background: var(--border); padding: 1.2cqi 2cqi; border-radius: 1.2cqi;
+    background: #292f36; color: #c1d4e5; padding: max(7px, 1.3cqi) 2cqi; border-radius: 1.2cqi;
   }
-  .soundtrack { margin-left: 35%; }
-  .subtrack { margin-left: 48%; width: 31%; white-space: nowrap; }
+  .subtrack { background: #302c35; color: #d8cbe2; margin-right: 18%; }
   .timeline svg { width: 1.4em; height: 1.4em; }
   .portrait {
-    margin: auto calc(-1 * var(--pad)) calc(-1 * var(--guide-inset));
-    padding: 16px 0 0; display: grid; justify-items: center;
-    background: color-mix(in srgb, var(--bg-card), var(--rule));
+    margin: auto 0 calc(-1 * var(--card-inset));
+    display: grid; justify-items: center;
   }
-  .portrait :global(.codec) { width: 56%; }
-  .sunset, .surround, .dual { margin: auto 10px 5%; height: clamp(150px, 19cqi, 212px); }
+  .portrait :global(.codec) { width: min(88%, 240px); }
+  .sunset, .surround, .dual { margin: auto 0 0; height: clamp(150px, 17cqi, 204px); }
   .sunset { display: block; }
   .sunset img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-sm); }
-  .surround { width: 100%; margin-inline: 0; object-fit: contain; }
+  .surround {
+    width: 100%; margin-inline: 0; object-fit: contain;
+    mask-image: radial-gradient(ellipse closest-side, black 76%, transparent 100%);
+  }
   .dual {
     position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
     justify-content: end; padding-bottom: 5%; font-weight: var(--w-bold); text-shadow: 0 1px 4px black;
@@ -107,18 +135,19 @@ import FilmPreview from './FilmPreview.astro';
   .dual img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(black 35%, #0003); }
   .dual span:first-of-type { color: #ffe483; }
   @media (width >= 900px) {
-    .examples > * { min-height: 50.4cqi; }
-    .examples > :is(.remux, .video-card) { min-height: 46cqi; }
+    .examples > :is(.remux, .video-card) { min-height: clamp(400px, 36vw, 464px); }
   }
   @media (640px <= width < 900px) {
     .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .examples > * { min-height: 60cqi; }
-    .examples > .remux { min-height: 70cqi; }
+    .examples > .remux { grid-column: auto; }
+    .examples > :last-child { grid-column: span 2; }
   }
   @media (width < 640px) {
     .examples { grid-template-columns: minmax(0, 1fr); }
-    .examples > .remux { grid-column: auto; padding: var(--guide-inset) var(--pad) 56%; }
-    .timeline { top: auto; bottom: 4cqi; left: 44%; width: 124%; }
+    .examples > .remux { grid-column: auto; }
     .sunset, .surround, .dual { height: clamp(150px, 48vw, 220px); margin: 0; }
+  }
+  @container (width < 320px) {
+    .time span:nth-child(even) { display: none; }
   }
 </style>

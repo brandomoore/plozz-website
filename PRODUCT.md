@@ -65,8 +65,9 @@ The whole site uses the same layout system, including the utility pages:
   Lead with what Plozz is and where it runs, not a slogan or a demo selector.
   Keep the device montage on TestFlight
   with a pause control and a matching still for reduced motion.
-  Immediately below the intro, show the supported servers once in the
-  library diagram. Give NAS protocols and live TV their own linked surfaces.
+  Follow the intro with five playback examples: the library diagram, a NAS
+  file, Multiview, a playable codec sample and an MKV timeline. Keep the
+  examples compact and let the timeline span two columns on desktop.
   Keep the hero focused on downloading. Before the optional donation, explain
   why the developer built Plozz in a short signed note. Follow it with a short
   invitation to vote on ideas in Discord, report a bug, or contribute on GitHub.
@@ -102,8 +103,7 @@ The whole site uses the same layout system, including the utility pages:
   and circadian mode in one setup preview. Use a small row of avatars for profiles.
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
   opt into reopening their last-used Plozz profile; this is not an iCloud
-  setting or a permanent server-user assignment. In the playback examples, show the
-  tracks in an MKV beside a playable clip, then HDR, audio and subtitles.
+  setting or a permanent server-user assignment.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Lead with what sets the free native player apart. Save questions for actual FAQs.
 - Real option names belong inside a demo, not in a table of their own.

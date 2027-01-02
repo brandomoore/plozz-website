@@ -31,19 +31,19 @@ export const SOFTWARE_LD = {
 };
 
 export const FEATURES_LINK = { href: '/features/', label: 'Features' };
+export const PLAYBACK_LINKS = [
+  { href: '/network-shares/', label: 'Network shares' },
+  { href: '/live-tv/', label: 'Live TV' },
+  { href: '/formats/', label: 'Formats' },
+];
 export const RESOURCE_GROUPS = [
-  { label: 'Playback', links: [
-    { href: '/live-tv/', label: 'IPTV / Live TV' },
-    { href: '/formats/', label: 'Formats' },
-    { href: '/network-shares/', label: 'Network shares' },
-  ] },
   { label: 'Project', links: [
     { href: DOCS_URL, label: 'Docs' },
     { href: '/roadmap/', label: 'Roadmap' },
     { href: '/stats/', label: 'Community Insights' },
   ] },
 ];
-export const NAV_LINKS = [FEATURES_LINK, ...RESOURCE_GROUPS.flatMap(group => group.links)];
+export const NAV_LINKS = [FEATURES_LINK, ...PLAYBACK_LINKS, ...RESOURCE_GROUPS.flatMap(group => group.links)];
 
 export const SERVER_LINKS = [
   { href: '/jellyfin/', label: 'Jellyfin' },

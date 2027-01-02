@@ -135,29 +135,40 @@ const faqLd = {
         <a class="source-detail" href="/network-shares/">
           <h3><Copy field="sharesTitle" /><span>NAS</span></h3>
           <Copy field="sharesBody" optionalTag="p" />
-          <small>SMB · NFS · WebDAV · SFTP · FTP</small>
-          <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
-          <span class="source-link"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
+          <div class="source-visual">
+            <div class="share-path" aria-hidden="true">
+              <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
+              NAS <Icon name="ph:caret-right" /> Movies
+            </div>
+            <div class="file-track" aria-hidden="true">
+              <Icon name="ph:file-video" />
+              <span>Sol Levante.mkv<small>4K · HDR</small></span>
+              <Icon name="ph:play-fill" />
+            </div>
+            <small>SMB · NFS · WebDAV · SFTP · FTP</small>
+          </div>
+          <span class="source-link"><Copy field="sharesLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></span>
         </a>
         <a class="source-detail" href="/live-tv/">
           <h3><Copy field="liveTitle" /><span>IPTV</span></h3>
           <Copy field="liveBody" optionalTag="p" />
-          <div class="channel-grid" aria-hidden="true">
-            {[clips.artemis, clips.helheim, clips.aurora, clips.poralia].map(({ poster }, index) => (
-              <div>
-                <img src={poster} alt="" loading="lazy" />
-                {index === 0 && <Icon name="ph:speaker-high-fill" />}
-              </div>
-            ))}
+          <div class="source-visual" aria-hidden="true">
+            <div class="channel-caption"><Icon name="ph:squares-four" /> Multiview</div>
+            <div class="channel-grid">
+              {[clips.artemis, clips.helheim, clips.aurora, clips.poralia].map(({ poster }, index) => (
+                <div>
+                  <img src={poster} alt="" loading="lazy" />
+                  {index === 0 && <Icon name="ph:speaker-high-fill" />}
+                </div>
+              ))}
+            </div>
           </div>
-          <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
+          <span class="source-link"><Copy field="liveLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></span>
         </a>
       </SectionFrame>
     </section>
 
     <PageSection id="format-support" headingId="plays-heading">
-      <Copy slot="title" field="formatsTitle" />
-      <a slot="intro" class="control-link" href="/formats/"><Copy field="formatListLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
       <FormatPlate />
     </PageSection>
 

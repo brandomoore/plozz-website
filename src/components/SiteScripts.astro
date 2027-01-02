@@ -1,6 +1,5 @@
 ---
-// Shared behaviour for every page: the header that gets out of the way on the
-// way down, and the live GitHub star count.
+// Shared behaviour for the site header, deferred media and GitHub star count.
 ---
 
 <script>
@@ -95,32 +94,14 @@
       .forEach(promote);
   }
 
-  const header = document.querySelector('.site-header[data-auto-hide]');
+  const header = document.querySelector('.site-header');
 
   if (header) {
-    let previousY = window.scrollY;
-    let ticking = false;
-
     const updateHeader = () => {
-      const currentY = Math.max(window.scrollY, 0);
-      const scrollingDown = currentY > previousY;
-
-      header.classList.toggle('scrolled', currentY > 0);
-      header.classList.toggle('is-hidden', scrollingDown && currentY > header.offsetHeight);
-      previousY = currentY;
-      ticking = false;
+      header.classList.toggle('scrolled', window.scrollY > 0);
     };
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updateHeader);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
   }
 
   const applyGithubStars = (stars) => {
