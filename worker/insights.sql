@@ -1,8 +1,7 @@
-CREATE TABLE active_devices (
+CREATE TABLE device_totals (
   period TEXT NOT NULL CHECK (period IN ('week', 'month')),
   start INTEGER NOT NULL,
   platform TEXT NOT NULL,
-  metric TEXT NOT NULL,
-  devices INTEGER NOT NULL,
-  PRIMARY KEY (period, start, platform, metric)
+  devices TEXT NOT NULL,
+  PRIMARY KEY (period, start, platform)
 ) WITHOUT ROWID;

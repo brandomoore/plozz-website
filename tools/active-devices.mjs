@@ -48,7 +48,7 @@ export function settingsReport(rows, month) {
 function main() {
   const output = execFileSync("npx", ["wrangler", "d1", "execute", "plozz-community-insights",
     process.argv.includes("--local") ? "--local" : "--remote",
-    "--config", "wrangler.worker.toml", "--json", "--command", "SELECT * FROM active_devices ORDER BY start DESC"],
+    "--config", "wrangler.worker.toml", "--json", "--command", "SELECT period, start, platform, key AS metric, value AS devices FROM device_totals, json_each(devices) ORDER BY start DESC"],
   {encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 1 << 28});
   const rows = JSON.parse(output)[0].results;
 

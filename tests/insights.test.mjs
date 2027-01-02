@@ -29,9 +29,10 @@ function service() {
   const send = async (payload, at = now) => {
     const body = JSON.stringify(payload);
     return (await insights(new Request("https://plozz.app/stats/submit", {method:"POST",body,
-      headers:{"Content-Type":"application/json","Content-Length":String(body.length)}}),env,"/stats/submit",at)).status;
+      headers:{"Content-Type":"application/json","Content-Length":String(body.length)}}),env,"/stats/submit",{now:at})).status;
   };
-  const rows = () => db.prepare("SELECT * FROM active_devices ORDER BY period, start, platform, metric").all().map(Object.values);
+  const rows = () => db.prepare(`SELECT period, start, platform, key, value FROM device_totals, json_each(devices)
+    ORDER BY period, start, platform, key`).all().map(Object.values);
   return {db, env, send, rows};
 }
 
@@ -74,6 +75,49 @@ test("a full report fits the size limit", async () => {
   assert.equal(await service().send({platform:"iphone",week,weekly:all,month,monthly:[...all,...settingNames]}), 204);
 });
 
+test("each report writes one row per period", async () => {
+  const {db, send} = service();
+  const report = {platform:"tv",week,weekly:["open","video"],month,monthly:["open",...settingNames]};
+  for (const _ of [1, 2, 3]) assert.equal(await send(report), 204);
+  assert.equal(db.prepare("SELECT total_changes() AS n").get().n, 6);
+  const {devices} = db.prepare("SELECT devices FROM device_totals WHERE period = 'month'").get();
+  assert.deepEqual(new Set(Object.values(JSON.parse(devices))), new Set([3]));
+  assert.equal(Object.keys(JSON.parse(devices)).length, settingNames.length + 1);
+});
+
+test("asks the app to retry only when D1 certainly recorded nothing", async () => {
+  const {env, send} = service();
+  const report = {platform:"tv",week,weekly:["open"],month,monthly:[]};
+  const failing = message => { env.INSIGHTS.batch = async () => { throw new Error(message); }; };
+  for (const message of [
+    "D1_ERROR: Your account has exceeded D1's free tier daily row write limit. Upgrade to a paid plan",
+    "D1_ERROR: Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan",
+    "D1_ERROR: D1 DB is overloaded. Requests queued for too long.",
+    "D1_ERROR: D1 DB is overloaded. Too many requests queued.",
+  ]) {
+    failing(message);
+    assert.equal(await send(report), 503, message);
+  }
+  failing("D1_ERROR: Network connection lost.");
+  await assert.rejects(send(report));
+});
+
+test("public statistics read the database once while cached", async () => {
+  const {env} = service();
+  let reads = 0;
+  const {prepare} = env.INSIGHTS;
+  env.INSIGHTS.prepare = sql => { reads++; return prepare(sql); };
+  const saved = new Map(), pending = [];
+  const cache = {match: async key => saved.get(key)?.clone(), put: async (key, response) => { saved.set(key, response); }};
+  const get = path => insights(new Request(`https://www.plozz.app${path}`), env, path, {now, cache, ctx: {waitUntil: p => pending.push(p)}});
+  const first = await (await get("/stats/weekly.json")).json();
+  await Promise.all(pending);
+  assert.deepEqual(await (await get("/stats/weekly.json")).json(), first);
+  assert.equal(reads, 1);
+  assert.match((await get("/stats/overview.svg")).headers.get("content-type"), /svg/);
+  assert.equal(reads, 2);
+});
+
 test("rejects unknown, duplicated, stale or extra data", () => {
   const report = {platform:"mac",week,weekly:["open"],month,monthly:["open"]};
   assert.ok(validate(report, week, month));
@@ -92,7 +136,7 @@ test("rejects unknown, duplicated, stale or extra data", () => {
 
 test("expires weeks after 15 and months after 13", async () => {
   const {db, env, rows} = service();
-  const add = db.prepare("INSERT INTO active_devices VALUES (?,?,'tv','open',1)");
+  const add = db.prepare(`INSERT INTO device_totals VALUES (?,?,'tv','{"open":1}')`);
   for (const age of [14, 15]) add.run("week", week - age);
   for (const age of [12, 13]) add.run("month", month - age);
   await worker.scheduled({scheduledTime: now}, env);
@@ -115,10 +159,10 @@ test("publishes rounded shares only when groups are large enough on both sides",
 
 test("the overview falls back to the last published week and never reads monthly rows", async () => {
   const {db, env} = service();
-  const add = db.prepare("INSERT INTO active_devices VALUES (?,?,'tv',?,?)");
-  for (const [metric, n] of [["open",100],["video",42]]) add.run("week", week - 1, metric, n);
-  for (const [metric, n] of [["open",900],["video",800]]) add.run("month", week, metric, n);
-  const res = await insights(new Request("https://plozz.app/stats/overview.svg"), env, "/stats/overview.svg", now);
+  const add = db.prepare("INSERT INTO device_totals VALUES (?,?,'tv',?)");
+  add.run("week", week - 1, JSON.stringify({open:100,video:42}));
+  add.run("month", week, JSON.stringify({open:900,video:800}));
+  const res = await insights(new Request("https://plozz.app/stats/overview.svg"), env, "/stats/overview.svg", {now});
   assert.match(await res.text(), /Video 40%/);
 });
 

@@ -33,10 +33,13 @@ remembers what it already sent, so every counter rises at most once per device
 per period, without an identifier. Week zero starts 1970-01-05. Months are
 `year * 12 + month`, with January as 0. Current and previous periods are accepted.
 
-One `active_devices` table holds `(period, start, platform, metric, devices)`. A
-D1 transaction raises only those sums. Rows copied from before platforms were
-split out have platform `unknown`. A first monthly report writes about 50 rows,
-so check D1's daily write limit before opted-in devices reach the thousands. No submission or combination of keys is stored. Use
+One `device_totals` row per `(period, start, platform)` holds a JSON object of
+totals by key. A report raises them in one D1 transaction that writes one row per
+period, because D1 bills by rows written. Each key in the report also counts as
+about one row read, so never scan the stored totals to add a report. Totals from before platforms were split out have platform
+`unknown`. No submission or combination of keys is stored. If D1 refuses a report
+over its daily limit or a full queue, the site answers 503 and the app tries again
+later. Other failures may have been recorded, so the app doesn't repeat them. Use
 counts sent by apps through 82.7 are discarded, and those apps report no months,
 settings or opens without feature use. Weeks expire after 15, months after 13.
 
@@ -44,8 +47,8 @@ No deduplication key exists: reinstalls, toggling sharing, clock changes, forged
 reports and network failures can skew results. These are devices that opted in,
 not people. Attribution depends on available provider and codec metadata.
 
-The public feed shows shares of active devices for the last 13 weeks, cached for
-an hour, once thresholds are met. It has no cross-tabs, query filters, settings,
+The public feed shows shares of active devices for the last 13 weeks, cached
+at Cloudflare and in browsers for an hour each, once thresholds are met. It has no cross-tabs, query filters, settings,
 months or exact totals. All platforms are withheld if any fails the threshold.
 Rounding and thresholds reduce disclosure risk but are not differential privacy.
 Never use these figures for marketing.

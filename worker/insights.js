@@ -10,6 +10,13 @@ const features = Object.keys(groups.Features);
 const legacy = new Set([...sources, ...features, ...protocols]);
 const weeklyNames = new Set(["open", ...legacy]);
 const monthlyNames = new Set([...weeklyNames, ...settingNames]);
+// One row holds every total for a platform and period, so a report writes one row per period.
+const addReport = `INSERT INTO device_totals VALUES (?, ?, ?, ?)
+  ON CONFLICT(period, start, platform) DO UPDATE SET devices = json_patch(devices, (
+    SELECT json_group_object(key, value + ifnull(json_extract(device_totals.devices, '$."' || key || '"'), 0))
+    FROM json_each(excluded.devices)))`;
+// D1 rejects these before running anything, so the app can safely send the report again.
+const notRecorded = /daily row (read|write) limit|requests queued/i;
 const round = n => Math.round(n / 5) * 5;
 
 export const monthNumber = time => {
@@ -89,7 +96,7 @@ function svg(reports) {
   ${reports.map(({metrics:m,date},i) => m.video ? `<rect x="${250+i*31}" y="${lines.length*26+48-m.video/2}" width="21" height="${m.video/2}" fill="#8874cf"><title>${date}: ${m.video}%</title></rect>` : "").join("")}</svg>`;
 }
 
-export async function insights(request, env, path, now = Date.now()) {
+export async function insights(request, env, path, {now = Date.now(), ctx, cache = globalThis.caches?.default} = {}) {
   const current = Math.floor((now - epoch) / week);
   const status = code => new Response(null, {status: code});
   if (new URL(request.url).search) return status(400);
@@ -102,19 +109,30 @@ export async function insights(request, env, path, now = Date.now()) {
     const counters = validate(body, current, monthNumber(now));
     if (!counters) return status(400);
     const filled = counters.filter(counter => counter.metrics.length);
-    if (filled.length) await env.INSIGHTS.batch(filled.map(({period, start, metrics}) => env.INSIGHTS.prepare(
-      `INSERT INTO active_devices SELECT ?, ?, ?, value, 1 FROM json_each(?) WHERE true
-       ON CONFLICT(period,start,platform,metric) DO UPDATE SET devices=devices+1`
-    ).bind(period, start, body.platform, JSON.stringify(metrics))));
+    try {
+      if (filled.length) await env.INSIGHTS.batch(filled.map(({period, start, metrics}) =>
+        env.INSIGHTS.prepare(addReport).bind(period, start, body.platform,
+          JSON.stringify(Object.fromEntries(metrics.map(name => [name, 1]))))));
+    } catch (error) {
+      if (notRecorded.test(error.message)) return status(503);
+      throw error;
+    }
     return status(204);
   }
   if (request.method !== "GET") return status(405);
+  const saved = `https://plozz.app${path}`;
+  const store = env.INSIGHTS && cache;
+  const hit = await store?.match(saved);
+  if (hit) return hit;
   const rows = env.INSIGHTS ? (await env.INSIGHTS.prepare(
-    "SELECT * FROM active_devices WHERE period = 'week' AND start BETWEEN ? AND ?"
-  ).bind(current - 12, current).all()).results : [];
+    "SELECT start, platform, devices FROM device_totals WHERE period = 'week' AND start BETWEEN ? AND ?"
+  ).bind(current - 12, current).all()).results.flatMap(({start, platform, devices}) =>
+    Object.entries(JSON.parse(devices)).map(([metric, n]) => ({start, platform, metric, devices: n}))) : [];
   const reports = publish(rows, current);
   const headers = {"Cache-Control": "public, max-age=3600"};
-  return path.endsWith(".svg")
+  const response = path.endsWith(".svg")
     ? new Response(svg(reports), {headers: {...headers, "Content-Type": "image/svg+xml"}})
     : Response.json(reports, {headers});
+  if (store) ctx.waitUntil(store.put(saved, response.clone()));
+  return response;
 }
