@@ -1,21 +1,10 @@
 ---
-import { spectrum } from '../data/heroDevices';
-
 interface Props { category: string; lead?: string }
 const { category, lead } = Astro.props;
 ---
 
 <div class="hero-copy">
   <div class="hero-category">
-    <svg width="25" height="16" viewBox="0 0 34 20" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="wave-ink" x1="0" x2="34" gradientUnits="userSpaceOnUse">
-          {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
-        </linearGradient>
-      </defs>
-      <path d="M1 9v2 M5 7v6 M9 4v12 M13 8v4 M17 1v18 M21 5v10 M25 7v6 M29 5v10 M33 9v2"
-        stroke="url(#wave-ink)" stroke-width="2" stroke-linecap="round" />
-    </svg>
     <strong>Plozz</strong>
     <span>{category}</span>
   </div>

@@ -57,7 +57,7 @@ The whole site uses the same layout system, including the utility pages:
   without loading the marketing shell or client scripts.
 
 - Give each viewport one dominant idea.
-- Use `HeroIntro` for a small category label with the wordmark’s spectrum,
+- Use `HeroIntro` for a small, text-only category label,
   a short headline on the left and one supporting sentence on the right.
   Stack them on phones. Put the action under the headline, then the demo.
   On Home, pair the white App Store button with `MacDownload`. Offer the
