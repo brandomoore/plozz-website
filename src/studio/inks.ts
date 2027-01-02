@@ -11,5 +11,5 @@ export const inks = [
   { id: 'pearl', name: 'Pearl edge', colors: ['#5c466d', '#3c6177', '#52675e', '#79505f', '#464368'], angle: -12 },
 ] as const;
 
-export const defaultInk = inks[0].id;
+export const defaultInk = 'prism' satisfies (typeof inks)[number]['id'];
 export const inkPath = (id: string) => `/studio/wordmarks/${id}.svg`;

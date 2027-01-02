@@ -3,17 +3,17 @@ import { Icon } from 'astro-icon/components';
 ---
 <div class="console" aria-hidden="true">
   <div class="box">
-    <div class="top"><Icon name="simple-icons:apple" />tv</div>
+    <div class="top"><Icon name="simple-icons:apple" /></div>
   </div>
   <div class="remote">
-    <i class="power"><Icon name="ph:power-bold" /></i>
+    <i class="power"><Icon name="ph:power" /></i>
     <div class="pad"></div>
     <div class="controls">
-      <i class="back"><Icon name="ph:caret-left-bold" /></i>
-      <i><Icon name="ph:monitor-bold" /></i>
-      <i><Icon name="ph:play-pause-fill" /></i>
-      <i class="volume"><Icon name="ph:plus-bold" /><Icon name="ph:minus-bold" /></i>
-      <i><Icon name="ph:speaker-simple-slash-fill" /></i>
+      <i class="back"><Icon name="ph:caret-left" /></i>
+      <i><Icon name="ph:monitor" /></i>
+      <i><Icon name="ph:play-pause" /></i>
+      <i class="volume"><Icon name="ph:plus" /><Icon name="ph:minus" /></i>
+      <i><Icon name="ph:speaker-simple-slash" /></i>
     </div>
   </div>
 </div>
@@ -44,86 +44,121 @@ import { Icon } from 'astro-icon/components';
     position: absolute;
     bottom: 1.6%;
     right: 0;
-    width: 78%;
-    height: 25%;
-    border-radius: 13% 13% 17% 17% / 13% 13% 15% 15%;
+    width: 70%;
+    height: 21.5%;
+    border-radius: 0 0 16% 16% / 0 0 10% 10%;
     background:
-      radial-gradient(circle .82cqw at 85% 48%, white,#ddd 30%,#ffffff24 70%,transparent),
-      linear-gradient(#2224,transparent 72%,#0009 100%),
-      linear-gradient(90deg,#050505,#181817 17%,#0a0a0b 65%,#151515 91%,#28272a 97%,#080809);
+      radial-gradient(circle .52cqw at 50% 60%, #fff 55%, #fff4 85%, transparent),
+      linear-gradient(90deg,#070707,#474748 4%,#1b1b1c 10%,#070708 23%,#070708 78%,#202021 92%,#464647 96%,#080809);
     box-shadow: 0 .8cqw .66cqw #0009,inset -.13cqw -.2cqw #08080a;
   }
   .top {
     position: absolute;
-    inset: -15.1% 0 auto;
-    height: 28%;
-    background: linear-gradient(15deg,#2f2e2f,#202021 45%,#3b3a3a);
-    border-radius: 20% 20% 12% 12% / 70% 70% 28% 28%;
-    box-shadow: inset 0 .21cqw .24cqw #7777,0 .32cqw .3cqw #020203;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 5.8cqw;
-    font-weight: 650;
-    color: #121214;
-    letter-spacing: -.04em;
-    line-height: 1;
+    inset: -13% 0 auto;
+    height: 26%;
+    background: linear-gradient(#39393a,#1b1b1c);
+    border-radius: 22% / 50%;
+    display: grid;
+    place-items: center;
+    color: #080809;
   }
-  .top :global(svg) { width: .9em; }
+  .top :global(svg) { position: absolute; width: 14cqw; height: 14cqw; transform: scaleY(.105); }
   .remote {
     position: absolute;
     z-index: 1;
-    inset: 0 auto 0 1%;
-    width: 26%;
-    border-radius: 4.7cqw;
-    background:
-      linear-gradient(140deg,#fff4,transparent 30%,#fff1 60%,#0001 90%),
-      linear-gradient(90deg,#7b7b7c,#efefef 5%,#cecfd0 9%,#e1e1e1 75%,#f6f6f6 94%,#818284);
-    box-shadow: inset .16cqw .29cqw .38cqw #fffd, inset -.2cqw -.3cqw .6cqw #5559,
-      0 0 0 .35cqw #929194,0 1cqw 1.4cqw #0005,1.9cqw .6cqw 2.2cqw #0002;
+    top: 0;
+    left: 1%;
+    height: 100%;
+    aspect-ratio: 35 / 136;
+    border-radius: 4.9cqw;
+    background: linear-gradient(175deg,#eef0f1,#d9dbdc 34%,#caccce 61%,#9b9d9f);
+    box-shadow: inset 0 0 0 .1cqw #0002, inset 0 .15cqw .2cqw #fff8, 0 .55cqw 1cqw #0003;
+  }
+  .remote::before {
+    content: "";
+    position: absolute;
+    top: 4.75%;
+    left: 47%;
+    width: 6%;
+    height: .6%;
+    border-radius: .2cqw;
+    background: #141415;
+    box-shadow: 0 .1cqw .1cqw white;
+  }
+  .remote::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 15.5%;
+    height: 11%;
+    width: 1.8%;
+    border-radius: 0 .25cqw .25cqw 0;
+    background: linear-gradient(90deg,#999b9d,#e1e2e3);
   }
   .remote i, .pad {
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    background: linear-gradient(160deg,#272729,#17171a);
+    background: #1d1d1e;
     border-radius: 50%;
-    box-shadow: inset 0 .28cqw .21cqw #fff3,0 0 0 .28cqw #111,0 .43cqw .45cqw #0009;
+    box-shadow: inset 0 .14cqw .11cqw #ffffff38, 0 0 0 .1cqw #111, 0 .14cqw .14cqw #fff8;
     color: white;
   }
-  .remote :global(svg) { width: 50%; height: auto; }
-  .power { position: absolute; top: 2.4%; right: 10%; width: 22%; }
+  .remote :global(svg) { width: 38%; height: auto; }
+  .remote .power {
+    position: absolute;
+    top: 2.85%;
+    right: 11%;
+    width: 17%;
+    background: #e7eaeb;
+    box-shadow: 0 0 0 .12cqw #737678, 0 0 0 .25cqw #fffc;
+    color: #161719;
+  }
+  .power :global(svg) { width: 65%; }
   .pad {
     position: absolute;
-    top: 10.4%;
-    left: 6.5%;
-    width: 87%;
-    background: radial-gradient(circle,#161719 46%,#030405 48%,#27272a 50%,#1b1b1c 68%);
+    top: 9.55%;
+    left: 5.5%;
+    width: 89%;
+    background: radial-gradient(circle,#101011 39%,transparent 64%), linear-gradient(#39393a,#1c1c1d 48%,#232324 80%,#141415);
   }
   .pad::before, .pad::after {
     content: "";
     grid-area: 1 / 1;
-    width: 87%;
-    height: 4%;
-    background: radial-gradient(circle at .46cqw,#b5b5b3 .36cqw,transparent .46cqw),
-      radial-gradient(circle at calc(100% - .46cqw),#b5b5b3 .36cqw,transparent .46cqw);
+    aspect-ratio: 1;
+    border-radius: 50%;
   }
-  .pad::after { rotate: 90deg; }
+  .pad::before {
+    width: 56%;
+    background: linear-gradient(#19191a,#242425 55%,#383839);
+    box-shadow: 0 0 0 .16cqw #050506, 0 .22cqw .28cqw #ffffff38;
+  }
+  .pad::after {
+    width: 100%;
+    background:
+      radial-gradient(circle .27cqw at 50% 6%, white 78%, transparent),
+      radial-gradient(circle .27cqw at 50% 94%, white 78%, transparent),
+      radial-gradient(circle .27cqw at 6% 50%, white 78%, transparent),
+      radial-gradient(circle .27cqw at 94% 50%, white 78%, transparent);
+  }
   .controls {
+    --key: 9.05cqw;
     position: absolute;
-    inset: 36.6% 9% auto;
+    top: 33.2%;
+    left: 50%;
+    translate: -50% 0;
     display: grid;
-    grid-template-columns: repeat(2,1fr);
-    grid-auto-rows: 9.1cqw;
-    gap: 3cqw;
+    grid-template-columns: repeat(2,var(--key));
+    grid-auto-rows: var(--key);
+    gap: 1.8cqw 2cqw;
   }
-  .controls i { width: 100%; }
-  .controls .back { border: .59cqw solid white; }
+  .controls .back { background: linear-gradient(#111,#212122 55%,#39393a); }
   .controls .volume {
     grid-area: 2 / 2 / span 2;
     border-radius: 10cqw;
     aspect-ratio: auto;
-    grid-template-rows: 9.1cqw 9.1cqw;
-    gap: 3cqw;
+    grid-template-rows: repeat(2,var(--key));
+    row-gap: inherit;
   }
+  .volume :global(svg) { width: 33%; }
 </style>

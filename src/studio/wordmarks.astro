@@ -5,6 +5,8 @@ import Wordmark from './Wordmark.astro';
 import { defaultInk, inkPath, inks } from './inks';
 import { designs } from './designs';
 import { isLight } from './navigation';
+
+const initial = inks.find(ink => ink.id === defaultInk)!;
 ---
 <Frame theme="light" title="Light wordmarks · Plozz Studio">
   <header>
@@ -34,7 +36,7 @@ import { isLight } from './navigation';
         <Wordmark light />
       </div>
       <a class="export" download={`plozz-${defaultInk}.svg`} href={inkPath(defaultInk)}>
-        <span>{inks[0].name}</span> SVG <Icon name="ph:download-simple" />
+        <span>{initial.name}</span> SVG <Icon name="ph:download-simple" />
       </a>
     </div>
     <fieldset class="swatches">
