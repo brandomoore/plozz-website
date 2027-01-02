@@ -16,23 +16,8 @@
  * If a layout changes, re-measure rather than re-deriving.
  */
 
-/**
- * .shot on the interior pages and .sky-screen in the circadian section. Both
- * sit in the wide column of a two-column slab that collapses at 900px.
- *
- * measured  360:258  480:378  720:618  900:796  1100:572  1280:622  1440+:612
- *
- * The 900px row is the widest of the lot — the slab has gone single-column but
- * the viewport has not shrunk yet — so that, not the desktop case, sets the top
- * of the ladder.
- *
- * .sky-screen img is `object-fit: cover`, which would consume more source than
- * its box width if the box were ever taller than 16:9. Measured, it is not: the
- * cell tracks the image's aspect ratio to within ~2px at every viewport, so the
- * bounding-rect width is the honest number. Re-check this if that cell ever
- * gets a fixed height.
- */
-export const FIGURE = '(max-width: 900px) calc(100vw - 100px), 620px';
+/** Both setup previews share the same stage, below the summary on narrow screens. */
+export const SETUP_DEMO = '(max-width: 639px) calc(100vw - 40px), (max-width: 900px) 89vw, min(55.1vw, 744px)';
 
 /**
  * .marquee-track img is height-driven: height is clamp(200px, 22vw, 300px) and
@@ -51,6 +36,3 @@ export const MARQUEE = '(max-width: 947px) 360px, (max-width: 1421px) 38vw, 540p
  * measured  360-900:93  1100:113  1280:131  1440+:139
  */
 export const MARQUEE_PORTRAIT = '(max-width: 947px) 95px, (max-width: 1421px) 10.2vw, 140px';
-
-/** Profile panel: 320:268, 560:508, 740:637, 741:411, 1280:716, 1440:722. */
-export const PROFILE_LIBRARY = '(max-width: 560px) calc(100vw - 52px), (max-width: 740px) calc(92vw - 44px), (max-width: 1304px) 56vw, 731px';

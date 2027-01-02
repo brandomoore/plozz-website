@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components';
+import { MAC_INSTALLERS, MAC_RELEASE } from '../data/site';
+
+interface Props { primary?: boolean }
+const { primary = false } = Astro.props;
+---
+
+<details class="mac-download">
+  <summary class:list={['btn', 'btn-lg', primary ? 'btn-primary' : 'btn-light']}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+      <rect x="2" y="3" width="20" height="14" rx="2.5" />
+      <path d="M12 17v4m-4 0h8M12 6.5v7m-3-3 3 3 3-3" />
+    </svg>
+    Get Plozz for Mac
+    <Icon name="ph:caret-down" aria-hidden="true" />
+  </summary>
+  <div class="installers">
+    <p>macOS 15+ · Beta {MAC_RELEASE}</p>
+    {MAC_INSTALLERS.map(({ label, href }) => (
+      <a href={href}>
+        <Icon name="ph:download-simple" aria-hidden="true" />
+        {label}
+        <span>DMG</span>
+      </a>
+    ))}
+    <p>Some third-party integrations are unavailable in direct downloads.</p>
+  </div>
+</details>
+
+<style>
+  details { position: relative; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg:last-child) { width: 14px; height: 14px; }
+  details[open] summary :global(svg:last-child) { rotate: 180deg; }
+  .installers {
+    position: absolute; z-index: 5; inset: calc(100% + 8px) auto auto 0;
+    width: min(288px, 100vw - 40px); padding: 10px;
+    background: var(--bg-card); border: 1px solid var(--border-bright);
+    border-radius: var(--r-sm); box-shadow: 0 12px 32px #0006;
+  }
+  p { margin: 6px 10px; color: var(--text-muted); font: 400 .8125rem/1.5 var(--font); }
+  a {
+    display: flex; gap: 10px; align-items: center; padding: 10px; min-height: 44px;
+    border-radius: 8px; font: 500 .9375rem/1.4 var(--font); color: var(--text);
+  }
+  a:hover, a:focus-visible { background: var(--border); }
+  a :global(svg) { width: 18px; height: 18px; }
+  a span { margin-left: auto; font-size: .75rem; color: var(--text-muted); }
+  :global(.closer-cta) .installers { inset: auto 0 calc(100% + 8px) auto; }
+  @media (width < 1024px) {
+    :global(.closer-cta) .installers { inset-inline: 0 auto; }
+  }
+  @media (width < 640px) {
+    details { position: static; }
+    :global(.page-hero-cta:has(.mac-download)), :global(.closer-cta:has(.mac-download)) { position: relative; }
+  }
+</style>

@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import PageSection from "./PageSection.astro";
 import DownloadButton from "./DownloadButton.astro";
+import MacDownload from "./MacDownload.astro";
 import { DOCS_URL } from "../data/site";
 
 export type Props =
@@ -17,6 +18,7 @@ const docs = secondaryHref === DOCS_URL || secondaryHref?.startsWith(`${DOCS_URL
   <Fragment slot="title">Free forever. Open source.</Fragment>
   <div class="closer-cta">
     <DownloadButton />
+    {!secondaryHref && <MacDownload />}
     {secondaryHref && <a
       class="btn btn-light btn-lg"
       href={secondaryHref}

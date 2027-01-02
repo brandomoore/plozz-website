@@ -11,6 +11,11 @@ or [Plozz for Mac](https://plozz.app/mac/). The native Mac app supports local fi
 offline viewing, desktop widgets and music with synced lyrics. The App Store
 also offers the iPad app on Apple silicon.
 
+The home, Mac and TestFlight pages link directly to signed Apple silicon and
+Intel DMGs. Update `MAC_RELEASE` in [`src/data/site.ts`](src/data/site.ts) when
+both installers are available for a new build. GitHub’s `releases/latest`
+excludes prereleases, which can be the only builds with Mac installers.
+
 User guides live at **[docs.plozz.app](https://docs.plozz.app)** in the separate
 [plozz-docs repository](https://github.com/brandomoore/plozz-docs). Its daily
 cloud updater reads app source without adding work or gates to app development.

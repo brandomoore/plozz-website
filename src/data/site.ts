@@ -1,4 +1,11 @@
 export const GITHUB_URL = 'https://github.com/brandomoore/Plozz';
+// GitHub's /latest excludes the prereleases carrying the native installers.
+export const MAC_RELEASE = '082.7';
+const macAssets = `${GITHUB_URL}/releases/download/release/${MAC_RELEASE}`;
+export const MAC_INSTALLERS = [
+  { label: 'Apple silicon', href: `${macAssets}/Plozz-AppleSilicon.dmg` },
+  { label: 'Intel', href: `${macAssets}/Plozz-Intel.dmg` },
+];
 export const DONATE_URL = 'https://github.com/sponsors/brandomoore';
 export const DISCORD_URL = 'https://plozz.app/discord';
 export const DOCS_URL = 'https://docs.plozz.app';

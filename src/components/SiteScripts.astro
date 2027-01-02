@@ -105,6 +105,7 @@
       const currentY = Math.max(window.scrollY, 0);
       const scrollingDown = currentY > previousY;
 
+      header.classList.toggle('scrolled', currentY > 0);
       header.classList.toggle('is-hidden', scrollingDown && currentY > header.offsetHeight);
       previousY = currentY;
       ticking = false;

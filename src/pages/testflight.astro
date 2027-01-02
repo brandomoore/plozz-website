@@ -6,7 +6,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageSection from '../components/PageSection.astro';
 import PageHero from '../components/PageHero.astro';
-import { APP_STORE_URL, TESTFLIGHT_URL, GITHUB_URL, DISCORD_URL } from '../data/site';
+import HeroDevices from '../components/HeroDevices.astro';
+import { APP_STORE_URL, TESTFLIGHT_URL, GITHUB_URL, DISCORD_URL, MAC_INSTALLERS, MAC_RELEASE } from '../data/site';
 
 const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
 ---
@@ -20,10 +21,10 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
   <main>
     <PageHero
       category="TestFlight"
-      art="hardware"
       title="Try the Plozz beta."
       lead="Preview the native Mac app and upcoming features on Apple TV, iPhone and iPad."
     >
+      <HeroDevices slot="artwork" />
       <Fragment slot="actions">
         <a class="btn btn-primary btn-lg btn-cta" href={TESTFLIGHT_URL} target="_blank" rel="noopener">
           <Icon name="simple-icons:apple" />
@@ -46,7 +47,8 @@ const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
       <div class="beta-copy">
         <h3 id="mac">Mac</h3>
         <p>On Apple silicon with macOS 15 or later, install <a href={TESTFLIGHT_APP}>TestFlight</a> and open the <a href={TESTFLIGHT_URL}>Plozz invitation</a> for the free native macOS beta. The App Store also offers the <a href={`${APP_STORE_URL}?platform=mac`}>iPad app</a> on Apple silicon.</p>
-        <p>For Apple silicon and Intel Macs running macOS 15 or later, see the <a href={`${GITHUB_URL}/releases/tag/release/080.2`}>Mac downloads and checksums</a>. Intel build 80 needs one manual update.</p>
+        <p>Direct downloads for macOS 15+: <a href={MAC_INSTALLERS[0].href}>Apple silicon DMG</a> or <a href={MAC_INSTALLERS[1].href}>Intel DMG</a>. <a href={`${GITHUB_URL}/releases/tag/release/${MAC_RELEASE}`}>Checksums</a></p>
+        <p>Some third-party integrations are unavailable in direct downloads. Intel build 80 needs one manual update.</p>
         <h3>iPhone and iPad</h3>
         <ol>
           <li>Install <a href={TESTFLIGHT_APP}>Apple's TestFlight app</a>.</li>

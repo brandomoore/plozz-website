@@ -336,7 +336,7 @@ test('internal page links point directly to sitemap URLs, including links with f
   }
 });
 
-test('resource pages share one disclosure while Features and Mac stay directly reachable', () => {
+test('navigation is organized by feature rather than singling out a platform', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
@@ -349,8 +349,10 @@ test('resource pages share one disclosure while Features and Mac stay directly r
       ['/formats/', '/live-tv/', '/network-shares/', '/roadmap/', '/stats/', 'https://docs.plozz.app']);
     const direct = nav.replace(disclosure, '');
     assert.match(direct, /href="\/features\/"/);
-    assert.match(direct, /href="\/mac\/"/);
-    assert.equal([...direct.matchAll(/<a\b/g)].length, 2, file);
+    assert.match(direct, /href="\/live-tv\/"/);
+    assert.match(direct, /href="\/formats\/"/);
+    assert.doesNotMatch(nav, /href="\/mac\/"/);
+    assert.doesNotMatch(html, /view source/i);
   }
 });
 
@@ -400,7 +402,7 @@ test('homepage links directly to playback details without a search form or certi
   assert.match(links.get('av1'), /Apple TV decodes AV1 in software/i);
   assert.match(links.get('high-dynamic-range'), /Dolby Vision.*Profile 7 plays in HDR10/);
   const audio = section.match(/<a\b[^>]*href="\/apple-tv-audio-passthrough\/"[^>]*>([\s\S]*?)<\/a>/)?.[1];
-  assert.match(plain(audio ?? ''), /Lossless HDMI audio passthrough.*compatible receiver.*TrueHD.*DTS-HD MA.*Experimental.*Apple TV beta/i);
+  assert.match(plain(audio ?? ''), /Lossless HDMI audio passthrough.*compatible AV receiver.*TrueHD.*DTS-HD Master Audio.*Experimental.*Apple TV beta/i);
   assert.match(links.get('subtitles'), /Dual subtitles.*SRT/);
   assert.match(section, /<video\b[^>]*preload="none"[^>]*muted/);
   assert.match(section, /aria-label="Play H\.264 preview"/);
@@ -461,7 +463,7 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('one source grid immediately follows the studio and distinguishes servers, shares and live TV', () => {
+test('one source grid immediately follows the player and distinguishes servers, shares and live TV', () => {
   const sections = [...home.matchAll(/<section\b([^>]*)>/g)].map(([, attrs]) => attrs);
   assert.match(sections[0], /class="hero"/);
   assert.match(sections[1], /id="sources"/);
@@ -500,25 +502,19 @@ test('all six source guides identify the same free app and link to relevant inst
   }
 });
 
-test('the hero introduces the player with three device home screens and one download action', () => {
+test('the hero describes the player and its platforms before the illustrated source links', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), homeCopy.heroTitle);
-  assert.equal(plain(hero.match(/<p\b[^>]*class="page-hero-lead"[^>]*>([\s\S]*?)<\/p>/)[1]), homeCopy.hero);
-  assert.match(plain(hero), /free, open-source media player for Apple TV, Mac, iPhone and iPad/i);
+  assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), plain(homeCopy.heroTitle));
+  assert.match(plain(hero), /free, open[-‑]source media player/i);
+  assert.match(plain(hero), /Apple TV, Mac, iPhone and iPad/);
+  assert.match(plain(hero), /movies, music and live TV/i);
   assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
-  const stage = hero.match(/<div\b[^>]*class="studio-stage"[^>]*>/)[0];
-  assert.match(stage, /role="img"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
-  const poster = hero.match(/<img\b[^>]*class="studio-poster"[^>]*>/)[0];
-  const preload = home.match(/<link\b[^>]*\bimagesrcset="([^"]+)"[^>]*\bimagesizes="([^"]+)"/);
-  assert(poster.includes(`srcset="${preload[1]}"`) && poster.includes(`sizes="${preload[2]}"`));
-  for (const [, path] of preload[1].matchAll(/(\/_astro\/[^,\s]+\.webp) \d+w/g)) {
-    assert.equal(readFileSync(new URL(`../../dist${path}`, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
-  }
-  const controls = [...hero.matchAll(/<button\b[^>]*>/g)];
-  assert.equal(controls.length, 1);
-  assert.match(controls[0][0], /aria-label="Pause animation"[^>]*hidden/);
+  assert.doesNotMatch(hero, /studio-stage|<picture\b|<video\b|type="radio"/);
+  const beta = built('testflight/index.html');
+  assert.match(beta, /class="studio-stage"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
+  assert.match(beta, /aria-label="Pause animation"[^>]*hidden/);
   assert.doesNotMatch(home.match(/<header\b[\s\S]*?<\/header>/)[0], /apps\.apple\.com/);
-  const links = [...hero.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+  const links = [...hero.matchAll(/<a\b([^>]*href="https:\/\/apps\.apple\.com\/[^>]*)>([\s\S]*?)<\/a>/g)];
   assert.equal(links.length, 1);
   assert.equal(plain(links[0][2]), 'Download on the App Store');
   assert.match(links[0][1], /\bbtn-primary\b/);
@@ -780,8 +776,8 @@ test('privacy distinguishes public MDBList access from playback reporting and wa
 
 test('Apple TV passthrough links to indexed setup instructions and qualifies lossless output', () => {
   const path = '/apple-tv-audio-passthrough/';
-  const section = home.match(/<section\b[^>]*id="playback"[^>]*>([\s\S]*?)<\/section>/)[1];
-  for (const term of ['Lossless audio passthrough on Apple TV', 'TrueHD', 'DTS-HD Master Audio', 'compatible AV receiver', 'experimental']) {
+  const section = home.match(/<a\b[^>]*id="playback"[^>]*>[\s\S]*?<\/a>/)[0];
+  for (const term of ['Lossless HDMI audio passthrough', 'Apple TV beta', 'TrueHD', 'DTS-HD Master Audio', 'compatible AV receiver', 'experimental']) {
     assert(plain(section).toLowerCase().includes(term.toLowerCase()), term);
   }
   for (const html of [section, formats, built('features/index.html')]) {
@@ -914,16 +910,27 @@ test('music is a cross-platform feature on Home, Features and supported server p
 test('native Mac features are discoverable without mislabeling the App Store download', () => {
   const mac = built('mac/index.html');
   assert.match(built('sitemap-0.xml'), /<loc>https:\/\/plozz\.app\/mac\/<\/loc>/);
-  assert.match(mac, /href="\/testflight\/#mac"/);
+  assert.doesNotMatch(mac, /href="\/testflight\/#mac"/);
   const hero = mac.match(/<section\b[^>]*\bpage-hero\b[\s\S]*?<\/section>/)[0];
   assert.match(hero, /<img\b[^>]*src="\/screenshots\/plozz-demo-mac-detail-/);
   assert.match(plain(hero), /free, open-source.*macOS.*local files.*NAS/i);
   assert.match(plain(mac), /Desktop widgets.*Offline downloads.*Music player.*Multiview/);
   const native = structured(mac).find(item => item['@type'] === 'SoftwareApplication');
-  assert.equal(native.installUrl, 'https://plozz.app/testflight/#mac');
-  assert.equal(native.downloadUrl, native.installUrl);
-  assert.match(plain(built('testflight/index.html')), /Apple silicon.*macOS 15.*native macOS beta.*iPad app.*Intel Macs.*Mac downloads and checksums/i);
-  assert.doesNotMatch(mac + built('testflight/index.html'), /href="[^"]*\.dmg"/i);
+  assert.equal(native.installUrl, 'https://plozz.app/mac/');
+  const beta = built('testflight/index.html');
+  assert.match(plain(beta), /Apple silicon.*macOS 15.*native macOS beta.*iPad app.*Intel DMG.*Checksums/i);
+  assert.match(hero, /<a\b[^>]*href="https:\/\/github\.com\/brandomoore\/Plozz"[^>]*>[^]*?simple-icons:github[^]*?GitHub<\/a>/);
+  assert.equal(native.downloadUrl.length, 2);
+  for (const [index, cpu] of ['AppleSilicon', 'Intel'].entries()) {
+    const url = native.downloadUrl[index];
+    assert.match(url, /^https:\/\/github\.com\/brandomoore\/Plozz\/releases\/download\/release\/[\d.]+\/Plozz-/);
+    assert(url.endsWith(`/Plozz-${cpu}.dmg`));
+    for (const page of [home, hero, beta]) assert(page.includes(`href="${url}"`));
+  }
+  for (const page of [home, hero]) {
+    const picker = page.match(/<details\b[^>]*class="mac-download"[^>]*>[\s\S]*?<\/details>/)[0];
+    assert.match(plain(picker), /Get Plozz for Mac.*macOS 15.*Beta.*Apple silicon.*Intel.*integrations/);
+  }
   assert.match(home, /href="\/mac\/"/);
   assert.match(home, /aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad"/);
   for (const html of [home, comparisons, landing]) {

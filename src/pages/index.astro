@@ -6,6 +6,7 @@ import Copy from "../components/HomeCopy.astro";
 import SectionFrame from "../components/SectionFrame.astro";
 import PageSection from "../components/PageSection.astro";
 import DownloadButton from "../components/DownloadButton.astro";
+import MacDownload from "../components/MacDownload.astro";
 import FaqSection from "../components/FaqSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Closer from "../components/Closer.astro";
@@ -15,11 +16,11 @@ import FormatPlate from "../components/FormatPlate.astro";
 import CircadianLab from "../components/CircadianLab.astro";
 import CircadianDial from "../components/CircadianDial.astro";
 import Shot from "../components/Shot.astro";
-import HeroDevices from "../components/HeroDevices.astro";
-import HeroIntro from "../components/HeroIntro.astro";
+import MusicPreview from "../components/MusicPreview.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
-import MusicPreview from "../components/MusicPreview.astro";
+import { clips } from "../data/previewClips";
+import HeroIntro from "../components/HeroIntro.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import TrackerList from "../components/TrackerList.astro";
 import { trackers } from "../data/trackers";
@@ -27,8 +28,8 @@ import SyncCloud from "../icons/sync-cloud.svg";
 import SyncTVBox from "../icons/sync-tv-box.svg";
 import SyncPhone from "../icons/sync-phone.svg";
 import SyncTablet from "../icons/sync-tablet.svg";
-import { PROFILE_LIBRARY } from "../data/imageSizes";
-import { poster, wordmarkPaint } from "../data/heroDevices";
+import { SETUP_DEMO } from "../data/imageSizes";
+import { wordmarkPaint } from "../data/heroDevices";
 import { DONATION_AMOUNTS } from "../data/site";
 import { GITHUB_URL, DONATE_URL, DISCORD_URL, SITE, SOFTWARE_LD } from "../data/site";
 import copy from "../data/home-copy.json";
@@ -107,108 +108,52 @@ const faqLd = {
   title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad"
   description="Play movies, music and IPTV / Live TV on Apple TV, Mac, iPhone and iPad. Stream 4K MKV remuxes from a NAS, Plex, Jellyfin, Emby or Silo. Free and open source."
 >
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    type="image/webp"
-    imagesrcset={poster.srcset}
-    imagesizes={poster.sizes}
-    fetchpriority="high"
-  />
   <SiteHeader {wordmarkPaint} />
   <main class="homepage-content">
     <section class="hero">
       <SectionFrame>
-        <HeroIntro category="Overview">
+        <HeroIntro category="Apple TV, Mac, iPhone and iPad">
           <Copy slot="title" field="heroTitle" />
-          <Copy slot="lead" field="hero" />
+          <Fragment slot="lead"><strong><Copy field="heroMedia" /></strong> <Copy field="heroSources" /></Fragment>
           <DownloadButton />
+          <MacDownload />
         </HeroIntro>
-        <HeroDevices />
       </SectionFrame>
     </section>
 
     <div class="feature-grid">
     <section id="sources" class="source-grid" aria-labelledby="merge-heading">
       <SectionFrame class="source-spread">
-        <div class="source-intro">
-          <h2 id="merge-heading"><Copy field="libraryTitle" /></h2>
-          <Copy field="libraryBody" optionalTag="p" />
+        <h2 class="chapter-label" id="merge-heading"><Copy field="sourcesTitle" /></h2>
+        <div class="source-figure">
+          <div class="source-intro">
+            <h3><Copy field="libraryTitle" /><span>Home</span></h3>
+            <Copy field="libraryBody" optionalTag="p" />
+          </div>
+          <Confluence />
         </div>
-        <div class="source-figure"><Confluence /></div>
         <a class="source-detail" href="/network-shares/">
-          <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
-          <h3><Copy field="sharesTitle" /></h3>
+          <h3><Copy field="sharesTitle" /><span>NAS</span></h3>
           <Copy field="sharesBody" optionalTag="p" />
           <small>SMB · NFS · WebDAV · SFTP · FTP</small>
+          <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
           <span class="source-link"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
         </a>
         <a class="source-detail" href="/live-tv/">
-          <img class="source-object" src="/art/broadcast-monitor.svg" alt="" width="216" height="180" loading="lazy" />
-          <h3><Copy field="liveTitle" /></h3>
+          <h3><Copy field="liveTitle" /><span>IPTV</span></h3>
           <Copy field="liveBody" optionalTag="p" />
+          <div class="channel-grid" aria-hidden="true">
+            {[clips.artemis, clips.helheim, clips.aurora, clips.poralia].map(({ poster }, index) => (
+              <div>
+                <img src={poster} alt="" loading="lazy" />
+                {index === 0 && <Icon name="ph:speaker-high-fill" />}
+              </div>
+            ))}
+          </div>
           <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
         </a>
       </SectionFrame>
     </section>
-
-    <section id="setup" class="band" aria-labelledby="setup-heading">
-      <SectionFrame>
-        <div class="band-head group-heading">
-          <h2 id="setup-heading"><Copy field="syncTitle" /></h2>
-        </div>
-        <div class="setup-spread">
-          <article class="setup-panel profile-panel">
-            <h3><Copy field="profilesTitle" /></h3>
-            <Copy field="profilesBody" optionalTag="p" />
-            <div class="profile-window">
-              <Shot name="plozz-demo-tv-store-library" sizes={PROFILE_LIBRARY}
-                alt="Recommendations and Continue Watching in Plozz on Apple TV" defer="viewport" />
-            </div>
-          </article>
-          <article class="setup-panel sync-panel">
-            <h3><Copy field="syncSettingsTitle" /></h3>
-            <Copy field="syncSettingsBody" optionalTag="p" />
-            <div class="sync-map" role="img" aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad">
-              <SyncCloud aria-hidden="true" />
-              <svg class="sync-routes" viewBox="0 0 320 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <path d="M160 0v4 M160 4c0 31-120 10-120 54 M160 4c0 31-40 10-40 54 M160 4c0 31 40 10 40 54 M160 4c0 31 120 10 120 54" stroke="currentColor" />
-              </svg>
-              <div class="sync-endpoints" aria-hidden="true">
-                <span><SyncTVBox />Apple TV</span>
-                <span><Icon name="ph:laptop" />Mac</span>
-                <span><SyncPhone />iPhone</span>
-                <span><SyncTablet />iPad</span>
-              </div>
-            </div>
-            <details class="sync-signin">
-              <summary><Copy field="syncSignInTitle" /></summary>
-              <p><Copy field="syncSignInBody" /></p>
-            </details>
-          </article>
-        </div>
-      </SectionFrame>
-    </section>
-
-    <section id="profiles" class="band household-band" aria-labelledby="household-heading">
-      <SectionFrame>
-        <div class="band-head">
-          <h2 id="household-heading"><Copy field="householdTitle" /></h2>
-          <Copy field="householdBody" optionalTag="p" />
-          <a class="control-link" href="https://docs.plozz.app/apple-tv-profiles/"><Copy field="householdLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
-        </div>
-        <HouseholdPortraits />
-      </SectionFrame>
-    </section>
-
-    <PageSection id="playback" layout="index" headingId="lossless-audio-passthrough">
-      <Fragment slot="title"><Copy field="passthroughTitle" /></Fragment>
-      <div class="passthrough-copy">
-        <p><Copy field="passthroughBody" /></p>
-        <a class="control-link" href="/apple-tv-audio-passthrough/"><Copy field="passthroughLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
-      </div>
-    </PageSection>
 
     <PageSection id="format-support" headingId="plays-heading">
       <Copy slot="title" field="formatsTitle" />
@@ -216,35 +161,58 @@ const faqLd = {
       <FormatPlate />
     </PageSection>
 
-    <section id="circadian" class="band" aria-labelledby="circadian-heading">
+    <section id="setup" class="band" aria-labelledby="setup-heading">
       <SectionFrame>
-        <div class="slab sky-slab">
-          <div class="band-head sky-caption">
-            <Copy field="nightTitle" optionalTag="span" class="sky-label" />
-            <h2 id="circadian-heading"><Copy field="nightFeatureTitle" /></h2>
+        <h2 class="chapter-label" id="setup-heading"><Copy field="syncTitle" /></h2>
+        <div class="setup-spread">
+          <details name="setup" open>
+            <summary><Copy field="profilesTitle" /></summary>
+            <Copy field="profilesBody" optionalTag="p" />
+            <div class="setup-demo">
+              <Shot name="plozz-demo-tv-store-library" sizes={SETUP_DEMO}
+                alt="Recommendations and Continue Watching in Plozz on Apple TV" defer="viewport" />
+            </div>
+          </details>
+          <details id="profiles" name="setup">
+            <summary><Copy field="householdTitle" /></summary>
+            <Copy field="householdBody" optionalTag="p" />
+            <a class="control-link" href="https://docs.plozz.app/apple-tv-profiles/"><Copy field="householdLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+            <div class="setup-demo"><HouseholdPortraits /></div>
+          </details>
+          <details name="setup">
+            <summary><Copy field="syncSettingsTitle" /></summary>
+            <Copy field="syncSettingsBody" optionalTag="p" />
+            <div class="setup-demo">
+              <div class="sync-map" role="img" aria-label="iCloud sync between Apple TV, Mac, iPhone and iPad">
+                <SyncCloud aria-hidden="true" />
+                <svg class="sync-routes" viewBox="0 0 320 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M160 0v4 M160 4c0 31-120 10-120 54 M160 4c0 31-40 10-40 54 M160 4c0 31 40 10 40 54 M160 4c0 31 120 10 120 54" stroke="currentColor" />
+                </svg>
+                <div class="sync-endpoints" aria-hidden="true">
+                  <span><SyncTVBox />Apple TV</span>
+                  <span><Icon name="ph:laptop" />Mac</span>
+                  <span><SyncPhone />iPhone</span>
+                  <span><SyncTablet />iPad</span>
+                </div>
+              </div>
+            </div>
+            <details class="sync-signin">
+              <summary><Copy field="syncSignInTitle" /></summary>
+              <p><Copy field="syncSignInBody" /></p>
+            </details>
+          </details>
+          <details name="setup" id="circadian" class="sky-slab">
+            <summary><Copy field="nightFeatureTitle" /></summary>
             <Copy field="nightBody" optionalTag="p" />
             <CircadianDial />
-          </div>
-          <div class="cell sky-cell">
-            <CircadianLab />
-          </div>
+            <div class="setup-demo"><CircadianLab /></div>
+          </details>
         </div>
-      </SectionFrame>
-    </section>
-
-    <section class="band included-band" id="included" aria-labelledby="nopay-heading">
-      <SectionFrame>
-        <div class="band-head group-heading">
-          <h2 id="nopay-heading"><Copy field="includedTitle" /></h2>
-        </div>
-
-        <ul class="slab" style="--cols: 2">
+        <ul id="included" class="travel-features">
           {
             included.map(([key, icon]) => (
-              <li class="cell">
-                <span class="cell-icon" aria-hidden="true">
-                  <Icon name={icon} />
-                </span>
+              <li>
+                <Icon name={icon} aria-hidden="true" />
                 <h3><Copy field={`${key}Title`} /></h3>
                 <p><Copy field={`${key}Body`} /></p>
               </li>
@@ -257,14 +225,13 @@ const faqLd = {
     <PageSection id="music" layout="demo" headingId="music-heading">
       <Fragment slot="title"><Copy field="musicTitle" /></Fragment>
       <div slot="intro">
-        <p><Copy field="musicBody" /></p>
-        <p><Copy field="musicAvailability" /></p>
+        <p><Copy field="musicBody" /> <Copy field="musicAvailability" /></p>
         <a class="control-link" href="/features/#music"><Copy field="musicLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
       </div>
       <MusicPreview />
     </PageSection>
 
-    <PageSection id="trackers" headingId="trackers-heading">
+    <PageSection id="trackers" headingId="trackers-heading" layout="index">
       <Copy slot="title" field="trackersTitle" />
       <TrackerList />
     </PageSection>
@@ -275,54 +242,53 @@ const faqLd = {
       <noscript><PlatformLineup /></noscript>
     </PageSection>
 
-    <PageSection id="why-plozz" headingId="mission-heading" layout="index">
-      <Copy slot="title" field="missionTitle" />
-      <div class="mission-note">
-        <Copy field="missionLead" optionalTag="p" class="mission-lead" />
-        <Copy field="missionBody" optionalTag="p" />
-        <Copy field="missionClosing" optionalTag="p" />
-        <Copy field="missionSignature" optionalTag="p" class="mission-signature" />
-      </div>
-    </PageSection>
-
-    <PageSection id="community" headingId="community-heading" layout="showcase">
-      <Copy slot="title" field="communityTitle" />
-      <Copy slot="intro" field="communityBody" optionalTag="p" />
-      <ul class="action-strip" role="list">
-        <li><a href={DISCORD_URL}>
-          <Icon name="simple-icons:discord" aria-hidden="true" />
-          <span><Copy field="communityDiscordLink" /></span>
-        </a></li>
-        <li><a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}>
-          <Icon name="ph:bug-beetle-fill" aria-hidden="true" />
-          <span><Copy field="communityBugLink" /><span class="sr-only"> on GitHub</span></span>
-        </a></li>
-        <li><a href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}>
-          <Icon name="simple-icons:github" aria-hidden="true" />
-          <span><Copy field="communityCodeLink" /><span class="sr-only">: contribution guide</span></span>
-        </a></li>
-      </ul>
-    </PageSection>
-
-    <PageSection class="donate" id="donate" layout="pair" headingId="donate-heading">
-      <Copy slot="title" field="donateTitle" />
-      <p slot="intro"><Copy field="donateBody" /></p>
-      <ul class="donate-amounts">
-        {DONATION_AMOUNTS.map((amount) => (
-          <li>
-            <a href={`${DONATE_URL}?frequency=one-time&amount=${amount}`} target="_blank" rel="noopener">
-              <span class="sr-only">Sponsor </span>${amount}
-            </a>
-          </li>
-        ))}
-        <li>
-          <a class="donate-go" href={DONATE_URL} target="_blank" rel="noopener">
-            Donate<span class="sr-only"> another amount, or monthly</span>
-            <Icon name="ph:arrow-up-right" />
-          </a>
-        </li>
-      </ul>
-    </PageSection>
+    <section class="band" id="why-plozz" aria-labelledby="mission-heading">
+      <SectionFrame class="project-grid">
+        <div class="mission-note">
+          <h2 class="chapter-label" id="mission-heading"><Copy field="missionTitle" /></h2>
+          <Copy field="missionLead" optionalTag="p" class="mission-lead" />
+          <Copy field="missionBody" optionalTag="p" />
+          <Copy field="missionClosing" optionalTag="p" />
+          <Copy field="missionSignature" optionalTag="p" class="mission-signature" />
+        </div>
+        <div id="community">
+          <h2 class="chapter-label"><Copy field="communityTitle" /></h2>
+          <ul class="action-strip" role="list">
+            <li><a href={DISCORD_URL}>
+              <Icon name="simple-icons:discord" aria-hidden="true" />
+              <span><Copy field="communityDiscordLink" /></span>
+            </a></li>
+            <li><a href={`${GITHUB_URL}/issues/new?template=bug_report.yml`}>
+              <Icon name="ph:bug-beetle-fill" aria-hidden="true" />
+              <span><Copy field="communityBugLink" /><span class="sr-only"> on GitHub</span></span>
+            </a></li>
+            <li><a href={`${GITHUB_URL}/blob/main/.github/CONTRIBUTING.md`}>
+              <Icon name="simple-icons:github" aria-hidden="true" />
+              <span><Copy field="communityCodeLink" /><span class="sr-only">: contribution guide</span></span>
+            </a></li>
+          </ul>
+        </div>
+        <div id="donate">
+          <h2 class="chapter-label"><Copy field="donateTitle" /></h2>
+          <p><Copy field="donateBody" /></p>
+          <ul class="donate-amounts">
+            {DONATION_AMOUNTS.map((amount) => (
+              <li>
+                <a href={`${DONATE_URL}?frequency=one-time&amount=${amount}`} target="_blank" rel="noopener">
+                  <span class="sr-only">Sponsor </span>${amount}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="donate-go" href={DONATE_URL} target="_blank" rel="noopener">
+                Donate<span class="sr-only"> another amount, or monthly</span>
+                <Icon name="ph:arrow-up-right" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </SectionFrame>
+    </section>
 
     <FaqSection id="faq">
       <Copy slot="title" field="faqTitle" />
@@ -349,6 +315,19 @@ const faqLd = {
   <script type="application/ld+json" set:html={JSON.stringify(faqLd).replaceAll('<', '\\u003c')} />
   <SiteScripts />
   <script>
+    const setup = document.querySelectorAll<HTMLDetailsElement>('.setup-spread > details');
+    function revealSetup() {
+      for (const item of setup) {
+        if (item.id && location.hash === `#${item.id}`) item.open = true;
+      }
+    }
+    revealSetup();
+    window.addEventListener('hashchange', revealSetup);
+    for (const item of setup) {
+      item.querySelector('summary')!.addEventListener('click', event => {
+        if (item.open && matchMedia('(min-width: 901px)').matches) event.preventDefault();
+      });
+    }
     // Keep the layers of each illustration in sync when it returns to view.
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {

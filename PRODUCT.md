@@ -60,15 +60,12 @@ The whole site uses the same layout system, including the utility pages:
 - Use `HeroIntro` for a small category label with the wordmark’s spectrum,
   a short headline on the left and one supporting sentence on the right.
   Stack them on phones. Put the action under the headline, then the demo.
-  On Home, keep the free, open-source description and one App Store button.
-  Keep the download action a white pill. Layer iPhone and iPad in front of the
-  lower corners of the TV, with the box and remote visible between them.
-  Let the front arc extend below the remote. Keep the sides in place and the edge gently rising and falling.
-  Keep it in the wordmark palette and leave the screens untinted.
-  Let the handhelds drift slowly and independently. Offer a pause
-  control and a matching still for reduced motion.
-  Use the current published app artwork, not older simulator captures, for this hero.
-  Immediately below the devices, show the supported servers once in the
+  On Home, pair the white App Store button with `MacDownload`. Offer the
+  Apple silicon and Intel DMGs directly, with the macOS requirement and beta status.
+  Lead with what Plozz is and where it runs, not a slogan or a demo selector.
+  Keep the device montage on TestFlight
+  with a pause control and a matching still for reduced motion.
+  Immediately below the intro, show the supported servers once in the
   library diagram. Give NAS protocols and live TV their own linked surfaces.
   Keep the hero focused on downloading. Before the optional donation, explain
   why the developer built Plozz in a short signed note. Follow it with a short
@@ -77,15 +74,15 @@ The whole site uses the same layout system, including the utility pages:
 - Use the supplied filled wordmark at the upper left of the navbar. Let its homepage
   pastel bands and pearly highlights meander gently in two dimensions inside
   the fixed letters. Keep some pastel and some pearl visible throughout the drift.
-  Keep the original still artwork for reduced motion. Show Features and Mac directly
-  and group the secondary pages under Resources.
+  Keep the original still artwork for reduced motion. Organize navigation by
+  feature, not platform. Label repository buttons “GitHub” with the GitHub logo.
 - Use rich black, white, and neutral gray as the foundation.
 - In the server diagram, bring feathered white paths to one point. A faint
   white thread connects that point to the wordmark without crowding the letters.
   Only the moving light is colored: the head and tail follow the same curve,
   then carry their pastel into the lettering. Let each letter cast its current
   color outward in a broad, faint glow; no separate drifting shapes. Use
-  neutral surfaces for the drive and broadcast monitor illustrations. Leave
+  a neutral surface for the drive and show four channels for Multiview. Leave
   screens and provider marks untinted.
 - Distinguish media-server support from direct network-share support. For NAS
   owners, lead with 4K Blu-ray remux playback without a media server. Show the
@@ -93,7 +90,7 @@ The whole site uses the same layout system, including the utility pages:
   demonstrate a player feature, such as pre-rolls or dual subtitles.
 - Use authentic provider assets without altering their artwork.
 - Vary section treatment by importance instead of repeating the same container pattern.
-- Use one content width from navigation to footer. Start chapters with a
+- Use a compact full-width navbar and one content width from hero to footer. Start chapters with a
   hairline between the text edges and a short, light mark at the left.
   Leave space between rounded demos and keep plain text unboxed.
 - Keep each heading closer to what it introduces than to the previous section.
@@ -101,12 +98,11 @@ The whole site uses the same layout system, including the utility pages:
   put the title and explanation beside the visual, or directly above it on mobile.
   Reserve the larger gaps for the boundaries between groups. Set section
   titles at roughly twice the size of feature labels rather than shrinking body copy.
-- Pair a real library view with a device sync diagram. Give Apple TV profiles
-  their own section with a small row of full-bleed avatars and photos on the page background.
+- Let visitors switch between the library, Apple TV profiles, iCloud sync
+  and circadian mode in one setup preview. Use a small row of avatars for profiles.
   Keep the glass effect at the rim and mark the active profile with a check. Each tvOS user can
   opt into reopening their last-used Plozz profile; this is not an iCloud
-  setting or a permanent server-user assignment. Follow with a short introduction
-  to lossless audio passthrough and five visual playback examples. Show the
+  setting or a permanent server-user assignment. In the playback examples, show the
   tracks in an MKV beside a playable clip, then HDR, audio and subtitles.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
 - Lead with what sets the free native player apart. Save questions for actual FAQs.

@@ -6,7 +6,9 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
 import PageSection from '../components/PageSection.astro';
 import Shot from '../components/Shot.astro';
-import { GITHUB_URL, SITE, SOFTWARE_LD } from '../data/site';
+import MacDownload from '../components/MacDownload.astro';
+import { Icon } from 'astro-icon/components';
+import { GITHUB_URL, MAC_INSTALLERS, SITE, SOFTWARE_LD } from '../data/site';
 
 const description = 'A free, open-source media player built for macOS. Open local files, stream from your NAS or media servers, play music and watch live TV.';
 const mac = {
@@ -16,8 +18,8 @@ const mac = {
   description,
   url: `${SITE}/mac/`,
   '@id': `${SITE}/mac/#app`,
-  downloadUrl: `${SITE}/testflight/#mac`,
-  installUrl: `${SITE}/testflight/#mac`,
+  downloadUrl: MAC_INSTALLERS.map(({ href }) => href),
+  installUrl: `${SITE}/mac/`,
   sameAs: [GITHUB_URL],
 };
 ---
@@ -29,8 +31,8 @@ const mac = {
     <PageHero category="Desktop" title="Plozz for Mac"
       lead="A free, open-source macOS player for local files, NAS libraries and live TV.">
       <Fragment slot="actions">
-        <a class="btn btn-primary btn-lg" href="/testflight/#mac">Get Plozz for Mac</a>
-        <a class="btn btn-light btn-lg" href={GITHUB_URL}>View source</a>
+        <MacDownload primary />
+        <a class="btn btn-light btn-lg" href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
       </Fragment>
       <Shot slot="artwork" name="plozz-demo-mac-detail" class="mac-window"
         alt="Movie details and playback controls in the native Plozz Mac app"

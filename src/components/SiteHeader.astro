@@ -20,7 +20,8 @@ const current = (href: string) => path === href ? 'page' : undefined;
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a class="nav-link" href={FEATURES_LINK.href} aria-current={current(FEATURES_LINK.href)}>{FEATURES_LINK.label}</a>
-      <a class="nav-link" href="/mac/" aria-current={current('/mac/')}>Mac</a>
+      <a class="nav-link wide-link" href="/live-tv/" aria-current={current('/live-tv/')}>Live TV</a>
+      <a class="nav-link wide-link" href="/formats/" aria-current={current('/formats/')}>Formats</a>
       <details class="nav-resources">
         <summary>Resources</summary>
         <div class="resource-panel">
@@ -28,7 +29,11 @@ const current = (href: string) => path === href ? 'page' : undefined;
             <div>
               <p>{label}</p>
               <ul aria-label={label}>
-                {links.map(({ href, label }) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}
+                {links.map(({ href, label }) => (
+                  <li class:list={{ 'compact-link': href === '/live-tv/' || href === '/formats/' }}>
+                    <a href={href} aria-current={current(href)}>{label}</a>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
@@ -48,16 +53,15 @@ const current = (href: string) => path === href ? 'page' : undefined;
 </header>
 
 <script>
-  const resources = document.querySelector<HTMLDetailsElement>('.nav-resources');
-  if (resources) {
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('.nav-resources, .mac-download')) {
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && resources.open) {
-        resources.open = false;
-        resources.querySelector('summary')?.focus();
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
       }
     });
     const dismissOutside = (event: Event) => {
-      if (resources.open && event.target instanceof Node && !resources.contains(event.target)) resources.open = false;
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
     };
     document.addEventListener('click', dismissOutside);
     document.addEventListener('focusin', dismissOutside);

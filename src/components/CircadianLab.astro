@@ -1,7 +1,6 @@
 ---
-/** Just the screen. The dial that explains it lives in the next cell. */
 import Shot from './Shot.astro';
-import { FIGURE } from '../data/imageSizes';
+import { SETUP_DEMO } from '../data/imageSizes';
 ---
 
 <div class="sky">
@@ -9,7 +8,7 @@ import { FIGURE } from '../data/imageSizes';
     <Shot
       name="plozz-demo-tv-store-spring"
       alt="The Plozz Home screen featuring Spring, warming and dimming as evening falls"
-      sizes={FIGURE}
+      sizes={SETUP_DEMO}
       fetchpriority="low"
       defer="viewport"
     />
