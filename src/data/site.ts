@@ -31,11 +31,22 @@ export const SOFTWARE_LD = {
 };
 
 export const FEATURES_LINK = { href: '/features/', label: 'Features' };
-export const PLAYBACK_LINKS = [
+export const FEATURE_CHAPTERS = {
+  library: { label: 'Connections', chapter: 'Setup & connections' },
+  profiles: { label: 'Profiles & Home', chapter: 'Profiles & personalization' },
+  discovery: { label: 'Discovery', chapter: 'Discovery & browsing' },
+  history: { label: 'History & lists', chapter: 'Watch history, lists & tracking' },
+  playback: { label: 'Playback', chapter: 'Playback & entertainment' },
+  devices: { label: 'Device support', chapter: 'Device integration & support' },
+};
+export const FEATURE_LINKS = Object.entries(FEATURE_CHAPTERS).map(([id, { label }]) => ({
+  href: `/features/#${id}`, label,
+}));
+export const SOURCE_LINKS = [
   { href: '/network-shares/', label: 'Network shares' },
   { href: '/live-tv/', label: 'Live TV' },
-  { href: '/formats/', label: 'Formats' },
 ];
+export const PLAYBACK_LINKS = [...SOURCE_LINKS, { href: '/formats/', label: 'Formats' }];
 export const RESOURCE_GROUPS = [
   { label: 'Project', links: [
     { href: DOCS_URL, label: 'Docs' },
@@ -45,11 +56,17 @@ export const RESOURCE_GROUPS = [
 ];
 export const NAV_LINKS = [FEATURES_LINK, ...PLAYBACK_LINKS, ...RESOURCE_GROUPS.flatMap(group => group.links)];
 
+export const SERVER_MARKS = {
+  jellyfin: '/providers/jellyfin.svg',
+  plex: '/providers/plex.svg',
+  emby: '/providers/emby.png',
+  silo: '/providers/silo.svg',
+};
 export const SERVER_LINKS = [
-  { href: '/jellyfin/', label: 'Jellyfin' },
-  { href: '/plex/', label: 'Plex' },
-  { href: '/emby/', label: 'Emby' },
-  { href: '/silo/', label: 'Silo' },
+  { href: '/jellyfin/', label: 'Jellyfin', mark: SERVER_MARKS.jellyfin },
+  { href: '/plex/', label: 'Plex', mark: SERVER_MARKS.plex },
+  { href: '/emby/', label: 'Emby', mark: SERVER_MARKS.emby },
+  { href: '/silo/', label: 'Silo', mark: SERVER_MARKS.silo },
 ];
 
 /**

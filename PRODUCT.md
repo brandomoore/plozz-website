@@ -63,11 +63,12 @@ The whole site uses the same layout system, including the utility pages:
   On Home, pair the white App Store button with `MacDownload`. Offer the
   Apple silicon and Intel DMGs directly, with the macOS requirement and beta status.
   Lead with what Plozz is and where it runs, not a slogan or a demo selector.
-  Keep the device montage on TestFlight
+  Keep the device montage on Features and TestFlight
   with a pause control and a matching still for reduced motion.
-  Follow the intro with five playback examples: the library diagram, a NAS
-  file, Multiview, a playable codec sample and an MKV timeline. Keep the
-  examples compact and let the timeline span two columns on desktop.
+  Follow the intro with six sources around a playable Plozz record. Show
+  network storage and Multiview side by side. Let visitors search across
+  sample sources and change a Watchlist. Keep playback examples together.
+  Use the app feature map’s six viewer tasks for Features and navigation.
   Keep the hero focused on downloading. Before the optional donation, explain
   why the developer built Plozz in a short signed note. Follow it with a short
   invitation to vote on ideas in Discord, report a bug, or contribute on GitHub.
@@ -78,18 +79,14 @@ The whole site uses the same layout system, including the utility pages:
   Keep the original still artwork for reduced motion. Organize navigation by
   feature, not platform. Label repository buttons “GitHub” with the GitHub logo.
 - Use rich black, white, and neutral gray as the foundation.
-- In the server diagram, bring feathered white paths to one point. A faint
-  white thread connects that point to the wordmark without crowding the letters.
-  Only the moving light is colored: the head and tail follow the same curve,
-  then carry their pastel into the lettering. Let each letter cast its current
-  color outward in a broad, faint glow; no separate drifting shapes. Use
-  a neutral surface for the drive and show four channels for Multiview. Leave
-  screens and provider marks untinted.
+- Keep the wordmark in color. Use neutral controls and source marks, with
+  separate paths that respond to hover and keyboard focus. Keep the original
+  color of app captures. Show four channels for Multiview.
 - Distinguish media-server support from direct network-share support. For NAS
   owners, lead with 4K Blu-ray remux playback without a media server. Show the
   NAS alongside the Plozz library on Apple TV. Use clips only when they
   demonstrate a player feature, such as pre-rolls or dual subtitles.
-- Use authentic provider assets without altering their artwork.
+- Use authentic provider assets; keep the source files intact.
 - Vary section treatment by importance instead of repeating the same container pattern.
 - Use a compact full-width navbar and one content width from hero to footer. Start chapters with a
   hairline between the text edges and a short, light mark at the left.
@@ -233,7 +230,9 @@ watchlists, Seerr season requests, collections/extras, Live TV where supported,
 profile-scoped presentation, dual subtitles, themes/layout and circadian mode.
 Plozz profiles do not replace server users or their restrictions/history.
 Present music as a shared feature on Apple TV, Mac, iPhone and iPad, not a
-Mac exclusive. Don't label the iPhone and iPad music player as beta. Music libraries
+Mac exclusive. Note that music on iPhone and iPad requires
+[TestFlight](https://github.com/brandomoore/Plozz/blob/4ca3c6d3dbdc7f17704b753abf980c2b44a37a8e/Sources/AppShelliOS/PlozziOSAppModel.swift#L78)
+for public testers. Music libraries
 use Plex/Jellyfin/Emby, not Silo or shares. On Mac,
 [Navidrome setup is debug-only](https://github.com/brandomoore/Plozz/blob/125ae1d21e38a26f21952460d01ba2806a12b5b5/Sources/AppShellMac/MacOnboarding.swift#L211-L217).
 Describe the Apple Music comparison as interface familiarity, not integration.

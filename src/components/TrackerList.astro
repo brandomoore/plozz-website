@@ -65,7 +65,7 @@ const { detailed = false } = Astro.props;
     scroll-margin-top: calc(var(--site-header-height) + var(--heading-gap));
   }
   .tracker-details li:target h3 { text-decoration: underline; text-underline-offset: .2em; }
-  .tracker-details img { flex: none; }
+  .tracker-details img { flex: none; filter: grayscale(1); }
   .tracker-details h3 { margin: 0; font: var(--w-strong) var(--label-size)/1.4 var(--font); }
   .tracker-details p { margin: 6px 0 0; color: var(--text-muted); line-height: 1.5; font-size: .9375rem; text-wrap: pretty; }
   @media (width < 1024px) {

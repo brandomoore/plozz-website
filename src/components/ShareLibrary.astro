@@ -2,7 +2,10 @@
 import Shot from './Shot.astro';
 import nas from '../assets/hero/nas.svg';
 import kit from '../assets/hero/studio-hardware.webp';
+import { SERVER_MARKS } from '../data/site';
 import '../styles/tv-frame.css';
+interface Props { lazy?: boolean; server?: keyof typeof SERVER_MARKS }
+const { lazy = false, server } = Astro.props;
 ---
 
 <figure class="tv-stage" data-frame="tv">
@@ -10,11 +13,13 @@ import '../styles/tv-frame.css';
     <Shot
       name="plozz-demo-tv-store-library"
       alt="Plozz on Apple TV showing the library and Continue Watching row"
-      sizes="(max-width: 639px) calc(88vw - 35px), min(78vw, 563px)"
-      loading="eager" fetchpriority="high"
+      sizes={lazy ? 'min(78vw, 361px)' : '(max-width: 639px) calc(88vw - 35px), min(78vw, 563px)'}
+      loading={lazy ? 'lazy' : 'eager'} fetchpriority={lazy ? 'auto' : 'high'}
     />
   </div>
-  <img class="nas" src={nas.src} width={nas.width} height={nas.height} alt="Four-bay NAS" />
+  {server ? <div class="server">
+    <img src={SERVER_MARKS[server]} alt="" />{server === 'silo' && 'Silo'}
+  </div> : <img class="nas" src={nas.src} width={nas.width} height={nas.height} alt="Four-bay NAS" />}
   <img class="kit" src={kit.src} width={kit.width} height={kit.height} alt="Apple TV and remote" />
 </figure>
 
@@ -59,5 +64,13 @@ import '../styles/tv-frame.css';
   }
   .nas, .kit { position: absolute; height: auto; filter: drop-shadow(0 1cqw 1.2cqw #000b); }
   .nas { width: 29%; bottom: 0; left: 0; }
+  .server {
+    position: absolute; inset: auto auto 5% 1%; width: 30%; aspect-ratio: 2;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 3cqi; border: 1px solid #ffffff32; background: linear-gradient(135deg,#282828,#101010);
+    font-size: 4cqi; box-shadow: 0 2cqi 3cqi #000b;
+  }
+  .server img { height: 6cqi; max-width: 77%; object-fit: contain; filter: grayscale(1) brightness(1.6); }
+  .server img[src$="silo.svg"] { margin-inline: -1.4cqi; }
   .kit { width: 36%; bottom: 0; right: 5%; }
 </style>

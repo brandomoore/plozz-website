@@ -19,7 +19,9 @@ import Shot from "../components/Shot.astro";
 import MusicPreview from "../components/MusicPreview.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
-import { clips } from "../data/previewClips";
+import Multiview from "../components/Multiview.astro";
+import ShareLibrary from "../components/ShareLibrary.astro";
+import LibraryStories from "../components/LibraryStories.astro";
 import HeroIntro from "../components/HeroIntro.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import TrackerList from "../components/TrackerList.astro";
@@ -35,10 +37,6 @@ import { GITHUB_URL, DONATE_URL, DISCORD_URL, SITE, SOFTWARE_LD } from "../data/
 import copy from "../data/home-copy.json";
 import { faqs } from "../data/faqs";
 import { SOCIAL_IMAGE_PATH } from "../data/brand";
-
-const included = [
-  ['airplay', 'ph:airplay'], ['offline', 'ph:download-simple'],
-] as const;
 
 const softwareLd = {
   ...SOFTWARE_LD,
@@ -60,7 +58,7 @@ const softwareLd = {
     "Dual subtitles, themes, per-profile settings and circadian mode",
     "IPTV via M3U playlists or Xtream accounts, XMLTV guides, authorized server channels and scheduled library channels",
     "Live TV guide, search, favorites, recently watched channels and up to four-channel Multiview",
-    "Music from Plex, Jellyfin and Emby with a playback queue and synced lyrics on Apple TV, Mac, iPhone and iPad",
+    "Music from Plex, Jellyfin and Emby with a playback queue and synced lyrics on Apple TV and Mac, plus iPhone and iPad via TestFlight",
     "Native macOS player with local files and desktop widgets",
   ],
   image: `${SITE}${SOCIAL_IMAGE_PATH}`,
@@ -106,7 +104,7 @@ const faqLd = {
 
 <Layout
   title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad"
-  description="Play movies, music and IPTV / Live TV on Apple TV, Mac, iPhone and iPad. Stream 4K MKV remuxes from a NAS, Plex, Jellyfin, Emby or Silo. Free and open source."
+  description="Play movies and IPTV / Live TV on Apple TV, Mac, iPhone and iPad. Stream 4K MKV remuxes from a NAS, Plex, Jellyfin, Emby or Silo. Free and open source."
 >
   <SiteHeader {wordmarkPaint} />
   <main class="homepage-content">
@@ -118,63 +116,36 @@ const faqLd = {
           <DownloadButton />
           <MacDownload />
         </HeroIntro>
+        <Confluence />
       </SectionFrame>
     </section>
 
     <div class="feature-grid">
-    <section id="sources" class="source-grid" aria-labelledby="merge-heading">
-      <SectionFrame class="source-spread">
-        <h2 class="chapter-label" id="merge-heading"><Copy field="sourcesTitle" /></h2>
-        <div class="source-figure">
-          <div class="source-intro">
-            <h3><Copy field="libraryTitle" /><span>Home</span></h3>
-            <Copy field="libraryBody" optionalTag="p" />
-          </div>
-          <Confluence />
-        </div>
-        <a class="source-detail" href="/network-shares/">
-          <h3><Copy field="sharesTitle" /><span>NAS</span></h3>
+    <PageSection id="connections" headingId="merge-heading" class="band">
+      <Copy slot="title" field="libraryTitle" />
+      <a slot="intro" class="control-link" href="/features/#library"><Copy field="sourcesTitle" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      <div class="connections">
+        <article>
+          <h3><Copy field="sharesTitle" /></h3>
           <Copy field="sharesBody" optionalTag="p" />
-          <div class="source-visual">
-            <div class="share-path" aria-hidden="true">
-              <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
-              NAS <Icon name="ph:caret-right" /> Movies
-            </div>
-            <div class="file-track" aria-hidden="true">
-              <Icon name="ph:file-video" />
-              <span>Sol Levante.mkv<small>4K · HDR</small></span>
-              <Icon name="ph:play-fill" />
-            </div>
-            <small>SMB · NFS · WebDAV · SFTP · FTP</small>
-          </div>
-          <span class="source-link"><Copy field="sharesLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></span>
-        </a>
-        <a class="source-detail" href="/live-tv/">
-          <h3><Copy field="liveTitle" /><span>IPTV</span></h3>
+          <a class="control-link" href="/network-shares/"><Copy field="sharesLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+          <ShareLibrary lazy />
+        </article>
+        <article>
+          <h3><Copy field="liveTitle" /></h3>
           <Copy field="liveBody" optionalTag="p" />
-          <div class="source-visual" aria-hidden="true">
-            <div class="channel-caption"><Icon name="ph:squares-four" /> Multiview</div>
-            <div class="channel-grid">
-              {[clips.artemis, clips.helheim, clips.aurora, clips.poralia].map(({ poster }, index) => (
-                <div>
-                  <img src={poster} alt="" loading="lazy" />
-                  {index === 0 && <Icon name="ph:speaker-high-fill" />}
-                </div>
-              ))}
-            </div>
-          </div>
-          <span class="source-link"><Copy field="liveLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></span>
-        </a>
-      </SectionFrame>
-    </section>
-
-    <PageSection id="format-support" headingId="plays-heading">
-      <FormatPlate />
+          <a class="control-link" href="/live-tv/"><Copy field="liveLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+          <Multiview />
+        </article>
+      </div>
     </PageSection>
 
     <section id="setup" class="band" aria-labelledby="setup-heading">
       <SectionFrame>
-        <h2 class="chapter-label" id="setup-heading"><Copy field="syncTitle" /></h2>
+        <div class="section-intro">
+          <h2 id="setup-heading"><Copy field="syncTitle" /></h2>
+          <a class="control-link" href="/features/#profiles">Profiles and appearance<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+        </div>
         <div class="setup-spread">
           <details name="setup" open>
             <summary><Copy field="profilesTitle" /></summary>
@@ -219,19 +190,28 @@ const faqLd = {
             <div class="setup-demo"><CircadianLab /></div>
           </details>
         </div>
-        <ul id="included" class="travel-features">
-          {
-            included.map(([key, icon]) => (
-              <li>
-                <Icon name={icon} aria-hidden="true" />
-                <h3><Copy field={`${key}Title`} /></h3>
-                <p><Copy field={`${key}Body`} /></p>
-              </li>
-            ))
-          }
-        </ul>
       </SectionFrame>
     </section>
+
+    <PageSection id="discovery" title="Find a movie across libraries." headingId="discovery-heading">
+      <a slot="intro" class="control-link" href="/features/#discovery">Search and requests<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      <LibraryStories />
+    </PageSection>
+
+    <PageSection id="trackers" headingId="trackers-heading" layout="index">
+      <Copy slot="title" field="trackersTitle" />
+      <Fragment slot="intro">
+        <p>Choose where each profile shares watch history and ratings.</p>
+        <a class="control-link" href="/features/#history">Watchlist and trackers<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      </Fragment>
+      <TrackerList />
+    </PageSection>
+
+    <PageSection id="format-support" headingId="plays-heading">
+      <Copy slot="title" field="formatsTitle" />
+      <a slot="intro" class="control-link" href="/formats/"><Copy field="formatListLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      <FormatPlate />
+    </PageSection>
 
     <PageSection id="music" layout="demo" headingId="music-heading">
       <Fragment slot="title"><Copy field="musicTitle" /></Fragment>
@@ -242,13 +222,12 @@ const faqLd = {
       <MusicPreview />
     </PageSection>
 
-    <PageSection id="trackers" headingId="trackers-heading" layout="index">
-      <Copy slot="title" field="trackersTitle" />
-      <TrackerList />
-    </PageSection>
-
     <PageSection id="platforms" headingId="platforms-heading">
       <Copy slot="title" field="platformsTitle" />
+      <div slot="intro" id="included">
+        <p><Copy field="offlineBody" /> <Copy field="airplayBody" /></p>
+        <a class="control-link" href="/features/#devices">Device features<Icon name="ph:arrow-right" aria-hidden="true" /></a>
+      </div>
       <PlatformPreview />
       <noscript><PlatformLineup /></noscript>
     </PageSection>
@@ -345,6 +324,26 @@ const faqLd = {
         entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting);
       }
     }, { rootMargin: '120px' });
-    document.querySelectorAll('.animated-mark, .confluence-stage, .sky-slab').forEach(el => observer.observe(el));
+    document.querySelectorAll('.animated-mark, .sky-slab').forEach(el => observer.observe(el));
   </script>
 </Layout>
+
+<style>
+  .homepage-content :global(.section-intro:has(> .control-link)) {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px;
+  }
+  .homepage-content :global(.section-intro > .control-link) { margin: 0; }
+  .homepage-content :global(.control-link svg) { width: 16px; height: 16px; }
+  .connections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--guide-gap); }
+  article {
+    display: flex; flex-direction: column; align-items: start;
+    padding: var(--card-inset); background: var(--tile); border-radius: var(--guide-radius);
+  }
+  h3 { font: 520 1.5rem/1.2 var(--font); letter-spacing: var(--track-heading); }
+  article :global(p) { font-size: .9375rem; line-height: 1.55; color: var(--text-muted); max-width: 42ch; margin-top: 12px; }
+  article .control-link { margin-bottom: 24px; }
+  article :global(:is(.multiview,.tv-stage):last-child) { margin-top: auto; align-self: center; width: min(100%, 410px); }
+  @media (width < 930px) {
+    .connections { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

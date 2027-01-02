@@ -390,6 +390,11 @@ the same file. Keep TestFlight explicitly secondary; do not redirect the beta
 page to the store or describe the released app as beta-only.
 
 [`src/pages/features.astro`](src/pages/features.astro) is the visual product tour.
+Its six viewer tasks follow the [app feature map](https://github.com/brandomoore/Plozz/blob/main/docs/features/README.md).
+`FEATURE_CHAPTERS` supplies the Resources menu, tour labels and footer links.
+The homepage record and the music preview share one player. Only a visitor's
+play action loads audio. The sample Search and Watchlist use local preview data;
+selections don’t leave the page.
 Keep incoming links to features and tracker entries working without an in-page
 jump menu. The full subtitle editor lives here; server pages show shorter examples.
 Use real, credited media for playback and episode previews and original vector art
@@ -406,9 +411,9 @@ photograph, not a Dolby Vision output test. The surround image is an offscreen
 render of Plozz’s [native speaker test](https://github.com/brandomoore/Plozz/blob/b237dd1e3e4d5137334e17bd85e450f89ad7f59b/Sources/FeatureSettings/SpatialStageView.swift)
 using `SpatialStage.metal` and the `Room-lpcm.rms` 7.1 levels at 20.96 seconds.
 
-On [`/network-shares/`](src/pages/network-shares.astro), `ShareLibrary` lets
-visitors select a sample MKV to preview a credited film still. The thumbnail
-and backdrop share one image URL. The subtitle demo uses the actual WebVTT filenames as
+On [`/network-shares/`](src/pages/network-shares.astro), `ShareLibrary` shows
+the reviewed Apple TV library with a NAS. Server guides pair the same hardware
+with their provider instead. The subtitle demo uses the actual WebVTT filenames as
 switch labels so visitors can try either track or both together.
 
 [`src/pages/infuse-alternative.astro`](src/pages/infuse-alternative.astro) is the

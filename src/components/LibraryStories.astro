@@ -1,0 +1,104 @@
+---
+import { Icon } from 'astro-icon/components';
+import { clips } from '../data/previewClips';
+
+const titles = [
+  { ...clips.nocturne, source: 'Plex, Jellyfin' },
+  { ...clips.artemis, source: 'Network share' },
+  { ...clips.helheim, source: 'Emby' },
+];
+---
+
+<div class="library-stories" role="group" aria-label="Try Search and Watchlist with three sample titles">
+  <article>
+    <h3>Search</h3>
+    <p>See one result for matching copies, with every source listed.</p>
+    <label hidden>
+      <Icon name="ph:magnifying-glass" aria-hidden="true" />
+      <input type="search" placeholder="Search this library" aria-label="Search sample titles" />
+    </label>
+    <ul role="list">
+      {titles.map(({ label, source, poster }, i) => (
+        <li>
+          <img src={poster} alt="" loading="lazy" width="72" height="42" />
+          <div>{label}<small>{source}</small></div>
+          <button type="button" hidden aria-label={`${label} on Watchlist`} aria-pressed={i === 0}>
+            <Icon name="ph:plus" aria-hidden="true" />
+            <Icon name="ph:check" aria-hidden="true" />
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="no-match" role="status" hidden>No matches. <a href="/features/#what-if-i-don-t-have-it-yet">Explore requests</a></p>
+  </article>
+  <article>
+    <h3>Watchlist</h3>
+    <p>Save a title for later, even if it isn’t in a library yet.</p>
+    <div class="saved" aria-live="polite">
+      {titles.map(({ label, poster }, i) => (
+        <figure hidden={i !== 0}>
+          <img src={poster} alt="" loading="lazy" />
+          <figcaption><Icon name="ph:bookmark-simple-fill" aria-hidden="true" />{label}</figcaption>
+        </figure>
+      ))}
+      <p hidden>Add a title from Search.</p>
+    </div>
+  </article>
+</div>
+
+<script>
+  for (const preview of document.querySelectorAll<HTMLElement>('.library-stories')) {
+    const input = preview.querySelector('input')!;
+    const rows = Array.from(preview.querySelectorAll('li'));
+    const cards = preview.querySelectorAll('figure');
+    input.parentElement!.hidden = false;
+    input.addEventListener('input', () => {
+      const term = input.value.trim().toLowerCase();
+      for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(term);
+      preview.querySelector<HTMLElement>('.no-match')!.hidden = rows.some(row => !row.hidden);
+    });
+    rows.forEach((row, index) => {
+      const button = row.querySelector('button')!;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const card = cards[index];
+        card.hidden = !card.hidden;
+        button.setAttribute('aria-pressed', String(!card.hidden));
+        preview.querySelector<HTMLElement>('.saved p')!.hidden = !!preview.querySelector('figure:not([hidden])');
+      });
+    });
+  }
+</script>
+
+<style>
+  .library-stories { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--guide-gap); }
+  article { display: flex; flex-direction: column; background: var(--tile); border-radius: var(--guide-radius); padding: var(--card-inset); }
+  h3 { font: 520 1.5rem/1.2 var(--font); letter-spacing: var(--track-heading); }
+  p { font-size: .9375rem; color: var(--text-muted); margin: 12px 0 32px; max-width: 39ch; text-wrap: pretty; }
+  label:not([hidden]), li:not([hidden]), figcaption, button:not([hidden]) { display: flex; align-items: center; gap: 12px; }
+  label { border: 1px solid var(--border); background: var(--bg-elev); border-radius: var(--r-pill); padding-inline: 16px; }
+  label:focus-within, button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  input { background: transparent; color: inherit; font: inherit; border: none; outline: none; width: 100%; min-width: 0; height: 44px; }
+  input::placeholder, small { color: var(--text-muted); }
+  ul { margin: 12px 0 0; list-style: none; }
+  li { padding-block: 10px; font-size: .9375rem; }
+  li + li { border-top: 1px solid var(--rule); }
+  li img { border-radius: 7px; object-fit: cover; }
+  small { display: block; }
+  button { border: 0; color: inherit; background: var(--bg-card); border-radius: 50%; width: 44px; height: 44px; margin-left: auto; justify-content: center; cursor: pointer; }
+  button:hover { background: var(--border-bright); }
+  button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+  button[aria-pressed=true] :global(svg:first-child), button[aria-pressed=false] :global(svg:last-child) { display: none; }
+  :global(.library-stories svg) { width: 18px; height: 18px; flex: none; }
+  .saved { display: flex; flex: 1; align-items: stretch; gap: 8px; min-height: 200px; }
+  figure { position: relative; margin: 0; flex: 1; min-width: 0; border-radius: var(--r-sm); overflow: hidden; background: black; }
+  figure img { position: absolute; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(black 45%, #0004); }
+  figcaption { position: absolute; left: 8%; bottom: 8%; gap: 6px; font-weight: 600; font-size: .875rem; }
+  .saved p { margin: auto; }
+  @media (width < 850px) { .library-stories { grid-template-columns: minmax(0,1fr); } }
+  @media (width < 540px), (850px <= width < 1040px) {
+    .saved:has(figure:not([hidden]) ~ figure:not([hidden])) { flex-direction: column; }
+    figure { min-height: 100px; }
+    li img { width: 52px; height: 36px; }
+  }
+</style>

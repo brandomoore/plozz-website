@@ -12,7 +12,7 @@ const { primary = false } = Astro.props;
       <rect x="2" y="3" width="20" height="14" rx="2.5" />
       <path d="M12 17v4m-4 0h8M12 6.5v7m-3-3 3 3 3-3" />
     </svg>
-    Get Plozz for Mac
+    <span><span class="prefix">Get </span>Plozz for Mac</span>
     <Icon name="ph:caret-down" aria-hidden="true" />
   </summary>
   <div class="installers">
@@ -34,6 +34,9 @@ const { primary = false } = Astro.props;
   summary::-webkit-details-marker { display: none; }
   summary :global(svg:last-child) { width: 14px; height: 14px; }
   details[open] summary :global(svg:last-child) { rotate: 180deg; }
+  @media (width < 360px) {
+    summary .prefix, summary :global(svg:first-child) { display: none; }
+  }
   .installers {
     position: absolute; z-index: 5; inset: calc(100% + 8px) auto auto 0;
     width: min(288px, 100vw - 40px); padding: 10px;

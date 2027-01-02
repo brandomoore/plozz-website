@@ -4,12 +4,14 @@ interface Props {
   id?: string;
   class?: string;
   layout?: 'stack' | 'index' | 'pair' | 'showcase' | 'demo';
+  chapter?: string;
   title?: string;
   headingId?: string;
 }
-const { id, class: className, layout = 'stack', title, headingId } = Astro.props;
+const { id, class: className, layout = 'stack', chapter, title, headingId } = Astro.props;
 ---
 <section id={id} class:list={['page-section', className]} aria-labelledby={headingId}>
+  {chapter && <SectionFrame class="chapter-label">{chapter}</SectionFrame>}
   <SectionFrame class={`layout-${layout}`}>
     {(title || Astro.slots.has('title')) && (
       <div class="section-intro">

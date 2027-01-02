@@ -4,6 +4,9 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteScripts from '../components/SiteScripts.astro';
 import PageHero from '../components/PageHero.astro';
+import HeroDevices from '../components/HeroDevices.astro';
+import LibraryPreview from '../components/LibraryPreview.astro';
+import { Icon } from 'astro-icon/components';
 import PageSection from '../components/PageSection.astro';
 import SectionFrame from '../components/SectionFrame.astro';
 import FilmPreview from '../components/FilmPreview.astro';
@@ -21,17 +24,24 @@ import Closer from '../components/Closer.astro';
 import phone from '../assets/hero/iphone-screen.webp';
 import tablet from '../assets/hero/ipad-screen.webp';
 import { clips } from '../data/previewClips';
-import { DOCS_URL, SOFTWARE_LD } from '../data/site';
+import { DOCS_URL, FEATURE_CHAPTERS, SERVER_LINKS, SOFTWARE_LD } from '../data/site';
 import '../styles/features.css';
 
 const title = 'Plozz features — Free native media player for Apple TV, Mac, iPhone and iPad';
 const description =
-  'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. Stream music from Plex, Jellyfin or Emby. Free on Apple TV, Mac, iPhone and iPad.';
+  'Search across libraries and play 4K remuxes with pre-roll trailers and dual subtitles. Free on Apple TV, Mac, iPhone and iPad.';
 const playback = [
   { id: 'picture', title: '4K direct play', detail: 'Play MKV in Dolby Vision, HDR10+ or HLG on compatible displays.' },
   { id: 'audio', title: 'HDMI passthrough', detail: 'Receiver decoding for TrueHD and DTS-HD MA (experimental Apple TV beta).' },
   { id: 'disc', title: 'Blu-ray & DVD', detail: 'Jump to chapters in decrypted disc images and Blu-ray folders.' },
 ] as const;
+const connections = [
+  ...SERVER_LINKS,
+  { label: 'Network shares', href: '/network-shares/', icon: 'ph:folder-open' },
+  { label: 'Live TV and IPTV', href: '/live-tv/', icon: 'ph:broadcast' },
+  { label: 'Music', href: '/features/#music', icon: 'ph:music-notes' },
+  { label: 'Local files on Mac', href: '/mac/', icon: 'ph:file-video' },
+];
 ---
 
 <Layout {title} {description}>
@@ -40,13 +50,83 @@ const playback = [
   <main class="features">
     <PageHero
       category="Features"
-      title="One native player. Completely free."
+      title="A free native player for your library."
       lead="Combine Plex, Jellyfin, Emby, Silo, network shares and IPTV on Apple TV, Mac, iPhone and iPad."
     >
-      <FilmPreview mode="cinema" {...clips.cinema} />
+      <HeroDevices slot="artwork" />
     </PageHero>
 
-    <PageSection id="playback" layout="demo" headingId="does-everything-need-transcoding" title="Built for 4K Blu-ray remuxes">
+    <PageSection chapter={FEATURE_CHAPTERS.library.chapter} id="library" layout="index"
+      title="Bring your sources together." headingId="can-i-find-things-across-my-servers">
+      <Fragment slot="intro">
+        <p>Choose the libraries each profile can browse, or play files straight from a NAS.</p>
+        <a class="feature-link" href={`${DOCS_URL}/servers/`}>Setup guide</a>
+      </Fragment>
+      <div class="connection-list">
+        {connections.map(source => (
+          <a href={source.href}>
+            {'mark' in source ? (
+              source.label === 'Silo' ? <><img src={source.mark} alt="" />Silo</> : <img src={source.mark} alt={source.label} />
+            ) : <><Icon name={source.icon} aria-hidden="true" />{source.label}</>}
+            <Icon name="ph:arrow-right" aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </PageSection>
+
+    <PageSection chapter={FEATURE_CHAPTERS.profiles.chapter} id="profiles" layout="demo"
+      title="Build a Home screen for each viewer." headingId="custom-rows">
+      <div slot="intro">
+        <p>Mix libraries in custom rows, rearrange them and choose a theme.</p>
+        <p>Limit libraries with <a href={`${DOCS_URL}/parental-controls/`}>Kids profiles</a> and protect household changes with a PIN.</p>
+      </div>
+      <div class="feature-labs">
+        <article id="can-i-fit-more-on-screen">
+          <div class="showcase-surface"><DensityLab /></div>
+          <h3>Poster size</h3>
+          <p>Fit more titles in each row.</p>
+        </article>
+        <article id="will-it-spoil-the-next-episode">
+          <div class="showcase-surface"><SpoilerLab /></div>
+          <h3>Spoiler protection</h3>
+          <p>Hide unwatched episode titles, stills and descriptions.</p>
+        </article>
+      </div>
+    </PageSection>
+
+    <PageSection chapter={FEATURE_CHAPTERS.discovery.chapter} id="discovery" layout="demo"
+      title="Search across servers." headingId="search-across-servers">
+      <p slot="intro">Matching copies share one result. Choose where to play it.</p>
+      <div class="library-tools" id="requests">
+        <div id="what-if-i-don-t-have-it-yet">
+          <MediaArt type="request" />
+          <h3>Requests</h3>
+          <p><a href={`${DOCS_URL}/media-requests/`}>Request a movie or missing season</a> through Seerr or an authorized Silo server.</p>
+        </div>
+        <div>
+          <MediaArt type="upcoming" />
+          <h3>Upcoming</h3>
+          <p>See when your next episode airs or a movie comes out digitally.</p>
+        </div>
+        <div id="which-ratings-do-i-see">
+          <MediaArt type="ratings" />
+          <h3>Custom ratings</h3>
+          <p>Reorder scores or hide them until the credits.</p>
+        </div>
+      </div>
+    </PageSection>
+
+    <PageSection chapter={FEATURE_CHAPTERS.history.chapter} id="history" layout="demo"
+      title="Pick up where you left off." headingId="continue-watching">
+      <p slot="intro">Continue Watching brings unfinished movies and next episodes together across libraries.</p>
+      <LibraryPreview />
+    </PageSection>
+    <PageSection layout="demo" title="Watchlist and trackers" headingId="which-trackers-does-plozz-support">
+      <p slot="intro">Save movies and shows for later. Each profile chooses its <a href={`${DOCS_URL}/trackers/`}>tracker accounts</a> and whether to sync watch history.</p>
+      <TrackerList detailed />
+    </PageSection>
+
+    <PageSection chapter={FEATURE_CHAPTERS.playback.chapter} id="playback" layout="demo" headingId="does-everything-need-transcoding" title="Built for 4K Blu-ray remuxes.">
       <p slot="intro"><a href="https://github.com/superuser404notfound/AetherEngine">AetherEngine</a> decodes the original video on your device.</p>
       <PreviewSelector name="engine" label="Explore playback features" views={playback}>
         <EngineArt slot="picture" view="picture" />
@@ -57,6 +137,11 @@ const playback = [
         <a href="/formats/">Supported formats</a>
         <a href="/apple-tv-audio-passthrough/">Audio setup</a>
       </div>
+    </PageSection>
+
+    <PageSection title="Ambient Mode" headingId="ambient-mode">
+      <p slot="intro">Extend the colors of the picture beyond the frame.</p>
+      <FilmPreview mode="cinema" {...clips.cinema} />
     </PageSection>
 
     <SectionFrame class="film-notes">
@@ -94,26 +179,11 @@ const playback = [
       </div>
     </PageSection>
 
-    <PageSection id="library" layout="demo" title="One Home screen for every source" headingId="can-i-find-things-across-my-servers">
-      <p slot="intro">Browse servers, <a href="/network-shares/">SMB and WebDAV shares</a> and live channels together.</p>
-      <div class="feature-labs">
-        <article id="can-i-fit-more-on-screen">
-          <div class="showcase-surface"><DensityLab /></div>
-          <h3>Poster size</h3>
-          <p>Fit more titles in each row.</p>
-        </article>
-        <article id="will-it-spoil-the-next-episode">
-          <div class="showcase-surface"><SpoilerLab /></div>
-          <h3>Spoiler protection</h3>
-          <p>Hide unwatched episode titles, stills and descriptions.</p>
-        </article>
-      </div>
-    </PageSection>
-
     <PageSection id="can-i-bring-my-own-tv-channels" layout="showcase" class="showcase showcase-reverse"
       title="Live TV" headingId="live-guide">
       <Fragment slot="intro">
         <p>Watch up to four of your channels at once in Multiview.</p>
+        <p>On Apple TV, iPhone and iPad, turn eligible libraries into a schedule with Plozz Channels.</p>
         <a class="feature-link" href="/live-tv/">IPTV and Live TV sources</a>
       </Fragment>
       <LiveGuide />
@@ -123,7 +193,7 @@ const playback = [
       title="An Apple Music–style player">
       <div slot="intro">
         <p>Play <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a> or <a href="/emby/">Emby</a> albums with synced lyrics on Apple TV, Mac, iPhone and iPad.</p>
-        <p><a href={`${DOCS_URL}/servers/#connect-navidrome-or-subsonic`}>Navidrome and Subsonic support</a> is in beta on Apple TV, iPhone and iPad. Mac setup is still in development.</p>
+        <p>Use <a href="/testflight/">TestFlight</a> for music on iPhone and iPad. <a href={`${DOCS_URL}/servers/#connect-navidrome-or-subsonic`}>Navidrome and Subsonic</a> also require TestFlight on Apple TV. Mac setup is still in development.</p>
       </div>
       <MusicPreview />
     </PageSection>
@@ -137,28 +207,11 @@ const playback = [
       <TravelPreview />
     </PageSection>
 
-    <PageSection id="requests" layout="demo" title="Your watchlist and trackers" headingId="which-trackers-does-plozz-support">
-      <p slot="intro">Each profile chooses its <a href={`${DOCS_URL}/trackers/`}>tracker accounts</a> and whether to sync watch history.</p>
-      <TrackerList detailed />
-      <div class="library-tools">
-        <div id="what-if-i-don-t-have-it-yet">
-          <MediaArt type="request" />
-          <h3>Seerr requests</h3>
-          <p><a href={`${DOCS_URL}/media-requests/`}>Request a movie or missing season</a>.</p>
-        </div>
-        <div id="which-ratings-do-i-see">
-          <MediaArt type="ratings" />
-          <h3>Custom ratings</h3>
-          <p>Reorder scores or hide them until the credits.</p>
-        </div>
-      </div>
-    </PageSection>
-
-    <PageSection id="built-for-apple-tv-iphone-and-ipad" layout="showcase" class="showcase showcase-reverse"
+    <PageSection chapter={FEATURE_CHAPTERS.devices.chapter} id="devices" layout="showcase" class="showcase showcase-reverse"
       title="iCloud Sync" headingId="what-are-you-doing-with-my-data">
       <Fragment slot="intro">
-        <p>Sync profiles, preferences, server details and your watchlist across devices.</p>
-        <p>iCloud Keychain transfers supported sign-ins on iPhone and iPad.</p>
+        <p id="built-for-apple-tv-iphone-and-ipad">Sync profiles, settings, selected sources and your Watchlist across devices.</p>
+        <p>iCloud Keychain transfers supported sign-ins on iPhone and iPad. Pair Silo on each device.</p>
         <div class="feature-links">
           <a href="/privacy/#diagnostics">Optional diagnostics</a>
           <a href="/mac/">Plozz for Mac</a>
@@ -169,6 +222,14 @@ const playback = [
         <img src={phone.src} width={phone.width} height={phone.height} alt="The same library on iPhone" loading="lazy" />
       </div>
     </PageSection>
+
+    <SectionFrame class="device-routes">
+      <ul class="feature-notes">
+        <li><span>Siri and Shortcuts</span><span>Search for a title or start playback.</span></li>
+        <li><span>Widgets</span><span>Resume a show or check Upcoming on iPhone, iPad and Mac.</span></li>
+        <li><span>Playback routes</span><span>Use AirPlay from iPhone or iPad, or open a local file on Mac.</span></li>
+      </ul>
+    </SectionFrame>
 
     <Closer secondaryHref="/apple-tv-media-players/" secondaryLabel="Compare Apple TV players" />
   </main>

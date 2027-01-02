@@ -7,8 +7,7 @@
   margin-inline: var(--rail);
 }
 .page-section, .feature-grid > section, .site-footer { position: relative; }
-.page-section:not(:first-child)::before, .feature-grid > .band::before,
-.source-grid::before, .site-footer::before {
+.page-section:not(:first-child)::before, .feature-grid > .band::before, .site-footer::before {
   content: "";
   position: absolute;
   inset: 0 var(--rail) auto;
@@ -16,14 +15,14 @@
   background: linear-gradient(to right, var(--text) 8px, var(--rule) 8px);
   pointer-events: none;
 }
-.page-section, .feature-grid > .band, .source-grid {
+.page-section, .feature-grid > .band {
   padding-block: 28px var(--chapter-space);
 }
 .page-section[id], .page-section h2[id] { scroll-margin-top: var(--site-header-height); }
 .section-intro h2, .band-head h2, .reading-column > h2 {
   margin: 0;
   color: var(--text);
-  font: 575 var(--guide-heading) var(--font);
+  font: 540 var(--guide-heading) var(--font);
   letter-spacing: var(--track-heading);
   text-wrap: balance;
 }
@@ -81,19 +80,21 @@
 .hero-category strong { color: var(--text); font-weight: var(--w-bold); text-transform: uppercase; letter-spacing: .02em; }
 .hero-category span { margin-left: 8px; padding-left: 16px; border-left: 1px solid var(--border); }
 .hero-copy h1, .reading-column h1, .notfound h1 {
-  font: 575 var(--guide-title) var(--font);
+  font: 540 var(--guide-title) var(--font);
   letter-spacing: var(--track-display); text-wrap: balance;
 }
 .hero-copy h1 { max-width: 16ch; }
 .hero .hero-copy h1 { max-width: none; hyphens: none; }
-.hero { padding-bottom: clamp(88px, 10.25vw, 136px); }
-.source-grid { padding-block: 24px var(--guide-gap); }
-.hero .page-hero-lead strong { color: var(--text); font-weight: 500; }
-.hero-copy:not(:last-child) { margin-bottom: clamp(40px, 5vw, 80px); }
+.hero { padding-bottom: var(--chapter-space); }
+.page-hero-lead strong { color: var(--text); font-weight: 500; }
+.hero-copy:not(:last-child) { margin-bottom: clamp(56px, 6.875vw, 96px); }
 .page-hero .layout-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
 .page-hero .product-art { max-width: 760px; justify-self: center; }
 .page-hero .audio { max-width: 640px; }
 .page-hero .hardware { width: 100%; }
+@media (width <= 700px) {
+  .page-hero .hardware { width: 100vw; }
+}
 .page-hero :is(.shot, .mac-window) { max-width: 960px; justify-self: center; }
 .page-hero-lead {
   margin-top: 8px; max-width: 42ch;
@@ -110,27 +111,23 @@
 }
 @media (width < 900px) {
   .hero-copy { grid-template-columns: minmax(0, 1fr); }
-  .hero-category { margin-bottom: 24px; }
+  .hero-category { margin-bottom: 30px; }
   .page-hero-lead { margin-top: 24px; }
   .page-hero-cta { margin-top: 24px; }
 }
 @media (width < 540px) {
-  .hero .hero-copy h1 { font-size: clamp(1.875rem, 9.6vw, 2.75rem); }
-  .hero .page-hero-cta, .closer-cta:has(.mac-download) { gap: 6px; }
-  :is(.hero, .closer) .btn-lg { padding-inline: 12px; font-size: .8125rem; gap: 6px; }
+  .hero .hero-copy h1 { font-size: clamp(1.875rem, 9.9vw, 2.75rem); }
+  .page-hero-cta:has(.mac-download), .closer-cta:has(.mac-download) { gap: 6px; }
+  :is(.page-hero-cta, .closer-cta):has(.mac-download) .btn-lg { padding-inline: 12px; font-size: .8125rem; gap: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *, .source-spread > :not(h2), .examples > :is(.video-card, .remux) {
+  .hero-copy > * {
     animation: enter .46s cubic-bezier(.2,.75,.25,1) backwards;
   }
   .hero-copy h1 { animation-delay: .04s; }
   .page-hero-lead { animation-delay: .08s; }
   .page-hero-cta { animation-delay: .12s; }
-  .source-spread > :nth-child(2) { animation-delay: .14s; }
-  .source-spread > :nth-child(3) { animation-delay: .19s; }
-  .source-spread > :nth-child(4) { animation-delay: .24s; }
-  .examples > :is(.video-card, .remux) { animation-delay: .28s; }
-  @keyframes enter { from { opacity: 0; translate: 0 9px; } }
+  @keyframes enter { from { opacity: .65; translate: 0 6px; } }
 }
 .layout-demo {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--guide-group);
@@ -146,7 +143,7 @@
   font-size: .9375rem;
 }
 .layout-demo > .section-intro p, .showcase .section-intro p { line-height: 1.8; }
-.layout-demo > .section-intro:not(:has(div)) { display: block; max-width: 40rem; }
+.layout-demo > .section-intro:not(:has(div)) { display: block; max-width: 38rem; }
 .layout-demo > .section-intro:not(:has(div)) p { margin-top: 16px; }
 #music .section-intro p + p { margin-top: 12px; }
 .feature-notes {
@@ -176,7 +173,7 @@
 }
 :is(.layout-index, .layout-showcase) > .section-intro { padding-right: var(--guide-group); }
 .showcase:has(.proof) .layout-showcase { align-items: start; }
-.showcase:not(:has(.proof)) { padding-block: var(--guide-space) var(--chapter-space); }
+.showcase:not(:has(.proof)) { padding-block: var(--guide-group) var(--chapter-space); }
 .showcase:not(:has(.proof)) .layout-showcase {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--guide-stage) var(--guide-gap);
 }
@@ -190,13 +187,14 @@
 .reference-aside { padding-block: var(--guide-space); border-top: var(--divider-subtle); }
 .faq-list summary { padding-block: 20px; }
 .faq-list p { padding-block: 8px 32px; font-size: 1rem; }
-.closer { padding-block: 0 var(--chapter-space); }
+.closer { padding-block: 0 min(96px, var(--chapter-space)); }
 .page-section.closer::before { content: none; }
 .closer .layout-pair {
-  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
   padding: var(--guide-space) var(--gutter);
-  background: var(--bg-elev); border: 1px solid var(--rule); border-radius: var(--guide-radius);
+  background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--guide-radius);
 }
+.closer .layout-pair > p { font-size: .8125rem; color: var(--text-muted); }
 .closer h2 { font-size: clamp(1.875rem, 3.125vw, 2.5rem); text-align: center; }
 .closer-cta { gap: 8px; justify-content: center; }
 .reading-frame { padding-block: var(--guide-hero-space) var(--guide-chapter); }

@@ -55,6 +55,8 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
   const controls = root.querySelector<HTMLElement>('.controls')!;
   const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
   const listen = root.querySelector<HTMLButtonElement>('.listen')!;
+  const record = document.querySelector<HTMLButtonElement>('[data-record-play]');
+  const recordStatus = document.querySelector<HTMLElement>('[data-record-status]');
   const status = root.querySelector<HTMLElement>('[role="status"]')!;
   const seek = root.querySelector('input')!;
   const [elapsed, remaining] = root.querySelectorAll('.times span');
@@ -110,6 +112,11 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
     toggle.classList.toggle('playing', playing);
     toggle.ariaLabel = preview ? 'Pause lyrics preview' : `${playing ? 'Pause' : 'Play'} Crumbling Castle`;
     listen.textContent = audio.paused ? 'Play with sound' : 'Pause';
+    if (record && recordStatus) {
+      record.classList.toggle('playing', !audio.paused);
+      record.ariaLabel = audio.paused ? 'Play Crumbling Castle with sound' : 'Pause Crumbling Castle';
+      recordStatus.textContent = status.textContent || (audio.paused ? '' : 'Crumbling Castle · King Gizzard & the Lizard Wizard');
+    }
     clearTimeout(timer);
     if (visible && !document.hidden && playing && !audio.error) {
       previewStart = performance.now() - (position - previewFrom) * 1000;
@@ -157,6 +164,10 @@ if (!cues.length || cues.some((cue, i) => i > 0 && cue.time <= cues[i - 1].time)
 
   toggle.onclick = () => preview ? stopPreview() : toggleAudio();
   listen.onclick = toggleAudio;
+  if (record) {
+    record.hidden = false;
+    record.onclick = toggleAudio;
+  }
   seek.oninput = () => {
     stopPreview();
     paint(seek.valueAsNumber);

@@ -1,185 +1,139 @@
 ---
-import { Icon } from "astro-icon/components";
-import { WORDMARK_PATH, WORDMARK_SIZE } from "../data/brand";
+import { Icon } from 'astro-icon/components';
+import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
+import { SERVER_LINKS, SOURCE_LINKS } from '../data/site';
 
-// Match each source's hue to a pastel stop in public/plozz-wordmark.svg.
-const SOURCES = [
-  { name: "Plex", href: "/plex/", src: "/providers/plex.svg", color: "#FFE3A9", beam: "#FFD087", delay: -2 },
-  { name: "Jellyfin", href: "/jellyfin/", src: "/providers/jellyfin.svg", color: "#D9ADEE", beam: "#D59BFA", delay: 0 },
-  { name: "Emby", href: "/emby/", src: "/providers/emby.png", color: "#B8E6CE", beam: "#86E8B6", delay: -4 },
-  { name: "Silo", href: "/silo/", mark: "/providers/silo.svg", color: "#AEB8F2", beam: "#99ACFF", delay: -1 },
-  { name: "Shares", href: "/network-shares/", icon: "ph:folders", color: "#A2DFEC", beam: "#83E3F8", delay: -3 },
-  { name: "Live TV", href: "/live-tv/", icon: "ph:broadcast", color: "#F0B0CC", beam: "#FF99C6", delay: -5 },
-];
-
-/* Vertical position of each source, as a percentage of the stage height. Shared
-   by both layouts and by the CSS, so rows and wire ends always agree. */
-const ROW_PCT = SOURCES.map((_, i) => 8 + 84 * i / (SOURCES.length - 1));
-
-type Layout = {
-  /* viewBox height; width is always 480 so one unit means the same in both. */
-  h: number;
-  /* Where the lockup column ends, as a percentage of stage width. */
-  lockRight: number;
-};
-
-const WIDE: Layout = { h: 380, lockRight: 34 };
-const NARROW: Layout = { h: 368, lockRight: 38 };
-
-const VB_W = 480;
-const JUNCTION_X = VB_W * .55;
-const CENTER_X = (JUNCTION_X + VB_W) / 2;
-const MARK_SCALE = 0.13;
-// The p starts 48 units from the cropped viewBox's left edge.
-const ENTRY_X = 48;
-const CYCLE = 6;
-const FLOW_WIDTH = 2100;
-const stops = SOURCES.map(s => ({ ...s, offset: -s.delay / CYCLE })).sort((a, b) => a.offset - b.offset);
-// Nested strokes share a leading edge; the dimmer, narrower lengths form the tail.
-const TRAIL = [
-  { length: 22, width: 3, opacity: .24 },
-  { length: 17, width: 4, opacity: .45 },
-  { length: 12, width: 5, opacity: .68 },
-  { length: 6, width: 5.5, opacity: 1 },
-];
-
-function wires(L: Layout) {
-  const hubY = L.h / 2;
-  const startX = (L.lockRight / 100) * VB_W + 4;
-  const endX = JUNCTION_X;
-  const run = endX - startX;
-
-  return ROW_PCT.map((p) => {
-    const y = (p / 100) * L.h;
-    /* Lines leave and arrive flat and do their bending in the middle. The
-       outgoing handle grows with vertical distance, so the outer lines hold
-       their line longer and the sources arrive as a fan rather than a braid.
-       Scaling it by the run keeps that shape when the run gets short. */
-    const vFrac = Math.abs(y - hubY) / hubY;
-    const cp1 = startX + run * (0.45 + 0.35 * vFrac);
-    const cp2 = endX - run * 0.5;
-    const r = (n: number) => Math.round(n * 10) / 10;
-    return `M${r(startX)} ${r(y)} C${r(cp1)} ${r(y)} ${r(cp2)} ${hubY} ${r(endX)} ${hubY}`;
-  });
-}
-
-const LAYOUTS = [
-  { cls: "wires-wide", L: WIDE },
-  { cls: "wires-narrow", L: NARROW },
-].map(({ cls, L }) => ({
-  cls, L, paths: wires(L),
-  markX: CENTER_X - WORDMARK_SIZE.width / 2 * MARK_SCALE,
-  markY: L.h / 2 - WORDMARK_SIZE.height / 2 * MARK_SCALE,
-}));
+const feeds = [...SERVER_LINKS, ...SOURCE_LINKS];
 ---
 
-<div
-  class="confluence"
-  style={`--lock-right-wide:${WIDE.lockRight}%;--lock-right-narrow:${NARROW.lockRight}%;--wide-aspect:${VB_W}/${WIDE.h};--narrow-aspect:${VB_W}/${NARROW.h};--cycle:${CYCLE}s;--flow-width:${FLOW_WIDTH}px;--arrival:${CYCLE * .3}s`}
->
-  <div class="confluence-stage">
-    {
-      LAYOUTS.map(({ cls, L, paths, markX, markY }) => (
-        <svg
-          class:list={["confluence-wires", cls]}
-          viewBox={`0 0 ${VB_W} ${L.h}`}
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-          preserveAspectRatio="xMidYMid meet"
-        >
-          <defs>
-            {paths.map((d, i) => (
-              <path id={`${cls}-route-${i}`} d={`${d} H${markX + ENTRY_X * MARK_SCALE + 3}`} pathLength="100" />
-            ))}
-            <linearGradient id={`${cls}-bridge`}>
-              <stop stop-color="white" stop-opacity=".85" />
-              <stop offset=".45" stop-color="white" stop-opacity=".34" />
-              <stop offset="1" stop-color="white" stop-opacity=".10" />
-            </linearGradient>
-            <filter id={`${cls}-beam-glow`} filterUnits="userSpaceOnUse" x="0" y="0" width={VB_W} height={L.h}>
-              <feGaussianBlur stdDeviation="3" result="bloom" />
-              <feGaussianBlur in="SourceGraphic" stdDeviation=".85" result="core" />
-              <feMerge><feMergeNode in="bloom" /><feMergeNode in="core" /></feMerge>
-            </filter>
-            <mask id={`${cls}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" {...WORDMARK_SIZE} style="mask-type:alpha">
-              <image href={WORDMARK_PATH} {...WORDMARK_SIZE} />
-            </mask>
-            <filter id={`${cls}-filaments`} x="-18%" y="-8%" width="136%" height="116%">
-              <feGaussianBlur stdDeviation="1.8" />
-              <feComponentTransfer><feFuncA type="linear" slope=".38" /></feComponentTransfer>
-              <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <linearGradient id={`${cls}-color`} gradientUnits="userSpaceOnUse" x1={ENTRY_X} x2={ENTRY_X + FLOW_WIDTH} spreadMethod="repeat">
-              {stops.map(s => <stop offset={s.offset} stop-color={s.color} />)}
-              <stop offset="1" stop-color={stops[0].color} />
-            </linearGradient>
-            {SOURCES.map((s, i) => (
-              <radialGradient id={`${cls}-pulse-${i}`}>
-                <stop stop-color={s.beam} />
-                <stop offset=".34" stop-color={s.beam} stop-opacity=".92" />
-                <stop offset=".72" stop-color={s.beam} stop-opacity=".32" />
-                <stop offset="1" stop-color={s.beam} stop-opacity="0" />
-              </radialGradient>
-            ))}
-            <filter id={`${cls}-ink-light`} filterUnits="userSpaceOnUse" x="-720" y="-480" width={WORDMARK_SIZE.width + 1440} height={WORDMARK_SIZE.height + 960} color-interpolation-filters="sRGB">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="240 168" />
-              <feComponentTransfer result="ambient"><feFuncA type="linear" slope=".28" /></feComponentTransfer>
-              <feGaussianBlur in="SourceGraphic" stdDeviation="64 52" />
-              <feComponentTransfer result="near"><feFuncA type="linear" slope=".065" /></feComponentTransfer>
-              <feMerge><feMergeNode in="ambient" /><feMergeNode in="near" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
-          <g class="source-filaments" filter={`url(#${cls}-filaments)`}>
-            <path class="wire" d={paths.join(" ")} />
-            <rect x={JUNCTION_X} y={L.h / 2 - .8} width={markX + ENTRY_X * MARK_SCALE - JUNCTION_X}
-              height="1.6" fill={`url(#${cls}-bridge)`} stroke="none" />
-          </g>
-          <g class="source-beams" filter={`url(#${cls}-beam-glow)`} stroke-linecap="round">
-            {SOURCES.map((s, i) => (
-              <g stroke={s.beam} style={`--d:${s.delay}s`}>
-                {TRAIL.map(({ length, width, opacity }) => (
-                  <use class="source-beam" href={`#${cls}-route-${i}`} stroke-width={width}
-                    stroke-opacity={opacity} style={`--length:${length}px`} />
-                ))}
-              </g>
-            ))}
-          </g>
-          <g class="luminous-word" transform={`translate(${markX} ${markY}) scale(${MARK_SCALE})`} filter={`url(#${cls}-ink-light)`}>
-            <image href={WORDMARK_PATH} {...WORDMARK_SIZE} />
-            <g mask={`url(#${cls}-ink)`}>
-              <rect class="flowing-ink" x={-FLOW_WIDTH} width={WORDMARK_SIZE.width + FLOW_WIDTH} height={WORDMARK_SIZE.height} fill={`url(#${cls}-color)`} />
-              {SOURCES.map((s, i) => (
-                <ellipse class="ink-pulse" cx={ENTRY_X} cy={WORDMARK_SIZE.height / 2} rx="145" ry="210"
-                  fill={`url(#${cls}-pulse-${i})`} style={`--d:${s.delay}s`} />
-              ))}
-            </g>
-            <image class="ink-sheen" href={WORDMARK_PATH} {...WORDMARK_SIZE} />
-          </g>
-        </svg>
-      ))
-    }
-
-    <ul class="confluence-sources" aria-label="Sources Plozz brings together">
-      {
-        SOURCES.map((s, i) => (
-          <li class="source-node" style={`--row:${ROW_PCT[i]}%;--source-glow:${s.beam}`}>
-            <a href={s.href}>
-              {s.src ? (
-                <img src={s.src} alt={s.name} />
-              ) : (
-                <span class:list={["source-shares", { "silo-lockup": s.mark }]}>
-                  {s.mark && <img src={s.mark} alt="" />}
-                  {s.icon && <Icon name={s.icon} aria-hidden="true" style={`color:${s.color}`} />}
-                  <span>{s.name}</span>
-                </span>
-              )}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
+<div class="turntable" id="sources">
+  <div class="record">
+    <div class="grooves"></div>
+    <div class="label">
+      <img src={WORDMARK_PATH} {...WORDMARK_SIZE} alt="" />
+      <div class="spindle"></div>
+      <button type="button" data-record-play hidden aria-label="Play Crumbling Castle with sound">
+        <Icon name="ph:play-fill" aria-hidden="true" />
+        <Icon name="ph:pause-fill" aria-hidden="true" />
+      </button>
+    </div>
   </div>
-
+  <span class="now-playing" role="status" data-record-status></span>
+  <ul aria-label="Explore Plozz sources" role="list">
+    {feeds.map((source, i) => (
+      <li>
+        <a href={source.href}>
+          {'mark' in source ? (
+            source.label === 'Silo' ? <><img src={source.mark} alt="" />Silo</> : <img src={source.mark} alt={source.label} />
+          ) : source.href === '/network-shares/' ? (
+            <><Icon name="ph:hard-drives" aria-hidden="true" />NAS</>
+          ) : <><Icon name="ph:broadcast" aria-hidden="true" />Live TV</>}
+        </a>
+        <svg class="input" viewBox="0 0 240 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path id={`route-${i}`} d={i % 3 === 1 ? 'M0 10H240' : 'M0 10C130 10 110 90 240 90'} />
+          <use href={`#route-${i}`} />
+        </svg>
+      </li>
+    ))}
+  </ul>
 </div>
+
+<style>
+  .turntable {
+    position: relative; isolation: isolate; container-type: inline-size;
+    width: min(100%, 1032px); margin-inline: auto; aspect-ratio: 2.42;
+    scroll-margin-top: calc(var(--site-header-height) + 2rem);
+  }
+  .record {
+    position: absolute; width: 41%; aspect-ratio: 1; top: 50%; left: 50%;
+    translate: -50% -50%; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(from 35deg, #202020, #aaa 9%, #333 15%, #0d0d0d 29%, #ddd 41%, #222 55%, #111 65%, #888 76%, #eee 81%, #202020 94%);
+    box-shadow: 0 2px 1px #000, 0 16px 24px #0008, 0 0 60px #fff1;
+  }
+  .grooves, .grooves::after, .label, .spindle { position: absolute; border-radius: 50%; }
+  .grooves {
+    inset: .5%; overflow: hidden; background: #0b0b0b;
+    border: .4cqi solid #090909; outline: 1px solid #151515;
+    box-shadow: inset 0 0 2px #fff8;
+  }
+  .grooves::after {
+    content: ''; inset: 0;
+    background:
+      repeating-radial-gradient(circle, #111a 0 .5px, #d7d7d732 1px, #08080855 1.5px 2.5px),
+      repeating-radial-gradient(circle, transparent 0 8%, #0009 8.1% 8.6%, #fff2 8.7% 9%, transparent 9.1% 12%),
+      conic-gradient(from -14deg, #090909, #1c1c1d 7%, #0a0a0b 15%, #28282a 21%, #656569 25%, #161618 33%, #090909 42%, #222 45%, #080808 49%, #121213 55%, #050505 64%, #292929 70%, #808084 75%, #222 80%, #060606 89%, #181818 95%, #090909);
+  }
+  .label {
+    inset: 26%; display: grid; place-items: center;
+    background: linear-gradient(140deg, #29292a, #151516 58%, #1d1d1e);
+    box-shadow: 0 0 0 1px #444, 0 0 0 4px #090909, 0 0 0 5px #ffffff25, inset 0 2px 7px #0007;
+  }
+  .label img { width: 61%; height: auto; translate: 0 -75%; }
+  button {
+    position: absolute; top: 76%; translate: 0 -50%; width: max(44px, 24%); aspect-ratio: 1;
+    border: none; background: transparent; color: var(--text); border-radius: 50%; cursor: pointer;
+  }
+  button:not([hidden]) { display: grid; place-items: center; }
+  button:is(:hover,:focus-visible) { background: #fff2; }
+  button :global(svg) { width: 42%; height: auto; }
+  button.playing :global(svg:first-child), button:not(.playing) :global(svg:last-child) { display: none; }
+  .now-playing {
+    position: absolute; inset: calc(100% + 18px) 0 auto; text-align: center;
+    color: var(--text-muted); font-size: .8125rem;
+  }
+  .spindle {
+    width: 9%; aspect-ratio: 1; background: #090909;
+    box-shadow: inset 0 2px 2px #000, 0 1px 1px #ffffff9c, 0 0 0 .6cqi #181818, 0 0 0 .7cqi #fff2;
+  }
+  ul { list-style: none; }
+  li {
+    position: absolute; width: 46%; height: 24%; top: 4%; left: 0; z-index: -1;
+    display: flex; justify-content: flex-end;
+  }
+  li:nth-child(n+4) { left: auto; right: 0; flex-direction: row-reverse; }
+  li:nth-child(3n+2) { top: 47.6%; width: 52%; }
+  li:nth-child(3n) { top: 72%; }
+  a {
+    display: flex; align-items: center; justify-content: center; gap: .32em;
+    height: 48px; min-width: 48px; padding: 0 .5em; margin-top: calc(2.4cqi / 2 - 24px);
+    font: 600 clamp(15px, 2.2cqi, 23px)/1 var(--font); letter-spacing: var(--track-heading);
+    opacity: .78; border-radius: var(--r-pill); white-space: nowrap;
+  }
+  li:nth-child(3n) a { align-self: end; margin-bottom: calc(2.4cqi / 2 - 24px); }
+  a :global(svg) { width: 1.25em; height: 1.25em; }
+  a img { width: auto; height: 1.34em; max-width: 10cqi; object-fit: contain; filter: grayscale(1) brightness(1.55); }
+  a[href="/silo/"] img { margin-inline: -.38em; }
+  .input { width: 63%; height: 100%; flex: none; stroke: #ffffff36; stroke-width: 1; pointer-events: none; }
+  .input path, .input use { vector-effect: non-scaling-stroke; }
+  .input use { stroke: #eee; stroke-linecap: round; stroke-dasharray: 1 250; stroke-dashoffset: -58; }
+  li:nth-child(n+4) .input { scale: -1 1; }
+  li:nth-child(3n) .input { transform: scaleY(-1); }
+  li:nth-child(3n+2) .input { width: 74%; }
+  a:is(:hover, :focus-visible) { opacity: 1; background: var(--bg-card); }
+  a:focus-visible { outline: 2px solid currentColor; }
+  a:is(:hover, :focus-visible) + .input { stroke: #fff9; }
+  @media (prefers-reduced-motion: no-preference) {
+    a, .input { transition: opacity .24s, background .24s, stroke .24s; }
+    .grooves::after { transition: rotate .85s cubic-bezier(.18,.65,.2,1); }
+    .record:has(.playing) .grooves::after { animation: spin 5s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .turntable:has(a:is(:hover,:focus-visible)) .grooves::after { rotate: 30deg; }
+    .turntable:has(li:nth-child(n+4) a:is(:hover,:focus-visible)) .grooves::after { rotate: -30deg; }
+    a:is(:hover, :focus-visible) + .input use { animation: stream 1s ease-in both; stroke-dasharray: 18 270; }
+    @keyframes stream { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -250; } }
+  }
+  @media (width < 700px) {
+    .turntable { aspect-ratio: 1.4; }
+    .record { width: 56%; }
+    li, li:nth-child(3n+2) { width: 44%; height: 24%; top: 0; }
+    li:nth-child(3n+2) { top: 47.6%; }
+    li:nth-child(3n) { top: 76%; }
+    .input { width: 41%; }
+    li:nth-child(3n+2) .input { width: 57%; }
+    a { margin-top: calc(1.7cqi - 24px); font-size: clamp(12px, 3.75cqi, 16px); }
+    li:nth-child(3n) a { margin-bottom: calc(1.7cqi - 24px); }
+    a img { max-width: 19cqi; }
+    li:nth-child(3n+2) a { padding-inline: .2em; }
+    .label { inset: 24%; }
+  }
+</style>

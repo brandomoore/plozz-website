@@ -260,7 +260,7 @@ test('IPTV is prominent in navigation, home sources, social metadata and its own
   for (const html of [home, landing, comparisons, formats, liveTv]) {
     assert.match(html.match(/<nav\b[^>]*aria-label="Main navigation"[\s\S]*?<\/nav>/)[0], /href="\/live-tv\/"/);
   }
-  const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const sources = home.match(/<ul\b[^>]*aria-label="Explore Plozz sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
   assert.match(sources, /href="\/live-tv\/"/);
   assert.match(home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1], /href="\/live-tv\/"/);
   assert.match(metadata(home, 'description'), /IPTV \/ Live TV/);
@@ -345,7 +345,11 @@ test('navigation is organized by feature rather than singling out a platform', (
     const nav = html.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];
     const disclosure = nav.match(/<details\b[^>]*>[\s\S]*?<\/details>/)[0];
     assert.match(disclosure, /<summary>.*Resources.*Menu.*<\/summary>/);
-    assert.deepEqual([...disclosure.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href).sort(),
+    const links = [...disclosure.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+    const chapters = ['library', 'profiles', 'discovery', 'history', 'playback', 'devices'].map(id => `/features/#${id}`);
+    assert.deepEqual(links.filter(href => href.startsWith('/features/#')), chapters);
+    for (const href of chapters) assert(footer.includes(`href="${href}"`), `${file}: ${href}`);
+    assert.deepEqual(links.filter(href => !href.includes('#')).sort(),
       ['/emby/', '/features/', '/formats/', '/jellyfin/', '/live-tv/', '/network-shares/', '/plex/', '/roadmap/', '/silo/', '/stats/', 'https://docs.plozz.app']);
     const direct = nav.replace(disclosure, '');
     assert.match(direct, /href="\/features\/"/);
@@ -463,17 +467,21 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('one source grid immediately follows the player and distinguishes servers, shares and live TV', () => {
+test('the player links six sources and leads into separate NAS and Multiview demonstrations', () => {
   const sections = [...home.matchAll(/<section\b([^>]*)>/g)].map(([, attrs]) => attrs);
   assert.match(sections[0], /class="hero"/);
-  assert.match(sections[1], /id="sources"/);
+  assert.match(sections[1], /id="connections"/);
   assert.doesNotMatch(home, /hero-sources|data-home-copy|home-copy-editor|__home-copy/);
-  const sources = home.match(/<section\b[^>]*id="sources"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.equal(plain(sources.match(/<div class="source-intro">[\s\S]*?<p>(.*?)<\/p>/)[1]), homeCopy.libraryBody);
+  const sources = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const connections = home.match(/<section\b[^>]*id="connections"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(sources, /data-record-play[^>]*hidden[^>]*aria-label="Play Crumbling Castle with sound"/);
   for (const name of ['Plex', 'Jellyfin', 'Emby']) assert(sources.includes(`alt="${name}"`), name);
-  for (const name of ['Silo', 'Shares', 'Live TV', 'SMB', 'NFS', 'WebDAV', 'SFTP', 'FTP']) {
-    assert(plain(sources).includes(name), name);
+  for (const name of ['Silo', 'NAS', 'Live TV']) assert(plain(sources).includes(name), name);
+  for (const name of ['4K Blu-ray remuxes', 'without a media server', 'SMB', 'NFS', 'WebDAV', 'SFTP', 'FTP']) {
+    assert(plain(connections).includes(name), name);
   }
+  assert.equal([...connections.matchAll(/<video\b/g)].length, 4);
+  assert.match(connections, /alt="Four-bay NAS"/);
   assert.match(sources, /href="\/network-shares\/"/);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for (const route of ['/network-shares/', '/plex/', '/jellyfin/', '/emby/', '/silo/', '/live-tv/']) {
@@ -486,7 +494,7 @@ test('one source grid immediately follows the player and distinguishes servers, 
 test('all six source guides identify the same free app and link to relevant instructions', async () => {
   const app = structured(home).find(item => item['@type'] === 'SoftwareApplication');
   assert.equal(app['@id'], 'https://plozz.app/#app');
-  const sources = home.match(/<ul class="confluence-sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const sources = home.match(/<ul\b[^>]*aria-label="Explore Plozz sources"[^>]*>([\s\S]*?)<\/ul>/)[1];
   const servers = await audit(false);
   for (const page of servers) {
     assert.deepEqual([...page.missing, ...page.deviceGaps], [], page.url);
@@ -629,9 +637,12 @@ test('feature and source pages name the features visitors can try', () => {
   }
 });
 
-test('the feature tour keeps incoming links without a jump menu or a text accordion', () => {
+test('the feature tour preserves incoming links and groups viewer tasks in navigation order', () => {
   const main = built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  assert.doesNotMatch(main, /<a\b[^>]+href="#|<details\b|No Plozz account required|north-sound-/);
+  assert.doesNotMatch(main, /<a\b[^>]+href="#|<details\b(?![^>]*class="mac-download")|No Plozz account required|north-sound-/);
+  const chapters = [...main.matchAll(/<section\b[^>]*id="([^"]+)"[^>]*>\s*<div class="section-frame chapter-label"/g)].map(([, id]) => id);
+  assert.deepEqual(chapters, ['library', 'profiles', 'discovery', 'history', 'playback', 'devices']);
+  assert.match(plain(main), /Kids profiles.*PIN.*Seerr.*Upcoming.*Continue Watching.*Watchlist.*Plozz Channels.*Siri and Shortcuts.*Widgets.*AirPlay/);
   const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, 'Illustrations must not shadow selector or section IDs');
   for (const [, fragment] of home.matchAll(/href="\/features\/#([^"]+)"/g)) {
@@ -883,6 +894,7 @@ test('music is a cross-platform feature on Home, Features and supported server p
     const music = html.match(/<section\b[^>]*id="music"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert(music);
     assert.match(plain(music), /synced lyrics.*Apple TV, Mac, iPhone and iPad/i);
+    assert.match(plain(music), /Mobile playback requires TestFlight|TestFlight for music on iPhone and iPad/);
     const audio = music.match(/<audio\b[^>]*>/)?.[0];
     assert.match(audio, /preload="none"/);
     assert.match(audio, /data-src="https:\/\/archive\.org\/download\/polygondwanaland\/[^"]+\.mp3"/);

@@ -1,4 +1,22 @@
 .features :where(article, div, p)[id] { scroll-margin-top: calc(var(--site-header-height) + 20px); }
+.features .connection-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--guide-group);
+}
+.connection-list a {
+  display: flex; gap: 14px; align-items: center; min-height: 64px;
+  border-bottom: 1px solid var(--rule); font-weight: 500;
+}
+.connection-list svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; }
+.connection-list img { width: auto; height: 24px; filter: grayscale(1) brightness(1.6); }
+.connection-list a[href="/silo/"] img { margin: 0 -16px 0 -9px; }
+.connection-list svg:last-child { margin-left: auto; width: 16px; }
+.connection-list a:is(:hover,:focus-visible) svg { color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .connection-list svg { transition: color .15s, transform .2s; }
+  .connection-list a:is(:hover,:focus-visible) svg:last-child { transform: translateX(4px); }
+}
+.features #devices { padding-bottom: var(--guide-group); }
+.features .device-routes { padding-bottom: var(--chapter-space); }
 @media (width >= 1024px) and (height < 870px) {
   .features #playback { --guide-stage: var(--guide-group); }
 }
@@ -37,7 +55,13 @@
 .features .feature-labs > article {
   display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; min-width: 0;
 }
-.features .library-tools { padding-top: var(--guide-space); border-top: var(--divider-subtle); margin-top: var(--guide-group); }
+.features .library-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.features .library-tools > div { padding: var(--card-inset); background: var(--tile); border-radius: var(--guide-radius); }
+.features .library-tools svg {
+  display: block; height: 132px; max-width: 100%; margin: 0 auto var(--card-inset); color: var(--text-muted);
+}
+.features .library-tools h3 { font: 520 1.5rem/1.2 var(--font); letter-spacing: var(--track-heading); }
+.features .library-tools > div > p { padding: 0; }
 .features .sync-preview {
   display: flex; align-items: flex-end; justify-content: center; container-type: inline-size;
   width: 100%; max-width: 636px; justify-self: center;
@@ -74,5 +98,8 @@
   .features #trailers-before-playback { display: block; }
   .features #trailers-before-playback h3 { margin-top: var(--heading-gap); }
   .features .film-stills p, .features .library-tools p { align-self: start; font-size: .875rem; }
-  .features .library-tools { margin-top: 8px; padding-top: var(--guide-group); }
+  .features .library-tools svg { height: auto; margin: 0; }
+}
+@media (width < 560px) {
+  .features .connection-list { grid-template-columns: minmax(0,1fr); }
 }

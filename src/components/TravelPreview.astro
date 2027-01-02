@@ -1,6 +1,5 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { spectrum } from '../data/heroDevices';
 
 const modes = [
   { id: 'local', label: 'Home Wi-Fi', icon: 'ph:wifi-high', quality: 'Maximum quality' },
@@ -14,9 +13,6 @@ const modes = [
   <div class="scene" aria-hidden="true">
     <svg class="routes" viewBox="0 0 640 348" fill="none">
       <defs>
-        <linearGradient id="flight-path" x1="0" x2="1" y1=".3" y2=".6">
-          {spectrum.map(([offset, color]) => <stop {offset} stop-color={color} />)}
-        </linearGradient>
         <linearGradient id="terrain" x1="0" x2="1">
           <stop stop-color="white" stop-opacity="0" />
           <stop offset=".18" stop-color="white" />
@@ -31,7 +27,7 @@ const modes = [
             d={`M-10 ${35 + i * 10} C50 ${142 + i * 7} 72 ${-56 + i * 11} 181 ${82 + i * 8} S400 ${295 + i * 5} 485 ${139 + i * 8} S574 ${122 + i * 6} 660 ${36 + i * 11}`} />
         ))}
       </g>
-      <g stroke="url(#flight-path)" stroke-width="1.6" stroke-linecap="round">
+      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <path class="route local" d="M51 185C69 148 89 136 119 136S170 148 188 185M72 202Q119 142 166 202M95 217Q119 187 143 217" />
         <path class="route away" stroke-width="8" d="M74 222v-14m25 14v-32m25 32v-54m25 54v-80" />
         <path class="route offline" stroke-dasharray="4 6" d="M39 264C83 94 323 -8 515 65" />

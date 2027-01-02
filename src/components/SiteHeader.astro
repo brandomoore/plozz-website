@@ -1,6 +1,6 @@
 ---
 import SectionFrame from './SectionFrame.astro';
-import { APP_STORE_URL, FEATURES_LINK, GITHUB_URL, PLAYBACK_LINKS, RESOURCE_GROUPS, SERVER_LINKS } from '../data/site';
+import { APP_STORE_URL, FEATURE_LINKS, FEATURES_LINK, GITHUB_URL, PLAYBACK_LINKS, RESOURCE_GROUPS, SERVER_LINKS } from '../data/site';
 import { Icon } from 'astro-icon/components';
 import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 
@@ -9,7 +9,12 @@ const { wordmarkPaint } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => path === href ? 'page' : undefined;
 const direct = [FEATURES_LINK, ...PLAYBACK_LINKS];
-const groups = [{ label: 'Servers', links: SERVER_LINKS }, { label: 'Playback', links: direct }, ...RESOURCE_GROUPS];
+const groups = [
+  { label: 'Explore', links: direct },
+  { label: 'Feature tour', links: FEATURE_LINKS },
+  { label: 'Servers', links: SERVER_LINKS },
+  ...RESOURCE_GROUPS,
+];
 ---
 
 <header class="site-header">
@@ -63,5 +68,8 @@ const groups = [{ label: 'Servers', links: SERVER_LINKS }, { label: 'Playback', 
     };
     document.addEventListener('click', dismissOutside);
     document.addEventListener('focusin', dismissOutside);
+    menu.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+    });
   }
 </script>

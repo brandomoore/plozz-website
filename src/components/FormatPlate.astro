@@ -29,10 +29,6 @@ import FilmPreview from './FilmPreview.astro';
       <div class="subtrack"><Icon name="ph:subtitles" />English · PGS</div>
     </div>
   </a>
-  <div class="format-intro">
-    <h2 id="plays-heading"><Copy field="formatsTitle" /></h2>
-    <a class="control-link" href="/formats/"><Copy field="formatListLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
-  </div>
   <a href="/formats/#high-dynamic-range">
     <h3><Copy field="formatHdrTitle" /></h3>
     <p><Copy field="dolbyVisionBody" /></p>
@@ -66,16 +62,7 @@ import FilmPreview from './FilmPreview.astro';
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap);
     container-type: inline-size;
   }
-  .format-intro {
-    display: flex; gap: 0 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-    grid-column: 1 / -1; margin-top: calc(var(--chapter-space) - var(--guide-gap));
-    padding-top: 28px;
-    background: linear-gradient(to right, var(--text) 8px, var(--rule) 8px) top / 100% 1px no-repeat;
-  }
-  .format-intro h2 { font: 575 var(--guide-heading) var(--font); letter-spacing: var(--track-heading); }
-  .format-intro a { margin-top: 0; }
-  .format-intro svg { width: 16px; height: 16px; }
-  .examples > :not(.format-intro) {
+  .examples > * {
     display: flex; flex-direction: column; position: relative; overflow: hidden;
     border-radius: var(--guide-radius); background: var(--tile);
     padding: var(--card-inset);
@@ -111,9 +98,9 @@ import FilmPreview from './FilmPreview.astro';
   .timeline img { display: block; width: 100%; height: auto; border-radius: 1.2cqi; }
   .soundtrack, .subtrack {
     display: flex; align-items: center; gap: 1cqi; margin-top: .8cqi;
-    background: #292f36; color: #c1d4e5; padding: max(7px, 1.3cqi) 2cqi; border-radius: 1.2cqi;
+    background: #333; color: #eee; padding: max(7px, 1.3cqi) 2cqi; border-radius: 1.2cqi;
   }
-  .subtrack { background: #302c35; color: #d8cbe2; margin-right: 18%; }
+  .subtrack { background: #292929; color: #ccc; margin-right: 18%; }
   .timeline svg { width: 1.4em; height: 1.4em; }
   .portrait {
     margin: auto 0 calc(-1 * var(--card-inset));

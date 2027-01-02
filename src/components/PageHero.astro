@@ -2,6 +2,7 @@
 import PageSection from './PageSection.astro';
 import HeroIntro from './HeroIntro.astro';
 import DownloadButton from './DownloadButton.astro';
+import MacDownload from './MacDownload.astro';
 import ProductArt, { type Artwork } from './ProductArt.astro';
 
 export interface Props {
@@ -18,7 +19,7 @@ const { art, category, title, lead, cta = true } = Astro.props;
 <PageSection class="page-hero">
   <HeroIntro {category} {lead}>
     <Fragment slot="title">{title}</Fragment>
-    {cta && <slot name="actions"><DownloadButton /></slot>}
+    {cta && <slot name="actions"><DownloadButton /><MacDownload /></slot>}
   </HeroIntro>
   <slot name="artwork">{art && <ProductArt {art} />}</slot>
   <slot />

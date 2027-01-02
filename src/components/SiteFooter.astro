@@ -1,22 +1,38 @@
 ---
 import SectionFrame from './SectionFrame.astro';
 import { Icon } from 'astro-icon/components';
-import { GITHUB_URL, DONATE_URL, DISCORD_URL, SERVER_LINKS, NAV_LINKS, GITHUB_STARS_SEED } from '../data/site';
+import { GITHUB_URL, DONATE_URL, DISCORD_URL, SERVER_LINKS, SOURCE_LINKS, FEATURE_LINKS, DOCS_URL, GITHUB_STARS_SEED } from '../data/site';
 import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
 ---
 
 <footer class="site-footer">
   <SectionFrame>
+    <div class="support-rail">
+      <span>Need help with setup?</span>
+      <a href={DOCS_URL}>Docs</a>
+      <a href={`${GITHUB_URL}/issues`}>Send feedback<Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+    </div>
     <div class="footer-top">
-      <a class="footer-brand" href="/" aria-label="Plozz home">
-        <img src={WORDMARK_PATH} alt="" {...WORDMARK_SIZE} />
-      </a>
+      <div class="footer-identity">
+        <a class="footer-brand" href="/" aria-label="Plozz home">
+          <img src={WORDMARK_PATH} alt="" {...WORDMARK_SIZE} />
+        </a>
+        <p>Free, open-source media player for Apple TV, Mac, iPhone and iPad.</p>
+      </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
         <div>
-          <h2>Servers</h2>
+          <h2>Sources</h2>
           <ul>
-            {SERVER_LINKS.map((link) => (
+            {[...SERVER_LINKS, ...SOURCE_LINKS].map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>Features</h2>
+          <ul>
+            {FEATURE_LINKS.map((link) => (
               <li><a href={link.href}>{link.label}</a></li>
             ))}
           </ul>
@@ -24,13 +40,11 @@ import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
         <div>
           <h2>The app</h2>
           <ul>
-            {NAV_LINKS.map((link) => (
-              <li><a href={link.href}>{link.label}</a></li>
-            ))}
+            <li><a href="/features/">Feature tour</a></li>
+            <li><a href="/formats/">Formats</a></li>
             <li><a href="/apple-tv-media-players/">Compare players</a></li>
             <li><a href="/mac/">Plozz for Mac</a></li>
-            <li><a href="/privacy/">Privacy</a></li>
-            <li><a href="/media-credits/">Media credits</a></li>
+            <li><a href="/testflight/">TestFlight beta</a></li>
           </ul>
         </div>
         <div>
@@ -52,8 +66,8 @@ import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
                 Discord
               </a>
             </li>
-            <li><a href={`${GITHUB_URL}/issues`} target="_blank" rel="noopener">Send feedback</a></li>
-            <li><a href="/testflight/">TestFlight beta</a></li>
+            <li><a href="/roadmap/">Roadmap</a></li>
+            <li><a href="/stats/">Community Insights</a></li>
             <li><a href={DONATE_URL} target="_blank" rel="noopener">Donate</a></li>
           </ul>
         </div>
@@ -63,11 +77,28 @@ import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
     <div class="footer-base">
       <span>© {new Date().getFullYear()} Plozz</span>
       <span>GPL-3.0</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="/media-credits/">Media credits</a>
     </div>
   </SectionFrame>
 </footer>
 
 <style>
+  .support-rail {
+    display: flex; align-items: center; gap: 0 24px; flex-wrap: wrap;
+    padding-block: 10px; margin-bottom: 40px; border-bottom: 1px solid var(--rule);
+  }
+  .support-rail span { margin-right: auto; }
+  .support-rail a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); }
+  .support-rail a:hover, .footer-base a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .support-rail :global(svg) { width: 15px; height: 15px; }
+  .footer-identity p { max-width: 24ch; line-height: 1.7; margin-top: 14px; }
+  .footer-base a:first-of-type { margin-left: auto; }
+  @media (width < 540px) {
+    .support-rail span { width: 100%; }
+    .footer-identity p { max-width: 38ch; }
+    .footer-base a:first-of-type { margin-left: 0; }
+  }
   .discord-link {
     display: inline-flex;
     align-items: center;

@@ -16,8 +16,8 @@
   --w-regular: 400;
   --w-strong: 600;
   --w-bold: 700;
-  --track-display: -.038em;
-  --track-heading: -.023em;
+  --track-display: -.053em;
+  --track-heading: -.032em;
   --track-subhead: -.012em;
   --track-ui: -.01em;
   --track-caps: .08em;
@@ -28,7 +28,7 @@
   --rail: max(5.625%, calc((100% - var(--maxw)) / 2));
   --inset: clamp(12px, 1.6vw, 24px);
   --text-inset: calc(2 * var(--inset));
-  --chapter-space: clamp(80px, 7.5vw, 104px);
+  --chapter-space: clamp(88px, 10vw, 144px);
   --column-space: clamp(24px, 3.75vw, 48px);
   --tile-padding: clamp(20px, 2.4vw, 36px);
   --gutter: clamp(16px, 1.875vw, 24px);
@@ -43,7 +43,7 @@
   --guide-hero-space: clamp(52px, 5.625vw, 84px);
   --guide-space: 80px;
   --guide-chapter: 120px;
-  --guide-title: var(--page-title)/1.02;
+  --guide-title: var(--page-title)/1.035;
   --guide-heading: var(--section-title)/1.14;
   --guide-prose: 1.0625rem/1.875rem;
   --r-xl: 56px;
