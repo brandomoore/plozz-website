@@ -404,6 +404,9 @@ test('homepage links directly to playback details without a search form or certi
   const audio = section.match(/<a\b[^>]*href="\/apple-tv-audio-passthrough\/"[^>]*>([\s\S]*?)<\/a>/)?.[1];
   assert.match(plain(audio ?? ''), /Lossless HDMI audio passthrough.*compatible AV receiver.*TrueHD.*DTS-HD Master Audio.*Experimental.*Apple TV beta/i);
   assert.match(links.get('subtitles'), /Dual subtitles.*SRT/);
+  assert.match(section, /<track\b[^>]*srclang="es"/);
+  assert.match(section, /<track\b[^>]*srclang="en"/);
+  assert.match(section, /Preview subtitle languages/);
   assert.match(section, /<video\b[^>]*preload="none"[^>]*muted/);
   assert.match(section, /aria-label="Play H\.264 preview"/);
   assert.doesNotMatch(section, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<button\b/);
@@ -463,7 +466,7 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('one source grid immediately follows the player and distinguishes servers, shares and live TV', () => {
+test('the library leads to connected sources, direct NAS playback and a working Multiview preview', () => {
   const sections = [...home.matchAll(/<section\b([^>]*)>/g)].map(([, attrs]) => attrs);
   assert.match(sections[0], /class="hero"/);
   assert.match(sections[1], /id="sources"/);
@@ -475,6 +478,10 @@ test('one source grid immediately follows the player and distinguishes servers, 
     assert(plain(sources).includes(name), name);
   }
   assert.match(sources, /href="\/network-shares\/"/);
+  assert.match(plain(sources), /4K Blu-ray remuxes without a media server/);
+  assert.match(sources, /href="\/live-tv\/"/);
+  assert.match(sources, /Preview a Multiview layout/);
+  assert.equal([...sources.matchAll(/<video\b[^>]*muted[^>]*preload="none"/g)].length, 4);
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   for (const route of ['/network-shares/', '/plex/', '/jellyfin/', '/emby/', '/silo/', '/live-tv/']) {
     assert(footer.includes(`href="${route}"`), `Missing source page: ${route}`);
@@ -502,14 +509,15 @@ test('all six source guides identify the same free app and link to relevant inst
   }
 });
 
-test('the hero describes the player and its platforms before the illustrated source links', () => {
+test('the hero pairs a literal description and downloads with the real Apple TV library', () => {
   const hero = home.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.equal(plain(hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]), plain(homeCopy.heroTitle));
   assert.match(plain(hero), /free, open[-‑]source media player/i);
   assert.match(plain(hero), /Apple TV, Mac, iPhone and iPad/);
   assert.match(plain(hero), /movies, music and live TV/i);
   assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
-  assert.doesNotMatch(hero, /studio-stage|<picture\b|<video\b|type="radio"/);
+  assert.match(hero, /<img\b[^>]*src="\/screenshots\/plozz-demo-tv-library-[^"]+"[^>]*alt="[^"]*Apple TV library/);
+  assert.doesNotMatch(hero, /studio-stage|<video\b|type="radio"/);
   const beta = built('testflight/index.html');
   assert.match(beta, /class="studio-stage"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
   assert.match(beta, /aria-label="Pause animation"[^>]*hidden/);

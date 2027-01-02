@@ -60,13 +60,16 @@ The whole site uses the same layout system, including the utility pages:
 - Use `HeroIntro` for a small category label with the wordmark’s spectrum,
   a short headline on the left and one supporting sentence on the right.
   Stack them on phones. Put the action under the headline, then the demo.
-  On Home, pair the white App Store button with `MacDownload`. Offer the
+  On Home, center the introduction above the library and pair the white
+  App Store button with `MacDownload`. Offer the
   Apple silicon and Intel DMGs directly, with the macOS requirement and beta status.
   Lead with what Plozz is and where it runs, not a slogan or a demo selector.
-  Keep the device montage on TestFlight
+  Scroll the posters back into their positions in the Apple TV Browse capture.
+  Show that whole capture without motion when scroll timelines are unavailable
+  or reduced motion is requested. Keep the device montage on TestFlight
   with a pause control and a matching still for reduced motion.
   Immediately below the intro, show the supported servers once in the
-  library diagram. Give NAS protocols and live TV their own linked surfaces.
+  library diagram. Give NAS protocols and live TV their own links beside the NAS and Multiview demos.
   Keep the hero focused on downloading. Before the optional donation, explain
   why the developer built Plozz in a short signed note. Follow it with a short
   invitation to vote on ideas in Discord, report a bug, or contribute on GitHub.

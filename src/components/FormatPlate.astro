@@ -7,6 +7,7 @@ import strip from '../assets/nocturne-strip.webp';
 import { clips } from '../data/previewClips';
 import Copy from './HomeCopy.astro';
 import FilmPreview from './FilmPreview.astro';
+import CaptionSample from './CaptionSample.astro';
 ---
 
 <div class="examples">
@@ -25,9 +26,7 @@ import FilmPreview from './FilmPreview.astro';
       <h3><Copy field="formatVideoTitle" /></h3>
       <p><Copy field="formatVideoBody" /> <Copy field="av1Note" /></p>
     </a>
-    <div class="portrait">
-      <FilmPreview mode="codec" {...clips.nocturne} label="Nocturne: a dancer on a blue-lit stage" />
-    </div>
+    <FilmPreview mode="codec" {...clips.nocturne} label="Nocturne: a dancer on a blue-lit stage" />
   </div>
   <a href="/formats/#high-dynamic-range">
     <h3><Copy field="formatHdrTitle" /></h3>
@@ -44,36 +43,34 @@ import FilmPreview from './FilmPreview.astro';
     <img class="surround" src={surround.src} width={surround.width} height={surround.height} loading="lazy"
       alt="Plozz’s speaker layout shows the front, side and rear channels around the listener" />
   </a>
-  <a href="/formats/#subtitles">
-    <h3><Copy field="formatSubsTitle" /></h3>
-    <p><Copy field="formatSubsBody" /></p>
-    <div class="dual" aria-hidden="true">
-      <img src={clips.dialogue.poster} alt="" loading="lazy" />
-      <span lang="da">Kender du stedet?</span>
-      <span lang="en">You know it?</span>
-    </div>
-  </a>
+  <div class="dual">
+    <a href="/formats/#subtitles">
+      <h3><Copy field="formatSubsTitle" /></h3>
+      <p><Copy field="formatSubsBody" /></p>
+    </a>
+    <CaptionSample control="language" />
+  </div>
 </div>
 
 <style>
   a:hover h3 { text-decoration: underline; text-underline-offset: .25em; }
   a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--r-sm); }
   .examples {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--guide-gap);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--guide-stage) var(--column-space);
     container-type: inline-size;
-    --pad: 20px;
   }
   .examples > * {
-    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .remux, .video-card {
     border-radius: var(--guide-radius); background: var(--bg-card);
-    padding: var(--guide-inset) var(--pad);
+    padding: var(--guide-inset); overflow: hidden;
   }
   .examples a { color: var(--text); text-decoration: none; }
   h3 { margin: 0; font: var(--w-regular) clamp(1.25rem, 1.9vw, 1.625rem)/1.2 var(--font); letter-spacing: var(--track-heading); }
   p { color: var(--text-muted); line-height: 1.5; margin: 20px 0 32px; text-wrap: pretty; }
-  .examples > .remux {
-    grid-column: span 2; container-type: inline-size; padding-inline: var(--guide-inset);
-  }
+  .remux { container-type: inline-size; }
   .remux p { max-width: 24ch; }
   .timeline {
     position: absolute; top: 73%; left: 40%; width: 106%; transform-origin: 50% 0;
@@ -89,36 +86,41 @@ import FilmPreview from './FilmPreview.astro';
   .soundtrack { margin-left: 35%; }
   .subtrack { margin-left: 48%; width: 31%; white-space: nowrap; }
   .timeline svg { width: 1.4em; height: 1.4em; }
-  .portrait {
-    margin: auto calc(-1 * var(--pad)) calc(-1 * var(--guide-inset));
-    padding: 16px 0 0; display: grid; justify-items: center;
-    background: color-mix(in srgb, var(--bg-card), var(--rule));
-  }
-  .portrait :global(.codec) { width: 56%; }
-  .sunset, .surround, .dual { margin: auto 10px 5%; height: clamp(150px, 19cqi, 212px); }
+  .video-card :global(.codec) { margin-top: auto; aspect-ratio: 16/9; border-radius: var(--r-sm); }
+  .sunset, .surround { margin-top: auto; height: clamp(180px, 24cqi, 292px); }
   .sunset { display: block; }
   .sunset img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-sm); }
-  .surround { width: 100%; margin-inline: 0; object-fit: contain; }
-  .dual {
-    position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
-    justify-content: end; padding-bottom: 5%; font-weight: var(--w-bold); text-shadow: 0 1px 4px black;
-    border-radius: var(--r-sm); overflow: hidden; background: black; color: white;
+  .surround {
+    width: 100%; object-fit: contain;
+    background: #141316; border-radius: var(--r-sm);
   }
-  .dual img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(black 35%, #0003); }
-  .dual span:first-of-type { color: #ffe483; }
-  @media (width >= 900px) {
-    .examples > * { min-height: 50.4cqi; }
-    .examples > :is(.remux, .video-card) { min-height: 46cqi; }
+  .examples > .dual {
+    grid-column: 1 / -1; display: grid; align-items: center;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--column-space);
+    border-top: var(--divider-subtle); padding-top: var(--guide-stage);
   }
-  @media (640px <= width < 900px) {
-    .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .examples > * { min-height: 60cqi; }
-    .examples > .remux { min-height: 70cqi; }
-  }
-  @media (width < 640px) {
-    .examples { grid-template-columns: minmax(0, 1fr); }
-    .examples > .remux { grid-column: auto; padding: var(--guide-inset) var(--pad) 56%; }
+  .dual p { margin-bottom: 0; }
+  .dual :global(fieldset) { border: none; }
+  @media (width < 760px) {
+    .examples, .examples > .dual { grid-template-columns: minmax(0, 1fr); }
+    .examples { gap: var(--guide-space); }
+    .examples > .remux { padding-bottom: 56%; }
     .timeline { top: auto; bottom: 4cqi; left: 44%; width: 124%; }
-    .sunset, .surround, .dual { height: clamp(150px, 48vw, 220px); margin: 0; }
+    .sunset, .surround { height: clamp(150px, 48vw, 280px); margin: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .timeline img {
+        animation-name: unfold-track;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: entry 0% entry 95%;
+      }
+    }
+  }
+  @keyframes unfold-track {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
   }
 </style>

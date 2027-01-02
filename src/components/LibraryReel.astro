@@ -1,0 +1,104 @@
+---
+import { shotFallback } from '../data/shots';
+
+// First row of the 1920 x 1080 Browse capture. Each crop lands on its own
+// pixels, so the whole sequence uses the same image request as the still.
+const library = shotFallback('plozz-demo-tv-library');
+const leftEdges = [80, 305, 530, 755, 979, 1204, 1429, 1654];
+---
+
+<figure class="library-reel" style={`--library: url("${library}")`}>
+  <img src={library} width="1920" height="1080" fetchpriority="high"
+    alt="Plozz’s Apple TV library with film posters, watch progress and browsing controls" />
+  <div class="covers" aria-hidden="true">
+    <div class="next-shelf"></div>
+    {leftEdges.map((x, index) => (
+      <span style={`--x:${x};--column:${index - 3.5};--depth:${Math.abs(index - 3.5)}`} />
+    ))}
+  </div>
+</figure>
+
+<style>
+  .library-reel {
+    position: relative;
+    container-type: inline-size;
+    width: min(100%, 1080px);
+    margin: clamp(36px, 3.5vw, 56px) auto 0;
+    pointer-events: none;
+  }
+  img {
+    width: 100%; height: auto;
+    border-radius: var(--guide-radius);
+    box-shadow: 0 0 0 1px var(--border-bright), 0 24px 64px #0009;
+  }
+  .covers { display: none; }
+
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0px 400px) {
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      .library-reel {
+        --travel: clamp(320px, min(50svh, 39vw), 500px);
+        --pitch: min(14.25vw, 20cqi);
+        --arc: 1cqi;
+        --scale: 2.12;
+      }
+      .covers { display: block; }
+      /* Keep the timeline out of the animation shorthand in the production CSS. */
+      .covers > *, img {
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: scroll(root);
+        animation-range: 0px var(--travel);
+      }
+      .next-shelf {
+        position: absolute;
+        inset: calc(63300% / 1080) 0 auto;
+        height: calc(27900% / 1080);
+        background: var(--library) center calc(63300% / (1080 - 279)) / 100% auto no-repeat;
+        animation-name: slide-shelf;
+      }
+      .covers span {
+        position: absolute;
+        width: calc(18600% / 1920);
+        aspect-ratio: 186 / 279;
+        left: calc(var(--x) * 100% / 1920);
+        top: calc(21400% / 1080);
+        border-radius: 11% / 7.33%;
+        box-shadow: 0 14px 24px #000a, inset 0 0 0 1px #ffffff24;
+        background: var(--library) calc(var(--x) * 100% / (1920 - 186)) calc(21400% / (1080 - 279))
+          / calc(192000% / 186) auto no-repeat;
+        animation-name: shelve;
+      }
+      img { animation-name: develop; }
+    }
+    @media (width < 760px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      .library-reel {
+        --travel: clamp(240px, 34svh, 340px);
+        --pitch: 30cqi;
+        --scale: 3.5;
+        --arc: 2cqi;
+        margin-top: 84px;
+      }
+    }
+  }
+
+  @keyframes shelve {
+    from {
+      transform:
+        translate(calc(var(--column) * (var(--pitch) - 120.9%)), calc(-1 * var(--depth) * var(--depth) * var(--arc)))
+        rotate(calc(var(--column) * -4deg))
+        scale(calc(var(--scale) - var(--depth) * .065));
+    }
+    76%, to { transform: none; }
+    92% { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes slide-shelf {
+    from, 34% { opacity: 0; transform: translate(12%, 65%); }
+    76%, 92% { opacity: 1; transform: none; }
+    to { opacity: 0; transform: none; }
+  }
+  @keyframes develop {
+    from, 74% { opacity: 0; }
+    94%, to { opacity: 1; }
+  }
+</style>

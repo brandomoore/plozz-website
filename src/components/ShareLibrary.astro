@@ -3,6 +3,9 @@ import Shot from './Shot.astro';
 import nas from '../assets/hero/nas.svg';
 import kit from '../assets/hero/studio-hardware.webp';
 import '../styles/tv-frame.css';
+
+interface Props { defer?: boolean }
+const { defer = false } = Astro.props;
 ---
 
 <figure class="tv-stage" data-frame="tv">
@@ -10,8 +13,8 @@ import '../styles/tv-frame.css';
     <Shot
       name="plozz-demo-tv-store-library"
       alt="Plozz on Apple TV showing the library and Continue Watching row"
-      sizes="(max-width: 639px) calc(88vw - 35px), min(78vw, 563px)"
-      loading="eager" fetchpriority="high"
+      sizes={defer ? '(max-width: 760px) 78vw, min(37vw, 504px)' : '(max-width: 639px) calc(88vw - 35px), min(78vw, 563px)'}
+      loading={defer ? 'lazy' : 'eager'} fetchpriority={defer ? 'auto' : 'high'}
     />
   </div>
   <img class="nas" src={nas.src} width={nas.width} height={nas.height} alt="Four-bay NAS" />

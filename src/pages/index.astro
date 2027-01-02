@@ -19,7 +19,9 @@ import Shot from "../components/Shot.astro";
 import MusicPreview from "../components/MusicPreview.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
-import { clips } from "../data/previewClips";
+import LibraryReel from "../components/LibraryReel.astro";
+import Multiview from "../components/Multiview.astro";
+import ShareLibrary from "../components/ShareLibrary.astro";
 import HeroIntro from "../components/HeroIntro.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import TrackerList from "../components/TrackerList.astro";
@@ -118,40 +120,37 @@ const faqLd = {
           <DownloadButton />
           <MacDownload />
         </HeroIntro>
+        <LibraryReel />
       </SectionFrame>
     </section>
 
     <div class="feature-grid">
     <section id="sources" class="source-grid" aria-labelledby="merge-heading">
       <SectionFrame class="source-spread">
-        <h2 class="chapter-label" id="merge-heading"><Copy field="sourcesTitle" /></h2>
         <div class="source-figure">
           <div class="source-intro">
-            <h3><Copy field="libraryTitle" /><span>Home</span></h3>
+            <h2 id="merge-heading"><Copy field="libraryTitle" /></h2>
             <Copy field="libraryBody" optionalTag="p" />
           </div>
           <Confluence />
         </div>
-        <a class="source-detail" href="/network-shares/">
-          <h3><Copy field="sharesTitle" /><span>NAS</span></h3>
-          <Copy field="sharesBody" optionalTag="p" />
-          <small>SMB · NFS · WebDAV · SFTP · FTP</small>
-          <img class="source-object" src="/art/library-drive.svg" alt="" width="216" height="180" loading="lazy" />
-          <span class="source-link"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-        </a>
-        <a class="source-detail" href="/live-tv/">
-          <h3><Copy field="liveTitle" /><span>IPTV</span></h3>
-          <Copy field="liveBody" optionalTag="p" />
-          <div class="channel-grid" aria-hidden="true">
-            {[clips.artemis, clips.helheim, clips.aurora, clips.poralia].map(({ poster }, index) => (
-              <div>
-                <img src={poster} alt="" loading="lazy" />
-                {index === 0 && <Icon name="ph:speaker-high-fill" />}
-              </div>
-            ))}
+        <div class="source-detail">
+          <div>
+            <h3><Copy field="sharesTitle" /></h3>
+            <Copy field="sharesBody" optionalTag="p" />
+            <small>SMB · NFS · WebDAV · SFTP · FTP</small>
+            <a class="control-link" href="/network-shares/"><Copy field="sharesLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
           </div>
-          <span class="source-link"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></span>
-        </a>
+          <ShareLibrary defer />
+        </div>
+        <div class="source-detail">
+          <div>
+            <h3><Copy field="liveTitle" /></h3>
+            <Copy field="liveBody" optionalTag="p" />
+            <a class="control-link" href="/live-tv/"><Copy field="liveLink" /><span class="cell-arrow" aria-hidden="true"></span></a>
+          </div>
+          <Multiview />
+        </div>
       </SectionFrame>
     </section>
 
