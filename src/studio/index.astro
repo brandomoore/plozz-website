@@ -25,7 +25,8 @@ const previews = designs.map(design => {
     <a class="logo" href="/studio/" aria-label="Plozz design studio"><img src={WORDMARK_PATH} alt="Plozz" /><span>Studio</span></a>
     <nav aria-label="Review mode">
       <a href="/studio/" aria-current={!comparing ? 'page' : undefined}><Icon name="ph:grid-four" /> Gallery</a>
-      <a href="/studio/compare/grok/handoff/" id="split" aria-current={comparing ? 'page' : undefined}><Icon name="ph:columns" />Compare</a>
+      <a href="/studio/compare/journal/stage/" id="split" aria-current={comparing ? 'page' : undefined}><Icon name="ph:columns" />Compare</a>
+      <a href="/studio/wordmarks/"><Icon name="ph:drop" />Logos</a>
     </nav>
     <div class="tools">
       {hasTour && !comparing && <button type="button" id="show-film" aria-label="Library tour" aria-haspopup="dialog"><Icon name="ph:play-fill" /><span>Library tour</span></button>}
@@ -283,11 +284,12 @@ const previews = designs.map(design => {
     header{display:flex;justify-content:space-between;padding-inline:14px;min-height:60px}
     .logo img{width:48px}
     .logo span,#show-film span,nav svg {display:none}
-    nav a,button{padding-inline:12px;font-size:13px}
+    nav a,button{padding-inline:8px;font-size:13px}
     #show-film{width:44px}
     select{font-size:13px;padding:0 22px 0 6px}
     label svg{right:4px}
     .tools label{max-width:85px}
+    #size select{max-width:100%;font-size:12px;padding:0 18px 0 4px}
     main{padding-block:36px 80px}
     .wall{grid-template-columns:minmax(0,1fr);row-gap:22px}
     .label span{font-size:12px}
@@ -295,5 +297,6 @@ const previews = designs.map(design => {
     #compare{height:calc(100dvh - 60px);grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
     .bar{padding:0 12px}
   }
+  @media(width<390px){header{padding-inline:9px}.logo img{width:40px}nav{gap:0}nav a{font-size:12px;padding-inline:7px}}
   @media(width<400px){.label{gap:4px;flex-direction:column;justify-content:center;align-items:start;min-height:62px}}
 </style>

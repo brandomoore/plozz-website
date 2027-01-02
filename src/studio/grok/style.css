@@ -16,13 +16,17 @@
   --muted:#5a5a60;
   --line:#d8d8d9;
 }
-:root:has([data-design=claude]),:root:has([data-design=journal]) {
-  --bg:#f8f7f3;
-  --action-radius:10px;
-}
-:root:has([data-design=pulse]),:root:has([data-design=lounge]) {
-  --bg:#030304;
-}
+:root:has([data-design=claude]) {--bg:#faf9f5;--action-radius:9px}
+:root:has([data-design=journal]) {--bg:#f5f3ea;--action-radius:4px;--radius:7px}
+:root:has([data-design=openai]) {--bg:#f8f8f9}
+:root:has([data-design=handoff]) {--bg:#f7f7f9}
+:root:has([data-design=pocket]) {--bg:#edf4f5}
+:root:has([data-design=pulse]) {--bg:#000}
+:root:has([data-design=lounge],[data-design=precision]) {--bg:#090a0b}
+:root:has([data-design=orbit]) {--bg:#060708}
+:root:has([data-design=reel]) {--bg:#0d0e0f}
+:root:has([data-design=stage]) {--bg:#0b0b0c}
+:root:has([data-design=current]) {--bg:#fbfaf7}
 body {
   color:var(--ink);background:var(--bg);font:450 15px/1.5 var(--font);
   letter-spacing:-.014em;
@@ -33,36 +37,22 @@ button,a,summary,input {-webkit-tap-highlight-color:transparent;touch-action:man
 button,a,summary {transition:color .2s,background-color .2s,border-color .2s}
 button:active {opacity:.75}
 button,a,summary {outline-offset:3px}
-.top {
-  height:56px;position:sticky;top:0;z-index:50;
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  padding-inline:20px 16px;background:var(--bg);font-size:14px;font-weight:550;
-}
-.top.compact {background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(18px);box-shadow:0 1px var(--line)}
-.brand {display:flex;align-items:center;justify-self:start;min-height:44px}
-.brand img {width:50px}
-[data-theme=light] :is(.brand,.about) img {background:#161617;border-radius:10px;padding:5px 10px;width:76px}
-.top nav,.corner,.corner a {display:flex;align-items:center}
-.top nav a {padding:12px 15px;color:var(--muted);line-height:20px}
-.top nav a[aria-current],.top nav a:hover,.corner a:first-child:hover {color:var(--ink)}
-.corner {justify-self:end;gap:24px}
-.corner a {gap:7px}
-.corner a:first-child {min-height:44px;color:var(--muted)}
-.corner svg,footer svg,#download svg,.chapter a span svg {width:16px;height:16px}
-.corner .get,.store {
+footer svg,#download svg,.chapter a span svg {width:16px;height:16px}
+.store {
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   height:40px;padding:0 16px;border-radius:var(--action-radius,28px);
 }
-#toggle {display:none}
 main,footer {width:min(1136px,100% - 112px);margin-inline:auto}
-main[data-topic] {
+main[data-design] {
   --display:clamp(34px,4.6vw,60px);
   --divider:var(--line);
-  padding-top:clamp(42px,6vw,84px);
 }
+main[data-topic] {padding-top:clamp(42px,6vw,84px)}
+main[data-design=journal],body:has(main[data-design=journal]) footer {width:min(93%,1660px)}
+main[data-design=journal] h1 {font-weight:650;letter-spacing:-.055em}
 main[data-topic] > .chapter {padding:0;border:0;margin:0}
 main[data-topic] > .chapter::before {display:none}
-main[data-topic] :is(.sample,.listening,.season) {
+main[data-design] :is(.sample,.listening,.season) {
   --muted:#b6b6bb;--line:#363638;color:#fff;
 }
 main[data-topic] .episode-list {background:var(--card);padding:8px;border-radius:18px}
@@ -80,12 +70,10 @@ h1 {font-size:clamp(48px,5.3125vw,68px);font-weight:600;line-height:1.02;letter-
 #intro > p strong {color:#fcfcfc;font-weight:500}
 #intro .studio-actions {grid-column:1;margin-top:31px}
 :is(#intro,#download) .studio-actions > a,:is(#intro,#download) .studio-actions summary {padding:7px 15px;min-height:36px;font-size:14px;line-height:19.6px;letter-spacing:-.014em;position:relative}
-.studio-actions > a::after,.studio-actions summary::before,.get::after {content:'';position:absolute;inset:-4px 0}
-.studio-actions > details > summary {background:transparent}
-.studio-actions > a {color:#101010}
+:is(#intro,#download) .studio-actions > a::after,:is(#intro,#download) .studio-actions summary::before {content:'';position:absolute;inset:-4px 0}
+main .studio-actions > details > summary {background:transparent}
 .studio-actions .packages {text-align:left}
 .studio-actions svg {width:16px;height:16px}
-.get {position:relative}
 main > .chapter,.help {position:relative;border-top:1px solid var(--line);padding-top:24px}
 main > .chapter {margin-bottom:136px}
 main > .chapter::before,.help::before {content:'';position:absolute;left:0;top:-1px;width:8px;height:1px;background:var(--ink)}
@@ -128,7 +116,7 @@ footer strong {color:var(--ink)}
 .help a {color:var(--ink);white-space:nowrap}
 .foot-grid {display:grid;grid-template-columns:1.95fr repeat(5,1fr);gap:32px;padding:40px 0 48px}
 .about {border-right:1px solid var(--line);padding-right:32px}
-.about img {width:67px}
+.about > a:first-child {width:74px}
 .about p {margin:18px 0 26px;line-height:24px;text-wrap:pretty}
 .foot-grid nav {display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .foot-grid nav strong {margin-bottom:6px}
@@ -143,23 +131,13 @@ footer strong {color:var(--ink)}
 @media(width<1100px) {
   main,footer {width:calc(100% - 80px)}
   #intro {gap:0 32px;grid-template-columns:1.55fr 1fr}
-  .top nav a {padding-inline:10px}
   .foot-grid {gap:20px;grid-template-columns:repeat(5,minmax(0,1fr))}
   .about {grid-column:1/-1;border:0;display:flex;align-items:center;gap:24px;margin-bottom:20px;padding:0}
   .about p {margin:0 auto 0 0;max-width:38ch}
 }
 @media(width<920px) {
   :root[data-theme] {--gap:16px;--inner:24px}
-  .top {display:flex;justify-content:space-between;padding-inline:20px}
-  .top nav {display:none}
-  .top:has(#toggle[aria-expanded=true]) nav {display:grid;position:absolute;inset:56px 0 auto;background:var(--bg);padding:8px 14px 20px;border-bottom:1px solid var(--line)}
-  .top nav a {font-size:17px}
-  .corner {gap:4px}
-  .corner a:first-child {display:none}
-  #toggle {display:grid;align-content:center;justify-content:center;gap:6px;width:44px;height:44px;margin-right:-8px}
-  #toggle i {width:18px;height:1.5px;background:var(--ink);border-radius:2px}
-  #toggle[aria-expanded=true] i:first-child {transform:translateY(3.75px) rotate(45deg)}
-  #toggle[aria-expanded=true] i:last-child {transform:translateY(-3.75px) rotate(-45deg)}
+  #intro .studio-actions .prefix {display:none}
   .devices {grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-grid {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
   main > .chapter {margin-bottom:96px}

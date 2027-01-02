@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Frame from '../Frame.astro';
 import Actions from '../Actions.astro';
 import { media } from '../media';
-import { navigation } from '../navigation';
+import Masthead from '../Masthead.astro';
 import { GITHUB_URL, DISCORD_URL, DOCS_URL, SERVER_LINKS } from '../../data/site';
 import Preview from './Preview.astro';
 import Profiles from './Profiles.astro';
@@ -14,12 +14,12 @@ const features = [
   {
     name: '4K Blu-ray remuxes from your NAS',
     benefit: 'Play MKV files over SMB, NFS or WebDAV without a media server.',
-    link: 'Network shares', href: '/network-shares/',
+    link: 'Network shares', href: '/studio/claude/network-shares/',
   },
   {
     name: 'Live TV in Multiview',
     benefit: 'Watch up to four channels at once with your own M3U playlist or Xtream account.',
-    link: 'Live TV sources', href: '/live-tv/',
+    link: 'Live TV sources', href: '/studio/claude/live-tv/',
   },
   {
     name: 'Music with synced lyrics',
@@ -41,25 +41,7 @@ const features = [
 <Frame theme="light" title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad">
   <meta slot="head" name="description" content="Play your own movies, music and live TV in Plozz, a free, open-source player for media servers, network shares and IPTV." />
   <a id="top" class="skip" href="#content">Skip to content</a>
-  <header>
-    <div class="rail masthead">
-      <a class="brand" href="/studio/claude/" aria-label="Plozz home">
-        <img src="/plozz-wordmark.svg" width="86" height="45" alt="Plozz" />
-      </a>
-      <nav class="menu" id="nav" aria-label="Main">
-        {navigation('claude').map(({ label, href }) => <a href={href}>{label}</a>)}
-        <a href={DOCS_URL}>Docs</a>
-        <a class="github" href={GITHUB_URL}>
-          <Icon name="simple-icons:github" aria-hidden="true" />GitHub
-        </a>
-      </nav>
-      <a class="get primary-action" href="/studio/claude/download/">Get Plozz</a>
-      <button data-site-menu class="toggle-menu" type="button" aria-label="Main menu" aria-controls="nav" aria-expanded="false">
-        <Icon name="ph:list" aria-hidden="true" />
-        <Icon name="ph:x" aria-hidden="true" />
-      </button>
-    </div>
-  </header>
+  <Masthead design="claude" />
 
   <main id="content">
     <section class="rail hero" aria-labelledby="headline">
@@ -76,13 +58,13 @@ const features = [
         <p>Bring your own media</p>
         <div class="sources-list">
           {SERVER_LINKS.map(({ href, label }) => (
-            <a href={href} class={label.toLowerCase()}>
+            <a href={`/studio/claude${href}`} class={label.toLowerCase()}>
               <img src={`/providers/${label.toLowerCase()}.${label === 'Emby' ? 'png' : 'svg'}`} alt={label} />
               {label === 'Silo' && <span aria-hidden="true">Silo</span>}
             </a>
           ))}
-          <a href="/network-shares/"><Icon name="ph:folder-simple" aria-hidden="true" />Network shares</a>
-          <a href="/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
+          <a href="/studio/claude/network-shares/"><Icon name="ph:folder-simple" aria-hidden="true" />Network shares</a>
+          <a href="/studio/claude/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
         </div>
       </div>
     </nav>
@@ -163,8 +145,8 @@ const features = [
       <nav aria-label="Player">
         <h3>Player</h3>
         <a href="/studio/claude/features/">Features</a>
-        <a href="/formats/">Formats</a>
-        <a href="/network-shares/">Network shares</a>
+        <a href="/studio/claude/formats/">Formats</a>
+        <a href="/studio/claude/network-shares/">Network shares</a>
         <a href="/studio/claude/live-tv/">Live TV</a>
       </nav>
       <nav aria-label="Guides">
@@ -242,30 +224,7 @@ const features = [
     background: var(--paper);
   }
   .skip:not(:focus-visible) { clip-path: inset(50%); }
-  header { position: sticky; top: 0; z-index: 35; background: var(--paper); }
-  :global(html) { scroll-padding-top: 84px; }
-  .masthead, .menu, .masthead a {
-    display: flex;
-    align-items: center;
-  }
-  .masthead { padding: 19px 0; gap: 11px; font-size: 15px; }
-  .brand { margin-right: auto; padding: 2px 9px; background: var(--ink); border-radius: 12px; }
-  .brand img { width: 79px; height: auto; }
-  .menu { gap: clamp(18px, 2.35vw, 36px); }
-  .menu a { min-height: 44px; }
-  .menu a:hover { color: var(--clay); }
-  .github, .get {
-    justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 17px;
-    font-weight: 600;
-    font-size: 14px;
-    border-radius: var(--action-radius);
-  }
-  .github { border: 1px solid #d3d0c5; }
-  .github :global(svg), footer nav :global(svg) { width: 17px; height: 17px; }
-  .toggle-menu { display: none; }
+  footer nav :global(svg) { width: 17px; height: 17px; }
   .hero, .playback {
     display: grid;
     grid-template-columns: minmax(0, 34.5fr) minmax(0, 61.5fr);
@@ -488,29 +447,6 @@ const features = [
     .light { max-width: 420px; margin: auto; text-align: left; }
   }
   @media (max-width: 805px) {
-    .menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      align-items: start;
-      flex-direction: column;
-      gap: 0;
-      padding: 0 5% 20px;
-      background: var(--paper);
-      box-shadow: 0 18px 20px -18px #17171326;
-    }
-    .masthead { padding: 14px 0; gap: 6px; }
-    .menu a { width: 100%; padding: 8px 0; border: 0; justify-content: flex-start; }
-    .toggle-menu { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; }
-    .toggle-menu :global(svg) { width: 25px; height: 25px; }
-    .toggle-menu[aria-expanded="false"] :global(svg:last-child),
-    .toggle-menu[aria-expanded="true"] :global(svg:first-child) { display: none; }
-    .masthead:has(.toggle-menu[aria-expanded="true"]) .menu { display: flex; }
-    .get { font-size: 14px; padding-inline: 14px; }
-    .brand img { width: 69px; }
-    .brand { padding: 4px 8px; }
     .hero h1 br { display: initial; }
     .sources-list { max-width: 530px; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 14px 9px; justify-items: center; }
     .sources-list a { text-align: center; line-height: 1.3; }

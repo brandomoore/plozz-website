@@ -1,0 +1,11 @@
+---
+import { WORDMARK_PATH, WORDMARK_SIZE } from '../data/brand';
+import { defaultInk, inkPath } from './inks';
+
+interface Props { light?: boolean }
+const { light } = Astro.props;
+---
+<img src={light ? inkPath(defaultInk) : WORDMARK_PATH} alt="Plozz" {...WORDMARK_SIZE} data-light-mark={light || undefined} />
+<style>
+  img { width: 100%; height: auto; display: block; }
+</style>

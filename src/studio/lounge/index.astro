@@ -4,14 +4,14 @@ import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../../data/site';
 import Actions from '../Actions.astro';
 import Frame from '../Frame.astro';
 import { media } from '../media';
-import { navigation } from '../navigation';
+import Masthead from '../Masthead.astro';
 import Showcase from './Showcase.astro';
 import Dialogs from './Dialogs.astro';
 import Player from './Player.astro';
 import { viewers } from './library';
 
 const links = [
-  { icon: 'broadcast-bold', label: 'Live TV', detail: 'Watch up to four of your channels at once.', href: '/live-tv/' },
+  { icon: 'broadcast-bold', label: 'Live TV', detail: 'Watch up to four of your channels at once.', href: '/studio/lounge/live-tv/' },
   { icon: 'music-notes-fill', label: 'Music', detail: 'Follow synced lyrics from Plex, Jellyfin or Emby.', href: '/studio/lounge/music/' },
   { icon: 'download-simple-bold', label: 'Offline', detail: 'Save movies and episodes on Mac, iPhone and iPad.', href: '/studio/lounge/offline/' },
 ];
@@ -19,29 +19,18 @@ const links = [
 
 <Frame title="Plozz — Your media player for Apple TV, Mac, iPhone and iPad">
   <meta slot="head" name="description" content="A free, open-source player for your own movies, music and live TV. Connect media servers, network shares and IPTV." />
-  <header class="masthead">
-    <a class="brand" href="/studio/lounge/" aria-label="Plozz home"><img src="/plozz-wordmark.svg" width="896" height="464" alt="Plozz" /></a>
-    <h1>A free player for your own media.</h1>
-    <button data-site-menu aria-label="Menu" aria-controls="site-menu" aria-expanded="false">
-      <Icon name="ph:list" /><Icon name="ph:x" />
-    </button>
-    <nav id="site-menu" aria-label="Website">
-      {navigation('lounge').map(({ label, href }) => <a href={href}>{label}</a>)}
-      <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
-    </nav>
-    <Actions compact />
-  </header>
+  <Masthead design="lounge" />
   <main class="lounge-main">
     <Showcase />
     <section class="sources measure" id="features" aria-labelledby="sources-heading">
       <h2 id="sources-heading">One Home for every source.</h2>
       <nav aria-label="Supported sources">
-        <a href="/jellyfin/"><img src="/providers/jellyfin.svg" alt="Jellyfin" /></a>
-        <a href="/plex/"><img src="/providers/plex.svg" alt="Plex" /></a>
-        <a href="/emby/"><img src="/providers/emby.png" alt="Emby" /></a>
-        <a href="/silo/"><img src="/providers/silo.svg" alt="" />Silo</a>
-        <a href="/network-shares/" aria-label="NAS and network shares"><Icon name="ph:hard-drives-fill" aria-hidden="true" />NAS</a>
-        <a href="/live-tv/"><Icon name="ph:broadcast-bold" aria-hidden="true" />IPTV</a>
+        <a href="/studio/lounge/jellyfin/"><img src="/providers/jellyfin.svg" alt="Jellyfin" /></a>
+        <a href="/studio/lounge/plex/"><img src="/providers/plex.svg" alt="Plex" /></a>
+        <a href="/studio/lounge/emby/"><img src="/providers/emby.png" alt="Emby" /></a>
+        <a href="/studio/lounge/silo/"><img src="/providers/silo.svg" alt="" />Silo</a>
+        <a href="/studio/lounge/network-shares/" aria-label="NAS and network shares"><Icon name="ph:hard-drives-fill" aria-hidden="true" />NAS</a>
+        <a href="/studio/lounge/live-tv/"><Icon name="ph:broadcast-bold" aria-hidden="true" />IPTV</a>
       </nav>
     </section>
 
@@ -50,7 +39,7 @@ const links = [
         <h2 id="playback-heading">4K straight from your NAS.</h2>
         <div>
           <p>Play Blu-ray remuxes without a media server.</p>
-          <a class="more" href="/formats/">Supported formats <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+          <a class="more" href="/studio/lounge/formats/">Supported formats <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
         </div>
       </div>
       <Player initial={16} />
@@ -197,29 +186,10 @@ const links = [
 </style>
 
 <style>
-  .lounge-main, .masthead, footer { margin: 0; width: 100%; max-width: none; padding: 0 }
-  .masthead, footer { display: flex; align-items: center; padding-inline: var(--edge-pad); }
-  .masthead {
-    position: absolute;
-    width: 100%;
-    top: 0;
-    left: 0;
-    z-index: 6;
-    min-height: clamp(84px, 7.2vw, 122px);
-    gap: clamp(20px, 2.25vw, 40px);
-    font-size: clamp(14px, .98vw, 16px);
-    font-weight: 600;
-    letter-spacing: -.016em;
-    color: #fff;
-    text-shadow: 0 1px 8px #0005;
-  }
-  .brand { display: grid; min-height: 44px; align-items: center; flex-shrink: 0 }
-  .brand img { width: clamp(87px, 6.8vw, 117px); height: auto; filter: drop-shadow(0 1px 8px #0003) }
-  .masthead h1 { font: inherit; letter-spacing: -.012em; border-left: 1px solid #ffffff42; padding-left: 1.5em; line-height: 1.6 }
-  .masthead nav, footer nav { display: flex; align-items: center; gap: clamp(17px, 2.1vw, 38px) }
-  .masthead nav { margin-left: auto }
-  .masthead [data-site-menu] { display: none; }
-  .masthead nav a, footer a, .more {
+  .lounge-main, footer { margin: 0; width: 100%; max-width: none; padding: 0 }
+  footer { display: flex; align-items: center; padding-inline: var(--edge-pad); }
+  footer nav { display: flex; align-items: center; gap: clamp(17px, 2.1vw, 38px) }
+  footer a, .more {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -228,10 +198,6 @@ const links = [
     transition: color .18s, opacity .18s;
   }
   nav :global(svg) { width: 1.25em; height: 1.25em }
-  .masthead :global(.studio-actions) { text-shadow: none }
-  .masthead :global(.studio-actions summary) { background: #10111354; backdrop-filter: blur(16px); border-color: #ffffff4d }
-  .masthead :global(.compact > a) { padding-inline: 19px }
-  .masthead :global(.packages) { width: min(285px, 88vw); min-width: 0 }
   .measure { width: var(--measure); margin-inline: auto }
   .measure h2 {
     font-size: clamp(44px, 4.55vw, 83px);
@@ -354,26 +320,13 @@ const links = [
   .lounge-download small { margin-top: 18px; font-size: 13px; color: #a6a7ab; line-height: 1.4 }
   footer { padding-block: 24px; font-size: 14px; font-weight: 550; border-top: 1px solid #ffffff19; color: #c1c2c5; justify-content: space-between; }
   @media (hover:hover) and (pointer:fine) {
-    .masthead nav a:hover, footer a:hover { opacity: .72 }
+    footer a:hover { opacity: .72 }
     .sources a:hover { transform: scale(1.08) }
     .picks button:hover { transform: translateY(-7px) }
     .directory a:hover :global(svg:last-child), .more:hover :global(svg) { transform: translate(3px, -3px) }
     .phone button:hover { opacity: .8 }
   }
   @media (max-width: 990px) {
-    .masthead [data-site-menu] {
-      display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-      order: 1; font-size: 23px; margin-right: -10px;
-    }
-    [aria-expanded=false] :global(svg:last-child), [aria-expanded=true] :global(svg:first-child),
-    [aria-expanded=false] + nav { display: none; }
-    .masthead nav {
-      position: absolute; top: 94%; right: var(--edge-pad); padding: 10px;
-      background: #1c1c1e; border: 1px solid #ffffff24; border-radius: 16px;
-      flex-direction: column; gap: 0; align-items: stretch; width: 174px;
-    }
-    .masthead nav a { justify-content: flex-start; padding-inline: 12px; }
-    .masthead :global(.studio-actions.compact) { margin-left: auto; }
     .intro { gap: 5% }
     .intro > div { width: 48% }
     .sync { grid-template-columns: 50% 50%; }
@@ -381,22 +334,6 @@ const links = [
     .sources nav { width: 100% }
   }
   @media (max-width: 760px) {
-    .masthead { min-height: 72px; gap: 5px; padding-inline: 18px; }
-    .masthead :global(.studio-actions.compact) { gap: 6px; }
-    .masthead :global(.packages) { width: min(285px, 100vw - 86px); }
-    .masthead :global(.compact > a), .masthead :global(.compact summary) { padding-inline: 12px; gap: 6px; }
-    .brand img { width: 64px }
-    .masthead h1 {
-      font-size: 13px;
-      position: absolute;
-      left: var(--edge-pad);
-      top: 70px;
-      padding: 0;
-      border: 0;
-      letter-spacing: -.016em;
-      font-weight: 550;
-      text-shadow: 0 1px 6px #000b;
-    }
     .measure h2 { font-size: clamp(36px, 8.3vw, 51px); line-height: 1.1; letter-spacing: -.059em; }
     .measure p, .lounge-download p { font-size: 16px }
     .sources { padding-block: 95px 107px }
@@ -423,9 +360,6 @@ const links = [
     footer nav { gap: 16px }
   }
   @media (max-width: 370px) {
-    .masthead { padding-inline: 14px; }
-    .masthead :global(.compact > a), .masthead :global(.compact summary) { padding-inline: 8px; gap: 4px; font-size: 12.5px; }
-    .brand img { width: 52px }
     .lounge-download :global(.studio-actions > a), .lounge-download :global(.studio-actions summary) { padding-inline: 9px; }
     .lounge-download { padding-inline: 10px }
     footer nav { gap: 11px }

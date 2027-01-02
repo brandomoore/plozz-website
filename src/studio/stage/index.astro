@@ -1,0 +1,41 @@
+---
+import ProductShell from '../ProductShell.astro';
+import Actions from '../Actions.astro';
+import Watchlist from '../handoff/Watchlist.astro';
+import Sources from '../openai/Sources.astro';
+import Chapters from '../grok/Chapters.astro';
+import Queue from '../grok/Queue.astro';
+---
+<ProductShell design="stage">
+  <section class="opening">
+    <h1>A free, open-source media player for Apple&nbsp;TV, Mac, iPhone and iPad.</h1>
+    <Actions />
+    <Watchlist paired />
+  </section>
+  <Sources design="stage" />
+  <Chapters design="stage" />
+  <Queue />
+  <section id="download">
+    <h2>Get Plozz.</h2>
+    <p>Bring your movies, music and live TV.</p>
+    <Actions />
+  </section>
+</ProductShell>
+<style>
+  .opening { text-align:center; padding:clamp(26px,4svh,60px) 0 var(--guide-chapter); }
+  .opening h1 { max-width:16.5em;margin:auto;text-wrap:balance;font-size:clamp(35px,3.8vw,63px);font-weight:510;line-height:1.09;letter-spacing:-.034em; }
+  .opening :global(.studio-actions) { margin:24px auto clamp(32px,4.5svh,60px);justify-content:center }
+  .opening :global(.studio-actions > a), .opening :global(.studio-actions summary) { font-size:16px;min-height:51px;padding-inline:21px }
+  .opening :global(.family) { margin-inline:calc((100% - 100vw) / 2); }
+  .opening :global(.mac .home), .opening :global(.iphone .home), .opening :global(.ipad .home) { animation:arrive .7s var(--ease) both; }
+  @keyframes arrive { from { opacity:.6; } }
+  .opening ~ :global(#features) {margin-bottom:var(--guide-chapter)}
+  @media (width < 680px) {
+    .opening h1 {font-size:clamp(29px,7.6vw,42px)}
+    .opening :global(.studio-actions > a), .opening :global(.studio-actions summary) {font-size:13px;min-height:44px;padding-inline:12px}
+    .opening :global(.studio-actions) {margin:25px auto 48px}
+  }
+  @media (width < 360px) {
+    .opening :global(.studio-actions > a), .opening :global(.studio-actions summary) { padding-inline:8px; gap:5px; font-size:12px }
+  }
+</style>

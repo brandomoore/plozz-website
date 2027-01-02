@@ -12,14 +12,14 @@ const shelf = [queue[2], queue[3], queue[1], queue[4], queue[5], queue[0]];
     <h2 id="library-heading">One Home for <br />every source.</h2>
     <nav aria-label="Supported sources">
       {SERVER_LINKS.map(({ label, href }) => (
-        <a href={href}>
+        <a href={`/studio/precision${href}`}>
           <img src={`/providers/${label.toLowerCase()}.${label === 'Emby' ? 'png' : 'svg'}`}
             alt={label === 'Silo' ? '' : label} width="80" height="24" />
           {label === 'Silo' && label}
         </a>
       ))}
-      <a href="/network-shares/"><Icon name="ph:hard-drives" aria-hidden="true" />Network shares</a>
-      <a href="/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
+      <a href="/studio/precision/network-shares/"><Icon name="ph:hard-drives" aria-hidden="true" />Network shares</a>
+      <a href="/studio/precision/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
     </nav>
   </div>
 

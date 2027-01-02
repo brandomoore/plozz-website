@@ -3,13 +3,16 @@ import { Icon } from 'astro-icon/components';
 import Heading from './Heading.astro';
 import { clock, frames } from './collection';
 import { media } from '../media';
+import type { Design } from '../navigation';
 
+interface Props { design?: Design }
+const design = Astro.params.design ?? Astro.props.design ?? 'grok';
 const movies = [0, 6];
 ---
 <section class="chapter" id="player">
   <Heading label="Playback" title="Go straight to the scene."
     lead="Jump between chapters in your video file without leaving the player."
-    link="Playback controls" href="/studio/precision/" />
+    link="Playback controls" href={`/studio/${design}/player/`} />
   <div class="options" role="group" aria-label="Choose movie for chapter preview">
     {movies.map((id,i) => <button aria-pressed={i===0?'true':'false'} aria-controls={`movie-${id}`}>{media[id].title}</button>)}
   </div>

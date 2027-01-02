@@ -5,46 +5,38 @@ import { DISCORD_URL, DOCS_URL, GITHUB_URL, SERVER_LINKS } from '../../data/site
 import Frame from '../Frame.astro';
 import Actions from '../Actions.astro';
 import { media } from '../media';
-import { navigation } from '../navigation';
+import Masthead from '../Masthead.astro';
+import Lineup from './Lineup.astro';
 import Library from './Library.astro';
 import Watchlist from './Watchlist.astro';
 
 const links = [
-  { href: '/network-shares/', name: 'Network shares', detail: 'Play 4K Blu-ray remuxes from your NAS without a media server.' },
-  { href: '/live-tv/', name: 'Live TV', detail: 'Watch up to four channels at once with your M3U playlist or Xtream account.' },
+  { href: '/studio/journal/network-shares/', name: 'Network shares', detail: 'Play 4K Blu-ray remuxes from your NAS without a media server.' },
+  { href: '/studio/journal/live-tv/', name: 'Live TV', detail: 'Watch up to four channels at once with your M3U playlist or Xtream account.' },
   { href: '/studio/journal/music/', name: 'Music', detail: 'Play albums with synced lyrics from Jellyfin, Plex or Emby.' },
 ];
 const panorama = media[16];
 ---
 <Frame title="Plozz — A free media player for Apple TV, Mac, iPhone and iPad" theme="light">
   <meta slot="head" name="description" content="Play your movies, music and live TV across Apple devices. Plozz brings media servers, network shares and IPTV together in a free, open-source player." />
-  <header id="top" class="sheet">
-    <a class="brand" href="/studio/journal/"><img src={WORDMARK_PATH} {...WORDMARK_SIZE} alt="Plozz" /></a>
-    <nav aria-label="Main">
-      {navigation('journal').map(({ id, label, href }) => (
-        <a class:list={{ wide: id === 'library' || id === 'watchlist' }} href={href}>{label}</a>
-      ))}
-      <a class="docs wide" href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
-      <a class="github" href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" /> GitHub</a>
-    </nav>
-  </header>
+  <Masthead design="journal" />
   <main>
     <div class="sheet">
       <div class="intro">
-        <h1>A free player for<br />your collection.</h1>
+        <h1>One player.<br />Four screens.</h1>
         <div class="offer">
-          <p>Play movies, music and live TV on Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+          <p>A free, open-source player for your movies, music and live TV.</p>
           <Actions light />
         </div>
       </div>
-      <Library />
+      <Lineup />
       <section class="sources" id="sources">
         <h2>One Home for <br />every source.</h2>
         <div class="entries">
           <div class="entry">
             <h3>Media servers</h3>
             <div class="servers">
-              {SERVER_LINKS.map(({ href, label }) => <a href={href}>{label}</a>)}
+              {SERVER_LINKS.map(({ href, label }) => <a href={`/studio/journal${href}`}>{label}</a>)}
             </div>
           </div>
           {links.map(({ href, name, detail }) => (
@@ -54,6 +46,7 @@ const panorama = media[16];
           ))}
         </div>
       </section>
+      <Library />
     </div>
     <Watchlist />
     <section class="sheet playback" id="playback" aria-labelledby="night">
@@ -71,7 +64,7 @@ const panorama = media[16];
       <div class="playback-links">
         <a href={`${DOCS_URL}/subtitles/`}>Dual subtitles <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
         <a href="/studio/journal/offline/">Offline on Mac, iPhone and iPad <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
-        <a href="/formats/">All formats <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        <a href="/studio/journal/formats/">All formats <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
       </div>
     </section>
   </main>
@@ -118,16 +111,11 @@ const panorama = media[16];
   :global(.sheet a:not(.studio-actions a)) { transition:color .2s }
   :global(main section[id]) { scroll-margin-top:18px }
   :global(main #watchlist) { scroll-margin-top:0 }
-  header,nav,nav a,.playback-links a { display:flex;align-items:center }
-  header { gap:var(--gutter);border-bottom:1px solid var(--ink) }
-  .brand { display:grid;place-items:center;background:var(--ink);width:clamp(108px,8.8vw,148px);height:clamp(68px,5.5vw,96px) }
-  .brand img { width:72%;height:auto }
+  nav,nav a,.playback-links a { display:flex;align-items:center }
   nav { flex:1;gap:clamp(22px,2.35vw,40px);font-size:clamp(15px,1.22vw,21px);font-weight:550 }
-  header nav { margin-left:calc((100% - 2 * var(--gutter)) * 3 / 14 - clamp(108px,8.8vw,148px)) }
   nav a,.playback-links a { min-height:44px;gap:7px;white-space:nowrap }
-  nav .docs { margin-left:auto }
   nav :global(svg),.entry :global(svg),.playback-links :global(svg) { width:1.08em;height:1.08em }
-  header nav a:hover,.servers a:hover,.playback-links a:hover,a.entry:hover h3 { color:var(--print);text-decoration:underline;text-underline-offset:.2em }
+  .servers a:hover,.playback-links a:hover,a.entry:hover h3 { color:var(--print);text-decoration:underline;text-underline-offset:.2em }
   .intro {
     display:grid;grid-template-columns:8fr 6fr;align-items:end;gap:var(--gutter);
     padding:clamp(44px,3.8vw,72px) 0 clamp(40px,3.7vw,68px);
@@ -189,7 +177,6 @@ const panorama = media[16];
   @media (min-width:1100px) and (max-height:820px) {
     .intro { padding-block:33px }
     h1 { font-size:min(6.95vw,127px) }
-    .brand { height:68px }
   }
   @media (max-width:1150px) {
     :global(.studio-actions .prefix) { display:none }
@@ -216,10 +203,6 @@ const panorama = media[16];
     :global(body) { --space:64px }
     :global(.sheet) { width:min(91%,634px) }
     :global(h2),.sources h2,.closing h2 { font-size:clamp(40px,9.1vw,65px) }
-    header { justify-content:space-between }
-    .brand { width:87px;height:56px }
-    header nav { flex:none;margin:0;gap:clamp(15px,4.6vw,34px);font-size:clamp(14px,2.75vw,17px) }
-    header nav .wide { display:none }
     .intro,.sources,.setting,.closing { display:flex;flex-direction:column;align-items:flex-start;gap:24px }
     .intro { gap:20px;padding-block:34px 28px }
     h1 { font-size:clamp(37px,12.6vw,88px);line-height:.95 }
@@ -245,8 +228,6 @@ const panorama = media[16];
     .entry :global(svg) { grid-area:1/2 }
   }
   @media (max-width:370px) {
-    .brand { width:72px;height:52px }
-    header nav { gap:13px;font-size:13px }
     nav a { gap:4px }
     :global(.studio-actions > a),:global(.studio-actions summary) { font-size:13px;padding-inline:9px }
   }

@@ -27,6 +27,7 @@ const people = one('.people', screen);
 const profileIcon = one('.profile span', screen);
 const accounts = buttons('[data-person]', people);
 const destinations = buttons('[data-go]', screen);
+const providers = buttons('[data-source]');
 const player = one('.player', screen);
 const start = one<HTMLButtonElement>('.resume', screen);
 const play = one<HTMLButtonElement>('.play', player);
@@ -213,6 +214,8 @@ function show(view: string) {
     updateBookmark();
     updateTime();
   }
+  const provider = live ? 'IPTV' : films.get(profile.selected)!.source;
+  for (const button of providers) pressed(button, !feature.hidden && button.dataset.name === provider);
 }
 
 function goBack() {
@@ -290,7 +293,7 @@ programs.forEach(tile => tile.addEventListener('click', () => {
   tune(tile.dataset.program!);
   show('live');
 }));
-buttons('[data-source]').forEach(source => source.addEventListener('click', () => {
+providers.forEach(source => source.addEventListener('click', () => {
   if (source.dataset.source === 'iptv') show('live');
   else select(source.dataset.cover!);
 }));

@@ -5,16 +5,19 @@ import { media } from '../media';
 import Device from './Device.astro';
 import Console from './Console.astro';
 import AppChrome from './AppChrome.astro';
+import hardware from '../../assets/hero/studio-hardware.webp';
 
+interface Props { paired?: boolean }
+const { paired = false } = Astro.props;
 export const picks = [1, 9, 2, 0, 3].map(id => media[id]);
 export const shelf = [14, 8, 10, 28, 26, 6, 18, 17].map(id => media[id]);
 const screens = [
-  { kind: 'tv', initial: 1 }, { kind: 'ipad', initial: 2 },
-  { kind: 'mac', initial: 3 }, { kind: 'iphone', initial: 0 },
+  { kind: 'tv', initial: paired ? 0 : 1 }, { kind: 'ipad', initial: paired ? 0 : 2 },
+  { kind: 'mac', initial: paired ? 0 : 3 }, { kind: 'iphone', initial: 0 },
 ] as const;
 const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3: '27%' };
 ---
-<figure class="family" data-family>
+<figure class:list={['family', { paired }]} data-family>
   <div class="stage" role="img" id="screens" aria-label="Plozz Home on Apple TV, iPad, Mac and iPhone. Each screen has a Watchlist row.">
     {screens.map(({ kind, initial }) => (
       <div class:list={['position', kind]} data-device={kind} data-idle={initial} aria-hidden="true">
@@ -63,14 +66,16 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
         </Device>
       </div>
     ))}
-    <div class="accessories" aria-hidden="true"><Console /></div>
+    <div class="accessories" aria-hidden="true">
+      {paired ? <img src={hardware.src} width={hardware.width} height={hardware.height} alt="" /> : <Console />}
+    </div>
   </div>
   <figcaption>
     <div class="remote" data-watch-controls role="group" aria-label="Try Watchlist on Apple TV" aria-controls="screens">
       <button type="button" data-step="-1" aria-label="Previous title" title="Previous title">
         <Icon name="ph:caret-left-bold" aria-hidden="true" />
       </button>
-      <button type="button" class="save" aria-pressed="false" aria-label={`Add to Watchlist: ${picks[0].title} (preview)`}>
+      <button type="button" class="save" aria-pressed="false" aria-label={`Add to Watchlist: ${media[screens[0].initial].title} (preview)`}>
         <span><Icon name="ph:bookmark-simple-bold" aria-hidden="true" />Add to Watchlist</span>
         <span><Icon name="ph:check-bold" aria-hidden="true" />In Watchlist</span>
       </button>
@@ -91,7 +96,8 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
   const save = family.querySelector<HTMLButtonElement>('.save')!;
   const status = family.querySelector('[role="status"]')!;
   const macDetails = document.querySelectorAll<HTMLElement>('[data-mac-detail]');
-  let selected = 0;
+  const paired = family.classList.contains('paired');
+  let selected = films.findIndex(film => film.hasAttribute('data-current'));
   let saved: string[] = [];
 
   function render() {
@@ -99,7 +105,7 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
     const list = [...saved, ...originals];
     const active = saved.includes(feature!);
     for (const device of devices) {
-      const current = device.dataset.device === 'tv' ? feature : saved[0] ?? device.dataset.idle;
+      const current = paired || device.dataset.device === 'tv' ? feature : saved[0] ?? device.dataset.idle;
       device.toggleAttribute('data-saved', saved.includes(current!));
       for (const panel of device.querySelectorAll<HTMLElement>('[data-feature]')) {
         panel.toggleAttribute('data-current', current === panel.dataset.feature);
@@ -323,6 +329,29 @@ const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3
   .save[aria-pressed=false] span:last-child, .save[aria-pressed=true] span:first-child { visibility: hidden; }
   figcaption p { margin: .86rem 1.2rem 0; font-size: .94rem; line-height: 1.42; color: #57575c; letter-spacing: -.01em; }
   figcaption a { color: inherit; padding-block: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+  .paired { overflow-x: clip; }
+  .paired .stage { width:min(92vw, 103svh, 1060px);aspect-ratio:2.04 }
+  .paired .stage::before { background:#ffffff17;inset:81% 12% 2%;filter:blur(2.5vw) }
+  .paired .stage::after {
+    content:'';position:absolute;inset:77% 2% 0;border-radius:50%;z-index:-1;
+    border:1px solid #fff3;box-shadow:0 0 15px #dce0fa21,inset 0 0 16px #dce0fa1a;
+  }
+  .paired .tv {width:67%;left:19%}
+  .paired .mac {width:42%;bottom:4%;right:-2%;transform:perspective(85vw) rotateY(-11deg)}
+  .paired .ipad {width:20%;bottom:10%;left:-1%;transform:perspective(80vw) rotateY(10deg) rotateZ(-3deg)}
+  .paired .iphone {width:10%;bottom:3%;left:12.5%;right:auto;transform:perspective(80vw) rotateY(6deg) rotateZ(3deg)}
+  .paired .accessories {width:22%;left:40%;bottom:3%}
+  .paired .accessories img {width:100%;height:auto}
+  .paired .remote button:not(.save) {background:#ffffff12;color:white}
+  .paired .remote button:not(.save):hover {background:#ffffff25}
+  .paired figcaption p {color:#acacb2}
+  @media (width <= 672px) {
+    .paired .stage {width:94vw;aspect-ratio:1.38}
+    .paired .tv {width:92%;left:4%}
+    .paired .mac {width:63.5%;bottom:4%;right:0}
+    .paired .ipad {width:30%;left:1%;bottom:8%}
+    .paired .iphone {width:14%;left:24%;bottom:1%}
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .stage { animation: settle .7s var(--ease); }

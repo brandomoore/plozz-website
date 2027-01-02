@@ -1,35 +1,43 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { media } from '../media';
+import { DOCS_URL } from '../../data/site';
+import type { Design } from '../navigation';
+
+interface Props { network?: boolean; design?: Design }
+const { network, design = 'openai' } = Astro.props;
+const home = `/studio/${Astro.params.design ?? design}/`;
 
 const chapters = [
   {
     id: 'nas', title: '4K from your NAS',
-    body: 'Play 4K Blu-ray remuxes directly from a shared folder, without a media server.',
-    link: 'Network shares', href: '/network-shares/',
+    body: network ? 'Check the file, video format and source in the player.' : 'Play 4K Blu-ray remuxes directly from a shared folder, without a media server.',
+    link: network ? 'Formats' : 'Network shares', href: `${home}${network ? 'formats' : 'network-shares'}/`,
   },
   {
     id: 'multiview', title: 'Live TV in Multiview',
     body: 'Watch up to four channels at once from your libraries or IPTV service.',
-    link: 'Live TV sources', href: '/live-tv/',
+    link: 'Live TV sources', href: `${home}live-tv/`,
   },
   {
     id: 'subtitles', title: 'Dual subtitles',
     body: 'Read two languages at once and choose which appears on top.',
-    link: 'Subtitle formats', href: '/formats/#subtitles',
+    link: 'Subtitle guide', href: `${DOCS_URL}/subtitles/`,
   },
 ];
 const languages = ['English', 'Japanese', 'French', 'Spanish'];
 const Title = Astro.params.topic ? 'h1' : 'h2';
 ---
-<section id="features" aria-labelledby="features-title">
-  <Title id="features-title">One Home for every source</Title>
-  <p class="lead">
-    Combine <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a>, <a href="/emby/">Emby</a> and <a href="/silo/">Silo</a> with <a href="/network-shares/">network shares</a> and <a href="/live-tv/">IPTV</a>.
-  </p>
+<section id="features" aria-labelledby={network ? undefined : 'features-title'}>
+  {!network && <>
+    <Title id="features-title">One Home for every source</Title>
+    <p class="lead">
+      Combine <a href={`${home}jellyfin/`}>Jellyfin</a>, <a href={`${home}plex/`}>Plex</a>, <a href={`${home}emby/`}>Emby</a> and <a href={`${home}silo/`}>Silo</a> with <a href={`${home}network-shares/`}>network shares</a> and <a href={`${home}live-tv/`}>IPTV</a>.
+    </p>
+  </>}
   <div class="spread">
     <div class="chapters">
-      {chapters.map(({ id, title, body, link, href }, index) => (
+      {chapters.filter(({id}) => !network || id !== 'multiview').map(({ id, title, body, link, href }, index) => (
         <div class="chapter">
           <h3>
             <button data-chapter={id} aria-expanded={index === 0 ? 'true' : 'false'} aria-disabled={index === 0 ? 'true' : 'false'} aria-controls={`${id}-description ${id}-picture`}>

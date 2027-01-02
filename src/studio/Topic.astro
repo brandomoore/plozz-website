@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { APP_STORE_URL, MAC_INSTALLERS, MAC_RELEASE } from '../data/site';
+import { APP_STORE_URL, DOCS_URL, FORMAT_CAVEATS, FORMAT_TABLE, MAC_INSTALLERS, MAC_RELEASE } from '../data/site';
 import { isDesign, isTopic, topics, type Topic } from './navigation';
 import { media } from './media';
 import ProductShell from './ProductShell.astro';
@@ -13,10 +13,13 @@ import Series from './grok/Series.astro';
 import Sources from './openai/Sources.astro';
 import Watchlist from './handoff/Watchlist.astro';
 import Offline from './handoff/Offline.astro';
+import Player from './precision/Player.astro';
+import { sources } from './orbit/library';
 
 const { design, topic } = Astro.params;
 if (!isDesign(design) || !isTopic(topic)) return new Response('Unknown studio page', { status: 404 });
 const home = `/studio/${design}/`;
+const server = sources.find(source => source.id === topic);
 const groups: [string, number, Topic[]][] = [
   ['Connect your media', 6, ['sources', 'live-tv']],
   ['Personalize Home', 10, ['profiles']],
@@ -43,13 +46,38 @@ const groups: [string, number, Topic[]][] = [
       ))}
     </section>
   )}
-  {(topic === 'library' || topic === 'watchlist') && <Library />}
+  {(topic === 'library' || topic === 'watchlist' || server) && <Library {server} />}
   {topic === 'playback' && <Chapters />}
+  {topic === 'player' && (
+    <section class="controls">
+      <h1>Playback controls</h1>
+      <Player />
+    </section>
+  )}
   {topic === 'profiles' && <Preferences />}
   {topic === 'live-tv' && <Channels />}
   {topic === 'music' && <Queue />}
   {topic === 'episodes' && <Series />}
   {topic === 'sources' && <Sources />}
+  {topic === 'network-shares' && (
+    <section class="network">
+      <h1>4K from your NAS.</h1>
+      <p>Play Blu-ray remuxes directly over SMB, NFS, WebDAV, SFTP or FTP. No media server needed.</p>
+      <a href={`${DOCS_URL}/network-shares/`}>Connect a share <Icon name="ph:arrow-up-right" /></a>
+      <Sources network />
+    </section>
+  )}
+  {topic === 'formats' && (
+    <section class="formats">
+      <h1>Supported formats</h1>
+      {[...FORMAT_TABLE, { id: 'limits', group: 'Limitations', rows: FORMAT_CAVEATS }].map(({ id, group, rows }, index) => (
+        <details id={id} open={index === 0}>
+          <summary>{group}<Icon name="ph:plus" /></summary>
+          <dl>{rows.map(row => <div><dt>{row.name}</dt><dd>{row.note}</dd></div>)}</dl>
+        </details>
+      ))}
+    </section>
+  )}
   {topic === 'offline' && <Offline />}
   {topic === 'devices' && (
     <section class="screens">
@@ -83,6 +111,8 @@ const groups: [string, number, Topic[]][] = [
 </ProductShell>
 <style>
   .directory h1, .screens h1 { margin-bottom: clamp(32px, 5vw, 64px); }
+  .controls h1 { margin-bottom: clamp(36px, 4vw, 60px); }
+  .controls :global(.app) { --out: var(--ease); color:white; color-scheme:dark; font-variant-numeric:tabular-nums; }
   .group { display: grid; grid-template-columns: 16% 1fr auto; align-items: center; gap: 8px 4%; padding-block: 20px; border-top: 1px solid var(--line); }
   .group img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
   h2 { font-size: clamp(22px, 2.3vw, 34px); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; }
@@ -94,6 +124,19 @@ const groups: [string, number, Topic[]][] = [
   .screens :global(.stage) { max-width: 100%; }
   .screens :global(figcaption p) { color: var(--muted); }
   .install > p { font-size: 18px; margin-top: 20px; }
+  .network p { max-width: 48ch; font-size: 18px; margin: 20px 0 6px; }
+  .network > a { margin-bottom: 32px; }
+  .formats h1 { margin-bottom: clamp(36px,5vw,72px); }
+  details { border-top: 1px solid var(--line); }
+  summary, dl div { display: flex; justify-content: space-between; gap: 12px; padding-block: 20px; }
+  summary { align-items: center; font-size: clamp(21px,2.3vw,32px); font-weight: 550; letter-spacing: -.035em; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 22px; height: 22px; transition: rotate .18s; }
+  details[open] svg { rotate: 45deg; }
+  dl { margin: 0 0 24px; }
+  dl div { border-top: 1px solid var(--line); }
+  dt { font-weight: 550; }
+  dd { margin: 0; width: min(58%, 66ch); color: var(--muted); }
   p { color: var(--muted); text-wrap: pretty; }
   .platforms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: clamp(34px, 5vw, 68px); }
   article { border-top: 1px solid var(--line); padding: 36px 0 0; }
@@ -101,6 +144,8 @@ const groups: [string, number, Topic[]][] = [
   article p { margin-top: 14px; max-width: 39ch; }
   .primary-action { margin: 22px 10px 0 0; padding: 10px 18px; border-radius: var(--action-radius, 100px); }
   @media (width < 780px) {
+    dl div { flex-direction: column; gap: 5px; }
+    dd { width: 100%; }
     .group { grid-template-columns: 24% 1fr; gap: 4px 5%; }
     .group img { grid-row: span 2; aspect-ratio: 1; }
     .group a + a { margin-left: 10px; }

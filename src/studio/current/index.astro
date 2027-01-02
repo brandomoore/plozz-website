@@ -1,0 +1,125 @@
+---
+import { Icon } from 'astro-icon/components';
+import ProductShell from '../ProductShell.astro';
+import Wordmark from '../Wordmark.astro';
+import Actions from '../Actions.astro';
+import { media } from '../media';
+import { records } from '../grok/collection';
+import Watchlist from '../handoff/Watchlist.astro';
+import Channels from '../grok/Channels.astro';
+import Queue from '../grok/Queue.astro';
+
+const streams = [
+  { path: 'M-65 39 C245 39 276 132 489 150', covers: [media[0].posterSmall, media[10].posterSmall], shape: 'poster' },
+  { path: 'M-65 158 C235 158 325 151 489 154', covers: [records[0].art, records[1].art], shape: 'album' },
+  { path: 'M-65 278 C230 278 303 187 489 161', covers: [media[3].thumb, media[23].thumb], shape: 'show' },
+  { path: 'M1265 34 C990 34 885 128 711 147', covers: [media[5].thumb, media[11].thumb], shape: 'show' },
+  { path: 'M1265 156 C983 156 927 153 711 156', covers: [media[1].posterSmall, media[2].posterSmall], shape: 'poster' },
+  { path: 'M1265 276 C960 276 873 189 711 161', covers: [records[2].art, records[3].art], shape: 'album' },
+] as const;
+const sizes = { poster: [58, 87], album: [70, 70], show: [96, 54] };
+---
+<ProductShell design="current">
+  <section class="opening">
+    <div class="confluence" aria-hidden="true">
+      <svg class="flow" viewBox="0 0 1200 314" fill="none">
+        <defs>
+          {Object.entries(sizes).map(([shape, [w, h]]) => (
+            <clipPath id={shape}><rect x={-w/2} y={-h/2} width={w} height={h} rx="6" /></clipPath>
+          ))}
+        </defs>
+        {streams.map(({path, covers, shape}, i) => {
+          const [w, h] = sizes[shape];
+          const duration = 12 + (i % 3);
+          const phase = [3.1, 5.2, 1.7, 4.9, 2.4, 3.8][i];
+          return <>
+            <path d={path} stroke="#77737c" stroke-opacity=".22" />
+            <path d={path} pathLength="100" stroke="#555463" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="9 91">
+              <animate attributeName="stroke-dashoffset" from="9" to="-91" dur={`${duration / 2}s`} begin={`-${phase}s`} repeatCount="indefinite" />
+            </path>
+            {covers.map((src,j) => {
+              const begin = `-${phase + j * duration/2}s`;
+              return <g>
+                <animateMotion {path} dur={`${duration}s`} {begin} repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.19;.58;.92;1" dur={`${duration}s`} {begin} repeatCount="indefinite" />
+                <g class="parcel">
+                  <animateTransform attributeName="transform" type="scale" values=".85;1;.82;.2" keyTimes="0;.24;.6;1" dur={`${duration}s`} {begin} repeatCount="indefinite" />
+                  <image href={src} x={-w/2} y={-h/2} width={w} height={h} preserveAspectRatio="xMidYMid slice" clip-path={`url(#${shape})`} />
+                </g>
+              </g>;
+            })}
+          </>;
+        })}
+      </svg>
+      <div class="heart"><Wordmark light /></div>
+    </div>
+    <h1>One Home for every source.</h1>
+    <p>Play your movies, music and live TV on Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+    <Actions light />
+    <button type="button" class="motion" aria-label="Pause animation" title="Pause animation">
+      <Icon name="ph:pause-fill" /><Icon name="ph:play-fill" />
+    </button>
+  </section>
+  <section class="sync">
+    <h2>One Watchlist across devices.</h2>
+    <Watchlist />
+  </section>
+  <Channels design="current" />
+  <Queue />
+  <div class="closing"><h2>Free and open source.</h2><Actions light /></div>
+</ProductShell>
+<script>
+  const root = document.querySelector<HTMLElement>('.confluence')!;
+  const scene = root.querySelector('svg')!;
+  const control = document.querySelector<HTMLButtonElement>('.motion')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  let visible = true;
+  function update() {
+    const still = paused || !visible || document.hidden || reduced.matches;
+    if (still) scene.pauseAnimations();
+    else scene.unpauseAnimations();
+    root.classList.toggle('paused', still);
+    control.hidden = reduced.matches;
+    control.classList.toggle('resume', paused);
+    control.title = control.ariaLabel = paused ? 'Play animation' : 'Pause animation';
+  }
+  control.onclick = () => { paused = !paused; update(); };
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(root);
+  update();
+</script>
+<style>
+  .opening { position: relative; text-align: center; padding: clamp(30px, 6svh, 84px) 0 clamp(70px, 9svh, 120px); }
+  .confluence { position: relative; width: min(100vw, 1680px); left: 50%; translate: -50% 0; display: grid; place-items: center; overflow: clip; }
+  .flow { width: 100%; mask-image: linear-gradient(90deg, transparent,black 10% 90%,transparent); }
+  .parcel { filter: drop-shadow(0 6px 6px #18171a21); }
+  .heart { position: absolute; width: 21%; }
+  @media (prefers-reduced-motion:no-preference) {
+    .heart { animation: receive 3.5s ease-in-out infinite; }
+    .paused .heart { animation-play-state: paused; }
+    @keyframes receive { 50% { scale: 1.024; filter: brightness(1.09); } }
+  }
+  h1 { font-size: clamp(40px, 4.7vw, 76px); margin: 16px auto 0; text-wrap: balance; }
+  p { margin: 16px auto 27px; font-size: clamp(17px,1.45vw,22px); color: var(--muted); letter-spacing: -.02em; text-wrap: balance; }
+  .opening :global(.studio-actions),.closing :global(.studio-actions) { margin: auto; justify-content:center; }
+  .motion { position: absolute; bottom: 28px; right: 0; width: 44px; height: 44px; display:grid;place-items:center;border-radius:50%;color:var(--muted); }
+  .motion svg { width: 15px; height: 15px; }
+  .motion:hover { background:#00000009; }
+  .motion:not(.resume) svg:last-child,.resume svg:first-child { display:none; }
+  .sync,.closing { text-align:center; border-top:1px solid var(--line); padding-block:var(--guide-chapter); }
+  .sync :global(.stage) {max-width:100%}
+  h2 { font-size: var(--display); font-weight: 570; line-height: 1.08; letter-spacing: -.044em; text-wrap: balance; margin-bottom: 42px; }
+  .closing { padding-bottom:0; }
+  @media(width < 760px) {
+    .flow { width: 142%; max-width: none; margin-inline:-21%; }
+    .parcel image { transform-box:fill-box;transform-origin:center;scale:1.17; }
+    .heart { width: 30%; }
+    .opening { padding-block: 64px 86px; }
+    h1 { margin-top: 36px; font-size: clamp(37px, 9vw, 56px); }
+    p { font-size: 17px; }
+    .motion { bottom: 18px; }
+  }
+  @media (width<360px) { :global(.studio-actions > a), :global(.studio-actions summary) {padding-inline:8px;gap:5px;font-size:12px} }
+</style>

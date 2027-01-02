@@ -15,7 +15,7 @@ const recent = [16, 13, 14, 6, 15, 7].map(id => media[id]);
         <p>Bring your media servers, network shares and IPTV together.</p>
         <div class="providers">
           {SERVER_LINKS.map(({ label, href }) => (
-            <a href={href} aria-label={label}>
+            <a href={`/studio/handoff${href}`} aria-label={label}>
               <img src={`/providers/${label.toLowerCase()}.${label === 'Emby' ? 'png' : 'svg'}`} alt="" loading="lazy" />
               {label === 'Silo' && <span>Silo</span>}
             </a>
@@ -50,7 +50,7 @@ const recent = [16, 13, 14, 6, 15, 7].map(id => media[id]);
       </div>
     </div>
     <div class="more">
-      <a href="/network-shares/">
+      <a href="/studio/handoff/network-shares/">
         <strong>4K straight from your NAS <Icon name="ph:caret-right-bold" aria-hidden="true" /></strong>
         Play Blu-ray remuxes without a media server.
       </a>

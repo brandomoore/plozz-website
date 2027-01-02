@@ -2,6 +2,10 @@
 import { Icon } from 'astro-icon/components';
 import Heading from './Heading.astro';
 import { media } from '../media';
+import { DOCS_URL } from '../../data/site';
+import type { Design } from '../navigation';
+interface Props { design?: Design }
+const { design = 'grok' } = Astro.props;
 const layouts = ['Main picture', 'Grid', 'Corner'];
 const channels = [
   {title:'Adventure', id:9},
@@ -13,7 +17,8 @@ const channels = [
 <section class="chapter" id="live">
   <Heading label="Live TV · Experimental" title="Four channels. One screen."
     lead="Use your own IPTV playlist or create channels from your library on Apple TV, iPhone and iPad."
-    href="/live-tv/" link="Explore Multiview" />
+    href={Astro.params.topic ? `${DOCS_URL}/live-tv/` : `/studio/${design}/live-tv/`}
+    link={Astro.params.topic ? 'Live TV guide' : 'Explore Multiview'} />
   <div class="options" role="group" aria-label="Multiview layout">
     {layouts.map((layout,i)=><button aria-pressed={i===0?'true':'false'}>{layout}</button>)}
   </div>

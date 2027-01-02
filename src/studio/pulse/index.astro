@@ -7,12 +7,11 @@ import Phone from './Phone.astro';
 import Player from './Player.astro';
 import Watchlist from './Watchlist.astro';
 import { library } from './library';
-import { navigation } from '../navigation';
+import Masthead from '../Masthead.astro';
 
-const chapters = navigation('pulse');
 const features = [
-  { name:'4K Blu-ray remuxes', icon:'ph:hard-drives', text:'Play straight from your NAS without a media server.', href:'/network-shares/' },
-  { name:'Live TV', icon:'ph:broadcast', text:'Watch up to four channels from your IPTV service at once.', href:'/live-tv/' },
+  { name:'4K Blu-ray remuxes', icon:'ph:hard-drives', text:'Play straight from your NAS without a media server.', href:'/studio/pulse/network-shares/' },
+  { name:'Live TV', icon:'ph:broadcast', text:'Watch up to four channels from your IPTV service at once.', href:'/studio/pulse/live-tv/' },
   { name:'Dual subtitles', icon:'ph:subtitles', text:'Read two languages at once.', href:`${DOCS_URL}/subtitles/` },
   { name:'Music', icon:'ph:music-notes', text:'Follow synced lyrics from Plex, Jellyfin or Emby.', href:'/studio/pulse/music/' },
   { name:'Offline downloads', icon:'ph:download-simple', text:'Save movies and episodes on Mac, iPhone and iPad.', href:'/studio/pulse/offline/' },
@@ -21,23 +20,7 @@ const features = [
 <Frame title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad">
   <meta slot="head" name="description" content="Play your own movies, music and live TV in Plozz, a free, open-source player for Apple TV, Mac, iPhone and iPad." />
   <div class="pulse" id="top">
-    <header>
-      <nav class="wrap" aria-label="Main navigation">
-        <a class="pulse-mark" href="/studio/pulse/"><img src="/plozz-wordmark.svg" alt="Plozz" width="76" height="40" /></a>
-        <div class="chapters">
-          {chapters.map(({ label, href }) => <a href={href}>{label}</a>)}
-        </div>
-        <a class="docs" href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
-        <details class="navigation" data-menu>
-          <summary>Menu <Icon name="ph:caret-down-bold" aria-hidden="true" /></summary>
-          <div>
-            {chapters.map(({ label, href }) => <a href={href}>{label}</a>)}
-            <a href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
-          </div>
-        </details>
-        <a class="github" href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
-      </nav>
-    </header>
+    <Masthead design="pulse" />
     <main>
       <div class="wrap">
         <section class="hero" aria-labelledby="landing">
@@ -51,12 +34,12 @@ const features = [
       </div>
       <div class="connections" id="sources">
         <nav class="sources wrap" aria-label="Supported sources">
-          <a href="/plex/"><img src="/providers/plex.svg" alt="Plex" width="75" height="34" /></a>
-          <a href="/jellyfin/"><img src="/providers/jellyfin.svg" alt="Jellyfin" width="109" height="31" /></a>
-          <a href="/emby/"><img src="/providers/emby.png" alt="Emby" width="84" height="25" /></a>
-          <a href="/silo/" class="silo"><img src="/providers/silo.svg" alt="" width="31" height="31" />Silo</a>
-          <a href="/network-shares/"><Icon name="ph:hard-drives" aria-hidden="true" />Network shares</a>
-          <a href="/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
+          <a href="/studio/pulse/plex/"><img src="/providers/plex.svg" alt="Plex" width="75" height="34" /></a>
+          <a href="/studio/pulse/jellyfin/"><img src="/providers/jellyfin.svg" alt="Jellyfin" width="109" height="31" /></a>
+          <a href="/studio/pulse/emby/"><img src="/providers/emby.png" alt="Emby" width="84" height="25" /></a>
+          <a href="/studio/pulse/silo/" class="silo"><img src="/providers/silo.svg" alt="" width="31" height="31" />Silo</a>
+          <a href="/studio/pulse/network-shares/"><Icon name="ph:hard-drives" aria-hidden="true" />Network shares</a>
+          <a href="/studio/pulse/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
         </nav>
       </div>
       <div class="wrap">
@@ -65,7 +48,7 @@ const features = [
         <section class="features" aria-labelledby="more-heading">
           <div class="index">
             <h2 id="more-heading">More to play.</h2>
-            <a href="/formats/">Supported formats <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+            <a href="/studio/pulse/formats/">Supported formats <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
           </div>
           <ul>
             {features.map(({ name, icon, text, href }) => (
@@ -148,33 +131,14 @@ const features = [
   }
   .pulse :global(.studio-actions summary) { border-color:#454b51; }
   .pulse :global(.studio-actions > a svg), .pulse :global(.studio-actions summary svg:first-child) { width:19px; height:19px; }
-  header, .connections { border-bottom:1px solid var(--line); }
-  nav, nav a, .chapters { display:flex; align-items:center; }
-  header nav, footer nav { min-height:74px; gap:28px; font-size:15px; font-weight:560; }
+  .connections { border-bottom:1px solid var(--line); }
+  nav, nav a { display:flex; align-items:center; }
+  footer nav { gap:28px; font-size:15px; font-weight:560; }
   nav a { min-height:44px; min-width:44px; color:#b6bbc0; gap:.42em; }
   .pulse-mark { margin-right:28px; }
   .pulse-mark img { object-fit:contain; }
-  .chapters { gap:32px; }
-  .docs { margin-left:auto; }
-  .docs :global(svg), .index :global(svg) { width:16px; height:16px; }
-  .navigation { display:none; margin-left:auto; position:relative; z-index:35; }
-  .navigation summary { display:flex; align-items:center; gap:7px; height:44px; list-style:none; }
-  .navigation summary::-webkit-details-marker { display:none; }
-  .navigation :global(svg) { width:14px; height:14px; }
-  .navigation > div {
-    position:absolute;
-    right:0;
-    top:calc(100% + 4px);
-    width:165px;
-    padding:7px 18px;
-    border:1px solid #34383d;
-    border-radius:16px;
-    background:#111315;
-    box-shadow:0 8px 36px #0009;
-  }
-  .navigation a { color:var(--ink); }
-  nav .github { gap:8px; min-height:44px; padding:0 18px; border:1px solid #454545; border-radius:99px; color:white; font-weight:600; }
-  .github :global(svg), footer :global(svg) { width:19px; height:19px; }
+  .index :global(svg) { width:16px; height:16px; }
+  footer :global(svg) { width:19px; height:19px; }
   .hero { display:grid; grid-template-columns:44% 56%; align-items:center; padding-block:clamp(38px,5.2svh,72px) 18px; }
   .lead { z-index:1; padding-bottom:64px; }
   h1, .pulse :global(h2) { color:#f7f9fa; text-wrap:balance; font-weight:750; }
@@ -216,8 +180,7 @@ const features = [
   .up img:nth-child(2) { z-index:1; }
   .up img:last-child { transform:translateX(55%) rotate(12deg) scale(.9); }
   @media (hover:hover) and (pointer:fine) {
-    nav a:not(.github):hover, li a:hover { color:white; }
-    nav .github:hover { background:#ffffff14; }
+    nav a:hover, li a:hover { color:white; }
   }
   @media (prefers-reduced-motion:no-preference) {
     .pulse :global(:is(button:enabled:not(.cover),a,summary):active) { transform:scale(.97); }
@@ -236,13 +199,10 @@ const features = [
   }
   @media (max-width:1000px) {
     .pulse { --gutter:4vw; }
-    .chapters { gap:20px; }
     .pulse-mark { margin-right:12px; }
   }
   @media (max-width:900px) {
     .pulse { --gutter:clamp(22px, 6vw, 48px); }
-    header .chapters, header .docs { display:none; }
-    .navigation { display:block; }
     .hero { display:flex; flex-direction:column; align-items:center; gap:54px; padding-top:56px; }
     .lead { padding-bottom:0; text-align:center; }
     h1 { font-size:clamp(54px, 11.5vw, 78px); }
@@ -254,10 +214,7 @@ const features = [
   }
   @media (max-width:620px) {
     .pulse { --space:65px; }
-    header nav { min-height:64px; gap:17px; font-size:14px; }
     .pulse-mark img { width:63px; }
-    nav .github { padding:0 13px; gap:6px; }
-    .github :global(svg) { width:17px; height:17px; }
     .hero { padding-block:40px 18px; gap:48px; }
     h1 { font-size:clamp(49px, 13.8vw, 69px); }
     .lead p { font-size:18px; margin:17px auto 23px; max-width:29ch; }

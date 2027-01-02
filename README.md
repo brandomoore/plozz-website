@@ -62,6 +62,11 @@ its own page URLs, e.g. `/studio/grok/library/` and `/studio/claude/download/`.
 The studio uses a separate development config; it is not part of the public
 build or sitemap.
 
+Choose a [light wordmark](http://localhost:4321/studio/wordmarks/) to preview it
+on light backgrounds and download the SVG. The choice stays in this browser
+and updates other open studio tabs on the same origin. Dark surfaces keep the
+original wordmark. Each concept shares its header with its feature pages.
+
 Restore the private review kit under `.build/studio/` before running it. The
 kit contains `catalog.json` (48 indexed titles and local WebP artwork as defined
 in `src/studio/media.ts`), `frames.json` and `records.json` (chapter, episode

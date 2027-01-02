@@ -1,5 +1,6 @@
 ---
 import { WORDMARK_PATH } from '../data/brand';
+import { defaultInk, inkPath, inks } from './inks';
 
 interface Props {
   title?: string;
@@ -14,8 +15,45 @@ const { title = 'Plozz — Free, open-source media player', theme = 'dark' } = A
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href={WORDMARK_PATH} />
+    <link rel="icon" type="image/svg+xml" href={theme === 'light' ? inkPath(defaultInk) : WORDMARK_PATH} />
     <link rel="stylesheet" href="/design.css" />
+    {theme === 'light' && (
+      <script is:inline define:vars={{ choices: Object.fromEntries(inks.map(ink => [ink.id, inkPath(ink.id)])), initial: defaultInk }}>
+        (() => {
+          const key = 'plozz-studio-ink';
+          function updateMarks() {
+            const url = choices[document.documentElement.dataset.ink];
+            for (const mark of document.querySelectorAll('img[data-light-mark]')) {
+              if (mark.getAttribute('src') !== url) mark.src = url;
+            }
+          }
+          function apply(id) {
+            const ink = Object.hasOwn(choices, id) ? id : initial;
+            document.documentElement.dataset.ink = ink;
+            document.querySelector('link[rel="icon"]').href = choices[ink];
+            updateMarks();
+            document.dispatchEvent(new CustomEvent('inkchange', { detail: ink }));
+          }
+          function restore() {
+            try { apply(localStorage.getItem(key)); }
+            catch (error) { console.warn('Cannot read the local wordmark choice.', error); apply(initial); }
+          }
+          document.addEventListener('chooseink', event => {
+            if (!Object.hasOwn(choices, event.detail)) return;
+            apply(event.detail);
+            try { localStorage.setItem(key, event.detail); }
+            catch (error) {
+              console.warn('Cannot save the local wordmark choice.', error);
+              document.dispatchEvent(new Event('inkunsaved'));
+            }
+          });
+          document.addEventListener('DOMContentLoaded', updateMarks, { once: true });
+          window.addEventListener('storage', event => { if (event.key === key || event.key === null) apply(event.newValue); });
+          window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+          restore();
+        })();
+      </script>
+    )}
     <style is:inline>
       :root{color-scheme:dark}
       :root[data-theme=light]{color-scheme:light}

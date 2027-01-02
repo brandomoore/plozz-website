@@ -3,21 +3,21 @@ import { Icon } from 'astro-icon/components';
 import Frame from '../Frame.astro';
 import Actions from '../Actions.astro';
 import { media } from '../media';
-import { navigation } from '../navigation';
+import Masthead from '../Masthead.astro';
+import Wordmark from '../Wordmark.astro';
 import { DISCORD_URL, DOCS_URL, GITHUB_URL, SERVER_LINKS } from '../../data/site';
 import Sources from './Sources.astro';
 import Preview from './Preview.astro';
 
-const links = [...navigation('openai'), { label: 'Docs', href: DOCS_URL }];
 const footer = [
   { label: 'Player', links: [
     { label: 'All features', href: '/studio/openai/features/' },
     { label: 'Music', href: '/studio/openai/music/' },
     { label: 'Live TV', href: '/studio/openai/live-tv/' },
-    { label: 'Supported formats', href: '/formats/' },
+    { label: 'Supported formats', href: '/studio/openai/formats/' },
     { label: 'Downloads', href: '/studio/openai/download/' },
   ] },
-  { label: 'Sources', links: [...SERVER_LINKS, { label: 'Network shares', href: '/network-shares/' }] },
+  { label: 'Sources', links: [...SERVER_LINKS.map(({ label, href }) => ({ label, href: `/studio/openai${href}` })), { label: 'Network shares', href: '/studio/openai/network-shares/' }] },
   { label: 'Help', links: [
     { label: 'Documentation', href: DOCS_URL },
     { label: 'Watchlist', href: `${DOCS_URL}/watchlist/` },
@@ -37,25 +37,7 @@ const suggestion = media[10];
 ---
 <Frame theme="light" title="Plozz — Free, open-source media player for Apple TV, Mac, iPhone and iPad">
   <a class="skip" href="#main">Skip to content</a>
-  <header id="plozz-masthead">
-    <div class="wide bar">
-      <a class="wordmark" href="/studio/openai/" aria-label="Plozz home">
-        <img src="/plozz-wordmark.svg" alt="Plozz" width="896" height="464" />
-      </a>
-      <nav id="navigation" aria-label="Main">
-        {links.map(({ label, href }) => (
-          <a href={href}>{label}{href === DOCS_URL && <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />}</a>
-        ))}
-      </nav>
-      <div class="utilities">
-        <a class="pill github" href={GITHUB_URL}><Icon name="simple-icons:github" />GitHub</a>
-        <a class="pill primary-action" href="/studio/openai/download/">Get Plozz <Icon name="ph:arrow-right" /></a>
-        <button data-site-menu id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Navigation">
-          <Icon name="ph:sidebar-simple" /><Icon name="ph:x" />
-        </button>
-      </div>
-    </div>
-  </header>
+  <Masthead design="openai" />
   <main id="main">
     <section class="intro" aria-labelledby="hero">
       <div class="heading">
@@ -138,7 +120,7 @@ const suggestion = media[10];
       ))}
     </nav>
     <div class="colophon">
-      <a class="wordmark" href="/studio/openai/"><img src="/plozz-wordmark.svg" alt="Plozz" width="896" height="464" /></a>
+      <a class="wordmark" href="/studio/openai/"><Wordmark light /></a>
       <span>Free and open source</span>
     </div>
   </footer>
@@ -156,8 +138,7 @@ const suggestion = media[10];
 </script>
 
 <style>
-  :global(html:has(#plozz-masthead)) { scroll-padding-top: 84px; scroll-behavior: smooth; }
-  :global(body:has(#plozz-masthead)) {
+  :global(body) {
     --gutter: clamp(22px, 2.5vw, 56px);
     --soft: #eeeef0;
     --muted: #595959;
@@ -176,22 +157,13 @@ const suggestion = media[10];
   .skip:focus { top: 8px; }
   h1, h2, h3 { font-weight: 560; letter-spacing: -.047em; line-height: 1.12; text-wrap: balance; }
   h2 { font-size: var(--display); }
-  .bar, .utilities, #navigation, .wordmark, .pill, .colophon, nav a, .more-title a {
+  .wordmark, .pill, .colophon, nav a, .more-title a {
     display: flex; align-items: center;
   }
-  #plozz-masthead {
-    position: sticky; top: 0; z-index: 50;
-    background: rgb(248 248 249 / 94%); backdrop-filter: blur(18px);
-  }
-  .bar { height: 66px; gap: clamp(26px, 3vw, 52px); font-size: 14px; font-weight: 560; }
-  .wordmark { height: 44px; position: relative; justify-content: center; width: 74px; flex-shrink: 0; }
-  .wordmark::before { content: ''; position: absolute; inset: 4px 0; background: #101112; border-radius: 10px; }
-  .wordmark img { position: relative; width: 52px; height: auto; }
-  #navigation { gap: clamp(20px, 2.4vw, 38px); }
+  .wordmark { min-height: 44px; width: 76px; }
   nav a, .more-title a { min-height: 44px; gap: 4px; transition: color .2s; }
   nav a:hover, .more-title a:hover { color: var(--muted); }
   nav a :global(svg), .more-title a :global(svg) { width: 12px; height: 12px; }
-  .utilities { gap: 8px; margin-left: auto; }
   .pill {
     border-radius: 100px;
     gap: 6px; justify-content: center; min-height: 44px; padding: 0 19px;
@@ -201,10 +173,6 @@ const suggestion = media[10];
   .pill:hover, main :global(.studio-actions.light summary:hover) { background-color: #eaeaea; }
   .pill:active { transform: scale(.97); }
   .pill :global(svg) { width: 16px; height: 16px; }
-  .github { background: var(--soft); }
-  .bar .pill { min-height: 38px; position: relative; }
-  .bar .pill::after { content: ''; position: absolute; inset: -3px 0; }
-  #nav-toggle { display: none; }
   .heading { text-align: center; margin: clamp(36px, 5svh, 90px) auto clamp(32px, 4svh, 64px); padding-inline: var(--gutter); }
   h1 { font-size: clamp(45px, 4.75vw, 78px); letter-spacing: -.048em; font-weight: 555; }
   .heading p { font-size: clamp(16px, 1.2vw, 19px); margin-block: 18px 26px; text-wrap: balance; }
@@ -267,16 +235,6 @@ const suggestion = media[10];
     .heading p { margin-block: 14px 21px; }
   }
   @media (max-width: 940px) {
-    .bar { height: 60px; }
-    #nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; }
-    #nav-toggle :global(svg) { width: 22px; height: 22px; }
-    #nav-toggle[aria-expanded="false"] :global(svg:last-child), #nav-toggle[aria-expanded="true"] :global(svg:first-child) { display: none; }
-    #navigation {
-      display: none; position: absolute; top: calc(100% - 1px); left: 0; right: 0;
-      padding: 10px var(--gutter) 22px; background: #fff; box-shadow: 0 12px 15px #00000008;
-      max-height: calc(100svh - 64px); overflow: auto; font-size: 19px;
-    }
-    .bar:has([aria-expanded="true"]) #navigation { display: block; }
     .sync { grid-template-columns: 1.5fr 1fr; align-items: center; }
     .meadow { aspect-ratio: 1.16; }
     .phone { width: 51%; left: 11%; }
@@ -285,15 +243,10 @@ const suggestion = media[10];
     .status :global(svg) { width: 2.3cqw; height: 2.3cqw; }
   }
   @media (max-width: 700px) {
-    :global(body:has(#plozz-masthead)) { --gutter: 20px; --chapter: 84px; }
+    :global(body) { --gutter: 20px; --chapter: 84px; }
     .heading { margin-block: 34px 30px; }
     h1 { font-size: clamp(35px, 9.8vw, 46px); line-height: 1.12; }
     .heading p { max-width: 32ch; margin: 16px auto 23px; font-size: 15px; }
-    .bar .github { display: none; }
-    .bar .pill { padding-inline: 15px; font-size: 13px; min-height: 34px; }
-    .wordmark { width: 66px; }
-    .wordmark::before { inset-block: 6px; border-radius: 9px; }
-    .wordmark img { width: 47px; }
     main :global(.studio-actions.light > a), main :global(.studio-actions.light summary) { padding-inline: 13px; }
     .sync { display: flex; gap: 24px; flex-direction: column; align-items: start; }
     .sync-text h2 { max-width: 100%; }
@@ -313,7 +266,7 @@ const suggestion = media[10];
     .colophon span { display: none; }
   }
   @media (max-width: 370px) {
-    :global(body:has(#plozz-masthead)) { --gutter: 15px; }
+    :global(body) { --gutter: 15px; }
     main :global(.studio-actions.light > a), main :global(.studio-actions.light summary) { padding-inline: 9px; font-size: 12px; }
     .download { padding-inline: 6px; }
     .sitemap { font-size: 13px; }

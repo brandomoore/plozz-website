@@ -1,0 +1,113 @@
+---
+import { Icon } from 'astro-icon/components';
+import ProductShell from '../ProductShell.astro';
+import Actions from '../Actions.astro';
+import Screen from '../Screen.astro';
+import { screens } from '../screens';
+import Watchlist from '../handoff/Watchlist.astro';
+import Sources from '../openai/Sources.astro';
+---
+<ProductShell design="focus">
+  <section class="workbench">
+    <div class="copy">
+      <h1>Made for <br />each screen.</h1>
+      <p>One free, open-source player for your movies, music and live TV.</p>
+    </div>
+    <div class="choices" role="group" aria-label="Preview a platform">
+      {screens.map(({ kind, name, feature }) => (
+        <button data-screen={kind} aria-pressed={kind === 'mac'} aria-controls={`preview-${kind}`}>
+          {name}<span>{feature}</span><Icon name="ph:caret-right" />
+        </button>
+      ))}
+    </div>
+    <div class="display">
+      {screens.map(({ kind, name, page, benefit }) => (
+        <figure id={`preview-${kind}`} hidden={kind !== 'mac'}>
+          <div class="device-space"><div class={kind} role="img" aria-label={`Plozz on ${name}`}><Screen {kind} /></div></div>
+          <figcaption><span>{benefit}</span><a href={`/studio/focus/${page}/`}>Try it <Icon name="ph:arrow-right" /></a></figcaption>
+        </figure>
+      ))}
+    </div>
+    <Actions light />
+  </section>
+  <section class="connected">
+    <h2>One Watchlist, wherever you are.</h2>
+    <Watchlist />
+  </section>
+  <Sources design="focus" />
+</ProductShell>
+<script>
+  const controls = [...document.querySelectorAll<HTMLButtonElement>('.choices button')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  controls.forEach((button, index) => {
+    button.onclick = () => {
+      if (button.ariaPressed === 'true') return;
+      for (const control of controls) {
+        control.ariaPressed = String(control === button);
+        document.getElementById(control.getAttribute('aria-controls')!)!.hidden = control !== button;
+      }
+      if (!reduced.matches) document.querySelector('figure:not([hidden]) .device-space')!.animate(
+        [{ opacity: .25, transform: 'translateY(12px) scale(.98)' }, { opacity: 1, transform: 'none' }],
+        { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' },
+      );
+    };
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const step = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+      const next = controls[(index + step + controls.length) % controls.length];
+      next.focus({ preventScroll: true });
+      next.click();
+    });
+  });
+</script>
+<style>
+  :global(main[data-design=focus]) {width:min(90%,1320px)}
+  .workbench {display:grid;grid-template-columns:minmax(0,35%) minmax(0,61%);column-gap:4%;align-content:center;min-height:min(920px,calc(95svh - 76px));padding-block:clamp(56px,7.5vw,115px)}
+  .copy h1 {font-size:clamp(48px,5.35vw,86px);line-height:.99;letter-spacing:-.052em;font-weight:610}
+  p {font-size:clamp(17px,1.4vw,21px);line-height:1.45;color:var(--muted);max-width:19em;margin-top:20px;text-wrap:pretty}
+  .choices {margin-block:clamp(28px,3vw,48px);max-width:390px;border-bottom:1px solid var(--line)}
+  button {width:100%;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);min-height:56px;font-size:18px;letter-spacing:-.025em;color:var(--muted)}
+  button span {font-size:14px;margin-left:auto}
+  button svg {width:15px;height:15px;opacity:0}
+  button[aria-pressed=true],button:hover {color:var(--ink)}
+  button[aria-pressed=true] {font-weight:650}
+  button[aria-pressed=true] svg {opacity:1}
+  .display {grid-area:1/2/4;align-self:center}
+  .device-space {height:clamp(355px,37vw,575px);display:grid;place-items:center}
+  .mac {width:100%}
+  .tv {width:93%;margin-bottom:4%}
+  .ipad {width:min(46%,376px)}
+  .iphone {width:min(31%,247px)}
+  figcaption,figcaption a {display:flex;align-items:center;gap:8px;justify-content:center}
+  figcaption {color:var(--muted);margin-top:32px;font-size:15px;line-height:1.35;text-align:center}
+  figcaption a {font-weight:600;min-height:44px;color:var(--ink);white-space:nowrap}
+  figcaption svg {width:16px;height:16px}
+  .connected {padding-block:var(--guide-chapter);border-top:1px solid var(--line);text-align:center}
+  .connected h2 {font-size:var(--display);letter-spacing:-.04em;font-weight:600;text-wrap:balance;margin-bottom:42px;line-height:1.05}
+  .connected :global(.stage) {max-width:100%}
+  .workbench :global(.prefix) {display:none}
+  .workbench :global(.studio-actions) {align-self:start}
+  .workbench :global(.studio-actions > a),.workbench :global(.studio-actions summary) {padding-inline:13px}
+  @media (width<1090px) {
+    .workbench :global(.studio-actions > a),.workbench :global(.studio-actions summary) {font-size:13px;gap:5px;padding-inline:10px}
+  }
+  @media (width<975px) {
+    .workbench {grid-template-columns:1fr;justify-items:center;min-height:auto;padding-block:42px 64px;text-align:center}
+    .copy h1 {font-size:clamp(37px,7.6vw,58px);max-width:12em;margin:auto}
+    .copy h1 br {display:none}
+    .copy p {margin:16px auto 22px}
+    .workbench :global(.studio-actions){grid-row:2;justify-content:center}
+    .choices {display:flex;max-width:none;width:min(100%,500px);margin:30px auto}
+    button {justify-content:center;font-size:15px;min-height:44px;border:0;border-bottom:2px solid transparent}
+    button[aria-pressed=true]{border-color:currentColor}
+    button span,button svg {display:none}
+    .display {width:100%;grid-area:auto}
+    .device-space {height:min(68vw,470px)}
+    .tv {width:min(100%,710px)}
+    .mac {width:min(100%,795px)}
+    .ipad {width:min(54%,330px)}
+    .iphone {width:min(36%,215px)}
+    figcaption {margin-top:12px;flex-wrap:wrap;font-size:14px;gap:0 12px}
+  }
+</style>

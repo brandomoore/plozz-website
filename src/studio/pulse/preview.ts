@@ -10,22 +10,6 @@ document.addEventListener('pointerdown', () => page.removeAttribute('data-keyboa
 const keyboard = () => page.hasAttribute('data-keyboard');
 const animate = () => !reduce.matches && !keyboard();
 
-const menu = one<HTMLDetailsElement>('[data-menu]');
-const dismissMenu = (event: Event) => {
-  if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-};
-document.addEventListener('click', dismissMenu);
-document.addEventListener('focusin', dismissMenu);
-menu.addEventListener('click', event => {
-  if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
-});
-menu.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.open) {
-    menu.open = false;
-    one('summary', menu).focus();
-  }
-});
-
 const phone = one('[data-phone]');
 const deck = one('[data-deck]');
 const home = one('[data-home]');

@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+import { screens } from '../screens';
+import Screen from '../Screen.astro';
+---
+<nav class="lineup" aria-label="Explore Plozz on your devices">
+  {screens.map(({kind, name, feature, page}) => (
+    <a class={kind} href={`/studio/journal/${page}/`}>
+      <div class="hardware"><Screen {kind} /></div>
+      <div class="label"><b>{name}</b> <span>{feature}</span><Icon name="ph:arrow-right" /></div>
+    </a>
+  ))}
+</nav>
+<style>
+  .lineup {display:grid;align-items:end;grid-template-columns:39fr 36fr 15fr 10fr;gap:1%;padding-top:1.2vw;border-bottom:1px solid var(--ink)}
+  a {min-width:0;display:block}
+  .hardware {transition:transform .42s var(--ease)}
+  .tv .hardware {margin-bottom:4.7%}
+  .label {font-size:clamp(14px,1.1vw,18px);display:flex;align-items:center;gap:10px;min-height:56px;margin-top:clamp(22px,2.35vw,44px)}
+  .label span {color:var(--print);font-size:.93em}
+  .iphone .label {gap:6px}
+  .label svg {width:1.15em;height:1.15em;transition:translate .22s;flex:none}
+  a:is(:hover,:focus-visible) .hardware {transform:translateY(-7px)}
+  a:is(:hover,:focus-visible) svg {translate:4px 0}
+  @media(prefers-reduced-motion:no-preference) {
+    .hardware {animation:settle .65s var(--ease) backwards}
+    .mac .hardware {animation-delay:.06s}
+    .ipad .hardware {animation-delay:.12s}
+    .iphone .hardware {animation-delay:.18s}
+    @keyframes settle {from {translate:0 14px;opacity:.65}}
+  }
+  @media(width<1160px){.label span{display:none}.label{gap:6px}}
+  @media(width<800px){
+    .lineup {position:relative;grid-template-columns:repeat(4,1fr);padding-top:86%;gap:0}
+    .hardware {position:absolute}
+    .tv .hardware {width:89%;top:2%;left:5.5%}
+    .mac .hardware {width:68%;bottom:62px;left:-3.5%}
+    .ipad .hardware {width:30%;bottom:72px;right:0}
+    .iphone .hardware {width:14%;bottom:55px;right:23%}
+    .label {justify-content:center;min-height:49px;font-size:clamp(12px,3.25vw,16px);gap:4px;margin:0}
+    .label svg {width:1em}
+    .lineup a:first-child .label {justify-content:start}
+    .lineup a:last-child .label {justify-content:end}
+  }
+</style>

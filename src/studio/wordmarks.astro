@@ -1,0 +1,141 @@
+---
+import { Icon } from 'astro-icon/components';
+import Frame from './Frame.astro';
+import Wordmark from './Wordmark.astro';
+import { defaultInk, inkPath, inks } from './inks';
+import { designs } from './designs';
+import { isLight } from './navigation';
+---
+<Frame theme="light" title="Light wordmarks · Plozz Studio">
+  <header>
+    <a class="logo" href="/studio/" aria-label="Plozz Studio"><Wordmark light /></a>
+    <nav aria-label="Studio">
+      <a href="/studio/">Designs</a>
+      <a href="/studio/compare/journal/current/">Compare</a>
+    </nav>
+    <a class="primary-action" href="/studio/journal/">Try on Journal <Icon name="ph:arrow-up-right" /></a>
+  </header>
+  <main>
+    <div class="proof">
+      <div>
+        <h1>Light wordmarks</h1>
+        <p>Pick a fill to try it across the light designs.</p>
+        <fieldset class="paper">
+          <legend>Background</legend>
+          {['White', 'Paper', 'Mist'].map((name, i) => (
+            <label>
+              <input type="radio" name="paper" value={name} checked={!i} />
+              <span>{name}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <div class="sample">
+        <Wordmark light />
+      </div>
+      <a class="export" download={`plozz-${defaultInk}.svg`} href={inkPath(defaultInk)}>
+        <span>{inks[0].name}</span> SVG <Icon name="ph:download-simple" />
+      </a>
+    </div>
+    <fieldset class="swatches">
+      <legend>Wordmark fill</legend>
+      {inks.map(({ id, name }, index) => (
+        <label>
+          <input type="radio" name="ink" value={id} data-name={name} checked={id === defaultInk} />
+          <img src={inkPath(id)} alt="" width="896" height="464" />
+          <span><small>{String(index + 1).padStart(2, '0')}</small>{name}<Icon name="ph:check-bold" /></span>
+        </label>
+      ))}
+    </fieldset>
+    <p class="notice" role="status"></p>
+  </main>
+  <footer>
+    <span>Preview on</span>
+    {designs.filter(({ id }) => isLight(id)).map(({ id, name }) => (
+      <a href={`/studio/${id}/`}>{name} <Icon name="ph:arrow-up-right" /></a>
+    ))}
+  </footer>
+</Frame>
+<script>
+  const options = document.querySelectorAll<HTMLInputElement>('input[name=ink]');
+  const file = document.querySelector<HTMLAnchorElement>('.export')!;
+  const status = document.querySelector<HTMLElement>('.notice')!;
+  function select() {
+    for (const option of options) {
+      option.checked = option.value === document.documentElement.dataset.ink;
+      if (!option.checked) continue;
+      file.href = option.parentElement!.querySelector('img')!.src;
+      file.download = `plozz-${option.value}.svg`;
+      file.querySelector('span')!.textContent = option.dataset.name!;
+    }
+    status.textContent = '';
+  }
+  for (const input of options) {
+    input.onchange = () => document.dispatchEvent(new CustomEvent('chooseink', { detail: input.value }));
+  }
+  document.addEventListener('inkchange', select);
+  document.addEventListener('inkunsaved', () => { status.textContent = 'Browser storage unavailable. Previewing on this page only.'; });
+  select();
+</script>
+<style>
+  :global(body) { --line:#191a201a;--quiet:#686971;background:white;color:#242429;font-size:15px;letter-spacing:-.017em;transition:background-color .2s; }
+  :global(body:has([value="Paper"]:checked)) { background:#f5f3ea; }
+  :global(body:has([value="Mist"]:checked)) { background:#edf2f6; }
+  header,main,footer { width:min(92%,1480px);margin:auto }
+  header,footer,nav,a,.paper,.paper span,.swatches span {display:flex;align-items:center}
+  header {height:76px;gap:42px;border-bottom:1px solid var(--line)}
+  .logo {width:88px}
+  nav {gap:26px}
+  a {gap:6px;min-height:44px;font-weight:550}
+  a:not(.primary-action):hover {text-decoration:underline;text-underline-offset:.3em}
+  svg {width:16px;height:16px;flex:none}
+  .primary-action {margin-left:auto;padding:0 16px;border-radius:99px}
+  .proof {display:grid;align-items:center;grid-template-columns:1fr minmax(235px,28%) 1fr;gap:16px;padding:clamp(30px,4.7vw,78px) 0}
+  h1 {font-size:clamp(32px,3.4vw,56px);font-weight:570;letter-spacing:-.05em;line-height:1.05}
+  p {color:var(--quiet);margin:12px 0 19px;text-wrap:pretty;line-height:1.4}
+  .sample {width:100%}
+  .export {justify-self:end;align-self:end;font-size:14px;color:var(--quiet)}
+  .export span {color:#222327}
+  fieldset {border:none;min-width:0}
+  legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  label {position:relative;display:block;cursor:pointer}
+  input {position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;opacity:0}
+  label:has(:focus-visible) {outline:2px solid currentColor;outline-offset:3px}
+  .paper {width:fit-content;border:1px solid var(--line);border-radius:30px;padding:3px;background:#1d1d2306}
+  .paper label {border-radius:30px}
+  .paper span {padding:0 16px;height:36px;color:var(--quiet);font-size:14px;font-weight:500}
+  .paper input {inset:-4px 0;height:44px}
+  .paper input:checked + span {background:white;box-shadow:0 1px 4px #0001,0 0 0 1px var(--line);border-radius:inherit;color:#222}
+  .swatches {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .swatches label {border-radius:16px;border:1px solid var(--line);padding:14% 8% 7%;transition:border-color .2s}
+  .swatches label:hover {border-color:#98989f}
+  .swatches label:has(:checked) {border-color:#49494f;box-shadow:inset 0 0 0 1px #49494f}
+  .swatches img {width:80%;height:auto;margin:0 auto 16%;pointer-events:none}
+  .swatches span {gap:10px;font-weight:550;font-size:clamp(13px,1.1vw,16px)}
+  small {color:var(--quiet);font-variant-numeric:tabular-nums;font-weight:450}
+  .swatches svg {margin-left:auto;visibility:hidden}
+  :checked ~ span svg {visibility:visible}
+  .notice:empty {display:none}
+  footer {margin:40px auto;gap:0 28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+  footer span {color:var(--quiet)}
+  footer svg {width:13px}
+  @media (width<960px) {
+    .swatches {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .proof {grid-template-columns:1fr 40%;padding:32px 0}
+    .proof > div:first-child {grid-row:span 2}
+    .export {justify-self:center}
+  }
+  @media (width<650px) {
+    header {height:66px;gap:20px}
+    .logo {width:68px}
+    nav a:last-child {display:none}
+    .primary-action {padding:0 12px;font-size:13px}
+    .proof {display:flex;align-items:center;flex-direction:column;padding-block:28px 20px;gap:8px;text-align:center}
+    .paper {margin:auto}
+    .sample {width:min(68%,260px);margin-top:12px}
+    .swatches {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .swatches span {gap:6px}
+    .swatches label {padding:12% 7% 8%}
+    footer {gap:0 18px}
+  }
+</style>

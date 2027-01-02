@@ -74,11 +74,13 @@ The whole site uses the same layout system, including the utility pages:
   pastel bands and pearly highlights meander gently in two dimensions inside
   the fixed letters. Keep some pastel and some pearl visible throughout the drift.
   Keep the original still artwork for reduced motion. Organize navigation by
-  feature, not platform. Navigation opens distinct pages, never sections of
-  the current page. Label repository buttons “GitHub” with the GitHub logo.
+  feature, not platform. Keep the same navigation across pages. Links open
+  distinct pages, never sections of the current page. Label repository
+  buttons “GitHub” with the GitHub logo.
 - Use the app's system typeface (SF Pro on Apple devices). Primary actions
   are white with dark text, including on light surfaces. Reserve the subtle
-  pastel gradient for the wordmark.
+  pastel gradient for the wordmark. On light surfaces, use a contrasting
+  fill in the same letterforms, not a dark box behind the logo.
 - Use rich black, white, and neutral gray as the foundation.
 - Use the [Plozz feature map](https://github.com/brandomoore/Plozz/blob/main/docs/features/README.md)
   to group features by user goal. Check availability before treating a feature

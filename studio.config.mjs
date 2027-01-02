@@ -30,6 +30,16 @@ export default defineConfig({
           prerender: false,
         });
         injectRoute({
+          pattern: '/studio/wordmarks',
+          entrypoint: fileURLToPath(new URL('./src/studio/wordmarks.astro', import.meta.url)),
+          prerender: false,
+        });
+        injectRoute({
+          pattern: '/studio/wordmarks/[ink].svg',
+          entrypoint: fileURLToPath(new URL('./src/studio/ink.svg.ts', import.meta.url)),
+          prerender: false,
+        });
+        injectRoute({
           pattern: '/studio/[design]/[topic]',
           entrypoint: fileURLToPath(new URL('./src/studio/Topic.astro', import.meta.url)),
           prerender: false,

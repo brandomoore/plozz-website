@@ -1,0 +1,134 @@
+---
+import { Icon } from 'astro-icon/components';
+import { DOCS_URL, GITHUB_URL } from '../data/site';
+import { navigation, isLight, type Design } from './navigation';
+import Wordmark from './Wordmark.astro';
+import Actions from './Actions.astro';
+
+interface Props { design: Design }
+const { design } = Astro.props;
+const { topic } = Astro.params;
+const light = isLight(design);
+const direct = design === 'handoff' || design === 'lounge';
+const download = ['grok', 'claude', 'openai', 'focus'].includes(design);
+const overlay = !topic && (design === 'pocket' || design === 'lounge');
+const home = `/studio/${design}/`;
+---
+<header class:list={['mast', { light, overlay, direct }]} data-site={design}>
+  <div class="mast-row">
+    <a class="identity-link" href={home} aria-label="Plozz home" aria-current={!topic ? 'page' : undefined}>
+      <Wordmark {light} />
+    </a>
+    {design === 'lounge' && !topic && <h1>A free player for your own media.</h1>}
+    <button data-site-menu type="button" aria-label="Menu" aria-controls="site-navigation" aria-expanded="false">
+      <Icon name="ph:list" /><Icon name="ph:x" />
+    </button>
+    <nav id="site-navigation" aria-label="Main navigation">
+      <div class="routes">
+        {navigation(design).map(({ id, label, href }) => (
+          <a {href} aria-current={topic === id ? 'page' : undefined}>{label}</a>
+        ))}
+      </div>
+      {design !== 'grok' && design !== 'lounge' && <a class="docs" href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right" /></a>}
+      <a class="repo" href={GITHUB_URL}><Icon name="simple-icons:github" />GitHub</a>
+    </nav>
+    {direct && <Actions compact {light} />}
+    {download && <a class="primary-action" href={`${home}download/`} aria-current={topic === 'download' ? 'page' : undefined}>Get Plozz</a>}
+  </div>
+</header>
+<style>
+  .mast {
+    --bar-width: min(90%, 1320px);
+    --bar-height: 76px;
+    --mark-width: 82px;
+    --tone: #f7f7f8;
+    --sheet: #111113;
+    --keyline: #ffffff20;
+    position: relative; z-index: 40; color: var(--tone);
+    font: 530 15px/1.25 var(--font); letter-spacing: -.017em;
+  }
+  .light { --tone: #1d1d20; --sheet: #fff; --keyline: #19191926; }
+  .overlay { position: absolute; inset: 0 0 auto; }
+  .mast-row, nav, .routes, a { display: flex; align-items: center; }
+  .mast-row { width: var(--bar-width); min-height: var(--bar-height); margin: auto; gap: clamp(16px,2vw,34px); }
+  .identity-link { flex: none; width: var(--mark-width); margin-left: calc(var(--mark-width) * -.053); }
+  nav { flex: 1; gap: clamp(18px,2.2vw,36px); }
+  .routes { gap: inherit; }
+  a { gap: 6px; min-height: 44px; white-space: nowrap; }
+  nav a { color: inherit; opacity: .81; transition: opacity .2s; }
+  nav a:hover, nav a[aria-current] { opacity: 1; }
+  nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+  svg { width: 18px; height: 18px; flex: none; }
+  .docs { margin-left: auto; }
+  .docs svg { width: 13px; height: 13px; }
+  .primary-action { padding: 0 18px; font-size: 14px; font-weight: 600; border-radius: 99px; }
+  button { display: none; }
+  [data-site=journal] { --bar-width: min(93%,1660px); --bar-height: clamp(68px,5.5vw,96px); --mark-width: clamp(85px,7.4vw,114px); font-size: clamp(15px,1.22vw,21px); }
+  [data-site=journal] .mast-row { border-bottom: 1px solid currentColor; }
+  [data-site=journal] .identity-link { margin-left:0; }
+  [data-site=journal] .identity-link :global(img) { translate:-5.3% 0; }
+  [data-site=journal] nav { margin-left: max(16px, 19% - var(--mark-width)); }
+  [data-site=journal] nav a { opacity: 1; }
+  [data-site=journal] nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  [data-site=grok] { --bar-width: calc(100% - 40px); --bar-height: 56px; --mark-width: 54px; font-size: 14px; }
+  [data-site=grok], [data-site=claude], [data-site=openai] {
+    position: sticky; top: 0; background: color-mix(in srgb, var(--bar-bg) 95%, transparent); backdrop-filter: blur(16px);
+  }
+  [data-site=grok] { --bar-bg: #131211; }
+  [data-site=grok] .primary-action { min-height: 38px; padding-inline: 16px; }
+  [data-site=openai] { --bar-bg: #f8f8f9; --bar-width: min(95%,1500px); --bar-height: 66px; --mark-width: 76px; font-size: 14px; }
+  [data-site=claude] { --bar-bg: #faf9f5; --bar-height: 82px; --mark-width: 88px; }
+  [data-site=claude] .primary-action, [data-site=claude] .repo { border-radius: 9px; }
+  [data-site=handoff] { --bar-width: min(86%,1136px); --bar-height: 60px; --mark-width: 70px; font-size: 14px; border-bottom: 1px solid var(--keyline); }
+  [data-site=lounge] { --bar-width: 92.56%; --mark-width: clamp(87px,6.8vw,117px); --bar-height: clamp(84px,7.2vw,122px); }
+  .mast h1 { font: inherit; border-left: 1px solid #ffffff42; padding-left: 1.5em; line-height: 1.6; }
+  [data-site=orbit], [data-site=pulse] { --bar-width: min(88%,1240px); }
+  [data-site=pulse] { border-bottom: 1px solid var(--keyline); }
+  [data-site=stage] { --bar-width: min(85%,1216px); --mark-width: 92px; }
+  [data-site=pocket] { --bar-width: min(86%,1212px); --bar-height: clamp(78px,11svh,112px); }
+  [data-site=precision] { --bar-width: min(87.6%,1192px); --bar-height: 84px; }
+  [data-site=reel] { --bar-width: min(89%,1500px); }
+  :is([data-site=claude],[data-site=openai],[data-site=pulse]) .repo { border: 1px solid var(--keyline); padding: 0 16px; font-size: 14px; }
+  :is([data-site=openai],[data-site=pulse]) .repo { border-radius: 99px; }
+  :is([data-site=claude],[data-site=lounge]) nav { justify-content: flex-end; }
+  :is([data-site=claude],[data-site=openai],[data-site=handoff]) .docs { margin-left: 0; }
+  [data-site=openai] .repo { margin-left: auto; }
+  [data-site=handoff] nav { justify-content: space-evenly; }
+  [data-site=grok] .repo { margin-left: auto; }
+  .direct :global(.studio-actions) { flex: none; margin: 0; --action-radius: 99px; }
+  .direct :global(.studio-actions .packages) { min-width: 0; width: min(285px, 100vw - 92px); }
+  @media (width >= 960px) {
+    :is([data-site=grok],[data-site=orbit],[data-site=pocket],[data-site=stage],[data-site=current],[data-site=focus],[data-site=reel]) .routes {
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+  }
+  @media (width < 960px) {
+    .mast { --bar-width: 92%; --bar-height: 66px; --mark-width: 74px; }
+    .mast-row { gap: 12px; }
+    .identity-link { margin-right: auto; }
+    .mast button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; margin-right: -9px; order: 1; }
+    button svg { width: 24px; height: 24px; }
+    .mast [aria-expanded=false] svg:last-child, .mast [aria-expanded=true] svg:first-child,
+    .mast [aria-expanded=false] + nav { display: none; }
+    .mast nav {
+      position: absolute; top: calc(100% - 4px); right: 4%; width: min(272px,92%); max-height: calc(100dvh - 80px); overflow: auto;
+      flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px; color: var(--tone);
+      background: var(--sheet); border: 1px solid var(--keyline); border-radius: 16px; box-shadow: 0 16px 44px #0002;
+    }
+    .routes { display: contents; }
+    .mast[data-site] nav a { margin: 0; padding: 0; border: none; border-radius: 0; font-size: 16px; min-height: 46px; flex: none; }
+    .mast[data-site] nav a + a, .mast[data-site] nav .docs { border-top: 1px solid var(--keyline); }
+    .mast .primary-action { font-size: 13px; padding-inline: 14px; }
+    .direct :global(.studio-actions) { gap: 6px; }
+    .direct :global(.studio-actions > a), .direct :global(.studio-actions summary) { font-size: 13px; padding-inline: 11px; gap: 5px; }
+  }
+  @media (width < 760px) {
+    .mast h1 { position: absolute; top: 70px; left: 5%; padding: 0; border: 0; font-size: 13px; text-shadow: 0 1px 6px #000b; }
+    .mast.direct { --mark-width: 64px; }
+    .direct .mast-row { gap: 5px; }
+  }
+  @media (width < 370px) {
+    .mast.direct { --mark-width: 52px; }
+    .direct :global(.studio-actions > a), .direct :global(.studio-actions summary) { padding-inline: 7px; gap: 4px; font-size: 12px; }
+  }
+</style>
