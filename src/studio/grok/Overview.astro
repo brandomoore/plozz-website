@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { media } from '../media';
-import { frames, progress, records, resume } from './collection';
+import { frames, nowPlaying, progress, resume } from './collection';
 import { SERVER_LINKS } from '../../data/site';
 
 const resultIDs = [1, 9, 13];
@@ -63,15 +63,15 @@ const query = media[resultIDs[0]].title.split(':')[0];
       </div>
     </a>
     <a class="story" href="/studio/grok/music/">
-      <h3>Music <small>Queue</small></h3>
-      <p>Play albums from your servers and keep listening as you browse.</p>
+      <h3>Music <small>Synced lyrics</small></h3>
+      <p>Follow along with songs from Plex, Jellyfin or Emby.</p>
       <div class="mini-music" aria-hidden="true">
         <div class="next">
-          <img src={records[0].art} alt="" loading="lazy" />
-          <div><strong>{records[0].songs[0].name}</strong><span>{records[0].songs[0].artist}</span></div>
+          <img src={nowPlaying.art} alt="" loading="lazy" />
+          <div><strong>{nowPlaying.name}</strong><span>{nowPlaying.artist}</span></div>
           <Icon name="ph:pause-fill" />
         </div>
-        <div class="vinyl"><img src={records[0].art} alt="" loading="lazy" /></div>
+        <div class="vinyl"><img src={nowPlaying.art} alt="" loading="lazy" /></div>
       </div>
     </a>
     <a class="story connect" href="/studio/grok/sources/">

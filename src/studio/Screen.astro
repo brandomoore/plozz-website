@@ -3,13 +3,11 @@ import { Icon } from 'astro-icon/components';
 import Device, { type DeviceKind } from './handoff/Device.astro';
 import AppChrome from './handoff/AppChrome.astro';
 import { media } from './media';
-import { records, clock } from './grok/collection';
+import { clock, nowPlaying as song } from './grok/collection';
 
 interface Props { kind: DeviceKind }
 const { kind } = Astro.props;
 const feature = media[2];
-const album = records[0];
-const song = album.songs[0];
 ---
 <Device {kind}>
   <div class="interface" aria-hidden="true">
@@ -53,10 +51,10 @@ const song = album.songs[0];
     )}
     {kind === 'iphone' && (
       <div class="music">
-        <img class="blur" src={album.art} alt="" />
+        <img class="blur" src={song.art} alt="" />
         <div class="status">9:41 <Icon name="ph:cell-signal-full-fill" /><Icon name="ph:wifi-high-bold" /><Icon name="ph:battery-full-fill" /></div>
         <div class="now"><Icon name="ph:caret-down-bold" />Now Playing<Icon name="ph:dots-three-bold" /></div>
-        <img class="album" src={album.art} alt="" />
+        <img class="album" src={song.art} alt="" />
         <strong>{song.name}</strong><span>{song.artist}</span>
         <div class="progress"></div>
         <div class="times"><span>{clock(Math.round(song.duration * .32))}</span><span>{clock(song.duration)}</span></div>

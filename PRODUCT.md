@@ -105,7 +105,8 @@ The whole site uses the same layout system, including the utility pages:
   opt into reopening their last-used Plozz profile; this is not an iCloud
   setting or a permanent server-user assignment.
 - Round every surface. The radius scale is --r-xl / --r-lg / --r-md / --r-sm / --r-pill.
-- Lead with what sets the free native player apart. Save questions for actual FAQs.
+- Lead with what sets the free native player apart, not routine controls
+  like picking the next track. Save questions for actual FAQs.
 - Keep app actions on the screen or title they affect. Label controls outside
   the demo as previews so they don't look like website actions.
 - Real option names belong inside a demo, not in a table of their own.

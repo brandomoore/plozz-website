@@ -1,39 +1,32 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { records, clock, queue } from './collection';
-import Heading from './Heading.astro';
 ---
-<section class="chapter" id="music">
-  <Heading label="Music" title="Choose what plays next."
-    lead="Queue music from Plex, Jellyfin or Emby without changing the original playlist."
-    href="https://docs.plozz.app/music/" link="Music guide" />
-  <div class="listening">
-    <div class="now">
-      <img class="blur" src={records[0].art} alt="" loading="lazy" />
-      <img class="sleeve" src={records[0].art} alt={records[0].title} loading="lazy" />
-    </div>
-    <div class="tracks">
-      <p>Up Next <span>Choose a track to move it up.</span></p>
-      <ol role="list">
-        {queue.map((n,i) => {
-          const {art,title,songs:[song]}=records[n];
-          return <li>
-            <button aria-pressed={i===0?'true':'false'} aria-label={`${i===0?'Move to end':'Move to top'}: ${song.name}, ${song.artist}`} data-song={`${song.name}, ${song.artist}`}>
-              <img src={art} alt="" data-album={title} loading="lazy" />
-              <span>{song.name}<small>{song.artist}</small></span>
-              <time>{clock(song.duration)}</time>
-              <Icon name="ph:arrow-line-up" aria-hidden="true" />
-            </button>
-          </li>;
-        })}
-      </ol>
-      <span role="status" class="sr-only"></span>
-    </div>
+<div class="queue">
+  <div class="now">
+    <img class="blur" src={records[0].art} alt="" loading="lazy" />
+    <img class="sleeve" src={records[0].art} alt={records[0].title} loading="lazy" />
   </div>
-  <div class="caption"><span>Queue preview · No audio</span><span>Navidrome and Subsonic are in beta on Apple TV, iPhone and iPad.</span></div>
-</section>
+  <div class="tracks">
+    <p>Up Next <span>Queue preview · No audio</span></p>
+    <ol role="list">
+      {queue.map((n, i) => {
+        const { art, title, songs: [song] } = records[n];
+        return <li>
+          <button aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${i === 0 ? 'Move to end' : 'Move to top'}: ${song.name}, ${song.artist}`} data-song={`${song.name}, ${song.artist}`}>
+            <img src={art} alt="" data-album={title} loading="lazy" />
+            <span>{song.name}<small>{song.artist}</small></span>
+            <time>{clock(song.duration)}</time>
+            <Icon name="ph:arrow-line-up" aria-hidden="true" />
+          </button>
+        </li>;
+      })}
+    </ol>
+    <span role="status" class="sr-only"></span>
+  </div>
+</div>
 <script>
-  const music = document.querySelector<HTMLElement>('#music')!;
+  const music = document.getElementById('music-queue')!;
   const list = music.querySelector('ol')!;
   const sleeve = music.querySelector<HTMLImageElement>('.sleeve')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,7 +55,7 @@ import Heading from './Heading.astro';
   }
 </script>
 <style>
-  .listening {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;background:var(--card);border-radius:var(--radius);overflow:hidden}
+  .queue {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;overflow:hidden}
   .now {position:relative;display:grid;place-items:center;padding:56px 0;isolation:isolate;min-width:0}
   .blur {position:absolute;inset:12% 15%;width:70%;height:76%;filter:blur(66px);z-index:-1;opacity:.38}
   .sleeve {width:min(70%,390px);aspect-ratio:1;object-fit:cover;border-radius:16px;box-shadow:0 15px 55px #0006,0 0 0 1px #fff2}
@@ -83,7 +76,7 @@ import Heading from './Heading.astro';
   button[aria-pressed=true] svg {transform:rotate(180deg)}
   @media(width < 920px) { .tracks{padding:24px 16px 24px 0} }
   @media(width < 720px) {
-    .listening{grid-template-columns:1fr}
+    .queue{grid-template-columns:1fr}
     .now{padding-block:30px}
     .tracks{padding:0 10px 12px}
     .tracks p span{font-size:12px}

@@ -1,0 +1,56 @@
+---
+import MusicPreview from '../../components/MusicPreview.astro';
+import { DOCS_URL } from '../../data/site';
+import Heading from './Heading.astro';
+import Queue from './Queue.astro';
+---
+<section class="chapter" id="music">
+  <Heading label="Music" title="Synced lyrics for your library."
+    lead="Plozz can look up missing lyrics for songs on Plex, Jellyfin or Emby."
+    href={`${DOCS_URL}/music/`} link="Music guide" />
+  <div class="listening">
+    <div class="options" role="group" aria-label="Music preview">
+      <button type="button" aria-pressed="true" aria-controls="music-lyrics">Lyrics</button>
+      <button type="button" aria-pressed="false" aria-controls="music-queue">Queue</button>
+    </div>
+    <div id="music-lyrics"><MusicPreview /></div>
+    <div id="music-queue" hidden><Queue /></div>
+  </div>
+  <div class="caption">
+    <span>Apple TV, Mac, iPhone and iPad</span>
+    <span>Navidrome and Subsonic are in beta on Apple TV, iPhone and iPad.</span>
+  </div>
+</section>
+<script>
+  const views = document.querySelectorAll<HTMLButtonElement>('#music .options button');
+  for (const view of views) {
+    view.onclick = () => {
+      for (const option of views) {
+        const panel = document.getElementById(option.getAttribute('aria-controls')!)!;
+        option.ariaPressed = String(option === view);
+        panel.hidden = option !== view;
+        if (panel.hidden) panel.querySelector('audio')?.pause();
+      }
+    };
+  }
+</script>
+<style>
+  .listening {
+    --ink: white;
+    color-scheme: dark;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: var(--inner);
+  }
+  .options { margin-bottom: var(--inner); justify-content: center; }
+  .listening :global(.listen) { background: var(--primary-fill); color: var(--primary-text); }
+  .listening :global(.listen:hover) { background: #efeff0; }
+  #music-lyrics :global(.lines) { font-size: max(.75rem, 2.4cqi); }
+  @media (width < 768px) {
+    .listening { padding: 16px 12px 24px; }
+    .options { margin-bottom: 20px; }
+    #music-lyrics { display: grid; gap: 24px; }
+    #music-lyrics :global(.phone) { display: none; }
+    #music-lyrics :global(.lines span) { margin-bottom: max(10px, 2.15cqi); text-wrap: balance; }
+  }
+</style>

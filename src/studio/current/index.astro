@@ -7,7 +7,7 @@ import { media } from '../media';
 import { records } from '../grok/collection';
 import Watchlist from '../handoff/Watchlist.astro';
 import Channels from '../grok/Channels.astro';
-import Queue from '../grok/Queue.astro';
+import Music from '../grok/Music.astro';
 
 const streams = [
   { path: 'M-65 39 C245 39 276 132 489 150', covers: [media[0].posterSmall, media[10].posterSmall], shape: 'poster' },
@@ -65,7 +65,7 @@ const sizes = { poster: [58, 87], album: [70, 70], show: [96, 54] };
     <Watchlist />
   </section>
   <Channels design="current" />
-  <Queue />
+  <Music />
   <div class="closing"><h2>Free and open source.</h2><Actions light /></div>
 </ProductShell>
 <script>
