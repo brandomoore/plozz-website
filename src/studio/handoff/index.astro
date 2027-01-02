@@ -1,0 +1,305 @@
+---
+import { Icon } from 'astro-icon/components';
+import { GITHUB_URL, DISCORD_URL, DOCS_URL } from '../../data/site';
+import { WORDMARK_PATH } from '../../data/brand';
+import Frame from '../Frame.astro';
+import Actions from '../Actions.astro';
+import { navigation } from '../navigation';
+import Watchlist, { picks, shelf } from './Watchlist.astro';
+import Library from './Library.astro';
+import Offline from './Offline.astro';
+import Multiview from './Multiview.astro';
+import MacDetail from './MacDetail.astro';
+
+---
+<Frame title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad" theme="light">
+  <meta slot="head" name="description" content="Bring your media servers, network shares and IPTV together in Plozz. A free, open-source player for Apple TV, Mac, iPhone and iPad." />
+  <header id="top">
+    <div class="handoff-line bar">
+      <a class="brand" href="/studio/handoff/"><img src={WORDMARK_PATH} width="896" height="464" alt="Plozz" /></a>
+      <button data-site-menu class="menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="menu">
+        <Icon name="ph:list-bold" aria-hidden="true" />
+        <Icon name="ph:x-bold" aria-hidden="true" />
+      </button>
+      <nav id="menu" aria-label="Main">
+        {navigation('handoff').map(({ label, href }) => <a href={href}>{label}</a>)}
+        <a href={DOCS_URL}>Docs</a>
+        <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+      </nav>
+      <Actions compact />
+    </div>
+  </header>
+  <main id="handoff">
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline"><span>One library.</span> <span>Four screens.</span></h1>
+      <p>A free, open-source media player for Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+      <Watchlist />
+    </section>
+    <Library />
+    <Offline />
+    <Multiview />
+    <section class="handoff-get handoff-line" id="download" aria-labelledby="download-title">
+      <div>
+        <h2 id="download-title">Get Plozz.</h2>
+        <p>Bring your own media. Plozz is free and open source.</p>
+        <Actions light />
+      </div>
+      <MacDetail titles={[shelf[0], ...picks]} />
+    </section>
+  </main>
+  <footer>
+    <div class="handoff-line bottom">
+      <a class="brand" href="/studio/handoff/"><img src={WORDMARK_PATH} width="896" height="464" alt="Plozz" /></a>
+      <nav aria-label="Project">
+        <a href="/studio/handoff/features/">Features</a>
+        <a href={DOCS_URL}>Docs</a>
+        <a href="/privacy/">Privacy</a>
+        <a href={DISCORD_URL}>Discord</a>
+        <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</Frame>
+
+<style is:global>
+  html:has(#handoff), body:has(> #handoff) {
+    --ease: cubic-bezier(.2,.79,.2,1);
+    --chapter: clamp(5rem, 9.2vw, 9rem);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    font-family: var(--font);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: normal;
+    color: #1d1d1f;
+    background: #f5f5f7;
+  }
+  body:has(> #handoff) > :is(header,main,footer) { max-width: none; width: 100%; margin: 0; padding: 0; }
+  :where(body:has(> #handoff)) :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .handoff-line { width: min(86%, 71rem); margin-inline: auto; }
+  #handoff .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #handoff :is(h1, h2) {
+    color: inherit;
+    font-family: inherit;
+    font-weight: 660;
+    letter-spacing: -.03em;
+    word-spacing: .016em;
+    line-height: 1.04;
+    text-wrap: balance;
+    margin: 0;
+  }
+  #handoff h2 { font-size: clamp(2.8rem,4.85vw,4.65rem); }
+  .handoff-line > p, .handoff-line :is(.intro,.content) > p, .handoff-get > div > p {
+    font-size: clamp(1.15rem,1.72vw,1.5rem);
+    letter-spacing: -.012em;
+    line-height: 1.32;
+    font-weight: 450;
+    color: #57575b;
+  }
+  #handoff .learn {
+    display: inline-flex;
+    align-items: center;
+    gap: .32em;
+    min-height: 44px;
+    font-size: 1.06rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    letter-spacing: -.012em;
+  }
+  #handoff .learn svg { width: .78em; height: .78em; }
+  #handoff .learn:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(#handoff) { scroll-behavior: smooth; }
+    @supports (animation-timeline: view()) {
+      [data-handoff-product] {
+        animation: handoff-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+      }
+      @keyframes handoff-settle { from { translate: 0 1.3rem; } to { translate: 0; } }
+    }
+  }
+  @media (max-width: 42rem) {
+    body:has(> #handoff) { --chapter: 4.5rem; }
+    .handoff-line { width: 86.5%; }
+    #handoff h2 { font-size: clamp(2.4rem,10vw,3.3rem); }
+    .handoff-line > p, .handoff-line :is(.intro,.content) > p, .handoff-get > div > p { font-size: 1.13rem; line-height: 1.35; }
+  }
+</style>
+<style>
+  header, footer { background: #18181a; color: #f5f5f7; }
+  header { position: relative; z-index: 5; }
+  .bar, .bottom, nav, nav a, .brand {
+    display: flex;
+    align-items: center;
+  }
+  .bar { min-height: 60px; gap: clamp(2.5rem,6.5vw,7rem); }
+  .brand, nav a { min-width: 44px; min-height: 44px; gap: .45rem; }
+  .brand { flex: none; }
+  .brand img { width: 4rem; height: auto; }
+  nav {
+    justify-content: space-between;
+    flex: 1;
+    gap: 1.15rem;
+    color: #e4e4e8;
+  }
+  nav { font-size: .875rem; line-height: 1.15; font-weight: 455; letter-spacing: -.006em; }
+  nav a { transition: color .16s; }
+  nav a:hover { color: white; }
+  nav :global(svg) { width: 1.15em; height: 1.15em; }
+  .bar :global(.studio-actions) {
+    flex: none;
+    margin: 0;
+    --action-radius: 99px;
+  }
+  .bar :global(.studio-actions > a), .bar :global(.studio-actions summary) {
+    position: relative;
+    font-size: .84rem;
+    min-height: 36px;
+    padding-block: 7px;
+    border-radius: 99px;
+  }
+  .bar :global(.studio-actions > a)::after, .bar :global(.studio-actions summary)::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+  .bar :global(.packages) { width: min(18rem,84vw); }
+  .menu { display: none; }
+  .hero {
+    text-align: center;
+    padding-block: clamp(2.2rem,5svh,4.6rem) clamp(4.3rem,8.3svh,7rem);
+    color: #1d1d1f;
+    background: #f7f7f9;
+  }
+  h1 { font-size: clamp(3.3rem,min(6.1vw,8.8svh),6.3rem); }
+  h1 span { white-space: nowrap; }
+  h1 span + span { margin-left: .053em; }
+  .hero > p {
+    font-size: clamp(1.16rem,min(1.75vw,2.73svh),1.68rem);
+    line-height: 1.3;
+    font-weight: 440;
+    color: #49494d;
+    margin: .65rem auto clamp(2rem,4svh,4rem);
+    width: min(90%, 64rem);
+    letter-spacing: -.012em;
+    text-wrap: balance;
+  }
+  .handoff-get {
+    display: grid;
+    grid-template-columns: 44% 54%;
+    gap: 2%;
+    align-items: center;
+    padding-block: var(--chapter);
+    color: #1d1d1f;
+    background: #f5f5f7;
+  }
+  .handoff-get > div > p { max-width: 22rem; margin-block: 1rem 1.95rem; text-wrap: pretty; }
+  .handoff-get :global(.studio-actions) { gap: .65rem; margin: 0; }
+  .handoff-get :global(.studio-actions > a), .handoff-get :global(.studio-actions summary) {
+    font-size: .94rem;
+    min-height: 50px;
+    padding: .75rem 1.12rem;
+    letter-spacing: -.015em;
+    font-weight: 500;
+    border-radius: 99px;
+  }
+  .handoff-get :global(.studio-actions summary) { background: transparent; border-color: #0003; }
+  .bottom { min-height: 6.5rem; gap: 6.5%; }
+  .bottom nav { justify-content: flex-start; gap: clamp(1rem,3vw,2.4rem); }
+  @media (max-width: 78rem) and (min-width: 62.01rem) {
+    .handoff-get :global(.prefix) { display: none; }
+  }
+  @media (max-width: 62rem) {
+    .bar { width: 92%; gap: 2rem; }
+    .bottom { gap: 3.5%; }
+    .handoff-get { display: flex; flex-direction: column; gap: 3.25rem; text-align: center; }
+    .handoff-get > div > p { max-width: 30rem; margin-inline: auto; text-wrap: balance; }
+    .handoff-get :global(.studio-actions) { justify-content: center; margin-inline: auto; }
+  }
+  @media (max-width: 52rem) {
+    .bar { gap: .95rem; min-height: 57px; }
+    .brand img { width: 3.6rem; }
+    .brand { margin-right: auto; }
+    .menu {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      margin-inline: -.6rem;
+      order: 1;
+    }
+    .menu :global(svg) { width: 1.35rem; height: 1.35rem; }
+    .menu[aria-expanded=false] :global(svg:last-child), .menu[aria-expanded=true] :global(svg:first-child) { display: none; }
+    .bar nav {
+      position: absolute;
+      display: none;
+      inset: 100% 0 auto 0;
+      padding: .25rem 7% 1.25rem;
+      gap: .15rem;
+      background: #18181a;
+      font-size: 1.06rem;
+      box-shadow: 0 1rem 1.4rem #16171917;
+    }
+    .menu[aria-expanded=true] + nav { display: block; }
+    .bottom { padding-block: 1.55rem; flex-wrap: wrap; gap: .8rem; }
+    .bottom nav { order: 1; flex: 0 0 100%; flex-wrap: wrap; gap: .3rem 1.4rem; }
+  }
+  @media (max-width: 42rem) {
+    .bar { gap: .55rem; }
+    .brand img { width: clamp(2.9rem,14vw,3.8rem); }
+    .bar :global(.studio-actions) { gap: 6px; }
+    .bar :global(.studio-actions > a), .bar :global(.studio-actions summary) {
+      font-size: .78rem;
+      padding-inline: .62rem;
+      gap: .3rem;
+    }
+    .bar :global(.studio-actions svg) { width: 15px; }
+    .hero { padding-block: clamp(1.85rem,4.6svh,2.75rem) clamp(3.4rem,8svh,5.5rem); }
+    h1 { font-size: clamp(2.55rem,12.2vw,3.8rem); }
+    h1 span { display: block; }
+    h1 span + span { margin-left: 0; }
+    .hero > p { font-size: clamp(1rem,4.6vw,1.28rem); width: 90%; max-width: 24rem; margin-block: .9rem 1.9rem; }
+    .bottom nav { font-size: .8rem; justify-content: space-between; gap: .28rem; }
+    .handoff-get :global(.studio-actions) { gap: .58rem; }
+    .handoff-get :global(.studio-actions > a), .handoff-get :global(.studio-actions summary) {
+      font-size: .88rem;
+      min-height: 46px;
+      padding-inline: .8rem;
+    }
+  }
+  @media (max-height: 50rem) and (min-width: 42.01rem) {
+    .hero { padding-top: 3.6svh; }
+    .hero > p { margin-block: .52rem 3.8svh; }
+  }
+  @media (max-height: 43rem) and (max-width: 42rem) {
+    .hero { padding-top: 1.15rem; }
+    h1 { font-size: 6.25svh; }
+    .hero > p { margin-block: .6rem 1rem; font-size: 1rem; }
+  }
+  @media (max-height: 40rem) and (min-width: 35rem) {
+    .hero {
+      display: grid;
+      grid-template-columns: max(17.5rem,37%) 1fr;
+      padding: 5svh 2vw 8svh;
+      align-items: center;
+      row-gap: 1rem;
+    }
+    h1 { align-self: end; font-size: clamp(2rem,5.6vw,10svh); }
+    h1 span { display: block; }
+    h1 span + span { margin-left: 0; }
+    .hero > p { margin: auto; font-size: clamp(.96rem,1.73vw,1.25rem); }
+  }
+</style>

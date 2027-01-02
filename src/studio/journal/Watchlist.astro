@@ -1,0 +1,140 @@
+---
+import { Icon } from 'astro-icon/components';
+import { byDateAdded, library, watchlist } from './collection';
+
+const index = library.filter(film => [10, 1, 2, 3, 14, 19, 5, 0].includes(film.id));
+---
+<section id="watchlist" aria-labelledby="watchlist-title">
+  <div class="sheet sync">
+    <div class="index">
+      <h2 id="watchlist-title">One Watchlist.</h2>
+      <p>iCloud can keep your Watchlist, profiles and preferences in sync across devices.</p>
+      <ol aria-label="Choose titles for the preview Watchlist">
+        {index.map(film => (
+          <li>
+            <button data-pin={film.id} aria-pressed={watchlist.includes(film)}>
+              <span class="date">{film.year}</span>
+              <span>{film.title}</span>
+              <Icon name="ph:bookmark-simple" aria-hidden="true" />
+              <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="phone" role="group" aria-label="Plozz on iPhone, Watchlist preview">
+      <div class="display">
+        <div class="mobile-browse">
+          <h3>Watchlist</h3>
+          <div class="filters" role="group" aria-label="Filter the preview Watchlist">
+            {['All', 'Movies', 'TV Shows'].map((label, i) => (
+              <button data-filter={['All', 'Movie', 'Series'][i]} aria-pressed={i === 0}>{label}</button>
+            ))}
+          </div>
+          <div class="mobile-grid">
+            {byDateAdded.map(film => (
+              <button data-phone={film.id} data-kind={film.kind} hidden={!watchlist.includes(film)}>
+                <img alt={film.title} src={film.posterSmall} loading="lazy" />
+              </button>
+            ))}
+            <p class="empty" hidden></p>
+          </div>
+        </div>
+        <div class="mobile-detail" hidden>
+          <img class="scene" src={watchlist[0].thumb} alt="" loading="lazy" />
+          <button class="return"><Icon name="ph:caret-left" aria-hidden="true" />Watchlist</button>
+          <div class="mobile-story">
+            <img class="logotype" src={watchlist[0].logo} alt={watchlist[0].title} loading="lazy" />
+            <p class="facts"></p>
+            <p class="about"></p>
+            <button class="unsave">
+              <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+              Remove from Watchlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  #watchlist { color:var(--paper);background:#272724 }
+  .sync { display:grid;grid-template-columns:8fr 6fr;align-items:center;gap:var(--gutter);padding-block:var(--space) }
+  .index { max-width:92% }
+  .index p { max-width:38ch;margin-top:18px }
+  ol { list-style:none;margin-top:clamp(32px,4vw,68px);border-bottom:1px solid #ffffff78 }
+  li { border-top:1px solid #ffffff78 }
+  li button {
+    display:grid;width:100%;grid-template-columns:1fr 6fr auto;align-items:center;gap:12px;
+    min-height:clamp(52px,4.1vw,70px);padding:9px 0;
+    font-size:clamp(18px,1.55vw,26px);letter-spacing:-.04em;line-height:1.1;
+    text-align:left;transition:background-color .2s;
+  }
+  .date { font-size:.71em;font-variant-numeric:tabular-nums;letter-spacing:-.015em }
+  li :global(svg) { width:1.06em;height:1.06em }
+  li button[aria-pressed="true"] :global(svg:first-of-type),
+  li button[aria-pressed="false"] :global(svg:last-of-type) { display:none }
+  .phone {
+    container:phone / inline-size;
+    position:relative;
+    width:clamp(285px,23vw,382px);
+    border:5px solid #131313;border-radius:16% / 8%;background:#131313;
+    box-shadow:0 0 0 1px #333,0 0 0 2px #100e0e,0 2px 2px 2px #49000063,0 30px 40px -24px #390b0799;
+    justify-self:center;
+    font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    font-size:14px;
+    line-height:1.2;
+    letter-spacing:-.02em;
+    color:#fff;
+    color-scheme:dark;
+  }
+  .display { background:#0c0d0e;aspect-ratio:300/613;position:relative;border-radius:15% / 7.35%;overflow:hidden }
+  .display::before {
+    content:'';position:absolute;z-index:1;left:35%;top:2%;width:30%;height:4.9%;
+    border-radius:99px;background:black;pointer-events:none;
+  }
+  .mobile-browse { display:flex;flex-direction:column;height:100%;padding-top:19cqw }
+  h3 { font-size:8.4cqw;letter-spacing:-.045em;padding-inline:5cqw }
+  .filters { display:flex;align-items:center;background:#27282a;border-radius:30px;margin:4cqw 4.5cqw 1.7cqw;padding:3px }
+  .filters button { position:relative;flex:1;min-height:9cqw;font-size:max(12px,3.65cqw);font-weight:550;letter-spacing:-.025em }
+  .filters button::before { content:'';position:absolute;left:0;right:0;top:50%;translate:0 -50%;height:44px }
+  .filters [aria-pressed="true"] { border-radius:22px;background:#58595b }
+  .mobile-grid {
+    min-height:0;flex:1;overflow-y:auto;scrollbar-width:none;padding:3cqw 4.5cqw 6cqw;
+    display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-content:start;
+  }
+  .mobile-grid button { border-radius:3cqw;overflow:hidden }
+  .mobile-grid img { width:100%;aspect-ratio:2/3;object-fit:cover }
+  .mobile-grid .empty { grid-column:1/-1;text-align:center;padding-top:55cqw;color:#cdcdce;font-size:4.1cqw }
+  .mobile-detail,.scene,.mobile-detail::before { position:absolute;inset:0 }
+  .mobile-detail { isolation:isolate }
+  .scene { width:100%;height:67%;object-fit:cover;z-index:-2 }
+  .mobile-detail::before {
+    content:'';z-index:-1;
+    background:linear-gradient(#0007,transparent 20%,transparent 28%,#0c0d0e 65%);
+  }
+  .mobile-detail button {
+    display:inline-flex;gap:4px;align-items:center;border-radius:100px;
+    min-height:44px;padding-inline:4.5cqw;letter-spacing:-.02em;font-size:max(12px,4cqw);font-weight:550;
+  }
+  .mobile-detail :global(svg) { width:1.2em;height:1.2em;flex:none }
+  .return { position:absolute;top:17cqw;left:4.5cqw;background:#0009;backdrop-filter:blur(14px) }
+  .mobile-story { position:absolute;left:6cqw;right:6cqw;bottom:12cqw;text-align:center;display:grid;justify-items:center;gap:4cqw }
+  .logotype { height:21cqw;width:70cqw;object-fit:contain }
+  .logotype.reverse { filter:invert(1) }
+  .facts,.mobile-story .about { font-size:max(12px,4cqw) }
+  .mobile-story .about { color:#d3d3d3;line-height:1.35;max-height:46cqw;overflow:auto }
+  .unsave { background:#f9f9f9;color:#090909;margin-top:2cqw }
+  .phone :focus-visible { outline:2px solid white;outline-offset:3px }
+  @media (hover:hover) {
+    li button:hover { background-color:#ffffff12 }
+    .mobile-grid button:hover { outline:2px solid white;outline-offset:1px }
+  }
+  @media (max-width:800px) {
+    .sync { grid-template-columns:1fr;justify-items:center;gap:42px }
+    .index { width:100%;max-width:100% }
+    .index p { margin-top:12px }
+    li button { min-height:48px;grid-template-columns:42px 1fr auto;font-size:17px }
+    .phone { width:min(90%,300px) }
+  }
+</style>

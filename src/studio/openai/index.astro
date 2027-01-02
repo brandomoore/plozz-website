@@ -1,0 +1,321 @@
+---
+import { Icon } from 'astro-icon/components';
+import Frame from '../Frame.astro';
+import Actions from '../Actions.astro';
+import { media } from '../media';
+import { navigation } from '../navigation';
+import { DISCORD_URL, DOCS_URL, GITHUB_URL, SERVER_LINKS } from '../../data/site';
+import Sources from './Sources.astro';
+import Preview from './Preview.astro';
+
+const links = [...navigation('openai'), { label: 'Docs', href: DOCS_URL }];
+const footer = [
+  { label: 'Player', links: [
+    { label: 'All features', href: '/studio/openai/features/' },
+    { label: 'Music', href: '/studio/openai/music/' },
+    { label: 'Live TV', href: '/studio/openai/live-tv/' },
+    { label: 'Supported formats', href: '/formats/' },
+    { label: 'Downloads', href: '/studio/openai/download/' },
+  ] },
+  { label: 'Sources', links: [...SERVER_LINKS, { label: 'Network shares', href: '/network-shares/' }] },
+  { label: 'Help', links: [
+    { label: 'Documentation', href: DOCS_URL },
+    { label: 'Watchlist', href: `${DOCS_URL}/watchlist/` },
+    { label: 'Troubleshooting', href: `${DOCS_URL}/troubleshooting/` },
+    { label: 'Report a bug', href: `${GITHUB_URL}/issues` },
+  ] },
+  { label: 'Project', links: [
+    { label: 'GitHub', href: GITHUB_URL },
+    { label: 'Discord', href: DISCORD_URL },
+    { label: 'Roadmap', href: '/roadmap/' },
+    { label: 'TestFlight', href: '/testflight/' },
+    { label: 'Privacy', href: '/privacy/' },
+  ] },
+];
+const saved = [2, 1, 3, 16, 12, 4];
+const suggestion = media[10];
+---
+<Frame theme="light" title="Plozz — Free, open-source media player for Apple TV, Mac, iPhone and iPad">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="plozz-masthead">
+    <div class="wide bar">
+      <a class="wordmark" href="/studio/openai/" aria-label="Plozz home">
+        <img src="/plozz-wordmark.svg" alt="Plozz" width="896" height="464" />
+      </a>
+      <nav id="navigation" aria-label="Main">
+        {links.map(({ label, href }) => (
+          <a href={href}>{label}{href === DOCS_URL && <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />}</a>
+        ))}
+      </nav>
+      <div class="utilities">
+        <a class="pill github" href={GITHUB_URL}><Icon name="simple-icons:github" />GitHub</a>
+        <a class="pill primary-action" href="/studio/openai/download/">Get Plozz <Icon name="ph:arrow-right" /></a>
+        <button data-site-menu id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Navigation">
+          <Icon name="ph:sidebar-simple" /><Icon name="ph:x" />
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="hero">
+      <div class="heading">
+        <h1 id="hero">All your media in one player</h1>
+        <p>Plozz is free and open source on Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+        <Actions light />
+      </div>
+      <Preview />
+    </section>
+
+    <div class="wide stories">
+      <Sources />
+      <section class="sync" aria-labelledby="sync-title">
+        <div class="sync-text">
+          <h2 id="sync-title">One Watchlist on every screen</h2>
+          <p>iCloud can sync your Watchlist, profiles, selected sources and preferences.</p>
+          <button class="pill primary-action try-save" data-save={suggestion.id} aria-pressed="false">
+            <Icon name="ph:bookmark-simple" />
+            <Icon name="ph:check-bold" />
+            <span>Save</span> {suggestion.title}
+          </button>
+        </div>
+        <figure class="meadow" aria-label="Plozz Watchlist on iPhone">
+          <img class="still" loading="lazy" src={suggestion.backdrop} alt="" />
+          <div class="phone">
+            <div class="status" aria-hidden="true">
+              9:41
+              <Icon name="ph:cell-signal-full-fill" />
+              <Icon name="ph:wifi-high" />
+              <Icon name="ph:battery-full-fill" />
+            </div>
+            <div class="phone-title">Watchlist</div>
+            <div id="watch-covers">
+              {saved.map(id => (
+                <img data-id={id} loading="lazy" src={media[id].posterSmall} alt={media[id].title} />
+              ))}
+            </div>
+            <p id="watch-empty" hidden>Your Watchlist is empty.</p>
+          </div>
+        </figure>
+      </section>
+      <section class="more" aria-labelledby="more-title">
+        <div class="more-title">
+          <h2 id="more-title">More in Plozz</h2>
+          <a href="/studio/openai/features/">All features <Icon name="ph:arrow-up-right-bold" /></a>
+        </div>
+        <a href="/studio/openai/music/">
+          <h3>Music</h3><p>Play albums with synced lyrics from Jellyfin, Plex or Emby.</p>
+          <Icon name="ph:arrow-up-right-bold" />
+        </a>
+        <a href="/studio/openai/offline/">
+          <h3>Offline downloads</h3><p>Save movies and episodes on Mac, iPhone and iPad.</p>
+          <Icon name="ph:arrow-up-right-bold" />
+        </a>
+        <a href={`${DOCS_URL}/parental-controls/`}>
+          <h3>Family profiles</h3><p>Give each viewer their own Home layout and lock profiles with a PIN.</p>
+          <Icon name="ph:arrow-up-right-bold" />
+        </a>
+      </section>
+      <section class="download" id="download" aria-labelledby="download-title">
+        <h2 id="download-title">Get Plozz for free</h2>
+        <Actions light />
+      </section>
+    </div>
+  </main>
+  <footer class="wide">
+    <nav class="sitemap" aria-label="Footer">
+      {footer.map(group => (
+        <div>
+          <h3>{group.label}</h3>
+          {group.links.map(({ label, href }) => (
+            <a href={href}>
+              {href === GITHUB_URL && <Icon name="simple-icons:github" />}
+              {href === DISCORD_URL && <Icon name="simple-icons:discord" />}
+              {label}
+              {href.startsWith('https://') && <Icon name="ph:arrow-up-right-bold" />}
+            </a>
+          ))}
+        </div>
+      ))}
+    </nav>
+    <div class="colophon">
+      <a class="wordmark" href="/studio/openai/"><img src="/plozz-wordmark.svg" alt="Plozz" width="896" height="464" /></a>
+      <span>Free and open source</span>
+    </div>
+  </footer>
+</Frame>
+
+<script>
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('entered');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: .08 });
+  document.querySelectorAll('.stories > section').forEach(section => reveal.observe(section));
+</script>
+
+<style>
+  :global(html:has(#plozz-masthead)) { scroll-padding-top: 84px; scroll-behavior: smooth; }
+  :global(body:has(#plozz-masthead)) {
+    --gutter: clamp(22px, 2.5vw, 56px);
+    --soft: #eeeef0;
+    --muted: #595959;
+    --divider: #e5e5e5;
+    --chapter: clamp(92px, 10vw, 168px);
+    --display: clamp(34px, 3.6vw, 54px);
+    --ease: cubic-bezier(.22, .8, .23, 1);
+    --action-radius: 99px;
+    background: #f8f8f9;
+    color: #000;
+    font: 470 16px/1.55 var(--font);
+    letter-spacing: -.022em;
+  }
+  .wide { width: min(100% - 2 * var(--gutter), 1500px); margin-inline: auto; }
+  .skip { position: fixed; z-index: 60; inset: -100px auto auto 12px; background: #000; color: #fff; padding: 10px 16px; }
+  .skip:focus { top: 8px; }
+  h1, h2, h3 { font-weight: 560; letter-spacing: -.047em; line-height: 1.12; text-wrap: balance; }
+  h2 { font-size: var(--display); }
+  .bar, .utilities, #navigation, .wordmark, .pill, .colophon, nav a, .more-title a {
+    display: flex; align-items: center;
+  }
+  #plozz-masthead {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(248 248 249 / 94%); backdrop-filter: blur(18px);
+  }
+  .bar { height: 66px; gap: clamp(26px, 3vw, 52px); font-size: 14px; font-weight: 560; }
+  .wordmark { height: 44px; position: relative; justify-content: center; width: 74px; flex-shrink: 0; }
+  .wordmark::before { content: ''; position: absolute; inset: 4px 0; background: #101112; border-radius: 10px; }
+  .wordmark img { position: relative; width: 52px; height: auto; }
+  #navigation { gap: clamp(20px, 2.4vw, 38px); }
+  nav a, .more-title a { min-height: 44px; gap: 4px; transition: color .2s; }
+  nav a:hover, .more-title a:hover { color: var(--muted); }
+  nav a :global(svg), .more-title a :global(svg) { width: 12px; height: 12px; }
+  .utilities { gap: 8px; margin-left: auto; }
+  .pill {
+    border-radius: 100px;
+    gap: 6px; justify-content: center; min-height: 44px; padding: 0 19px;
+    font-size: 14px; letter-spacing: -.016em; font-weight: 580;
+    transition: background-color .2s, transform .25s var(--ease);
+  }
+  .pill:hover, main :global(.studio-actions.light summary:hover) { background-color: #eaeaea; }
+  .pill:active { transform: scale(.97); }
+  .pill :global(svg) { width: 16px; height: 16px; }
+  .github { background: var(--soft); }
+  .bar .pill { min-height: 38px; position: relative; }
+  .bar .pill::after { content: ''; position: absolute; inset: -3px 0; }
+  #nav-toggle { display: none; }
+  .heading { text-align: center; margin: clamp(36px, 5svh, 90px) auto clamp(32px, 4svh, 64px); padding-inline: var(--gutter); }
+  h1 { font-size: clamp(45px, 4.75vw, 78px); letter-spacing: -.048em; font-weight: 555; }
+  .heading p { font-size: clamp(16px, 1.2vw, 19px); margin-block: 18px 26px; text-wrap: balance; }
+  main :global(.studio-actions.light) { justify-content: center; margin-inline: auto; }
+  main :global(.studio-actions.light summary) { background-color: var(--soft); border-color: transparent; color: #000; }
+  main :global(.studio-actions.light > a), main :global(.studio-actions.light summary) { letter-spacing: -.018em; font-weight: 580; padding-inline: 19px; }
+  .stories { display: grid; gap: var(--chapter); margin-top: var(--chapter); }
+  .stories :global(.entered) { animation: arrive .72s var(--ease) both; }
+  @keyframes arrive { from { opacity: .72; transform: translateY(15px); } }
+  .sync { display: grid; grid-template-columns: 1.95fr 1fr; gap: clamp(28px, 4vw, 72px); align-items: end; }
+  .sync-text { grid-area: 1/2; padding-bottom: 5px; }
+  .sync-text h2 { max-width: 12em; font-size: clamp(28px, 2.55vw, 42px); text-wrap: pretty; }
+  .sync-text p { margin: 18px 0 26px; max-width: 25em; text-wrap: pretty; }
+  .try-save { display: inline-flex; flex-wrap: wrap; padding-block: 10px; }
+  .try-save[aria-pressed="false"] :global(svg:nth-of-type(2)),
+  .try-save[aria-pressed="true"] :global(svg:first-of-type) { display: none; }
+  .meadow { position: relative; overflow: hidden; border-radius: 9px; aspect-ratio: 16/10; container-type: inline-size; }
+  .still { width: 100%; height: 100%; object-fit: cover; }
+  .phone {
+    position: absolute; top: 9%; left: 16%; width: 35%; min-height: 74%;
+    border: .77cqw solid #0b0b0c; box-shadow: 0 0 0 .3cqw #686970, 0 2.2cqw 7cqw #161a2661;
+    border-radius: 5.5cqw; background: #08090b; color: #fff;
+    font: 600 1.6cqw/1.2 system-ui, sans-serif; padding: 1.35cqw 1.3cqw 5cqw;
+  }
+  .status { display: flex; align-items: center; margin-inline: 2.1cqw; font-size: 1.28cqw; gap: .38cqw; }
+  .status::before { content: ''; position: absolute; left: 50%; width: 9cqw; height: 2.3cqw; transform: translateX(-50%); background: #000; border-radius: 99px; }
+  .status :global(svg) { width: 1.6cqw; height: 1.6cqw; }
+  .status :global(svg:first-child) { margin-left: auto; }
+  .phone-title { font-weight: 730; font-size: 2.94cqw; letter-spacing: -.045em; margin: 2.9cqw 0 1.3cqw; }
+  #watch-covers { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
+  #watch-covers :global(img) { width: 100%; object-fit: cover; aspect-ratio: 2/3; border-radius: .9cqw; }
+  #watch-covers.updated :global(img:first-child) { animation: added .52s var(--ease); }
+  @keyframes added { from { opacity: .45; transform: scale(.92); } }
+  .more { width: min(100%, 1060px); margin-inline: auto; }
+  .more-title, .more > a { display: grid; align-items: center; gap: 28px; }
+  .more-title { grid-template-columns: 1fr auto; margin-bottom: 22px; }
+  .more-title h2 { font-size: 26px; }
+  .more-title a { font-size: 14px; font-weight: 600; }
+  .more > a { border-top: 1px solid var(--divider); grid-template-columns: 28% 1fr 20px; padding: 31px 0; }
+  .more > a:last-child { border-bottom: 1px solid var(--divider); }
+  .more > a :global(svg) { transition: transform .3s var(--ease); }
+  .more > a:hover :global(svg) { transform: translate(3px, -3px); }
+  .more h3 { font-size: 21px; letter-spacing: -.034em; }
+  .more p { color: var(--muted); }
+  .download {
+    background-color: var(--soft); padding: clamp(76px, 9.5vw, 144px) 14px; border-radius: 9px;
+    text-align: center;
+  }
+  .download h2 { margin-bottom: 30px; }
+  .download :global(.studio-actions.light summary) { background: #e9e9e9; }
+  footer { padding: clamp(94px, 10vw, 160px) 0 20px; font-size: 14px; font-weight: 570; }
+  .sitemap { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .sitemap h3 { font-size: 14px; color: var(--muted); letter-spacing: -.016em; margin-bottom: 13px; }
+  .sitemap a { width: fit-content; margin-bottom: -5px; }
+  .sitemap a :global(svg:first-child:not(:last-child)) { width: 17px; height: 17px; margin-right: 4px; }
+  .colophon { margin-top: clamp(60px, 7vw, 100px); gap: 24px; }
+  .colophon span { color: var(--muted); font-weight: 500; }
+  @media (max-height: 810px) and (min-width: 801px) {
+    .heading { margin-block: 23px 26px; }
+    .heading p { margin-block: 14px 21px; }
+  }
+  @media (max-width: 940px) {
+    .bar { height: 60px; }
+    #nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; }
+    #nav-toggle :global(svg) { width: 22px; height: 22px; }
+    #nav-toggle[aria-expanded="false"] :global(svg:last-child), #nav-toggle[aria-expanded="true"] :global(svg:first-child) { display: none; }
+    #navigation {
+      display: none; position: absolute; top: calc(100% - 1px); left: 0; right: 0;
+      padding: 10px var(--gutter) 22px; background: #fff; box-shadow: 0 12px 15px #00000008;
+      max-height: calc(100svh - 64px); overflow: auto; font-size: 19px;
+    }
+    .bar:has([aria-expanded="true"]) #navigation { display: block; }
+    .sync { grid-template-columns: 1.5fr 1fr; align-items: center; }
+    .meadow { aspect-ratio: 1.16; }
+    .phone { width: 51%; left: 11%; }
+    .phone-title { font-size: 4cqw; margin: 4cqw 0 2cqw; }
+    .status { font-size: 2cqw; }
+    .status :global(svg) { width: 2.3cqw; height: 2.3cqw; }
+  }
+  @media (max-width: 700px) {
+    :global(body:has(#plozz-masthead)) { --gutter: 20px; --chapter: 84px; }
+    .heading { margin-block: 34px 30px; }
+    h1 { font-size: clamp(35px, 9.8vw, 46px); line-height: 1.12; }
+    .heading p { max-width: 32ch; margin: 16px auto 23px; font-size: 15px; }
+    .bar .github { display: none; }
+    .bar .pill { padding-inline: 15px; font-size: 13px; min-height: 34px; }
+    .wordmark { width: 66px; }
+    .wordmark::before { inset-block: 6px; border-radius: 9px; }
+    .wordmark img { width: 47px; }
+    main :global(.studio-actions.light > a), main :global(.studio-actions.light summary) { padding-inline: 13px; }
+    .sync { display: flex; gap: 24px; flex-direction: column; align-items: start; }
+    .sync-text h2 { max-width: 100%; }
+    .sync-text p { font-size: 15px; margin: 12px 0 18px; }
+    .meadow { width: 100%; }
+    .still { object-position: 68% center; }
+    .phone { border-radius: 7.5cqw; font-size: 2.5cqw; padding: 2cqw; }
+    #watch-covers { gap: 1.45cqw; }
+    .more-title { margin-bottom: 13px; gap: 12px; }
+    .more-title h2 { font-size: 23px; }
+    .more > a { grid-template-columns: 1fr 20px; gap: 8px 16px; padding-block: 23px; }
+    .more h3 { font-size: 19px; }
+    .more p { font-size: 15px; }
+    .more > a :global(svg) { grid-area: 1/2; }
+    .download h2 { font-size: clamp(27px, 7.6vw, 36px); margin-bottom: 24px; }
+    .sitemap { grid-template-columns: auto auto; gap: 44px 18px; }
+    .colophon span { display: none; }
+  }
+  @media (max-width: 370px) {
+    :global(body:has(#plozz-masthead)) { --gutter: 15px; }
+    main :global(.studio-actions.light > a), main :global(.studio-actions.light summary) { padding-inline: 9px; font-size: 12px; }
+    .download { padding-inline: 6px; }
+    .sitemap { font-size: 13px; }
+  }
+</style>

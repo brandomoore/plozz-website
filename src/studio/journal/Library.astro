@@ -1,0 +1,310 @@
+---
+import { Icon } from 'astro-icon/components';
+import { byDateAdded, facts, groups, library, opening, shelf, watchlist } from './collection';
+
+const focus = shelf[opening];
+---
+<section id="library" aria-label="Interactive Plozz library preview" data-shelf={shelf.map(item => item.id).join(' ')} data-opening={opening}>
+  {[-1, 1].map(step => {
+    const film = shelf[opening + step];
+    return (
+      <button class:list={['cover', step === -1 ? 'previous' : 'next']} data-step={step}
+        aria-label={`Preview ${film.title} in Plozz`}>
+        <picture class="print">
+          <source media="(max-width:800px)" srcset={film.posterSmall} />
+          <img src={film.poster} alt="" width="660" height="990" />
+        </picture>
+        <span class="cutline">
+          <Icon name={step === -1 ? 'ph:arrow-left' : 'ph:arrow-right'} aria-hidden="true" />
+          <span class="name">{film.title}</span>
+          <span class="year">{film.year}</span>
+        </span>
+      </button>
+    );
+  })}
+  <div class="window">
+    <div class="mount">
+      <div class="tv" data-screen="Recommended">
+        <div class="toolbar">
+          <nav class="views" aria-label="Library views">
+            {['Recommended', 'Browse', 'Collections'].map(view => (
+              <button data-view={view} aria-pressed={view === 'Recommended'}>{view}</button>
+            ))}
+          </nav>
+          <button class="back" hidden><Icon name="ph:caret-left" aria-hidden="true" /><span>Back</span></button>
+          <button class="order" aria-label="Sort newest first" hidden>
+            <Icon name="ph:sort-ascending" aria-hidden="true" />
+            <Icon name="ph:sort-descending" aria-hidden="true" />
+            Year
+          </button>
+        </div>
+        <div class="spotlight">
+          <div class="art">
+            <img src={focus.backdrop} alt="" fetchpriority="high" />
+          </div>
+          <div class="story">
+            <img class="logotype" src={focus.logo} alt={focus.title} />
+            <p class="facts">{facts(focus)}</p>
+            <p class="about" hidden>{focus.overview}</p>
+            <div class="tools">
+              <button class="more" data-open={focus.id}>
+                <Icon name="ph:info" aria-hidden="true" /> Details
+              </button>
+              <button class="save" data-pin={focus.id} aria-pressed="false" aria-label={`Add to Watchlist: ${focus.title}`} title="Add to Watchlist">
+                <Icon name="ph:bookmark-simple" aria-hidden="true" />
+                <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+                <span hidden>Add to Watchlist</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="rail">
+          <button class="rail-title" data-view="Watchlist">
+            Watchlist <Icon name="ph:caret-right" aria-hidden="true" />
+          </button>
+          <div class="strip">
+            {byDateAdded.map(film => (
+              <button class="still" data-open={film.id} hidden={!watchlist.includes(film)}>
+                <img class="still-art" src={film.thumb} alt="" loading="lazy" />
+                <img class:list={['still-logo', { reverse: film.id === 5 }]} src={film.logo} alt={film.title} loading="lazy" />
+              </button>
+            ))}
+            <p class="empty" hidden>Your Watchlist is empty.</p>
+          </div>
+        </div>
+        <div class="collections" hidden>
+          {groups.map(({ name, films, cover }) => (
+            <button data-group={films.map(film => film.id).join(' ')}>
+              <img src={cover.posterSmall} alt="" loading="lazy" />
+              <span>{name}</span>
+            </button>
+          ))}
+        </div>
+        <div class="catalog" hidden>
+          {library.map(film => (
+            <button
+              data-open={film.id}
+              data-title={film.title}
+              data-year={film.year}
+              data-poster={film.poster}
+              data-small={film.posterSmall}
+              data-scene={film.backdrop}
+              data-thumb={film.thumb}
+              data-logo={film.logo}
+              data-facts={facts(film)}
+              data-overview={film.overview}
+              aria-label={`${film.title}, ${film.year}`}
+            >
+              <img src={film.posterSmall} alt="" loading="lazy" />
+            </button>
+          ))}
+          <p class="empty" hidden>Your Watchlist is empty.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cutline legend">
+      <span>Apple TV <span class="sep">/</span> Library preview</span>
+      <button class="expand" aria-haspopup="dialog">Expand <Icon name="ph:arrows-out-simple" aria-hidden="true" /></button>
+    </div>
+  </div>
+  <dialog aria-label="Expanded Plozz preview">
+    <form method="dialog">
+      <button aria-label="Close expanded preview"><Icon name="ph:x" aria-hidden="true" /></button>
+    </form>
+  </dialog>
+  <span class="sr-only" role="status"></span>
+</section>
+<style>
+  #library {
+    display:grid;
+    grid-template-columns:3fr 8fr 3fr;
+    gap:var(--gutter);
+    border-bottom:1px solid;
+  }
+  .window { grid-area:1/2;min-width:0 }
+  .cover { display:flex;flex-direction:column;min-width:0;text-align:left }
+  .previous { grid-area:1/1 }
+  .next { grid-area:1/3 }
+  .print { width:100%;aspect-ratio:2/3;overflow:hidden;background:var(--ink);animation:unfold .65s var(--ease) }
+  .print img { width:100%;height:100%;object-fit:cover }
+  @keyframes unfold { from { translate:var(--start) 0;opacity:.85 } }
+  .previous .print { --start:7px }
+  .next .print { --start:-7px }
+  .cutline {
+    display:flex;align-items:center;gap:10px;width:100%;font-size:clamp(13px,1.06vw,18px);
+    font-weight:550;letter-spacing:-.025em;min-height:56px;line-height:1.16;
+  }
+  .cutline :global(svg) { flex:none;width:1.35em;height:1.35em;transition:translate .25s var(--ease) }
+  .cutline .year { color:var(--print);font-variant-numeric:tabular-nums;font-weight:500 }
+  .next .cutline { justify-content:flex-end;text-align:right }
+  .next .cutline :global(svg) { order:1 }
+  .legend { justify-content:space-between;gap:6px;padding-inline:4.2%;font-weight:500 }
+  .legend .sep { color:var(--print);padding:0 .28em }
+  .expand { display:flex;align-items:center;gap:6px;min-height:44px;letter-spacing:inherit }
+  .expand:hover,.cover:hover .name { color:var(--print) }
+  .previous:hover :global(svg) { translate:-4px }
+  .next:hover :global(svg) { translate:4px }
+  .mount { aspect-ratio:16/9;background:#0d0d0e }
+  .tv {
+    --night:#0d0d0e;
+    --pad:4.2cqw;
+    container:tv / inline-size;
+    position:relative;
+    overflow:hidden;
+    aspect-ratio:16/9;
+    color:white;
+    background:var(--night);
+    font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    font-size:16px;
+    letter-spacing:-.02em;
+    line-height:1.2;
+    text-align:left;
+    color-scheme:dark;
+  }
+  .tv button { position:relative;letter-spacing:inherit;transition:background-color .18s,color .18s,scale .2s var(--ease) }
+  .tv button:focus-visible { outline:2px solid white;outline-offset:3px }
+  .toolbar {
+    position:absolute;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    left:var(--pad);right:var(--pad);top:3.6cqw;
+    font-size:max(12px,1.64cqw);font-weight:550;
+  }
+  .views,.back,.order { border-radius:100px;background:#050505a6;backdrop-filter:blur(15px) }
+  .views { display:flex;padding:2px }
+  .views button { color:#c2c2c5;min-height:max(28px,3.15cqw);border-radius:100px;padding:.55cqw 1.45cqw }
+  .views button[aria-pressed="true"],.tools .more,.tv[data-screen="Details"] .tools .save { background:#fff;color:#0a0a0a }
+  .back,.order,.tools button,.rail-title { display:inline-flex;align-items:center;justify-content:center;gap:.55em }
+  .order,.back { min-height:max(32px,3.65cqw);padding:.6cqw 1.55cqw }
+  .back { max-width:100% }
+  .back span { white-space:nowrap;text-overflow:ellipsis;overflow:hidden }
+  .order :global(svg),.back :global(svg),.tools :global(svg) { width:1.2em;height:1.2em;flex:none }
+  .order:not(.desc) :global(svg:nth-child(2)),.desc :global(svg:first-child),
+  .save[aria-pressed="false"] :global(svg:nth-child(2)),.save[aria-pressed="true"] :global(svg:first-child) { display:none }
+  .toolbar button::after,.tools button::after,.rail-title::after {
+    content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100%,44px);height:max(100%,44px);
+  }
+  .art,.art::after { position:absolute;inset:0 }
+  .art img { position:absolute;right:0;top:0;width:76%;height:78%;object-fit:cover }
+  .art::after {
+    content:'';
+    background:linear-gradient(to right,var(--night) 24%,transparent 59%),
+      linear-gradient(to top,var(--night) 23%,transparent 56%);
+  }
+  .story {
+    position:absolute;bottom:max(22cqw,17.25cqw + 36px);left:var(--pad);width:58%;
+    display:flex;flex-direction:column;align-items:flex-start;gap:1.25cqw;
+  }
+  .logotype { height:9.3cqw;width:26cqw;object-fit:contain;object-position:left bottom }
+  .reverse { filter:invert(1) }
+  .facts { font-size:max(11px,1.5cqw);font-weight:500;text-shadow:0 1px 5px #000 }
+  .tools { display:flex;align-items:center;gap:max(8px,1.1cqw);margin-top:.4cqw;font-size:max(12px,1.62cqw);font-weight:600 }
+  .tools button { min-height:max(32px,4cqw);padding:0 1.85cqw;border-radius:99px }
+  .tools .save { background:#000a;box-shadow:inset 0 0 0 1px #ffffff2b }
+  .tv:not([data-screen="Details"]) .save { width:max(32px,4cqw);padding:0 }
+  .rail { position:absolute;inset:auto 0 1.8cqw 0 }
+  .rail-title { margin-left:var(--pad);font-size:max(14px,1.88cqw);font-weight:650;gap:.3em }
+  .rail-title :global(svg) { width:.85em;height:.85em;opacity:.7 }
+  .strip {
+    display:flex;align-items:center;overflow-x:auto;padding:1.6cqw var(--pad);
+    min-height:15.43cqw;gap:1.55cqw;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);
+    scrollbar-width:none;
+  }
+  .still {
+    flex:0 0 21.7375cqw;scroll-snap-align:start;overflow:hidden;aspect-ratio:16/9;
+    display:grid;place-items:center;background:#272728;border-radius:1.1cqw;
+  }
+  .still-art,.still::before { position:absolute;inset:0;width:100%;height:100%;object-fit:cover }
+  .still::before { content:'';z-index:1;background:linear-gradient(transparent,#030305a8) }
+  .still-logo { z-index:1;width:74%;height:42%;object-fit:contain;position:absolute;bottom:18% }
+  .empty { color:#b6b6b8;font-size:max(13px,1.7cqw);grid-column:1/-1 }
+  .tv[data-screen="Details"] .art img { width:100%;height:100% }
+  .tv[data-screen="Details"] .art::after {
+    background:linear-gradient(to top,var(--night) 0%,#0d0d0edd 22%,transparent 70%),
+      linear-gradient(to right,#0d0d0eac,transparent 75%);
+  }
+  .tv[data-screen="Details"] .story { bottom:var(--pad);width:81% }
+  .about { font-size:max(12px,1.65cqw);line-height:1.4;color:#e4e4e5;max-height:14.5cqw;overflow:auto }
+  .collections,.catalog {
+    display:grid;position:absolute;inset:max(48px,10.35cqw) 0 0;gap:1.6cqw;
+    padding:1.5cqw var(--pad) 3.5cqw;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#626262 transparent;
+    align-content:start;
+  }
+  .catalog { grid-template-columns:repeat(6, minmax(0,1fr)) }
+  .collections { grid-template-columns:repeat(3, minmax(0,1fr));align-items:start;padding-inline:12cqw;gap:4cqw }
+  .collections button { text-align:center;font-weight:550;font-size:max(12px,1.74cqw) }
+  .collections span { display:block;margin-top:1.2cqw }
+  .catalog button,.collections button { border-radius:1cqw }
+  .catalog img,.collections img { width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:1cqw }
+  @media (hover:hover) {
+    .views button:not([aria-pressed="true"]):hover,.tools .save:hover,.order:hover,.back:hover { color:#fff;background:#424242e0 }
+    .tools button:hover,.still:hover,.catalog button:hover,.collections button:hover { scale:1.045 }
+    .rail-title:hover :global(svg) { opacity:1 }
+  }
+  dialog {
+    border:none;padding:0;background:#0d0d0e;color:white;
+    width:min(94vw,calc((100dvh - 120px)*16/9),1800px);
+    max-width:none;max-height:none;overflow:visible;overscroll-behavior:contain;
+  }
+  dialog::backdrop { background:#090909ed }
+  dialog form { position:absolute;right:0;top:-48px }
+  dialog form button { height:44px;width:44px;display:grid;place-items:center }
+  dialog form :global(svg) { height:25px;width:25px }
+  :global(body:has(#library dialog[open])) { overflow:hidden }
+  @media (max-width:1040px) {
+    .cutline { gap:6px;min-height:57px;font-size:13px }
+    .tv .story { width:65% }
+  }
+  @media (min-width:801px) and (max-width:1040px) {
+    .toolbar { top:2cqw }
+    .tv .catalog,.tv .collections { top:9.7cqw }
+    .tv .story { gap:1cqw }
+    .tv .logotype { height:7.3cqw }
+    .tv .about { max-height:12cqw }
+  }
+  @media (max-width:800px) {
+    #library { grid-template-columns:1fr 1fr;column-gap:4%;row-gap:0 }
+    .window { grid-area:1/1/2/3 }
+    .previous { grid-area:2/1 }
+    .next { grid-area:2/2 }
+    .cover { flex-direction:row;align-items:center;gap:10px;padding-block:13px }
+    .next { flex-direction:row-reverse;text-align:right }
+    .print { width:clamp(36px,10vw,58px);flex:none }
+    .cutline { display:flex;flex-wrap:wrap;gap:3px 5px;width:auto;font-size:clamp(13px,2.35vw,17px);min-height:0 }
+    .cutline .name { order:-1;flex-basis:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden }
+    .cutline .year { font-size:.88em }
+    .cutline :global(svg) { width:1em;height:1em;color:var(--print) }
+    .legend { display:none }
+    .cover:hover .year { text-decoration:underline }
+  }
+  @media (max-width:580px) {
+    .mount,.tv { aspect-ratio:10/11 }
+    .tv { --pad:4cqw }
+    .toolbar { top:var(--pad);font-size:clamp(11px,3.2cqw,15px) }
+    .views { padding:3px }
+    .views button,.back,.order { min-height:34px;padding:0 2.55cqw }
+    .art img { width:100%;height:64%;object-position:48% center }
+    .art::after { background:linear-gradient(#0006,transparent 23%,transparent 32%,var(--night) 65%) }
+    .tv .story { bottom:max(32cqw,25cqw + 31px);left:var(--pad);width:calc(100% - 2*var(--pad));align-items:center;gap:2.2cqw;text-align:center }
+    .logotype { width:48cqw;height:16cqw;object-position:center;filter:drop-shadow(0 1px 8px #0006) }
+    .logotype.reverse { filter:invert(1) }
+    .facts { font-size:clamp(11px,3cqw,14px) }
+    .tools { font-size:clamp(13px,3.5cqw,16px) }
+    .tools button { min-height:40px;padding-inline:5cqw }
+    .tv:not([data-screen="Details"]) .save { width:40px }
+    .rail-title { font-size:max(15px,4.3cqw) }
+    .rail { bottom:1.5cqw }
+    .strip { gap:2.6cqw;padding-block:3cqw;min-height:23.5cqw }
+    .still { flex-basis:31cqw;border-radius:2cqw }
+    .tv[data-screen="Details"] .story { bottom:6cqw;width:calc(100% - 2*var(--pad)) }
+    .about { font-size:clamp(12px,3.5cqw,15px);max-height:35cqw }
+    .collections,.catalog { top:max(60px,16cqw);padding:2.5cqw var(--pad) 6cqw;gap:3cqw }
+    .collections { padding-top:17cqw }
+    .collections span { margin-top:2cqw }
+    .catalog { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .catalog img,.collections img { border-radius:2cqw }
+  }
+  @media (max-width:355px) {
+    .order { font-size:0 }
+    .order :global(svg) { width:19px;height:19px }
+    .views button { padding-inline:2.2cqw }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import { existsSync } from 'node:fs';
+
+interface Props { hidden?: boolean }
+export const hasTour = existsSync('.build/studio/library-tour.mp4');
+const mobile = existsSync('.build/studio/library-tour-mobile.mp4');
+---
+<video id="tour" hidden={Astro.props.hidden} preload="none" muted playsinline controls aria-label="Walkthrough of the library simulation">
+  {mobile && <source src="/.build/studio/library-tour-mobile.mp4" media="(width < 730px)" type="video/mp4" />}
+  <source src="/.build/studio/library-tour.mp4" type="video/mp4" />
+</video>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#tour');
+  const portrait = video?.querySelector('source[media]');
+  if (video && portrait instanceof HTMLSourceElement) {
+    // Video sources aren't reselected when a comparison pane changes size.
+    matchMedia(portrait.media).addEventListener('change', () => {
+      const { currentTime, paused } = video;
+      video.load();
+      video.currentTime = currentTime;
+      if (!paused) video.play().catch(error => {
+        if (error.name !== 'AbortError') console.warn('Use the video controls to resume the tour.', error);
+      });
+    });
+  }
+</script>

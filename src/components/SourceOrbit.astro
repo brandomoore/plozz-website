@@ -16,10 +16,10 @@ const sources = [
   <svg class="tracks" viewBox="0 0 1100 460" fill="none" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <linearGradient id="light" x1="0" x2="1" y1=".12" y2=".88">
-        <stop stop-color="#e3e6ff" stop-opacity=".06" />
-        <stop offset=".28" stop-color="#c1d9eb" stop-opacity=".44" />
+        <stop stop-color="#fff" stop-opacity=".06" />
+        <stop offset=".28" stop-color="#fff" stop-opacity=".36" />
         <stop offset=".54" stop-color="#fff" stop-opacity=".08" />
-        <stop offset=".8" stop-color="#ebd7f2" stop-opacity=".42" />
+        <stop offset=".8" stop-color="#fff" stop-opacity=".36" />
         <stop offset="1" stop-color="#fff" stop-opacity=".06" />
       </linearGradient>
     </defs>
@@ -29,7 +29,7 @@ const sources = [
       <ellipse cx="550" cy="230" rx="332" ry="132" transform="rotate(-7 550 230)" opacity=".65" />
       <ellipse cx="550" cy="230" rx="322" ry="126" transform="rotate(-7 550 230)" opacity=".55" stroke-dasharray="1 7" />
     </g>
-    <g transform="rotate(-7 550 230)" stroke-linecap="round" stroke="#e7edff">
+    <g transform="rotate(-7 550 230)" stroke-linecap="round" stroke="#fff">
       <ellipse class="glint" cx="550" cy="230" rx="449" ry="177" pathLength="1000" stroke-dasharray="1 999" stroke-width="3" />
       <ellipse class="glint inner" cx="550" cy="230" rx="332" ry="132" pathLength="1000" stroke-dasharray="1 999" stroke-width="3" />
     </g>
@@ -81,7 +81,7 @@ const sources = [
     mask-image: radial-gradient(ellipse 60% 62%, black 62%, transparent);
     pointer-events: none;
   }
-  .glint { stroke-dashoffset: -90; filter: drop-shadow(0 0 6px #cbdfff); }
+  .glint { stroke-dashoffset: -90; filter: drop-shadow(0 0 6px #fff9); }
   .glint.inner { stroke-dashoffset: 390; }
   .center {
     position: absolute; top: 50%; left: 50%; translate: -50% -50%;
@@ -115,7 +115,7 @@ const sources = [
   .plex { --x: 30%; --y: 20%; }
   .plex img { height: 1.8em; }
   .jellyfin { --x: 66%; --y: 9.8%; }
-  .emby { --x: 89.5%; --y: 49%; }
+  .emby { --x: min(89.5%, 100% - 70px); --y: 49%; }
   .silo { --x: 12%; --y: 47%; }
   .shares { --x: 23%; --y: 83%; }
   .live-tv { --x: 73%; --y: 78%; }
@@ -149,13 +149,14 @@ const sources = [
   @container (width < 600px) {
     .tracks { transform: scaleX(.94); }
     .silo { --x: 14%; }
-    .emby { --x: 85%; }
+    .emby { --x: min(85%, 100% - 54px); }
     .navidrome { --x: 49%; --y: 93%; }
     .shares { --x: 18%; --y: 76%; }
     .live-tv { --x: 79%; --y: 73%; }
     .plex { --x: 25%; --y: 19%; }
     .jellyfin { --x: 70%; --y: 14%; }
     a { padding-inline: 6px; }
+    a::before { inset-inline: 0; }
     .center { width: 35cqi; }
   }
   @media (width < 600px) {

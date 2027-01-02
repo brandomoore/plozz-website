@@ -1,0 +1,86 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Title } from '../media';
+import Device from './Device.astro';
+
+interface Props {
+  titles: Title[];
+}
+const { titles } = Astro.props;
+---
+<div class="mac" data-handoff-product>
+  <Device kind="mac">
+    {titles.map((title, i) => (
+      <div class="detail" data-mac-detail={title.id} hidden={i !== 0} role="img"
+        aria-label={`The newest title in your preview Watchlist, ${title.title}, open in Plozz on Mac.`}>
+        <img class="backdrop" src={title.thumb} alt="" loading="lazy" />
+        <div class="toolbar" aria-hidden="true">
+          <span class="lights"></span>
+          <span class="path"><Icon name="ph:caret-left-bold" /> Watchlist</span>
+          <span class="search"><Icon name="ph:magnifying-glass-bold" />Search</span>
+        </div>
+        <div class="metadata" aria-hidden="true">
+          <img class="poster" src={title.posterSmall} alt="" loading="lazy" />
+          <div>
+            <img class="logo" src={title.logo} alt="" loading="lazy" />
+            <div class="facts">
+              <span><Icon name="ph:star-fill" /> {title.score.toFixed(1)}</span>
+              {title.year}
+              <span>{title.rating}</span>
+              {title.kind === 'Movie' && `${Math.floor(title.minutes / 60)}h ${title.minutes % 60}m`}
+            </div>
+            <div class="genres">{title.genres.slice(0, 3).join(' · ')}</div>
+            <div class="controls">
+              <span><Icon name="ph:play-fill" />Play</span>
+              <span><Icon name="ph:check-bold" /></span>
+              <span><Icon name="ph:bookmark-simple-fill" /></span>
+              <span><Icon name="ph:download-simple-bold" /></span>
+              <span><Icon name="ph:dots-three-bold" /></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </Device>
+</div>
+
+<style>
+  .mac { width: min(100%, 41rem); color: white; pointer-events: none; user-select: none; }
+  .detail { position: absolute; inset: 0; background: #151518; text-align: left; line-height: 1.1; font-size: 1.65cqw; font-weight: 520; }
+  .backdrop, .detail::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .detail::after {
+    content: "";
+    background: linear-gradient(0deg,#101013 3%,#111114b8 36%,transparent 72%,#0007),
+      linear-gradient(55deg,#07070980,transparent 60%);
+  }
+  .toolbar, .metadata, .facts, .controls, .detail span { display: flex; align-items: center; }
+  .toolbar, .metadata { position: absolute; z-index: 1; }
+  .toolbar { inset: 1.96cqw 1.8cqw auto 3.5cqw; gap: 5.3cqw; font-size: 1.26cqw; }
+  .lights {
+    width: 1.15cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff5d56;
+    box-shadow: 1.7cqw 0 #febf42,3.4cqw 0 #29c83d;
+  }
+  .path, .search, .controls span {
+    gap: .64em;
+    background: #262629ab;
+    box-shadow: inset 0 0 0 .08em #ffffff38;
+    border-radius: 10em;
+    padding: .7em 1.05em;
+    backdrop-filter: blur(1.45cqw);
+  }
+  .search { margin-left: auto; color: #ddd; min-width: 17.6cqw; }
+  .detail :global(svg) { width: 1em; height: 1em; }
+  .metadata { inset: auto auto 4.65cqw 4.5cqw; align-items: flex-end; gap: 3.25cqw; }
+  .poster { width: 16.9cqw; aspect-ratio: 2/3; object-fit: cover; border-radius: 1.24cqw; box-shadow: 0 .55cqw 2.6cqw #0005; }
+  .logo { width: 33cqw; height: 9.7cqw; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 .18em .33em #0007); }
+  .facts { margin: 1.65cqw 0 .8cqw; gap: 1.3cqw; font-size: 1.5cqw; }
+  .facts span:first-child { gap: .25em; color: #ffcf55; }
+  .facts span:last-child { border: .09em solid #ffffff80; padding: .18em .34em; border-radius: .3em; font-size: .77em; }
+  .genres { color: #e2e2e4; font-size: 1.48cqw; }
+  .controls { margin-top: 2.2cqw; gap: 1.05cqw; }
+  .controls span { justify-content: center; width: 4.5cqw; height: 4.5cqw; padding: 0; font-size: 1.95cqw; }
+  .controls span:first-child { font-size: 1.73cqw; width: auto; padding-inline: 1.8em; color: #101013; background: #fff; font-weight: 620; }
+</style>

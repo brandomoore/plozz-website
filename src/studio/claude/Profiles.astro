@@ -1,0 +1,70 @@
+---
+import { Icon } from 'astro-icon/components';
+import { profiles } from './household';
+---
+<div class="people" role="group" aria-label="Switch profile">
+  {profiles.map(({ name, avatar }, i) => (
+    <button type="button" data-viewer={i} aria-pressed={i === 0}>
+      <span class="avatar" aria-hidden="true">
+        {avatar}
+        <Icon name="ph:check-bold" />
+      </span>
+      {name}
+    </button>
+  ))}
+</div>
+<style>
+  .people {
+    display: flex;
+    gap: clamp(12px, 1.6vw, 25px);
+    justify-content: var(--profile-align, start);
+  }
+  button {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    min-width: 64px;
+    font-size: 15px;
+    font-weight: 550;
+    border-radius: 12px;
+  }
+  .avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 57px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #f5d5b9;
+    border: 1px solid #302a2112;
+    font-size: 29px;
+    transition: transform .22s ease;
+  }
+  button:nth-child(2) .avatar { background-color: #d9daee; }
+  button:nth-child(3) .avatar { background-color: #d2e1c9; }
+  .avatar :global(svg) {
+    position: absolute;
+    right: -4px;
+    bottom: -1px;
+    width: 21px;
+    height: 21px;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--clay);
+    color: white;
+    scale: 0;
+    transition: scale .2s;
+  }
+  button[aria-pressed="true"] .avatar {
+    outline: 2px solid var(--clay);
+    outline-offset: 3px;
+  }
+  button[aria-pressed="true"] :global(svg) { scale: 1; }
+  button:is(:hover,:focus-visible) .avatar { transform: translateY(-3px); }
+  @container app (max-width: 250px) {
+    .people { gap: 8px; }
+    button { min-width: 54px; font-size: 14px; }
+    .avatar { width: 46px; font-size: 24px; }
+    .avatar :global(svg) { width: 18px; height: 18px; }
+  }
+</style>

@@ -1,0 +1,390 @@
+---
+import { Icon } from 'astro-icon/components';
+import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../../data/site';
+import Actions from '../Actions.astro';
+import Frame from '../Frame.astro';
+import { media } from '../media';
+import { navigation } from '../navigation';
+import PhonePreview from './PhonePreview.astro';
+
+const shelf = [1, 4, 0, 3, 27, 5, 14, 11, 2, 28, 20, 17, 10, 46, 44, 6].map(id => media[id]);
+const sources = [
+  ['Jellyfin', '/jellyfin/'], ['Plex', '/plex/'], ['Emby', '/emby/'],
+  ['Silo', '/silo/'], ['network shares', '/network-shares/'], ['IPTV', '/live-tv/'],
+];
+---
+
+<Frame title="Plozz — A free media player for iPhone, iPad, Mac and Apple TV" theme="light">
+  <meta slot="head" name="theme-color" content="#edf4f5" />
+  <meta slot="head" name="description" content="Play your own movies, music and live TV with Plozz. Explore a sample library and try offline downloads." />
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="edge" id="top">
+    <a class="wordmark" href="/studio/pocket/" aria-label="Plozz home">
+      <img src="/plozz-wordmark.svg" alt="" width="76" height="39" />
+    </a>
+    <nav aria-label="Main">
+      {navigation('pocket').map(({ id, label, href }) => <a class:list={{ wide: id === 'live-tv' }} href={href}>{label}</a>)}
+      <a class="wide" href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right-bold" /></a>
+    </nav>
+    <a class="github" href={GITHUB_URL}><Icon name="simple-icons:github" /> GitHub</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="day" aria-labelledby="intro">
+      <div class="sky" aria-hidden="true">
+        <img src={media[27].poster} alt="" width="660" height="941" />
+      </div>
+      <div class="hero edge">
+        <div class="lead">
+          <h1 id="intro">Your library,<br />in your <em>pocket.</em></h1>
+          <p>A free, open-source player for your movies, music and live TV on iPhone, iPad, Mac and Apple&nbsp;TV.</p>
+          <Actions light />
+        </div>
+        <div class="stage" id="preview" aria-label="Sample library" role="group">
+          <PhonePreview />
+        </div>
+        <div class="footnote">
+          <button type="button" data-expand aria-haspopup="dialog">
+            <Icon name="ph:arrows-out-simple" /> Try the demo
+          </button>
+          <span>Media not included.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="library" id="library" aria-labelledby="home">
+      <div class="library-head edge">
+        <div>
+          <h2 id="home">One <em>Home.</em></h2>
+          <p>
+            Bring together{' '}
+            {sources.map(([label, href], index) => (
+              <>{index === sources.length - 1 && ' and '}<a href={href}>{label}</a>{index < sources.length - 2 && ', '}</>
+            ))}.
+          </p>
+        </div>
+        <div class="rail-buttons">
+          <button type="button" data-move="-1" aria-label="Previous titles" aria-controls="shelf" disabled>
+            <Icon name="ph:caret-left-bold" />
+          </button>
+          <button type="button" data-move="1" aria-label="More titles" aria-controls="shelf">
+            <Icon name="ph:caret-right-bold" />
+          </button>
+        </div>
+      </div>
+      <div class="shelf" data-strip id="shelf" role="group" aria-label="Sample library">
+        {shelf.map(item => (
+          <button type="button" data-open={item.id} aria-label={`Preview ${item.title}`} aria-haspopup="dialog">
+            <img src={item.posterSmall} srcset={`${item.posterSmall} 320w, ${item.poster} 660w`}
+              sizes="(max-width: 600px) 38vw, (max-width: 1280px) 18vw, 220px"
+              alt="" width="320" height="480" loading="lazy" draggable="false" />
+            <span><Icon name="ph:arrow-up-right-bold" /></span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <section class="night" id="offline" aria-labelledby="travel">
+      <img class="ocean" src={media[6].backdrop} alt="" width="1920" height="1080" loading="lazy" />
+      <div class="edge dusk">
+        <div class="travel-copy">
+          <h2 id="travel">Ready for<br /><em>airplane mode.</em></h2>
+          <p>Save movies and episodes on iPhone, iPad and Mac to watch offline.</p>
+          <button type="button" data-downloads aria-haspopup="dialog">
+            <Icon name="ph:arrow-circle-down-fill" /> Try Downloads
+          </button>
+        </div>
+        <button type="button" class="film" data-open={media[6].id} aria-haspopup="dialog"
+          aria-label={`Preview ${media[6].title}`}>
+          <img src={media[6].logo} width="240" height="50" alt="" loading="lazy" />
+          <Icon name="ph:info" />
+        </button>
+      </div>
+    </section>
+
+    <section class="get edge" aria-labelledby="install">
+      <div>
+        <h2 id="install">Get <em>Plozz.</em></h2>
+        <p>Free on iPhone, iPad, Apple TV and Mac.</p>
+      </div>
+      <Actions />
+    </section>
+  </main>
+
+  <footer class="edge">
+    <a class="logo" href="/studio/pocket/" aria-label="Plozz home">
+      <img src="/plozz-wordmark.svg" alt="" width="74" height="38" loading="lazy" />
+    </a>
+    <nav aria-label="More about Plozz">
+      <a href="/studio/pocket/features/">Features</a>
+      <a href="/studio/pocket/live-tv/">Live TV</a>
+      <a href={DOCS_URL}>Docs</a>
+      <a href={DISCORD_URL}>Discord</a>
+      <a href={GITHUB_URL}><Icon name="simple-icons:github" /> GitHub</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </footer>
+
+  <dialog aria-label="Plozz interactive preview" id="expanded">
+    <button type="button" class="dismiss" aria-label="Close preview" autofocus><Icon name="ph:x-bold" /></button>
+    <div class="mount"></div>
+  </dialog>
+</Frame>
+
+<style>
+  :global(html) {
+    --ink: #17181a;
+    --paper: #f8f8f3;
+    --night: #0b121a;
+    --gutter: max(calc((100vw - 1212px)/2), 7vw);
+    --ease: cubic-bezier(.22, .72, .25, 1);
+    scroll-behavior: smooth;
+  }
+  :global(body) { background: var(--night); color: var(--ink); }
+  :global(body:has(#expanded[open])) { overflow: hidden; }
+  :global(:is(a, button, summary)) {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  :global(:is(a, button, summary):active) { opacity: .74; }
+  :global([data-strip]) {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :global([data-strip]::-webkit-scrollbar) { display: none; }
+  :global([data-strip] > *) { flex-shrink: 0; scroll-snap-align: start; }
+  :global([data-strip][data-moving]), :global([data-strip][data-moving] *) {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+  .edge { margin-inline: var(--gutter); }
+  .skip { position: fixed; z-index: 10; left: 12px; top: 12px; background: white; padding: 12px; }
+  .skip:not(:focus) { transform: translateY(-150%); }
+  header, footer, nav, a, .footnote, button, .rail-buttons, .get, .library-head {
+    display: flex; align-items: center;
+  }
+  button, a { justify-content: center; min-height: 44px; gap: 8px; }
+  a, button { transition: color .2s, background-color .2s, opacity .18s, transform .25s var(--ease); }
+  a :global(svg), button :global(svg) { width: 19px; height: 19px; }
+  header, footer { justify-content: space-between; font-size: 14px; letter-spacing: -.02em; font-weight: 650; }
+  header {
+    position: absolute; inset: 0 0 auto;
+    height: clamp(78px, 11svh, 112px); z-index: 4;
+  }
+  .wordmark {
+    width: 94px; height: 51px; padding: 8px 12px;
+    background: var(--ink); border-radius: 15px;
+  }
+  .wordmark img { height: auto; }
+  nav { gap: clamp(22px, 3vw, 42px); }
+  nav a { gap: 5px; }
+  nav :global(svg) { width: 13px; }
+  .github :global(svg) { width: 20px; height: 20px; }
+  .day { position: relative; isolation: isolate; background: #edf4f5; overflow-x: clip; }
+  .sky { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+  .sky img {
+    position: absolute; top: calc(20% - 38vw); right: -7%; width: 76%; max-width: none; height: auto;
+    opacity: .68; filter: saturate(.82);
+    mask-image: linear-gradient(90deg, transparent 2%, #0007 16%, #000 36%),
+      linear-gradient(180deg, transparent 14%, #000 25%, #000 42%, transparent 54%);
+    mask-composite: intersect;
+  }
+  .sky::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, #edf4f580, transparent 28%, transparent 63%, var(--paper));
+  }
+  .hero {
+    display: grid; grid-template-columns: 55% 45%; grid-template-rows: 1fr auto;
+    align-items: center; min-height: min(100svh, 1100px);
+    padding-block: clamp(96px, 13svh, 142px) clamp(54px, 8svh, 86px);
+  }
+  .lead { padding-left: min(2.6vw, 42px); }
+  h1, h2 { font-weight: 600; line-height: 1.1; letter-spacing: -.059em; word-spacing: .04em; }
+  h1 { font-size: clamp(56px, 6.38vw, 96px); line-height: 1.15; }
+  em { font-weight: 440; letter-spacing: -.048em; }
+  p { font-size: clamp(17px, 1.4vw, 21px); font-weight: 500; line-height: 1.52; letter-spacing: -.017em; text-wrap: pretty; }
+  .lead p { margin: 30px 0 32px; max-width: 24.4em; color: #364a5a; }
+  .edge :global(.studio-actions) { gap: 10px; }
+  .edge :global(.studio-actions > a), .edge :global(.studio-actions summary) {
+    min-height: 50px; padding-inline: 20px; letter-spacing: -.012em; font-weight: 650;
+  }
+  .hero :global(.studio-actions summary) { color: var(--ink); border-color: #13233448; }
+  .stage {
+    grid-column: 2; grid-row: 1 / 3; position: relative;
+    display: grid; place-items: center; perspective: 1600px;
+    --width: clamp(295px, min(27vw, 38svh), 406px);
+    min-height: calc(var(--width) * 2.06);
+    transition: transform .8s var(--ease);
+  }
+  @starting-style { .stage { transform: translateY(18px) rotate(1.8deg); } }
+  .footnote {
+    margin-left: min(2.6vw, 42px); position: absolute; bottom: clamp(34px, 6svh, 64px);
+    gap: 17px; color: #4e5d69; font-size: 13px;
+  }
+  .footnote button { color: var(--ink); font-weight: 700; }
+  .footnote span { padding-left: 17px; border-left: 1px solid #1323343d; }
+  .library { padding-block: clamp(84px, 9vw, 146px) clamp(72px, 7vw, 116px); background: var(--paper); }
+  .library-head { align-items: end; justify-content: space-between; gap: 22px; }
+  h2 { font-size: clamp(52px, 5.5vw, 82px); }
+  .library p, .get p { margin-top: 20px; }
+  .library p { max-width: 37em; color: #465461; }
+  .library p a {
+    display: inline; white-space: nowrap; padding-block: 11px;
+    text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #46546155;
+  }
+  .rail-buttons { gap: 9px; }
+  .rail-buttons button, .dismiss {
+    flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #13233447;
+  }
+  .rail-buttons button:disabled { opacity: .3; cursor: default; }
+  .shelf {
+    gap: clamp(14px, 1.45vw, 24px); padding: clamp(38px, 4vw, 62px) var(--gutter) 46px;
+    margin-bottom: -24px; scroll-padding-inline: var(--gutter);
+  }
+  .shelf button {
+    display: block; width: clamp(168px, 16.1vw, 224px); aspect-ratio: 2/3;
+    position: relative; border-radius: 13px; background: var(--ink);
+    box-shadow: 0 4px 6px -3px #0b121a30, 0 13px 22px -9px #0b121a40;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .shelf img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+  .shelf span {
+    position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center;
+    border-radius: 50%; width: 34px; height: 34px; color: white; opacity: 0;
+    background: #101728a3; backdrop-filter: blur(10px); transition: opacity .2s;
+  }
+  .night { isolation: isolate; position: relative; color: #fff; }
+  .ocean, .night::after { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .night::after {
+    content: '';
+    background: linear-gradient(90deg, transparent 27%, #0b121a98 53%, #0b121a9e 68%, #0b121aa8),
+                linear-gradient(0deg, var(--night), transparent 36%);
+  }
+  .dusk { position: relative; min-height: clamp(610px, 53vw, 935px); display: flex; align-items: center; }
+  .travel-copy { width: 47%; margin-left: auto; }
+  .travel-copy p { max-width: 20em; margin-block: 23px 28px; color: #ffffffeb; }
+  .travel-copy button {
+    height: 50px; padding-inline: 19px 22px; border-radius: 99px; background: #fff;
+    font-size: 15px; letter-spacing: -.02em; font-weight: 650; color: var(--ink);
+  }
+  .travel-copy :global(svg) { width: 22px; height: 22px; }
+  .film { position: absolute; bottom: 7%; left: 0; gap: 15px; }
+  .film img { width: clamp(146px, 14vw, 216px); height: 36px; object-fit: contain; }
+  .get { padding-block: clamp(80px, 9vw, 150px); justify-content: space-between; gap: 30px; color: white; }
+  .get p { color: #bec8d3; }
+  footer { border-top: 1px solid #ffffff2b; padding-block: 36px max(40px, env(safe-area-inset-bottom)); color: #dae5f0; }
+  footer nav :global(svg) { width: 16px; }
+  .dismiss { border-color: #ffffff4d; color: white; }
+  dialog {
+    position: fixed; background: none; color: white; border: 0; margin: auto;
+    max-height: 100dvh; max-width: 100vw; padding: 24px 78px;
+    --width: clamp(276px, min(400px, 45svh, 79vw), 400px);
+  }
+  dialog::backdrop { background: #08111cbb; backdrop-filter: blur(15px); }
+  dialog[open] { transition: opacity .2s, transform .37s var(--ease); }
+  @starting-style { dialog[open] { transform: scale(.97) translateY(12px); opacity: .65; } }
+  .dismiss { position: absolute; top: 28px; right: 12px; background: #0b121a88; }
+  .mount { display: grid; place-items: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .library-head, .travel-copy, .get {
+        animation: lift linear both; animation-timeline: view(); animation-range: entry 0% entry 95%;
+      }
+      @keyframes lift { from { transform: translateY(17px); opacity: .75; } }
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    header a:hover, .footnote button:hover, p a:hover { opacity: .72; }
+    .wordmark:hover, .travel-copy button:hover { transform: translateY(-2px); }
+    .rail-buttons button:enabled:hover { background: var(--ink); color: white; }
+    .shelf:not([data-moving]) button:hover, .shelf button:focus-visible {
+      transform: translateY(-9px); box-shadow: 0 6px 11px -3px #0b121a26, 0 20px 28px -11px #0b121a66;
+    }
+    .shelf button:hover span { opacity: 1; }
+    .dismiss:hover { background: #ffffff20; }
+    footer a:hover, .film:hover { color: white; opacity: .8; }
+  }
+  @media (max-width: 1050px) {
+    :global(html) { --gutter: 5.5vw; }
+    .lead { padding-left: 0; }
+    .footnote { margin-left: 0; }
+    h1 { font-size: 6.65vw; }
+    .lead p { max-width: 22em; }
+    .edge :global(.studio-actions > a), .edge :global(.studio-actions summary) { padding-inline: 14px; }
+    .library p { max-width: 28em; }
+    .ocean { object-position: 35% center; }
+    .travel-copy { width: 49%; }
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 53% 47%; }
+    .edge :global(.studio-actions .prefix) { display: none; }
+    .get { flex-wrap: wrap; }
+  }
+  @media (max-width: 740px) {
+    :global(html) { --gutter: 6.2vw; }
+    header { height: 74px; font-size: 13px; }
+    header nav { gap: min(5vw, 24px); }
+    .wide { display: none; }
+    .wordmark { padding: 6px 10px; width: 75px; height: 42px; border-radius: 13px; }
+    .github { gap: 6px; }
+    .github :global(svg) { width: 17px; height: 17px; }
+    .hero { display: flex; flex-direction: column; align-items: start; padding-block: 113px 0; }
+    .lead { position: relative; z-index: 1; }
+    h1 { font-size: clamp(40px, 13.5vw, 71px); }
+    .lead p { max-width: 26em; margin: 19px 0 21px; font-size: clamp(15px, 3.8vw, 17px); line-height: 1.45; }
+    .edge :global(.studio-actions > a), .edge :global(.studio-actions summary) {
+      min-height: 46px; font-size: 13px; padding-inline: 15px;
+    }
+    .sky img {
+      top: calc(35% - 90vw); left: -75%; width: 196%; opacity: .62;
+      mask-image: linear-gradient(180deg, transparent 22%, #000 41%, #000 47%, transparent 57%);
+    }
+    .stage { --width: min(82vw, 376px); align-self: center; margin-block: 46px 24px; }
+    .footnote { position: static; align-self: center; }
+    .library { padding-block: 88px; }
+    .library-head { align-items: start; position: relative; display: block; }
+    h2 { font-size: clamp(40px, 10.8vw, 60px); }
+    .rail-buttons { position: absolute; right: 0; top: 1px; gap: 5px; }
+    .rail-buttons button { width: 44px; height: 44px; }
+    .library p { margin-top: 16px; font-size: 16px; }
+    .shelf { padding-block: 30px 40px; }
+    .shelf button { width: min(38vw, 175px); border-radius: 10px; }
+    .dusk { align-items: end; padding-bottom: 68px; min-height: 720px; }
+    .ocean { height: 76%; object-position: 18% center; }
+    .night::after { background: linear-gradient(0deg, var(--night) 24%, #0b121ad6 38%, transparent 63%); }
+    .travel-copy { margin-left: 0; width: 100%; }
+    .travel-copy p { margin: 18px 0 21px; font-size: 16px; }
+    .film { bottom: auto; top: 12px; left: auto; right: 0; filter: drop-shadow(0 1px 4px #000); }
+    .film img { width: 123px; }
+    .film :global(svg) { width: 16px; }
+    .get { padding-block: 65px 80px; border-top: 1px solid #ffffff2b; }
+    .get p { margin-top: 12px; font-size: 16px; }
+    footer { display: grid; grid-template-columns: 1fr auto; row-gap: 24px; padding-top: 24px; }
+    .logo { justify-self: start; }
+    footer nav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 14px; }
+    footer nav a { justify-content: start; }
+    dialog { padding: 62px 10px 14px; --width: min(93vw, max(277px, 44svh), 400px); }
+    .dismiss { top: 8px; right: 12px; }
+  }
+  @media (max-width: 380px) {
+    .edge :global(.studio-actions > a), .edge :global(.studio-actions summary) { padding-inline: 11px; gap: 5px; }
+    .edge :global(.studio-actions) { gap: 6px; }
+    h2 { font-size: 10vw; }
+    .rail-buttons { top: -4px; }
+  }
+  @media (max-height: 650px) {
+    dialog { padding-top: 8px; }
+    .dismiss { position: sticky; z-index: 1; display: flex; top: 0; margin: 0 0 8px auto; }
+  }
+</style>
+
+<script>
+  import './preview';
+</script>

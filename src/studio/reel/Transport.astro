@@ -1,0 +1,81 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Title } from '../media';
+
+interface Props {
+  film: Title;
+  played?: number;
+  saved?: boolean;
+  details?: boolean;
+}
+const { film, played = 0, saved = false, details = false } = Astro.props;
+---
+<div class="transport" data-controls={film.id} style={`--played:${played}%`}>
+  <button type="button" data-play aria-label={`Preview playback controls for ${film.title}`}>
+    <Icon name="ph:play-fill" aria-hidden="true" />
+    <span class="track" hidden={!played}></span>
+    <span data-remaining>{played ? `${Math.ceil(film.minutes * (1 - played / 100))}m` : 'Play'}</span>
+  </button>
+  <button
+    type="button" data-bookmark aria-pressed={saved}
+    aria-label={`${saved ? 'Remove from' : 'Add to'} Watchlist: ${film.title}`}
+  >
+    <Icon name="ph:bookmark-simple" aria-hidden="true" />
+    <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+  </button>
+  {details && (
+    <button type="button" data-details aria-label={`Details for ${film.title}`}>
+      <Icon name="ph:info" aria-hidden="true" />
+    </button>
+  )}
+</div>
+<style>
+  .transport {
+    --size:var(--control,44px);
+    display:flex;
+    align-items:center;
+    gap:calc(var(--size) * .2);
+    font:600 calc(var(--size) * .37)/1 system-ui,sans-serif;
+    font-variant-numeric:tabular-nums;
+  }
+  button {
+    color:#fff;
+    background:#131417b5;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:var(--size);
+    height:var(--size);
+    border-radius:50px;
+    box-shadow:inset 0 0 0 1px #ffffff24;
+    transition:background .2s,transform .2s;
+  }
+  button:focus-visible { outline-color:white }
+  button:hover { background:#393a3eef;transform:scale(1.05) }
+  button:active { transform:scale(.97) }
+  button[data-play] {
+    gap:.45em;
+    padding-inline:1.05em;
+    background:#fcfcfc;
+    color:#080809;
+    box-shadow:0 3px 10px #0002;
+  }
+  button :global(svg) { width:1.3em;height:1.3em }
+  [data-play] :global(svg) { width:1.08em;height:1.08em }
+  [data-bookmark][aria-pressed="false"] :global(svg:last-child),
+  [data-bookmark][aria-pressed="true"] :global(svg:first-child) { display:none }
+  .track {
+    width:2.7em;
+    height:max(3px,.215em);
+    border-radius:2em;
+    background:#b9b9ba;
+  }
+  .track::after {
+    content:"";
+    display:block;
+    height:100%;
+    width:var(--played);
+    background:#080809;
+    border-radius:inherit;
+  }
+</style>

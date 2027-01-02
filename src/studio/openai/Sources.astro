@@ -1,0 +1,196 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+
+const chapters = [
+  {
+    id: 'nas', title: '4K from your NAS',
+    body: 'Play 4K Blu-ray remuxes directly from a shared folder, without a media server.',
+    link: 'Network shares', href: '/network-shares/',
+  },
+  {
+    id: 'multiview', title: 'Live TV in Multiview',
+    body: 'Watch up to four channels at once from your libraries or IPTV service.',
+    link: 'Live TV sources', href: '/live-tv/',
+  },
+  {
+    id: 'subtitles', title: 'Dual subtitles',
+    body: 'Read two languages at once and choose which appears on top.',
+    link: 'Subtitle formats', href: '/formats/#subtitles',
+  },
+];
+const languages = ['English', 'Japanese', 'French', 'Spanish'];
+const Title = Astro.params.topic ? 'h1' : 'h2';
+---
+<section id="features" aria-labelledby="features-title">
+  <Title id="features-title">One Home for every source</Title>
+  <p class="lead">
+    Combine <a href="/jellyfin/">Jellyfin</a>, <a href="/plex/">Plex</a>, <a href="/emby/">Emby</a> and <a href="/silo/">Silo</a> with <a href="/network-shares/">network shares</a> and <a href="/live-tv/">IPTV</a>.
+  </p>
+  <div class="spread">
+    <div class="chapters">
+      {chapters.map(({ id, title, body, link, href }, index) => (
+        <div class="chapter">
+          <h3>
+            <button data-chapter={id} aria-expanded={index === 0 ? 'true' : 'false'} aria-disabled={index === 0 ? 'true' : 'false'} aria-controls={`${id}-description ${id}-picture`}>
+              {title}<Icon name="ph:caret-right-bold" />
+            </button>
+          </h3>
+          <div id={`${id}-description`} hidden={index !== 0}>
+            <p>{body}</p>
+            <a href={href}>{link}<Icon name="ph:arrow-up-right-bold" /></a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="pictures">
+      <figure id="nas-picture" aria-label="4K playback details from a network share">
+        <img class="art" src={media[6].backdrop} alt="" loading="lazy" />
+        <img class="logo" src={media[6].logo} alt={media[6].title} loading="lazy" />
+        <details open class="inspector">
+          <summary><Icon name="ph:info" /> Playback <Icon name="ph:caret-down-bold" /></summary>
+          <dl>
+            <div><dt>Source</dt><dd>NAS · SMB</dd></div>
+            <div><dt>Container</dt><dd>MKV</dd></div>
+            <div><dt>Video</dt><dd>4K HDR10</dd></div>
+          </dl>
+        </details>
+      </figure>
+      <figure id="multiview-picture" hidden aria-label="Four library channels in Multiview">
+        {[3, 20, 7, 26].map(id => (
+          <button aria-pressed="false" aria-label={`Full screen: ${media[id].title}`}>
+            <img class="art" loading="lazy" src={media[id].thumb} alt="" />
+            <img class="logo" loading="lazy" src={media[id].logo} alt="" />
+            <Icon name="ph:arrows-out" /><Icon name="ph:arrows-in" />
+          </button>
+        ))}
+      </figure>
+      <figure id="subtitles-picture" hidden aria-label={`Subtitle settings for ${media[7].title}`}>
+        <img class="art" src={media[7].backdrop} alt="" loading="lazy" />
+        <img class="logo" src={media[7].logo} alt={media[7].title} loading="lazy" />
+        <div class="inspector">
+          <div class="subtitle-title"><Icon name="ph:closed-captioning" /> Subtitles</div>
+          {['Primary', 'Secondary'].map((label, index) => (
+            <label>{label}
+              <select aria-label={`${label} subtitle language`}>
+                {languages.map((language, i) => <option selected={index === i}>{language}</option>)}
+              </select>
+            </label>
+          ))}
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  const chapters = document.querySelectorAll<HTMLButtonElement>('[data-chapter]');
+  for (const button of chapters) {
+    button.addEventListener('click', () => {
+      for (const chapter of chapters) {
+        const active = chapter === button;
+        chapter.setAttribute('aria-expanded', String(active));
+        chapter.setAttribute('aria-disabled', String(active));
+        document.getElementById(`${chapter.dataset.chapter}-description`)!.hidden = !active;
+        document.getElementById(`${chapter.dataset.chapter}-picture`)!.hidden = !active;
+      }
+    });
+  }
+  for (const channel of document.querySelectorAll<HTMLButtonElement>('#multiview-picture button')) {
+    channel.addEventListener('click', () => {
+      channel.setAttribute('aria-pressed', String(channel.getAttribute('aria-pressed') !== 'true'));
+    });
+    channel.addEventListener('keydown', e => {
+      if (e.key === 'Escape') channel.setAttribute('aria-pressed', 'false');
+    });
+  }
+  const tracks = [...document.querySelectorAll<HTMLSelectElement>('#subtitles-picture select')];
+  for (const track of tracks) {
+    let last = track.value;
+    track.addEventListener('focus', () => { last = track.value; });
+    track.addEventListener('change', () => {
+      const other = tracks.find(select => select !== track)!;
+      if (track.value === other.value) other.value = last;
+      last = track.value;
+    });
+  }
+</script>
+
+<style>
+  #features-title { font-size: var(--display); font-weight: 550; line-height: 1.14; letter-spacing: -.047em; text-align: center; text-wrap: balance; }
+  .lead { margin: 20px auto 44px; text-align: center; text-wrap: balance; }
+  .lead a { text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 4px; }
+  .lead a:hover { text-decoration-color: currentColor; }
+  .spread { display: grid; grid-template-columns: minmax(240px, 1fr) 2.5fr; gap: clamp(28px, 4vw, 80px); align-items: center; }
+  .chapter + .chapter { border-top: 1px solid var(--divider); }
+  .chapter button {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 65px; text-align: left; padding: 14px 0;
+    font-weight: 550; font-size: 16px; line-height: 1.25; letter-spacing: -.026em;
+    transition: color .2s;
+  }
+  .chapter button[aria-expanded="true"] { font-size: clamp(24px, 2vw, 30px); letter-spacing: -.04em; cursor: default; }
+  .chapter button[aria-expanded="true"] :global(svg) { display: none; }
+  .chapter button[aria-expanded="false"]:hover { color: var(--muted); }
+  .chapter button :global(svg) { width: 14px; height: 14px; color: var(--muted); }
+  .chapter p { color: var(--muted); max-width: 35ch; text-wrap: pretty; }
+  .chapter > div { animation: unfold .38s var(--ease); }
+  .chapter a { display: inline-flex; align-items: center; min-height: 44px; margin: 9px 0 17px; gap: 5px; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #bbb; }
+  .chapter a:hover { text-decoration-color: currentColor; }
+  .chapter a :global(svg) { width: 13px; height: 13px; }
+  .pictures {
+    container-type: inline-size; position: relative; border-radius: 9px; background: #101113;
+    aspect-ratio: 16/9; color: white; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  figure { position: absolute; inset: 0; animation: dissolve .44s var(--ease); }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figure::after, #multiview-picture button::after { position: absolute; content: ''; inset: 0; background: linear-gradient(transparent 55%, #000a); }
+  .logo { position: absolute; bottom: 8%; left: 5%; width: 33%; max-height: 24%; z-index: 1; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 3px 5px #0007); }
+  .inspector {
+    position: absolute; top: 10%; right: 5%; z-index: 2; width: clamp(215px, 34cqw, 360px);
+    background: #121214cf; backdrop-filter: blur(28px); border-radius: clamp(13px, 2cqw, 22px);
+    box-shadow: inset 0 0 0 1px #ffffff26, 0 8px 22px #0002;
+    padding: .4em 1.25em; font-size: clamp(13px, 1.8cqw, 19px);
+  }
+  summary, .subtitle-title, dl div, label { display: flex; align-items: center; min-height: max(44px, 3em); gap: .6em; }
+  summary, .subtitle-title { font-size: 1.16em; font-weight: 660; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .inspector :global(svg) { width: 1.2em; height: 1.2em; }
+  summary :global(svg:last-child) { width: .76em; margin-left: auto; }
+  details[open] summary :global(svg:last-child) { transform: rotate(180deg); }
+  dl { margin: 0; }
+  dl div, label { justify-content: space-between; border-top: 1px solid #ffffff21; color: #ddd; }
+  dd, select { margin: 0; color: white; font-weight: 620; }
+  select { min-height: 44px; max-width: 55%; border: none; background-color: transparent; font-size: .98em; color-scheme: dark; cursor: pointer; }
+  #multiview-picture { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  #multiview-picture::after { display: none; }
+  #multiview-picture button { position: relative; }
+  #multiview-picture button:focus-visible { outline-offset: -4px; z-index: 2; }
+  #multiview-picture button[aria-pressed="true"] { position: absolute; inset: 0; z-index: 2; animation: dissolve .3s var(--ease); }
+  #multiview-picture:has([aria-pressed="true"]) [aria-pressed="false"],
+  #multiview-picture button[aria-pressed="true"] :global(svg:first-of-type),
+  #multiview-picture button[aria-pressed="false"] :global(svg:last-of-type) { display: none; }
+  #multiview-picture :global(svg) { position: absolute; z-index: 1; bottom: 8%; right: 5%; width: clamp(18px, 2.8cqw, 28px); height: auto; }
+  @keyframes dissolve { from { opacity: .45; } }
+  @keyframes unfold { from { opacity: .5; transform: translateY(5px); } }
+  @media (max-width: 970px) {
+    .pictures { aspect-ratio: 1.45; }
+    #nas-picture .art { object-position: 27% center; }
+  }
+  @media (max-width: 760px) {
+    .spread { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+    .lead { margin: 16px 0 29px; font-size: 15px; line-height: 1.8; }
+    .chapters { font-size: 15px; }
+    .chapter button { min-height: 57px; }
+    .chapter p { max-width: none; }
+    .pictures { aspect-ratio: 1.4; }
+    .inspector { top: 7%; width: 52%; padding: .25em .85em; font-size: clamp(12px, 3.35cqw, 16px); }
+    #subtitles-picture .inspector { width: max(188px, 54%); }
+    dl div { min-height: 2.75em; }
+    .logo { width: 44%; bottom: 7%; }
+  }
+  @media (max-width: 370px) {
+    .inspector { font-size: 11px; width: 55%; }
+    .pictures { aspect-ratio: 1.25; }
+  }
+</style>

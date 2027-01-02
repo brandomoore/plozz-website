@@ -53,6 +53,25 @@ disk, not published. Failed drafts stay in the tab for retry. The static build
 includes the saved wording, not the editor or its write routes. Live data such as
 GitHub roadmap cards and content on the separate docs site aren't edited here.
 
+### Design studio
+
+Run `npm run studio` **instead of** `npm run dev` to review the local designs at
+[localhost:4321/studio/](http://localhost:4321/studio/). Open a site directly or
+compare two side by side at desktop, tablet or phone width. Each concept has
+its own page URLs, e.g. `/studio/grok/library/` and `/studio/claude/download/`.
+The studio uses a separate development config; it is not part of the public
+build or sitemap.
+
+Restore the private review kit under `.build/studio/` before running it. The
+kit contains `catalog.json` (48 indexed titles and local WebP artwork as defined
+in `src/studio/media.ts`), `frames.json` and `records.json` (chapter, episode
+and queue samples for `src/studio/grok/collection.ts`) and their local images.
+Optional `previews/<design>.webp` renders replace live gallery thumbnails;
+matching `.mp4` recordings play on hover or with the preview button.
+`library-tour.mp4` and `library-tour-mobile.mp4` show the interactive prototype,
+not native app footage. Keep the kit local, without credentials or personal watch history.
+Do not publish this server or move its media into `public/`.
+
 ## Build
 
 ```bash

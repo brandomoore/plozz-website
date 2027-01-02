@@ -1,0 +1,359 @@
+---
+import { Icon } from 'astro-icon/components';
+import { DOCS_URL } from '../../data/site';
+import { media } from '../media';
+import Device from './Device.astro';
+import Console from './Console.astro';
+import AppChrome from './AppChrome.astro';
+
+export const picks = [1, 9, 2, 0, 3].map(id => media[id]);
+export const shelf = [14, 8, 10, 28, 26, 6, 18, 17].map(id => media[id]);
+const screens = [
+  { kind: 'tv', initial: 1 }, { kind: 'ipad', initial: 2 },
+  { kind: 'mac', initial: 3 }, { kind: 'iphone', initial: 0 },
+] as const;
+const crop: Record<number, string> = { 1: '52%', 9: '62%', 2: '57%', 0: '51%', 3: '27%' };
+---
+<figure class="family" data-family>
+  <div class="stage" role="img" id="screens" aria-label="Plozz Home on Apple TV, iPad, Mac and iPhone. Each screen has a Watchlist row.">
+    {screens.map(({ kind, initial }) => (
+      <div class:list={['position', kind]} data-device={kind} data-idle={initial} aria-hidden="true">
+        <Device {kind}>
+          <div class="home">
+            <AppChrome {kind} />
+            {picks.map(title => (
+              <div class="feature" data-feature={title.id} data-current={title.id === initial || undefined}
+                data-title={kind === 'tv' ? title.title : undefined}>
+                <div class="art">
+                  <img src={kind === 'tv' && title.id === initial ? title.backdrop : title.thumb}
+                    data-detail={kind === 'tv' && title.id !== initial ? title.backdrop : undefined}
+                    alt="" style={{'--crop':crop[title.id]}}
+                    fetchpriority={title.id === initial ? 'high' : 'low'} />
+                </div>
+                <div class="details">
+                  <img class="logo" src={title.logo} alt="" />
+                  <p>{title.year} · {title.genres.slice(0, 2).join(' · ')}</p>
+                </div>
+              </div>
+            ))}
+            <div class="tools">
+              <span><Icon name="ph:play-fill" />Play</span>
+              <span class="mark"><Icon name="ph:bookmark-simple" /><Icon name="ph:bookmark-simple-fill" /></span>
+              {kind === 'tv' && <span><Icon name="ph:info-bold" /></span>}
+            </div>
+            <div class="watch">
+              <strong>Watchlist</strong>
+              <div class="covers">
+                {[...shelf, ...picks].map((title, i) => (
+                  <div class="cover" data-item={title.id} data-listed={i < shelf.length || undefined}
+                    style={{'--place': i < shelf.length ? i : 0}}>
+                    <img src={kind === 'tv' ? title.thumb : title.posterSmall} alt="" />
+                    {kind === 'tv' && <img src={title.logo} alt="" />}
+                  </div>
+                ))}
+              </div>
+            </div>
+            {kind === 'ipad' && (
+              <div class="movies">
+                <strong>Movies</strong>
+                <div>{[16, 7, 12, 20, 13, 40].map(id => <img src={media[id].posterSmall} alt="" />)}</div>
+              </div>
+            )}
+          </div>
+        </Device>
+      </div>
+    ))}
+    <div class="accessories" aria-hidden="true"><Console /></div>
+  </div>
+  <figcaption>
+    <div class="remote" data-watch-controls role="group" aria-label="Try Watchlist on Apple TV" aria-controls="screens">
+      <button type="button" data-step="-1" aria-label="Previous title" title="Previous title">
+        <Icon name="ph:caret-left-bold" aria-hidden="true" />
+      </button>
+      <button type="button" class="save" aria-pressed="false" aria-label={`Add to Watchlist: ${picks[0].title} (preview)`}>
+        <span><Icon name="ph:bookmark-simple-bold" aria-hidden="true" />Add to Watchlist</span>
+        <span><Icon name="ph:check-bold" aria-hidden="true" />In Watchlist</span>
+      </button>
+      <button type="button" data-step="1" aria-label="Next title" title="Next title">
+        <Icon name="ph:caret-right-bold" aria-hidden="true" />
+      </button>
+    </div>
+    <p>With <a href={`${DOCS_URL}/profiles-and-sync/`}>iCloud Sync</a>, your Watchlist follows you.</p>
+    <span class="sr-only" role="status"></span>
+  </figcaption>
+</figure>
+
+<script>
+  const family = document.querySelector<HTMLElement>('[data-family]')!;
+  const devices = family.querySelectorAll<HTMLElement>('[data-device]');
+  const films = Array.from(family.querySelectorAll<HTMLElement>('[data-title]'));
+  const originals = Array.from(family.querySelectorAll<HTMLElement>('[data-device="tv"] [data-listed]'), el => el.dataset.item!);
+  const save = family.querySelector<HTMLButtonElement>('.save')!;
+  const status = family.querySelector('[role="status"]')!;
+  const macDetails = document.querySelectorAll<HTMLElement>('[data-mac-detail]');
+  let selected = 0;
+  let saved: string[] = [];
+
+  function render() {
+    const { feature, title } = films[selected].dataset;
+    const list = [...saved, ...originals];
+    const active = saved.includes(feature!);
+    for (const device of devices) {
+      const current = device.dataset.device === 'tv' ? feature : saved[0] ?? device.dataset.idle;
+      device.toggleAttribute('data-saved', saved.includes(current!));
+      for (const panel of device.querySelectorAll<HTMLElement>('[data-feature]')) {
+        panel.toggleAttribute('data-current', current === panel.dataset.feature);
+        if (current === panel.dataset.feature) {
+          const image = panel.querySelector<HTMLImageElement>('[data-detail]');
+          if (image?.dataset.detail) {
+            image.src = image.dataset.detail;
+            delete image.dataset.detail;
+          }
+        }
+      }
+      for (const cover of device.querySelectorAll<HTMLElement>('[data-item]')) {
+        const position = list.indexOf(cover.dataset.item!);
+        cover.toggleAttribute('data-listed', position >= 0);
+        if (position >= 0) cover.style.setProperty('--place', String(position));
+      }
+    }
+    for (const detail of macDetails) detail.hidden = detail.dataset.macDetail !== list[0];
+    save.setAttribute('aria-pressed', String(active));
+    save.setAttribute('aria-label', `${active ? 'In Watchlist' : 'Add to Watchlist'}: ${title} (preview)`);
+    save.title = active ? `Remove ${title} from Watchlist` : `Add ${title} to Watchlist`;
+    status.textContent = `${title}. ${active ? 'In Watchlist on all four screens.' : 'Not in Watchlist.'}`;
+  }
+
+  function select(offset: number) {
+    selected = (selected + offset + films.length) % films.length;
+    render();
+  }
+
+  for (const button of family.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+    button.addEventListener('click', () => select(Number(button.dataset.step)));
+  }
+  save.addEventListener('click', () => {
+    const id = films[selected].dataset.feature!;
+    saved = saved.includes(id) ? saved.filter(item => item !== id) : [id, ...saved];
+    render();
+  });
+  family.querySelector<HTMLElement>('[data-watch-controls]')!.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+</script>
+
+<style>
+  .family { text-align: center; }
+  .stage {
+    width: min(92vw, max(46rem, 125svh), 82rem);
+    aspect-ratio: 100 / 45.8;
+    margin-inline: auto;
+    position: relative;
+    isolation: isolate;
+    user-select: none;
+    pointer-events: none;
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 86% 4% 3%;
+    border-radius: 50%;
+    background: #14151a17;
+    filter: blur(2.15vw);
+  }
+  .position, .accessories { position: absolute; }
+  .position { --lag: 0s; }
+  .tv { width: 66%; top: 0; left: 16.3%; }
+  .ipad { width: 19.3%; bottom: 7.6%; left: 1.1%; --lag: 78ms; }
+  .mac { width: 39%; bottom: 5.5%; right: .6%; --lag: 130ms; }
+  .iphone { width: 9.2%; bottom: 0; right: 1.1%; --lag: 165ms; }
+  .accessories { width: 12.2%; left: 21.2%; bottom: 3.2%; }
+  .home {
+    --ink: #0c0d0f;
+    --shelf: 18.2cqw;
+    --left: 8.2cqw;
+    --gap: 1.65cqw;
+    --card: 18.35cqw;
+    --heading: 1.84cqw;
+    --action: 3.75cqw;
+    --bottom: 1.95cqw;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    text-align: left;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+    color: white;
+    background: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  .feature {
+    position: absolute;
+    inset: 0 0 var(--shelf);
+    opacity: 0;
+    transition: opacity .31s ease-out var(--lag);
+  }
+  .feature[data-current] { opacity: 1; }
+  .art { position: absolute; inset: 0 0 -21% 0; }
+  .art img { width: 100%; height: 100%; object-fit: cover; object-position: var(--crop) 26%; }
+  .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #030406bd, #04040559 27%, transparent 57%),
+      linear-gradient(0deg,var(--ink) 0%,#0c0d0fea 9%,transparent 55%);
+  }
+  .details {
+    position: absolute;
+    left: var(--left);
+    bottom: calc(var(--action) + var(--bottom) + 1.55cqw);
+    width: 33.7%;
+  }
+  .details .logo {
+    width: 100%;
+    height: 10.7cqw;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: drop-shadow(0 .22cqw .46cqw #0006);
+  }
+  .details p { margin-top: 1.55cqw; font-size: 1.41cqw; font-weight: 550; text-shadow: 0 .12em .3em #000a; }
+  .tools {
+    position: absolute;
+    bottom: calc(var(--shelf) + var(--bottom));
+    left: var(--left);
+    display: flex;
+    gap: calc(var(--action) * .26);
+    align-items: center;
+    font-size: calc(var(--action) * .39);
+    font-weight: 650;
+  }
+  .tools span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--action);
+    height: var(--action);
+    background: #090a0b9e;
+    box-shadow: inset 0 0 0 .06em #ffffff42;
+    border-radius: 10em;
+  }
+  .tools span:first-child { width: auto; padding: 0 1.34em; gap: .47em; color: #111; background: #fafafa; }
+  .tools :global(svg) { width: 1.1em; height: 1.1em; }
+  .mark { transition: color .16s,background .16s; }
+  .mark :global(svg:last-child), [data-saved] .mark :global(svg:first-child) { display: none; }
+  [data-saved] .mark :global(svg:last-child) { display: block; }
+  [data-saved] .mark { background: #fff; color: #101012; }
+  .watch, .movies { position: absolute; left: var(--left); right: 0; bottom: 0; height: var(--shelf); }
+  .watch strong, .movies strong { display: block; font-size: var(--heading); font-weight: 640; letter-spacing: -.02em; }
+  .covers, .movies > div { position: relative; margin-top: calc(var(--heading) * .67); }
+  .cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--card);
+    aspect-ratio: 2/3;
+    border-radius: calc(var(--card) * .065);
+    overflow: hidden;
+    translate: calc((100% + var(--gap)) * var(--place)) 0;
+    transition: translate .43s var(--ease) var(--lag),scale .34s var(--ease) var(--lag),opacity .2s ease-out var(--lag);
+  }
+  .cover:not([data-listed]) { opacity: 0; scale: .8; }
+  .cover img:first-child { width: 100%; height: 100%; object-fit: cover; }
+  .tv .cover { aspect-ratio: 1.64; }
+  .tv .cover img:first-child { opacity: .8; }
+  .tv .cover img:last-child {
+    position: absolute;
+    width: 82%;
+    height: 56%;
+    top: 22%;
+    left: 9%;
+    object-fit: contain;
+    filter: drop-shadow(0 .2cqw .44cqw #000c);
+  }
+  .mac .home { --shelf: 21.7cqw; --left: 18.6cqw; --card: 11.4cqw; --gap: 1.3cqw; --action: 3.6cqw; }
+  .mac .art { left: 16%; }
+  .mac .art::after { background: linear-gradient(0deg,var(--ink),#0c0d0fa8 19%,transparent 70%); }
+  .mac .details { width: 29%; }
+  .mac .details p { font-size: 1.5cqw; }
+  .ipad .home {
+    --shelf: 62cqw; --left: 4cqw; --heading: 2.42cqw; --gap: 1.7cqw; --card: 16.3cqw;
+    --action: 5.65cqw; --bottom: 4.85cqw;
+  }
+  .ipad .art, .iphone .art { bottom: -7%; }
+  .ipad .art::after, .iphone .art::after {
+    background: linear-gradient(0deg,var(--ink), #0c0d0fcb 18%,transparent 48%,transparent 83%, #0007);
+  }
+  .ipad .details { width: 55%; }
+  .ipad .details .logo { height: 20cqw; }
+  .ipad .details p { font-size: 1.96cqw; }
+  .ipad .movies { height: 29.75cqw; }
+  .movies > div { display: flex; gap: var(--gap); }
+  .movies img { flex: none; width: var(--card); aspect-ratio: 2/3; object-fit: cover; border-radius: 1cqw; }
+  .iphone .home {
+    --shelf: 52cqw; --left: 5.4cqw; --heading: 4.63cqw; --gap: 2.75cqw;
+    --card: 28cqw; --action: 11.4cqw; --bottom: 12cqw;
+  }
+  .iphone .details { width: 90%; left: 5%; text-align: center; bottom: 30cqw; }
+  .iphone .details .logo { height: 38cqw; width: 85%; margin: auto; object-position: center bottom; }
+  .iphone .details p { margin-top: 3.8cqw; font-size: 3.5cqw; }
+  .iphone .tools { left: 50%; transform: translateX(-50%); }
+  figcaption { margin-top: clamp(1.25rem,3.4svh,2.6rem); }
+  .remote { display: flex; align-items: center; justify-content: center; gap: .75rem; }
+  .remote button {
+    min-height: 2.875rem;
+    min-width: 2.875rem;
+    display: grid;
+    place-items: center;
+    border-radius: 3rem;
+    background: #e6e6e9;
+    color: #232326;
+    transition: background .18s, transform .24s var(--ease);
+  }
+  .remote button:hover { background: #dcdcdf; }
+  .remote .save { background: var(--primary-fill); color: var(--primary-text); box-shadow: 0 0 0 1px #0002, 0 2px 6px #0001; padding-inline: 1.45rem; font-weight: 600; letter-spacing: -.018em; }
+  .remote .save:hover { background: #f4f4f5; }
+  .remote .save[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px #222; }
+  .remote button:active { transform: scale(.955); transition-duration: .09s; }
+  .remote :global(svg) { width: 1.14rem; height: 1.14rem; }
+  .save span { display: inline-flex; gap: .52rem; align-items: center; grid-area: 1/1; }
+  .save[aria-pressed=false] span:last-child, .save[aria-pressed=true] span:first-child { visibility: hidden; }
+  figcaption p { margin: .86rem 1.2rem 0; font-size: .94rem; line-height: 1.42; color: #57575c; letter-spacing: -.01em; }
+  figcaption a { color: inherit; padding-block: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stage { animation: settle .7s var(--ease); }
+    @keyframes settle { from { transform: translateY(14px); } }
+  }
+  @media (max-width: 64rem) {
+    .stage { width: min(96vw, 122svh); }
+  }
+  @media (max-width: 42rem) {
+    .stage { width: min(95vw, 26.5rem); aspect-ratio: 100/93.5; }
+    .tv { width: 97%; left: 1.5%; }
+    .ipad { width: 33%; bottom: 4.6%; left: 0; }
+    .mac { width: 68%; bottom: 4%; right: -.4%; }
+    .iphone { width: 19.6%; bottom: 0; left: 24%; right: auto; }
+    .accessories { display: none; }
+    .remote { gap: .55rem; font-size: .9375rem; }
+    .remote .save { padding-inline: 1.1rem; }
+    .tv .home { --shelf: 19.2cqw; }
+    figcaption { margin-top: 1.7rem; }
+    figcaption p { max-width: 90%; margin-inline: auto; text-wrap: balance; }
+  }
+  @media (max-width: 42rem) and (max-height: 43rem) {
+    .stage { width: min(95vw, 50svh); }
+    figcaption { margin-top: 1.05rem; }
+  }
+  @media (max-height: 40rem) and (min-width: 35rem) {
+    .family { display: contents; }
+    .stage { grid-area: 1 / 2 / 4; width: min(100%, 136svh); }
+    .remote { gap: .3rem; font-size: .875rem; }
+    .remote .save { padding-inline: .8rem; }
+    figcaption { grid-area: 3/1; margin-top: 0; align-self: start; }
+    figcaption p { margin: .65rem auto 0; width: 90%; font-size: .84rem; text-wrap: balance; }
+  }
+</style>

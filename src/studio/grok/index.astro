@@ -1,0 +1,97 @@
+---
+import { Icon } from 'astro-icon/components';
+import ProductShell from '../ProductShell.astro';
+import Actions from '../Actions.astro';
+import { media } from '../media';
+import { GITHUB_URL, DOCS_URL } from '../../data/site';
+import Overview from './Overview.astro';
+import Library from './Library.astro';
+import Preferences from './Preferences.astro';
+import Chapters from './Chapters.astro';
+import Queue from './Queue.astro';
+import Channels from './Channels.astro';
+import Series from './Series.astro';
+import Heading from './Heading.astro';
+
+const devices = [
+  {name:'Apple TV', icon:'television-simple', body:'Browse from Top Shelf and keep a separate Home for each viewer.', href:`${DOCS_URL}/apple-tv-profiles/`},
+  {name:'Mac', icon:'laptop', body:'Open local files and see upcoming episodes in a desktop widget.', href:'/mac/'},
+  {name:'iPhone', icon:'device-mobile', body:'Download episodes and limit streaming quality on cellular.', href:`${DOCS_URL}/downloads/`},
+  {name:'iPad', icon:'device-tablet', body:'Watch in Picture in Picture or send video to a TV with AirPlay.', href:`${DOCS_URL}/platform-controls/`},
+];
+const connections = [
+  {id:4,label:'Media servers',title:'Search across libraries.',detail:'Connect Plex, Jellyfin, Emby or Silo. Matching copies share one card.',href:`${DOCS_URL}/combined-libraries/`},
+  {id:6,label:'Network shares',title:'Play 4K Blu-ray remuxes.',detail:'Open MKV files straight from your NAS over SMB, NFS or WebDAV.',href:'/network-shares/'},
+  {id:26,label:'IPTV',title:'Make your own TV guide.',detail:'Add an M3U playlist or Xtream account and an XMLTV guide.',href:'/live-tv/'},
+];
+---
+<ProductShell design="grok">
+    <section id="intro">
+      <div class="identity"><strong>Plozz</strong><span>Apple TV, Mac, iPhone and iPad</span></div>
+      <h1>One player for<br />all your media.</h1>
+      <p><strong>Free and open source.</strong> Play movies, music and live TV from your servers, network shares and IPTV playlists.</p>
+      <Actions />
+    </section>
+    <Overview />
+    <Library />
+    <Preferences />
+    <Chapters />
+    <Queue />
+    <Channels />
+    <Series />
+    <section id="sources" class="chapter">
+      <Heading label="Sources" title="Use what you already have." lead="You supply the media. Plozz plays it." href={DOCS_URL+'/servers/'} link="Connect a server" />
+      <div class="stories">
+        {connections.map(({id,label,title,detail,href}) => (
+          <a href={href}>
+            <div class="still">
+              <img src={media[id].thumb} alt="" loading="lazy" />
+              <img src={media[id].logo} alt={media[id].title} loading="lazy" />
+            </div>
+            <p class="eyeline">{label}</p>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            <span>Learn more <Icon name="ph:arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section id="devices" class="chapter">
+      <Heading label="Devices" title="One profile across your screens."
+        lead="Turn on iCloud Sync to share your Watchlist, Home layout and preferences."
+        href={`${DOCS_URL}/profiles-and-sync/`} link="About sync" />
+      <div class="devices">
+        {devices.map(({name,icon,body,href})=>(
+          <a href={href}>
+            <Icon name={`ph:${icon}`} aria-hidden="true" />
+            <h3>{name}</h3>
+            <p>{body}</p>
+            <span>Learn more <Icon name="ph:arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section id="download">
+      <h2>Get Plozz.</h2>
+      <p>No ads, subscriptions or paid upgrades.</p>
+      <Actions />
+      <div><a href="/testflight/">TestFlight <Icon name="ph:arrow-up-right" /></a><a href={GITHUB_URL}><Icon name="simple-icons:github" />GitHub</a></div>
+    </section>
+</ProductShell>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if(motion.matches && 'IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries){
+        if(!isIntersecting)continue;
+        observer.unobserve(target);
+        if(motion.matches)target.animate(
+          [{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+          {duration:420,easing:'cubic-bezier(.22,.74,.18,1)'}
+        );
+      }
+    },{rootMargin:'0px 0px -20px'});
+    document.querySelectorAll('.chapter > header, .story, .sample, .stories > a, .devices > a, #download').forEach(el=>observer.observe(el));
+  }
+</script>

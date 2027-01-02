@@ -1,0 +1,124 @@
+---
+import { Icon } from 'astro-icon/components';
+import kit from '../../assets/hero/studio-hardware.webp';
+import { media } from '../media';
+
+const channels = [44, 17, 26, 11].map(id => media[id]);
+---
+
+<section id="live-tv" class="measure" aria-labelledby="live-heading">
+  <div class="copy">
+    <h2 id="live-heading">Live TV in <br />Multiview.</h2>
+    <p>Watch up to four channels from your IPTV lineup and choose which one you hear.</p>
+    <a class="text-link" href="/live-tv/">Explore Live TV <Icon name="ph:arrow-right" aria-hidden="true" /></a>
+  </div>
+  <div class="multiview">
+    <div class="set">
+      <div class="tv app" role="group" aria-label="Multiview demo, choose a channel for audio" data-layout="grid">
+        {channels.map((item, i) => (
+          <button class="picture" aria-label={`${item.title} audio`} aria-pressed={String(i === 0)}>
+            <img src={item.thumb} width="720" height="405" alt="" loading="lazy" />
+            <span class="caption">
+              <Icon name="ph:speaker-high-fill" aria-hidden="true" />
+              {item.title}
+            </span>
+          </button>
+        ))}
+      </div>
+      <img class="kit" src={kit.src} alt="Apple TV and remote" width={kit.width} height={kit.height} loading="lazy" />
+    </div>
+    <div class="layout" role="group" aria-label="Multiview layout">
+      <button data-mode="grid" aria-pressed="true"><Icon name="ph:squares-four" aria-hidden="true" />Grid</button>
+      <button data-mode="stack" aria-pressed="false"><Icon name="ph:layout" aria-hidden="true" />Main picture</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tv = document.querySelector<HTMLElement>('#live-tv .tv')!;
+  const pictures = tv.querySelectorAll<HTMLButtonElement>('.picture');
+  const modes = document.querySelectorAll<HTMLButtonElement>('#live-tv [data-mode]');
+  for (const picture of pictures) {
+    picture.addEventListener('click', () => {
+      for (const channel of pictures) channel.setAttribute('aria-pressed', String(channel === picture));
+    });
+  }
+  for (const mode of modes) {
+    mode.addEventListener('click', () => {
+      tv.dataset.layout = mode.dataset.mode;
+      for (const button of modes) button.setAttribute('aria-pressed', String(button === mode));
+    });
+  }
+</script>
+
+<style>
+  #live-tv {
+    display: grid; grid-template-columns: 1.45fr 1fr; align-items: center;
+    gap: clamp(60px, 9vw, 150px); margin-block: var(--space);
+  }
+  .copy { grid-column: 2; }
+  .copy p { max-width: 31ch; }
+  .multiview { grid-row: 1; grid-column: 1; }
+  .set { position: relative; padding-bottom: 12%; container-type: inline-size; }
+  .tv {
+    position: relative; aspect-ratio: 16 / 9;
+    border-radius: 1.1cqw; background: #030304;
+    box-shadow: 0 0 0 .65cqw #101012, 0 0 0 calc(.65cqw + 1px) #ffffff40, 0 20px 34px #0006;
+  }
+  .kit {
+    width: 42%; height: auto; position: absolute; right: 1%; bottom: 0;
+    filter: drop-shadow(0 6px 8px #0009); pointer-events: none;
+  }
+  .picture {
+    position: absolute; top: 0; left: 0; width: 50%; height: 50%; border-radius: .95cqw;
+    padding: .35cqw; transform-origin: top left;
+    transition: transform 280ms var(--out);
+  }
+  .picture:focus-visible { outline-offset: -6px; z-index: 1; }
+  .picture img { height: 100%; width: 100%; object-fit: cover; border-radius: inherit; }
+  .picture::after {
+    content: ''; position: absolute; inset: .35cqw; border-radius: inherit;
+    background: linear-gradient(0deg, #000b, transparent 42%);
+    box-shadow: inset 0 0 0 1px #ffffff16;
+    transition: box-shadow 200ms ease;
+  }
+  .picture[aria-pressed=true]::after { box-shadow: inset 0 0 0 max(2px, .42cqw) white; }
+  .caption {
+    position: absolute; bottom: 2.2cqw; left: 2.35cqw; z-index: 1;
+    display: flex; align-items: center; gap: .85cqw;
+    font-weight: 600; font-size: clamp(11px, 2.38cqw, 16px); text-shadow: 0 2px 4px #000;
+  }
+  .caption :global(svg) { font-size: 1.14em; }
+  [aria-pressed=false] .caption :global(svg) { display: none; }
+  .picture:nth-child(2) { transform: translateX(100%); }
+  .picture:nth-child(3) { transform: translateY(100%); }
+  .picture:nth-child(4) { transform: translate(100%, 100%); }
+  [data-layout=stack] .picture:first-child { transform: translateY(33.333%) scale(1.3333); }
+  [data-layout=stack] .picture:nth-child(2) { transform: translateX(133.333%) scale(.6667); }
+  [data-layout=stack] .picture:nth-child(3) { transform: translate(133.333%,66.6667%) scale(.6667); }
+  [data-layout=stack] .picture:nth-child(4) { transform: translate(133.333%,133.333%) scale(.6667); }
+  .layout {
+    display: flex; align-items: center; gap: 2px; width: fit-content; margin: 18px auto 0;
+    padding: 3px; border-radius: 999px; background: #191a1e; color: #c7c8cf;
+  }
+  .layout button {
+    min-height: 44px; display: flex; align-items: center; gap: 8px; border-radius: inherit;
+    font-weight: 550; font-size: 14px; padding-inline: 17px;
+  }
+  .layout :global(svg) { font-size: 17px; }
+  .layout [aria-pressed=true] { color: #1a1b1e; background: white; }
+  @media (hover: hover) and (pointer: fine) {
+    .picture[aria-pressed=false]:hover::after { box-shadow: inset 0 0 0 2px #ffffff90; }
+    .layout [aria-pressed=false]:hover { color: white; }
+  }
+  @media (max-width: 850px) {
+    #live-tv { gap: 40px; grid-template-columns: 1.35fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    #live-tv { display: flex; flex-direction: column; align-items: start; gap: 34px; }
+    h2 br { display: none; }
+    .copy p { max-width: 36ch; }
+    .multiview { width: 100%; }
+    [data-layout=stack] .picture:not(:first-child) .caption { font-size: 14px; }
+  }
+</style>

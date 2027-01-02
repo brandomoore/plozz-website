@@ -1,0 +1,45 @@
+---
+import SectionFrame from './SectionFrame.astro';
+import { FORMAT_TABLE } from '../data/site';
+const categories = [
+  { id: 'all', group: 'All' },
+  ...FORMAT_TABLE,
+  { id: 'caveats', group: 'Limitations' },
+];
+---
+<SectionFrame>
+  <fieldset hidden id="format-filter">
+    <legend class="sr-only">Format categories</legend>
+    {categories.map(({ id, group }) => (
+      <label>
+        <input type="radio" name="category" value={id} checked={id === 'all'} aria-controls="format-categories" />
+        <span>{group}</span>
+      </label>
+    ))}
+  </fieldset>
+</SectionFrame>
+<script>
+  const filter = document.querySelector<HTMLFieldSetElement>('#format-filter')!;
+  const groups = document.querySelectorAll<HTMLElement>('#format-categories > section');
+  function update() {
+    const category = filter.querySelector<HTMLInputElement>('input:checked')!.value;
+    for (const group of groups) {
+      group.hidden = category !== 'all' && group.getAttribute('aria-labelledby') !== category;
+    }
+  }
+  filter.hidden = false;
+  filter.addEventListener('change', update);
+  update();
+</script>
+<style>
+  fieldset { min-width: 0; border: 0; }
+  fieldset:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px; }
+  label { position: relative; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  span { min-height: 44px; display: flex; align-items: center; padding: 0 16px; font-size: .9375rem; color: var(--text-muted); border-radius: var(--r-pill); }
+  label:hover span { color: var(--text); background: var(--bg-card); }
+  input:checked + span { background: var(--primary-fill); color: var(--primary-text); }
+  input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media (width < 640px) { span { font-size: .875rem; padding-inline: 12px; } }
+  @media (forced-colors: active) { input:checked + span { text-decoration: underline; } }
+</style>

@@ -1,0 +1,185 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+import { SERVER_LINKS } from '../../data/site';
+import AppChrome from './AppChrome.astro';
+import Device from './Device.astro';
+
+const recent = [16, 13, 14, 6, 15, 7].map(id => media[id]);
+---
+<section class="library" id="library" aria-labelledby="library-title">
+  <div class="handoff-line">
+    <div class="spread">
+      <div class="intro">
+        <h2 id="library-title">All your sources on Home.</h2>
+        <p>Bring your media servers, network shares and IPTV together.</p>
+        <div class="providers">
+          {SERVER_LINKS.map(({ label, href }) => (
+            <a href={href} aria-label={label}>
+              <img src={`/providers/${label.toLowerCase()}.${label === 'Emby' ? 'png' : 'svg'}`} alt="" loading="lazy" />
+              {label === 'Silo' && <span>Silo</span>}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="tablet" data-library data-handoff-product>
+        <Device kind="ipad" wide>
+          <div class="preview">
+            <AppChrome kind="ipad" />
+            {recent.map((title, index) => (
+              <div class="feature" data-showcase={title.id} data-selected={index === 0 || undefined} aria-hidden="true">
+                <img class="art" src={index === 0 ? title.backdrop : title.thumb} alt="" loading="lazy" />
+                <div class="title">
+                  <img src={title.logo} alt="" loading="lazy" />
+                  <span>{title.year} · {title.genres.slice(0, 2).join(' · ')} · {Math.floor(title.minutes / 60)}h {title.minutes % 60}m</span>
+                </div>
+              </div>
+            ))}
+            <div class="shelf" role="group" aria-label="Choose a title to preview on iPad">
+              <strong>Recently Added</strong>
+              <div class="posters">
+                {recent.map((title, index) => (
+                  <button type="button" data-poster={title.id} aria-label={`Preview ${title.title}`} aria-pressed={String(index === 0)}>
+                    <img src={title.posterSmall} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Device>
+      </div>
+    </div>
+    <div class="more">
+      <a href="/network-shares/">
+        <strong>4K straight from your NAS <Icon name="ph:caret-right-bold" aria-hidden="true" /></strong>
+        Play Blu-ray remuxes without a media server.
+      </a>
+      <a href="/studio/handoff/music/">
+        <strong>Music with synced lyrics <Icon name="ph:caret-right-bold" aria-hidden="true" /></strong>
+        Listen to albums from Plex, Jellyfin or Emby.
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const library = document.querySelector<HTMLElement>('[data-library]')!;
+  const posters = Array.from(library.querySelectorAll<HTMLButtonElement>('[data-poster]'));
+  const showcases = library.querySelectorAll<HTMLElement>('[data-showcase]');
+  for (const [index, poster] of posters.entries()) {
+    poster.addEventListener('click', () => {
+      for (const button of posters) button.setAttribute('aria-pressed', String(button === poster));
+      for (const panel of showcases) panel.toggleAttribute('data-selected', panel.dataset.showcase === poster.dataset.poster);
+    });
+    poster.addEventListener('keydown', event => {
+      const columns = getComputedStyle(poster.parentElement!).gridTemplateColumns.split(' ').length;
+      const offsets: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
+      if (columns < posters.length) {
+        offsets.ArrowDown = columns;
+        offsets.ArrowUp = -columns;
+      }
+      if (!offsets[event.key]) return;
+      event.preventDefault();
+      const next = posters[(index + offsets[event.key] + posters.length) % posters.length];
+      next.focus();
+      next.click();
+    });
+  }
+</script>
+
+<style>
+  .library { background: #101012; color: #f6f6f8; padding-block: var(--chapter) calc(var(--chapter) * .77); }
+  .spread { display: grid; grid-template-columns: .95fr 1.75fr; gap: 5.6%; align-items: center; }
+  .intro p { margin-top: 1.25rem; color: #b7b7bd; }
+  .providers {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    gap: .75rem clamp(1.7rem,3.3vw,3.45rem);
+    margin-top: 2.25rem;
+  }
+  .providers a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: flex-start;
+    transition: opacity .2s;
+  }
+  .providers a:hover { opacity: .74; }
+  .providers img { height: 1.82rem; width: auto; }
+  .providers a:first-child img { height: 2.18rem; }
+  .providers a:last-child img { margin-left: -.5rem; }
+  .providers span { font-size: 1.55rem; margin-left: -.27rem; letter-spacing: -.035em; font-weight: 650; }
+  .tablet { min-width: 0; filter: drop-shadow(0 1.8rem 2rem #0006); }
+  .preview { position: absolute; inset: 0; color: white; line-height: 1.1; background: #0b0c0e; }
+  .feature { position: absolute; inset: 0 0 28cqw; opacity: 0; transition: opacity .3s ease; }
+  .feature[data-selected] { opacity: 1; }
+  .art { position: absolute; width: 100%; height: 120%; object-fit: cover; object-position: 53% 38%; }
+  .feature::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -20%;
+    background: linear-gradient(0deg,#0b0c0e 0,#0b0c0eb3 14%,transparent 53%,transparent 80%,#0007),
+      linear-gradient(55deg,#0009,transparent 55%);
+  }
+  .title { position: absolute; z-index: 1; bottom: 3cqw; left: 3.7cqw; }
+  .title img { width: 33cqw; height: 13.6cqw; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 .3cqw .5cqw #0007); }
+  .title span { display: block; margin-top: 1.3cqw; font-size: 1.7cqw; font-weight: 510; letter-spacing: -.01em; }
+  .shelf { position: absolute; inset: auto 3.7cqw 3.25cqw; }
+  .shelf strong { display: block; font-size: 2.22cqw; font-weight: 640; letter-spacing: -.024em; }
+  .posters { display: grid; grid-template-columns: repeat(6,1fr); gap: 1.8cqw; margin-top: 1.55cqw; }
+  .posters button {
+    position: relative;
+    aspect-ratio: 2/3;
+    border-radius: 1cqw;
+    outline: none;
+    background: #252528;
+    transition: transform .28s var(--ease), box-shadow .22s;
+  }
+  .posters img { width: 100%; height: 100%; position: absolute; inset: 0; border-radius: inherit; object-fit: cover; }
+  .posters button[aria-pressed=true] { box-shadow: 0 0 0 .38cqw #070707,0 0 0 .7cqw #fff; }
+  .posters button:focus-visible { outline: .45cqw solid white; outline-offset: .85cqw; }
+  @media (hover: hover) {
+    .posters button:hover { transform: translateY(-.5cqw) scale(1.04); }
+  }
+  .posters button:active { transform: scale(.97); transition-duration: 90ms; }
+  .more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    padding-top: clamp(2.3rem,4.8vw,4rem);
+    margin-top: clamp(3.3rem,7.2vw,6.7rem);
+    border-top: 1px solid #ffffff30;
+  }
+  .more a { color: #b7b7bd; font-size: clamp(1rem,1.4vw,1.2rem); letter-spacing: -.013em; line-height: 1.42; }
+  .more strong { display: block; color: #f5f5f7; font-size: 1.34em; font-weight: 600; letter-spacing: -.028em; margin-bottom: .24em; }
+  .more :global(svg) { display: inline; height: .67em; width: .67em; color: white; transition: transform .2s; }
+  .more a:hover :global(svg) { transform: translateX(.18em); }
+
+  @media (max-width: 58rem) {
+    .spread { display: flex; flex-direction: column; gap: 2rem; }
+    .intro { text-align: center; }
+    .intro p { max-width: 31rem; margin: .88rem auto 0; text-wrap: balance; }
+    .providers { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; }
+    .tablet { width: 100%; }
+  }
+  @media (max-width: 42rem) {
+    .intro { text-align: left; }
+    .intro p { margin-left: 0; text-wrap: pretty; }
+    .providers { justify-content: space-between; gap: .6rem; max-width: 24rem; margin-top: 1rem; }
+    .providers img { height: clamp(1rem,4.25vw,1.35rem); }
+    .providers a:first-child img { height: clamp(1.18rem,5.3vw,1.67rem); }
+    .providers span { font-size: 1.1rem; margin-left: -.1rem; }
+    .tablet { max-width: 25rem; }
+    .feature { bottom: 87cqw; }
+    .feature::after { background: linear-gradient(0deg,#0b0c0e, #0b0c0e9c 22%,transparent 65%,#0007); }
+    .title { bottom: 3.65cqw; left: 5.2cqw; }
+    .title img { width: 44cqw; height: 17.5cqw; }
+    .title span { font-size: 2.65cqw; }
+    .shelf { inset: auto 5.2cqw 3.65cqw; }
+    .shelf strong { font-size: 3.75cqw; }
+    .posters { grid-template-columns: repeat(3,1fr); margin-top: 2.5cqw; gap: 3cqw; }
+    .posters button { aspect-ratio: 3/4; border-radius: 1.85cqw; }
+    .more { grid-template-columns: 1fr; gap: 1.85rem; }
+  }
+</style>

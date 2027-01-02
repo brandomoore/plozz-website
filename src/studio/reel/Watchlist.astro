@@ -1,0 +1,282 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Title } from '../media';
+import Transport from './Transport.astro';
+
+interface Props { saved: Title[] }
+const { saved } = Astro.props;
+const first = saved[0];
+---
+<section class="spread" id="watchlist" aria-labelledby="watchlist-caption">
+  <div class="print">
+    <img src={first.backdrop} alt="" data-wall-art loading="lazy" />
+  </div>
+  <div class="composition rail">
+    <div class="explanation">
+      <h2 id="watchlist-caption">One Watchlist,<br />every screen.</h2>
+      <p>iCloud can sync your Watchlist, profiles and Home layout.</p>
+      <button class="choose" type="button" data-view="add">
+        <Icon name="ph:plus-bold" aria-hidden="true" /> Add a title
+      </button>
+    </div>
+    <div class="device" role="group" aria-label="iPhone Watchlist preview">
+      <div class="phone">
+        <div class="status" aria-hidden="true">
+          <span>9:41</span>
+          <i></i>
+          <span>
+            <Icon name="ph:cell-signal-full-fill" />
+            <Icon name="ph:wifi-high-bold" />
+            <Icon name="ph:battery-full-fill" />
+          </span>
+        </div>
+        <div class="mobile-art">
+          <img src={first.thumb} alt="" data-phone-art loading="lazy" />
+        </div>
+        <div class="preview" data-phone>
+          <div class="mobile-focus" aria-live="polite" aria-atomic="true">
+            <img src={first.logo} alt={first.title} data-logo loading="lazy" />
+            <p data-facts>{first.genres.slice(0, 3).join(' · ')}</p>
+          </div>
+          <Transport film={first} saved />
+        </div>
+        <div class="saves">
+          <h3>Watchlist</h3>
+          <div class="strip" data-strip>
+            {saved.map(film => (
+              <button type="button" data-watch={film.id} aria-label={film.title} aria-pressed={film === first}>
+                <img src={film.posterSmall} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+          <p hidden data-empty>Your Watchlist is empty.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .spread {
+    isolation:isolate;
+    overflow:clip;
+    position:relative;
+    background:#0c0e0f;
+  }
+  .print {
+    position:absolute;
+    inset:0;
+    z-index:-1;
+  }
+  .print img {
+    position:absolute;
+    inset:-7% 0;
+    width:100%;
+    height:114%;
+    object-fit:cover;
+    object-position:47% center;
+    transform:translateY(var(--drift,0));
+  }
+  .print::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(92deg,#08090bf0 0%,#08090bab 35%,transparent 62%),
+      linear-gradient(0deg,#06070988,transparent 34%);
+  }
+  .composition {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-block:clamp(62px,7vw,130px);
+  }
+  .explanation {
+    text-shadow:0 2px 16px #0003;
+    position:relative;
+    z-index:1;
+  }
+  .explanation p {
+    font-size:clamp(17px,1.45vw,24px);
+    line-height:1.48;
+    font-weight:470;
+    max-width:19em;
+    margin-block:1.25em .85em;
+    text-wrap:pretty;
+  }
+  .choose {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.6em;
+    min-height:46px;
+    padding-inline:21px;
+    border-radius:var(--action-radius);
+    font-size:15px;
+    font-weight:630;
+    background:#fff;
+    color:#111213;
+    transition:transform .2s,opacity .2s;
+  }
+  .choose:hover { opacity:.91;transform:translateY(-2px) }
+  .choose:focus-visible { outline-color:white }
+  .choose :global(svg) { width:1em;height:auto }
+  .device {
+    position:relative;
+    width:clamp(264px,22.5vw,362px);
+    flex:none;
+    aspect-ratio:1 / 2.052;
+    border-radius:16% / 8%;
+    margin-right:7%;
+    padding:clamp(6px,.54vw,10px);
+    background:#060606;
+    box-shadow:0 0 0 2px #454446,0 0 0 3px #c4c3c4,0 0 0 4px #25262b,0 45px 70px #0304087a,0 8px 18px #03040868;
+    font-family:system-ui,sans-serif;
+    transform:translateY(var(--lift,0));
+    container:device / inline-size;
+  }
+  .device::before,.device::after {
+    content:"";
+    position:absolute;
+    width:4px;
+    height:10%;
+    background:#535357;
+    top:29%;
+    right:-6px;
+    border-radius:4px;
+    z-index:-1;
+  }
+  .device::after { left:-6px;height:7%;top:22%;box-shadow:0 9cqw #535357 }
+  .phone {
+    --control:clamp(44px,13.5cqw,48px);
+    color:#fff;
+    height:100%;
+    border-radius:14% / 7%;
+    position:relative;
+    background:#0c0d0f;
+    overflow:hidden;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+  }
+  .phone::after {
+    position:absolute;
+    content:"";
+    bottom:2.8cqw;
+    left:33%;
+    width:34%;
+    height:1.2cqw;
+    border-radius:10px;
+    background:#ededed;
+  }
+  .status {
+    position:absolute;
+    z-index:1;
+    display:flex;
+    inset:3cqw 7.5cqw auto;
+    align-items:center;
+    justify-content:space-between;
+    font-size:4.6cqw;
+    letter-spacing:-.02em;
+    font-weight:650;
+    text-shadow:0 1px 4px #0007;
+  }
+  .status i {
+    width:29cqw;
+    height:8cqw;
+    border-radius:6cqw;
+    background:black;
+  }
+  .status span { display:flex;width:18.5cqw;gap:1.1cqw;justify-content:center }
+  .status :global(svg) { width:5cqw;height:auto }
+  .status :global(svg:last-child) { width:6.4cqw }
+  .mobile-art {
+    position:absolute;
+    z-index:-1;
+    inset:0 0 auto;
+    height:71%;
+  }
+  .mobile-art img { width:100%;height:100%;object-fit:cover }
+  .mobile-art::after {
+    position:absolute;
+    content:"";
+    inset:0;
+    background:linear-gradient(#0006 0%,transparent 20%,transparent 38%,#0c0d0f8c 62%,#0c0d0f 94%);
+  }
+  .preview {
+    min-height:63%;
+    display:flex;
+    align-items:center;
+    justify-content:end;
+    flex-direction:column;
+    padding:0 4cqw;
+  }
+  .mobile-focus img {
+    object-fit:contain;
+    object-position:center bottom;
+    width:76cqw;
+    height:26cqw;
+    margin:auto;
+    filter:drop-shadow(0 1px 5px #0008);
+  }
+  .mobile-focus p {
+    margin:3cqw 0 4cqw;
+    font-size:4.2cqw;
+    text-align:center;
+    text-shadow:0 1px 5px #0007;
+  }
+  .saves { margin-top:auto;padding-bottom:11cqw }
+  h3 { font-size:5.7cqw;line-height:1.2;letter-spacing:-.03em;margin:0 5cqw 1.6cqw }
+  .strip {
+    display:flex;
+    padding:2.25cqw 5cqw;
+    gap:3.35cqw;
+    overflow-x:auto;
+    scrollbar-width:none;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:5cqw;
+  }
+  .strip::-webkit-scrollbar { display:none }
+  .strip button {
+    border-radius:2cqw;
+    flex:0 0 27cqw;
+    aspect-ratio:2 / 3;
+    overflow:hidden;
+    scroll-snap-align:start;
+    transition:opacity .2s;
+  }
+  .strip img { width:100%;height:100%;object-fit:cover }
+  .strip [aria-pressed=true] { box-shadow:0 0 0 2px white }
+  .strip button:hover { opacity:.78 }
+  [data-empty] { margin:5cqw;font-size:4.4cqw }
+  .phone:has([data-empty]:not([hidden])) .mobile-art { display:none }
+  .phone:has([data-empty]:not([hidden])) .saves { margin-block:auto }
+  @media (max-width:970px) {
+    .device { margin-right:2% }
+    .explanation p { max-width:17em }
+  }
+  @media (min-width:701px) and (max-width:970px) {
+    .print img { object-position:36% center }
+    .print::after { background:linear-gradient(90deg,#08090bed,#08090ba8 43%,transparent 67%) }
+  }
+  @media (max-width:700px) {
+    .composition {
+      display:flex;
+      flex-direction:column;
+      align-items:start;
+      gap:58px;
+      padding-block:54px 68px;
+    }
+    .device { margin:0;align-self:center;width:clamp(246px,68vw,314px) }
+    .explanation p { max-width:20em;margin-top:16px }
+    .print img {
+      inset:15% 0 auto;
+      height:94%;
+      object-position:47% 50%;
+      mask-image:linear-gradient(transparent,#000 32%);
+    }
+    .print::after {
+      background:linear-gradient(164deg,#090909eb 0%,#0909098a 28%,transparent 58%),
+        linear-gradient(0deg,#07070787,transparent 33%);
+    }
+  }
+</style>

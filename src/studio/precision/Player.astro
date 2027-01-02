@@ -1,0 +1,384 @@
+---
+import { Icon } from 'astro-icon/components';
+import { queue, runtime } from './collection';
+import ResumeCard from './ResumeCard.astro';
+
+const { item: first, elapsed, duration } = queue[0];
+const tracks = [
+  { id: 'subtitles', label: 'Subtitles', icon: 'ph:subtitles' },
+  { id: 'audio', label: 'Audio', icon: 'ph:waveform-bold' },
+  { id: 'speed', label: 'Playback speed', icon: 'ph:dots-three-bold' },
+];
+const audio = [
+  ['English', 'TrueHD 7.1'],
+  ['Español', 'AC-3 5.1'],
+  ['Français', 'AC-3 5.1'],
+];
+const languages = ['Off', 'English', 'Español', 'Français'];
+const tabs = [
+  ['info', 'Info'],
+  ['chapters', 'Chapters'],
+  ['resume', 'Continue Watching'],
+];
+const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+---
+
+<div id="player" class="app" role="group" aria-label="Plozz player demo" tabindex="-1">
+  <img class="spill" src={first.thumb} alt="" aria-hidden="true" />
+  <div class="screen" data-initial>
+    {queue.map(({ item, elapsed, duration }, index) => (
+      <img
+        class="still" src={index === 0 ? item.backdrop : item.thumb}
+        data-id={item.id} data-full={item.backdrop} data-selected={String(index === 0)}
+        data-logo={item.logo} data-thumb={item.thumb} data-title={item.title}
+        data-description={[item.year, item.rating, runtime(item.minutes), ...item.genres.slice(0, 2)].join('  ·  ')}
+        data-time={elapsed} data-duration={duration}
+        fetchpriority={index === 0 ? 'high' : 'low'} alt="" width="1920" height="1080"
+      />
+    ))}
+
+    <div class="console">
+      <div class="transport">
+        <div class="topline">
+          <img class="title-logo" src={first.logo} alt={first.title} />
+          <div class="tools">
+            {tracks.map(({ id, label, icon }) => (
+              <button type="button" class="tool" aria-label={label} title={label} aria-controls={id}
+                aria-expanded={String(id === 'audio')} data-tool={id}>
+                <Icon name={icon} aria-hidden="true" />
+              </button>
+            ))}
+            <div class="menu" id="audio" role="group" aria-label="Audio">
+              <div class="menu-title">Audio
+                <button aria-label="Audio sync" title="Audio sync" class="sync" data-open="delay">
+                  <span class="sync-label"></span><Icon name="ph:clock" aria-hidden="true" />
+                </button>
+              </div>
+              {audio.map(([name, format], i) => (
+                <button class="choice" data-value={`${name} · ${format}`} aria-pressed={String(i === 0)}>
+                  {name}<span>{format}</span><Icon name="ph:check-bold" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            <div class="menu" id="delay" role="group" aria-label="Audio sync" hidden>
+              <div class="menu-title">
+                <button data-open="audio" aria-label="Back to audio"><Icon name="ph:caret-left" aria-hidden="true" /></button>
+                Audio Sync
+              </div>
+              <output for="sync-position">0 ms</output>
+              <input id="sync-position" type="range" min="-1000" max="1000" step="25" value="0" aria-label="Audio delay" />
+              <button class="reset">Reset</button>
+            </div>
+            {['subtitles', 'secondary'].map((id, i) => (
+              <div class="menu" id={id} role="group" aria-label={i ? 'Dual subtitles' : 'Subtitles'} hidden>
+                <div class="menu-title">
+                  {i === 1 && <button data-open="subtitles" aria-label="Back to subtitles"><Icon name="ph:caret-left" aria-hidden="true" /></button>}
+                  {i === 0 ? 'Subtitles' : 'Dual Subtitles'}
+                </div>
+                {languages.map((language, j) => (
+                  <button class="choice" data-value={language} aria-pressed={String(j === (i ? 0 : 1))}>
+                    {language}<Icon name="ph:check-bold" aria-hidden="true" />
+                  </button>
+                ))}
+                {i === 0 && (
+                  <button class="dual" data-open="secondary">
+                    Dual Subtitles<span>Off</span><Icon name="ph:caret-right-bold" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            ))}
+            <div class="menu" id="speed" role="group" aria-label="Playback speed" hidden>
+              <div class="menu-title">Playback Speed</div>
+              {[0.5, 1, 1.5, 2].map(speed => (
+                <button class="choice" data-value={speed} aria-pressed={String(speed === 1)}>
+                  {speed}×<Icon name="ph:check-bold" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="seeker" style={`--progress:${elapsed / duration}`}>
+          <div class="track">
+            <div class="played"></div>
+            <b class="knob"></b>
+          </div>
+          <input aria-label="Playback position" type="range" min="0" step="1" value={elapsed} max={duration} />
+          <div class="times" aria-hidden="true">
+            <span class="elapsed">{clock(elapsed)}</span>
+            <span class="left">−{clock(duration - elapsed)}</span>
+          </div>
+          <span class="inspection" aria-hidden="true" hidden></span>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <button class="play" aria-label="Play demo timeline" title="Play demo timeline">
+          <Icon name="ph:play-fill" aria-hidden="true" />
+          <Icon name="ph:pause-fill" aria-hidden="true" />
+        </button>
+        {tabs.map(([id, name]) => (
+          <button class="tab" aria-expanded="false" aria-controls={id}>{name}</button>
+        ))}
+        <button class="close" aria-label="Close panel" hidden><Icon name="ph:x-bold" aria-hidden="true" /></button>
+      </div>
+
+      <div class="drawers">
+        <div id="info" role="group" aria-label="Playback information" hidden>
+          <div>
+            <strong>{first.title}</strong>
+            <p class="metadata"></p>
+            <p class="track-info"></p>
+          </div>
+          <button class="restart"><Icon name="ph:arrow-counter-clockwise" aria-hidden="true" /> Start Over</button>
+        </div>
+        <div id="chapters" role="group" aria-label="Jump to chapter" hidden>
+          {Array.from({ length: 6 }, (_, i) => (
+            <button class="chapter" data-chapter={i}>Chapter {i + 1}<span></span></button>
+          ))}
+        </div>
+        <div id="resume" role="group" aria-label="Switch title" hidden>
+          {queue.map((cue, i) => <ResumeCard cue={cue} current={i === 0} />)}
+        </div>
+      </div>
+    </div>
+    <span class="sr-only" role="status"></span>
+  </div>
+</div>
+
+<dialog id="player-dialog" aria-label="Playback preview">
+  <form method="dialog"><button aria-label="Close player"><Icon name="ph:x-bold" /></button></form>
+</dialog>
+<script>
+  import './transport';
+</script>
+
+<style>
+  :global(html:has(#player-dialog[open])) { overflow: hidden; }
+  dialog { width: min(96vw, 1180px); max-width: none; margin: auto; border: none; padding: 0 8px 12px; background: transparent; }
+  dialog::backdrop { background: #000e; }
+  form button { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; color: white; }
+  dialog .spill { display: none; }
+  #player {
+    position: relative; isolation: isolate; container-type: inline-size; scroll-margin-top: 4svh;
+    --radius: clamp(19px, 1.9vw, 28px);
+    --inset: clamp(17px, 4.4cqw, 58px);
+  }
+  .spill {
+    position: absolute; z-index: -1; width: 96%; height: 94%; top: 3%; left: 2%;
+    object-fit: cover; filter: blur(70px); opacity: .2; pointer-events: none;
+  }
+  .screen {
+    position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 2.16;
+    min-height: 510px; background: #060607; border-radius: var(--radius);
+    box-shadow: 0 0 0 4px #0d0d0e, 0 0 0 5px #ffffff23, 0 28px 60px -20px #000b;
+  }
+  .screen::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    box-shadow: inset 0 0 0 1px #ffffff2b;
+  }
+  .still {
+    position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 280ms ease;
+  }
+  .still[data-selected=true] { z-index: -1; opacity: 1; }
+  .still[data-id="3"] { object-position: 40% 42%; }
+  .still[data-id="9"] { object-position: 78% 28%; }
+  .still[data-id="6"] { object-position: 24% center; }
+  .screen::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, #030405f5, #030405b8 20%, #03040538 44%, #03040500 68%);
+    pointer-events: none;
+  }
+  .console {
+    position: absolute; inset: auto var(--inset) clamp(18px, 2.8cqw, 38px);
+    --size: clamp(44px, 4.15cqw, 52px);
+  }
+  .topline, .tools, .tabbar, .choice, .dual, .menu-title, .sync, .restart {
+    display: flex; align-items: center;
+  }
+  .topline { justify-content: space-between; align-items: flex-end; gap: 22px; }
+  .title-logo {
+    height: clamp(72px, 8.35cqw, 104px); width: 36%; object-fit: contain; object-position: left bottom;
+    filter: drop-shadow(0 3px 8px #0009);
+  }
+  .tools { position: relative; gap: clamp(7px, 1cqw, 12px); }
+  .tool, .play, .tab, .close, .restart {
+    display: inline-flex; justify-content: center; align-items: center;
+    position: relative; height: var(--size); border-radius: 50px;
+    background: #ffffff20; backdrop-filter: blur(22px) saturate(130%);
+    box-shadow: inset 0 0 0 1px #ffffff14, inset 0 1px 0 #ffffff12;
+  }
+  .tool, .play, .close { width: var(--size); flex: none; font-size: calc(var(--size) * .49); }
+  .tool[aria-expanded=true], .tab[aria-expanded=true], .play:not(.running), .restart {
+    background: #fcfcfd; color: #161617;
+  }
+  .tool[aria-expanded=true] { box-shadow: 0 2px 10px #0003, 0 0 0 1px #fff5; }
+  .tool[data-tool=speed] { font-size: calc(var(--size) * .64); }
+  .menu {
+    position: absolute; z-index: 3; bottom: calc(100% + 14px); right: 0;
+    width: clamp(252px, 25cqw, 308px); background: #18191ce3; color: #fff;
+    padding: clamp(9px, .95cqw, 12px);
+    font-size: clamp(15px, 1.45cqw, 18px); font-weight: 500;
+    border-radius: 22px; backdrop-filter: blur(34px) saturate(135%);
+    box-shadow: inset 0 0 0 1px #ffffff25, inset 0 1px 0 #ffffff17, 0 10px 35px #0004;
+    transform-origin: bottom right;
+    transition: opacity 180ms var(--out), transform 180ms var(--out);
+  }
+  #audio, #delay { transform-origin: 70% 100%; }
+  #subtitles, #secondary { transform-origin: 52% 100%; }
+  @starting-style {
+    .menu:not([hidden]) { opacity: 0; transform: scale(.955) translateY(4px); }
+  }
+  .menu-title {
+    font-size: 1.11em; padding-inline: 12px 0; font-weight: 650; letter-spacing: -.02em;
+    min-height: 44px; margin-bottom: 5px;
+  }
+  .menu-title button { display: flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; }
+  .menu-title button:not(.sync) { margin: 0 1px 0 -13px; }
+  .sync { gap: 7px; margin-left: auto; font-size: 22px; opacity: .87; padding: 0 10px; }
+  .sync-label { font-size: 14px; font-weight: 500; }
+  .sync-label:empty { display: none; }
+  .menu .choice, .dual {
+    justify-content: flex-start; text-align: start; padding: 0 13px;
+    gap: 9px; width: 100%; min-height: clamp(44px, 4.1cqw, 51px); border-radius: 13px; letter-spacing: -.015em;
+  }
+  .choice span { opacity: .73; font-size: .84em; }
+  .choice :global(svg) { margin-left: auto; visibility: hidden; }
+  .choice[aria-pressed=true], .chapter[aria-current=true] { background: #f9f9fa; color: #121314; }
+  .choice[aria-pressed=true] :global(svg) { visibility: visible; }
+  .dual { font-size: .95em; margin-top: 3px; }
+  .dual:disabled { opacity: .48; cursor: default; }
+  .dual span { font-size: .9em; opacity: .8; margin-left: auto; }
+  .dual :global(svg) { opacity: .7; font-size: .8em; }
+  #delay { text-align: center; }
+  #delay output { display: block; font-weight: 600; font-size: 22px; }
+  #delay input { accent-color: white; width: 88%; cursor: pointer; height: 44px; margin: 0; }
+  .reset { padding: 0 15px; min-height: 44px; font-size: 16px; }
+
+  .seeker {
+    --position: calc(100% * var(--progress));
+    --bar: clamp(6px, .73cqw, 9px);
+    font-size: clamp(13px, 1.35cqw, 17px); font-weight: 600;
+    position: relative; height: 57px; margin: clamp(6px, 1cqw, 13px) 0 7px;
+    text-shadow: 0 1px 4px #000a;
+  }
+  .seeker input {
+    display: block; position: absolute; inset: 0 0 auto; margin: 0;
+    width: 100%; height: 44px; appearance: none; opacity: 0; cursor: pointer; touch-action: pan-y;
+  }
+  .seeker input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; }
+  .seeker input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+  .track {
+    position: absolute; top: 22px; transform: translateY(-50%); left: 0; right: 0;
+    height: var(--bar); background: #fff4; border-radius: 10px;
+  }
+  .played {
+    position: absolute; inset: 0; border-radius: 10px 0 0 10px; background: #ffffffc9;
+    transform-origin: left; transform: scaleX(var(--progress));
+  }
+  .knob {
+    position: absolute; top: 50%; left: var(--position); transform: translate(-50%, -50%);
+    height: calc(var(--bar) + 10px); width: 4px; border-radius: 8px; background: #fff;
+    box-shadow: 0 1px 5px #0004;
+  }
+  .seeker:has(:focus-visible) .track { outline: 2px solid white; outline-offset: 7px; }
+  .times { position: absolute; inset: 36px 0 auto; line-height: 1.1; pointer-events: none; }
+  .elapsed { position: absolute; left: clamp(2.2em, var(--position), 100% - 2.2em); transform: translateX(-50%); }
+  .left { float: right; color: #e2e3e5; }
+  .inspection {
+    position: absolute; bottom: 100%; left: clamp(75px, var(--inspect), 100% - 75px);
+    transform: translateX(-50%); border-radius: 10px; padding: 8px 11px;
+    font-size: 14px; white-space: nowrap; background: #161619ea; box-shadow: 0 2px 8px #0005;
+  }
+  .tabbar { gap: clamp(8px, .96cqw, 12px); }
+  .play, .close, .tab, .restart { height: max(44px, 3.76cqw); }
+  .play, .close { width: max(44px, 3.76cqw); font-size: 20px; }
+  .play:not(.running) :global(svg:first-child) { margin-left: 3px; }
+  .play.running :global(svg:first-child), .play:not(.running) :global(svg:last-child) { display: none; }
+  .tab, .restart {
+    padding: 0 clamp(16px, 1.65cqw, 22px); font-size: clamp(14px, 1.43cqw, 18px);
+    font-weight: 570; letter-spacing: -.018em; white-space: nowrap;
+  }
+  .close { margin-left: auto; }
+  .screen:has(.drawer-open)::before { background: linear-gradient(0deg, #060709fa 14%, #060709d9 40%, transparent 92%); }
+  .drawer-open :is(.play, .transport) { display: none; }
+  .drawers > div {
+    display: flex; align-items: center; gap: clamp(10px, 1.35cqw, 18px);
+    padding: 24px 6px 8px; min-height: 144px; overflow-x: auto; scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    transition: opacity 200ms var(--out), transform 200ms var(--out);
+  }
+  @starting-style {
+    .drawers > div:not([hidden]) { opacity: 0; transform: translateY(12px); }
+  }
+  #info { justify-content: space-between; }
+  #info strong { font-size: clamp(21px, 2.5cqw, 32px); line-height: 1.2; letter-spacing: -.028em; }
+  #info p { color: #ddd; margin-top: 7px; font-size: max(14px, 1.45cqw); line-height: 1.4; }
+  .restart { gap: 8px; }
+  #chapters { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .chapter {
+    background: #ffffff1c; padding: 21px 10px; border-radius: 15px;
+    font-size: max(15px, 1.5cqw); letter-spacing: -.015em; font-weight: 600;
+  }
+  .chapter span { display: block; margin-top: 6px; opacity: .76; font-size: .84em; font-weight: 500; }
+  #resume { --card-width: max(155px, calc((100% - 4 * clamp(10px, 1.35cqw, 18px)) / 5)); }
+  @media (hover: hover) and (pointer: fine) {
+    .tool[aria-expanded=false]:hover, .tab[aria-expanded=false]:hover, .play.running:hover,
+    .choice[aria-pressed=false]:hover, .dual:enabled:hover, .chapter:not([aria-current=true]):hover, .close:hover {
+      background: #ffffff4a;
+    }
+    .sync:hover { opacity: 1; }
+  }
+  @container (max-width: 1050px) {
+    .screen { min-height: 482px; }
+    .menu { bottom: calc(100% + 9px); }
+    .seeker { height: 52px; margin: 0 0 4px; }
+    .console { bottom: 21px; }
+  }
+  @container (max-width: 850px) {
+    .menu { width: 245px; }
+    #chapters { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .chapter { padding-block: 12px; border-radius: 12px; }
+    .title-logo { height: 69px; }
+  }
+  @container (max-width: 619px) {
+    [data-initial] #audio { display: none; }
+  }
+  @container (max-width: 560px) {
+    .screen { min-height: 465px; aspect-ratio: .92; max-height: 535px; }
+    .still[data-id="3"] { object-position: 28% 50%; }
+    .spill { opacity: .15; filter: blur(44px); }
+    .title-logo { height: 70px; width: 46%; }
+    .topline { gap: 6px; }
+    .tools { gap: 5px; }
+    .tool { width: 44px; height: 44px; }
+    .tabbar { gap: 5px; }
+    .tab { min-width: 44px; padding: 0 12px; font-size: 13px; }
+    .play, .close { position: absolute; right: 0; top: 0; }
+    .play:not(.running) { color: #fff; background: #08090b80; }
+    .play.running, .close { background: #08090ba8; }
+    .console:has(:is(#subtitles, #speed):not([hidden])) .play { visibility: hidden; }
+    .topline:has(.menu:not([hidden])) .title-logo { height: 44px; }
+    .menu { width: 226px; }
+    .dual { padding-inline: 9px; gap: 7px; }
+    .menu-title { margin-bottom: 0; }
+    .menu:has(.dual) { bottom: calc(100% + 5px); }
+    #info { align-items: start; flex-direction: column; gap: 16px; }
+    .console { inset-block: 17px; display: flex; flex-direction: column; justify-content: flex-end; }
+    #chapters { grid-template-columns: repeat(2, 1fr); }
+    .chapter { font-size: 14px; }
+    .drawers > div { padding-top: 14px; }
+    .screen:has(.drawer-open)::before { background: linear-gradient(0deg, #060709 0%, #060709ca 66%, transparent 98%); }
+    .seeker { margin-top: 2px; }
+  }
+  @container (max-width: 425px) {
+    .tab { flex-grow: 1; }
+  }
+  @container (max-width: 350px) {
+    .title-logo { width: calc(100% - 152px); }
+    .tab { padding-inline: 8px; font-size: 12px; }
+    .tabbar { gap: 4px; }
+  }
+</style>

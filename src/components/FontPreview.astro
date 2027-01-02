@@ -36,8 +36,7 @@ export const CANDIDATES: Candidate[] = [
   { id: 'archivo', name: 'Archivo', axes: 'wdth,wght@62..125,100..900', note: 'Sturdy grotesque. Excellent tight headlines.' },
 ];
 
-const SYSTEM_STACK =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const SYSTEM_STACK = '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif';
 
 const href =
   'https://fonts.googleapis.com/css2?' +
@@ -45,9 +44,7 @@ const href =
   '&display=swap';
 
 const options = [
-  // The control, not the default. The site ships Manrope now, so picking this
-  // is asking "what did it look like before a typeface was chosen".
-  { id: 'system', name: 'System', stack: SYSTEM_STACK, note: 'The old stack: SF Pro on Apple, Segoe on Windows.' },
+  { id: 'system', name: 'System', stack: SYSTEM_STACK, note: 'Site default: SF Pro on Apple, Segoe UI on Windows.' },
   ...CANDIDATES.map((c) => ({
     id: c.id,
     name: c.name,
@@ -192,8 +189,6 @@ const options = [
 
     const apply = (opt) => {
       current = opt;
-      // Every option sets the property outright. Clearing it would fall back to
-      // the stylesheet, which is Manrope — so "System" would show Manrope.
       root.style.setProperty('--font', opt.stack);
       localStorage.setItem(KEY, opt.id);
       label.textContent = opt.name;

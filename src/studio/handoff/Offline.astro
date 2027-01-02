@@ -1,0 +1,197 @@
+---
+import { Icon } from 'astro-icon/components';
+import { DOCS_URL } from '../../data/site';
+import { media } from '../media';
+import Device from './Device.astro';
+import AppChrome from './AppChrome.astro';
+
+const movies = [12, 10, 14, 6, 20, 16, 25, 1, 7].map(id => media[id]);
+const local = [12, 14, 16, 25, 7];
+const feature = media[6];
+const Title = Astro.params.topic ? 'h1' : 'h2';
+---
+<section class="offline" id="offline" aria-labelledby="offline-title">
+  <div class="handoff-line">
+    <div class="content">
+      <Title id="offline-title">Watch offline.</Title>
+      <p>Download movies and episodes on iPhone, iPad and Mac.</p>
+      <button type="button" role="switch" aria-checked="false" aria-controls="downloads" aria-label="Preview Offline Mode on iPhone">
+        Offline Mode <span></span>
+      </button>
+      <a class="learn" href={`${DOCS_URL}/downloads/`}>About downloads <Icon name="ph:caret-right-bold" aria-hidden="true" /></a>
+    </div>
+
+    <div class="phones" id="downloads" data-handoff-product role="img" aria-label="Plozz Home and Movies on iPhone. Offline Mode filters Movies to downloaded titles.">
+      <div class="back" aria-hidden="true">
+        <Device kind="iphone">
+          <AppChrome kind="iphone" />
+          <img class="art" src={feature.thumb} alt="" loading="lazy" />
+          <div class="fade"></div>
+          <div class="feature">
+            <img src={feature.logo} alt="" loading="lazy" />
+            <span>{feature.genres.join(' · ')}</span>
+            <div class="actions"><span><Icon name="ph:play-fill" /> Play</span><Icon name="ph:bookmark-simple" /></div>
+          </div>
+          <div class="watch">
+            Watchlist
+            <div>{[14, 8, 10].map(id => <img src={media[id].thumb} alt="" loading="lazy" />)}</div>
+          </div>
+        </Device>
+      </div>
+      <div class="front" aria-hidden="true">
+        <Device kind="iphone">
+          <AppChrome kind="iphone" library />
+          <div class="browser">
+            <div class="heading">
+              <span><Icon name="ph:caret-left-bold" /></span>
+              Movies
+            </div>
+            <div class="filters"><span>Browse</span> Recommended <span>Collections</span></div>
+            <div class="sort">
+              <span><Icon name="ph:sort-ascending" />Sort: Date Added</span>
+              <span><Icon name="ph:sliders-horizontal" />Filter</span>
+            </div>
+            <div class="notice"><Icon name="ph:wifi-slash-bold" />Offline Mode</div>
+            <div class="covers">
+              {movies.map((movie, index) => {
+                const saved = local.indexOf(movie.id);
+                return (
+                  <div class="card" data-local={saved >= 0 || undefined}
+                    style={{ '--x': index % 3, '--y': Math.floor(index / 3), '--saved-x': saved % 3, '--saved-y': Math.floor(saved / 3) }}>
+                    <img src={movie.posterSmall} alt="" loading="lazy" />
+                    <span>{movie.title}</span>
+                    <small>{movie.year}</small>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Device>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const offline = document.querySelector<HTMLButtonElement>('[aria-controls="downloads"]')!;
+  offline.addEventListener('click', () => {
+    offline.setAttribute('aria-checked', String(offline.getAttribute('aria-checked') !== 'true'));
+  });
+</script>
+
+<style>
+  .offline { padding-block: var(--chapter); }
+  .handoff-line {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    align-items: center;
+    gap: 9%;
+  }
+  .content { grid-column: 2; grid-row: 1; }
+  .content p { max-width: 22rem; text-wrap: pretty; margin-block: 1.1rem 1.9rem; }
+  .content button {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    min-height: 44px;
+    font-size: 1.12rem;
+    font-weight: 570;
+    letter-spacing: -.017em;
+    color: inherit;
+  }
+  .content button span {
+    position: relative;
+    display: block;
+    width: 54px;
+    height: 32px;
+    border-radius: 100vw;
+    background: #86868b;
+    transition: background .21s ease;
+  }
+  .content button span::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 100vw;
+    background: white;
+    box-shadow: 0 1px 4px #0003, 0 2px 1px #0001;
+    transition: transform .26s var(--ease);
+  }
+  .content button[aria-checked="true"] span { background: #168144; }
+  .content button[aria-checked="true"] span::before { transform: translateX(22px); }
+  .learn { margin-top: .92rem; }
+  .phones {
+    position: relative;
+    width: min(100%,32rem);
+    margin-left: auto;
+    aspect-ratio: .91;
+    pointer-events: none;
+    user-select: none;
+    color: #fafafa;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    line-height: 1.2;
+  }
+  .phones > div { position: absolute; filter: drop-shadow(.52rem 1.2rem 1.16rem #0c102126); }
+  .back { width: 46.5%; left: 5%; top: 2%; transform: rotate(-10deg); }
+  .front { width: 49.4%; right: 6%; bottom: 0; transform: rotate(7deg); }
+  .art { position: absolute; width: 100%; height: 65%; object-fit: cover; object-position: 14% 50%; }
+  .fade { position: absolute; inset: 0 0 35%; background: linear-gradient(0deg, #0a0a0b, transparent 39%,transparent 87%,#0007); }
+  .feature { position: absolute; top: 53.5%; width: 100%; text-align: center; }
+  .feature img { width: 78%; margin: 0 auto 3.8cqw 7%; }
+  .feature > span { display: block; font-size: 3.45cqw; font-weight: 500; }
+  .actions { display: flex; align-items: center; justify-content: center; gap: 4cqw; margin-top: 7.6cqw; font-size: 4.6cqw; }
+  .actions span { display: flex; gap: 2cqw; align-items: center; background: white; color: #111; border-radius: 15cqw; padding: 3.2cqw 9cqw; font-weight: 600; }
+  .actions :global(svg) { width: 1.1em; }
+  .actions > :global(svg) { box-sizing: content-box; padding: 3.3cqw; background: #17171a; border: .25cqw solid #fff3; border-radius: 50%; }
+  .watch { position: absolute; top: 78%; left: 5cqw; font-size: 5cqw; font-weight: 600; letter-spacing: -.02em; }
+  .watch div { display: flex; gap: 3cqw; margin-top: 3cqw; }
+  .watch img { width: 35cqw; border-radius: 2cqw; }
+  .browser { position: absolute; inset: 0; padding: 15cqw 5cqw 0; background: #020203; font-size: 3.5cqw; }
+  .heading { position: relative; display: grid; place-items: center; height: 11cqw; font-size: 4.4cqw; font-weight: 600; }
+  .heading span { position: absolute; inset: 0 auto 0 -.8cqw; display: grid; place-items: center; width: 11cqw; background: #1d1d1f; border-radius: 50%; }
+  .heading :global(svg) { width: 5cqw; }
+  .filters, .sort, .sort span, .notice { display: flex; align-items: center; }
+  .filters { margin-block: 5cqw 6cqw; color: #aaa; justify-content: space-between; }
+  .filters span:first-child { color: white; padding: 2.9cqw 4.7cqw; background: #1b1b1d; border-radius: 15cqw; }
+  .sort { gap: 8cqw; }
+  .sort span, .notice { gap: 1.6cqw; }
+  .sort :global(svg), .notice :global(svg) { width: 5cqw; height: 5cqw; }
+  .notice {
+    position: absolute;
+    inset: auto 5cqw;
+    top: 45.8cqw;
+    border-radius: 8cqw;
+    padding: 2.35cqw 3.8cqw;
+    color: #eee;
+    background: #262629;
+    font-size: 3.46cqw;
+    opacity: 0;
+    transition: opacity .18s;
+  }
+  .covers { position: relative; margin-top: 6cqw; }
+  .card {
+    position: absolute;
+    width: 27.8cqw;
+    transform: translate(calc(var(--x) * 31cqw),calc(var(--y) * 54.35cqw));
+    transition: transform .46s var(--ease), opacity .2s;
+  }
+  .card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 2.5cqw; }
+  .card span, .card small { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .card span { margin-top: 1.46cqw; font-size: 3.05cqw; font-weight: 560; }
+  .card small { font-size: 2.75cqw; margin-top: .48cqw; color: #a9a9ae; }
+  .handoff-line:has([aria-checked=true]) .card:not([data-local]) { opacity: 0; }
+  .handoff-line:has([aria-checked=true]) .card[data-local] { transform: translate(calc(var(--saved-x) * 31cqw),calc(var(--saved-y) * 54.35cqw)); }
+  .handoff-line:has([aria-checked=true]) .notice { opacity: 1; }
+  .handoff-line:has([aria-checked=true]) .sort { visibility: hidden; }
+  @media (max-width: 51rem) {
+    .handoff-line { grid-template-columns: 1fr 1fr; gap: 7%; }
+  }
+  @media (max-width: 42rem) {
+    .handoff-line { display: flex; flex-direction: column; align-items: flex-start; gap: 2.2rem; }
+    .content p { margin-block: .84rem 1.2rem; }
+    .learn { margin-top: .3rem; }
+    .phones { width: min(97%,23rem); margin-inline: auto; }
+  }
+</style>

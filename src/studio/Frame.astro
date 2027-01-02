@@ -1,0 +1,68 @@
+---
+import { WORDMARK_PATH } from '../data/brand';
+
+interface Props {
+  title?: string;
+  theme?: 'light' | 'dark';
+}
+const { title = 'Plozz — Free, open-source media player', theme = 'dark' } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={WORDMARK_PATH} />
+    <link rel="stylesheet" href="/design.css" />
+    <style is:inline>
+      :root{color-scheme:dark}
+      :root[data-theme=light]{color-scheme:light}
+      :where(*, *::before, *::after){box-sizing:border-box}
+      :where(body,h1,h2,h3,h4,p,figure,ul,ol,fieldset){margin:0;padding:0}
+      :where(body){font-family:var(--font);-webkit-font-smoothing:antialiased}
+      :where(img,video,svg){display:block;max-width:100%}
+      :where(a){color:inherit;text-decoration:none}
+      :where(button,input,select,textarea){color:inherit;font:inherit}
+      :where(button){background:none;border:0;padding:0}
+      :where(summary,button){cursor:pointer}
+      :where(:focus-visible){outline:2px solid CanvasText;outline-offset:4px}
+      .primary-action{background:var(--primary-fill);color:var(--primary-text)}
+      [data-theme=light] .primary-action{box-shadow:0 0 0 1px #0002,0 2px 5px #0000000d}
+      .primary-action:hover{background:#efeff0}
+      [hidden]{display:none!important}
+      @media(prefers-reduced-motion:reduce){
+        *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+      }
+    </style>
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-site-menu]')) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+        toggle.addEventListener('click', () => {
+          const open = toggle.ariaExpanded !== 'true';
+          toggle.ariaExpanded = String(open);
+          if (open) menu.querySelector('a')?.focus({ preventScroll: true });
+        });
+        const dismiss = (event: Event) => {
+          const target = event.target;
+          if (target instanceof Node && !toggle.contains(target) && !menu.contains(target)) {
+            toggle.ariaExpanded = 'false';
+          }
+        };
+        document.addEventListener('click', dismiss);
+        document.addEventListener('focusin', dismiss);
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && toggle.ariaExpanded === 'true') {
+            toggle.ariaExpanded = 'false';
+            toggle.focus({ preventScroll: true });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

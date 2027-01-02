@@ -1,0 +1,299 @@
+---
+import { existsSync } from 'node:fs';
+import { Icon } from 'astro-icon/components';
+import { WORDMARK_PATH } from '../data/brand';
+import Frame from './Frame.astro';
+import { designs } from './designs';
+import LibraryTour, { hasTour } from './LibraryTour.astro';
+
+const { left, right } = Astro.params;
+const comparing = Boolean(left && right);
+if (comparing && ![left, right].every(value => designs.some(({ id }) => id === value))) {
+  return new Response('Unknown design', { status: 404 });
+}
+const previews = designs.map(design => {
+  const path = `/.build/studio/previews/${design.id}`;
+  return {
+    ...design,
+    poster: existsSync(`.${path}.webp`) ? `${path}.webp` : undefined,
+    clip: existsSync(`.${path}.mp4`) ? `${path}.mp4` : undefined,
+  };
+});
+---
+<Frame title={comparing ? `Plozz · ${left} / ${right}` : 'Plozz · Design studio'}>
+  <header>
+    <a class="logo" href="/studio/" aria-label="Plozz design studio"><img src={WORDMARK_PATH} alt="Plozz" /><span>Studio</span></a>
+    <nav aria-label="Review mode">
+      <a href="/studio/" aria-current={!comparing ? 'page' : undefined}><Icon name="ph:grid-four" /> Gallery</a>
+      <a href="/studio/compare/grok/handoff/" id="split" aria-current={comparing ? 'page' : undefined}><Icon name="ph:columns" />Compare</a>
+    </nav>
+    <div class="tools">
+      {hasTour && !comparing && <button type="button" id="show-film" aria-label="Library tour" aria-haspopup="dialog"><Icon name="ph:play-fill" /><span>Library tour</span></button>}
+      <label hidden={!comparing} id="size"><span class="sr-only">Preview size</span>
+        <select>
+          <option value="1280">Desktop</option>
+          <option value="820">Tablet</option>
+          <option value="390">Phone</option>
+          <option value="0">Actual size</option>
+        </select>
+        <Icon name="ph:caret-down" />
+      </label>
+    </div>
+  </header>
+  <main id="gallery" hidden={comparing}>
+    <div class="heading">
+      <h1>Website designs <sup>{designs.length}</sup></h1>
+      <p>Local previews · Sample libraries</p>
+    </div>
+    <div class="wall">
+      {!comparing && previews.map(({ id, name, detail, poster, clip }, i) => (
+        <article>
+          <a href={`/studio/${id}/`} aria-label={`Open ${name}`}>
+            <div class="shot">
+              {poster ? (
+                <img src={poster} loading={i<4 ? 'eager':'lazy'} alt="" width="1280" height="850" />
+              ) : (
+                <iframe title={`Preview of ${name}`} loading="lazy" inert tabindex="-1" src={`/studio/${id}/`}></iframe>
+              )}
+              {clip && <video src={clip} muted preload="none" playsinline aria-hidden="true" tabindex="-1"></video>}
+              <span><Icon name="ph:arrow-up-right" /></span>
+            </div>
+            <div class="label"><strong>{name}</strong><span>{detail}</span></div>
+          </a>
+          {clip && <button class="preview" aria-label={`Preview ${name}`} aria-pressed="false" title="Play preview">
+            <Icon name="ph:play" /><Icon name="ph:pause-fill" />
+          </button>}
+          <a class="pair" href={`/studio/compare/${id}/${designs[i===0?1:0].id}/`} aria-label={`Compare ${name}`} title="Compare"><Icon name="ph:columns" /></a>
+        </article>
+      ))}
+    </div>
+  </main>
+  <div id="compare" hidden={!comparing}>
+    {['Left','Right'].map(side=>(
+      <section>
+        <div class="bar">
+          <label>
+            <span class="sr-only">{side} website</span>
+            <select>
+              {designs.map(({id,name})=><option value={id}>{name}</option>)}
+            </select>
+            <Icon name="ph:caret-down" />
+          </label>
+          <button class="restart" aria-label={`Reload ${side.toLowerCase()} website`} title="Reload"><Icon name="ph:arrow-clockwise" /></button>
+          <a class="direct" target="_blank" rel="noopener" aria-label={`Open ${side.toLowerCase()} website in a new tab`} title="Open in new tab"><Icon name="ph:arrow-up-right" /></a>
+        </div>
+        <div class="viewport"><iframe title={`${side} website`}></iframe></div>
+      </section>
+    ))}
+  </div>
+  {hasTour && !comparing && <dialog aria-label="Library walkthrough">
+    <div class="dialog-header">
+      <p>Plozz · Interactive prototype recording</p>
+      <form method="dialog"><button aria-label="Close"><Icon name="ph:x" /></button></form>
+    </div>
+    <LibraryTour />
+    <a class="try" href="/studio/grok/library/">Try the library <Icon name="ph:arrow-right" /></a>
+  </dialog>}
+</Frame>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('#gallery')!;
+  const compare = document.querySelector<HTMLElement>('#compare')!;
+  const size = document.querySelector<HTMLSelectElement>('#size select')!;
+  const split = document.querySelector<HTMLAnchorElement>('#split')!;
+  const film = document.querySelector<HTMLButtonElement>('#show-film');
+  const autoPreview = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+  let playing: HTMLVideoElement | undefined;
+  for (const tile of gallery.querySelectorAll('article')) {
+    const preview = tile.querySelector('video');
+    const toggle = tile.querySelector<HTMLButtonElement>('.preview');
+    if (!preview || !toggle) continue;
+    let timer = 0;
+    const stop = () => {
+      clearTimeout(timer);
+      preview.pause();
+    };
+    const play = () => {
+      clearTimeout(timer);
+      if (gallery.hidden || document.hidden) return;
+      if (playing !== preview) playing?.pause();
+      playing = preview;
+      preview.currentTime = 0;
+      preview.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        console.warn('Could not play the site preview.', error);
+        toggle.title = 'Preview unavailable. Open the website to try it.';
+        toggle.ariaLabel = toggle.title;
+      });
+    };
+    preview.onplaying = () => {
+      toggle.ariaPressed = 'true';
+      toggle.title = 'Stop preview';
+      tile.classList.add('playing');
+    };
+    preview.onpause = () => {
+      toggle.ariaPressed = 'false';
+      toggle.title = 'Play preview';
+      tile.classList.remove('playing');
+    };
+    tile.onpointerenter = event => {
+      if (event.pointerType === 'mouse' && autoPreview.matches) timer = window.setTimeout(play, 380);
+    };
+    tile.onpointerleave = event => { if (event.pointerType === 'mouse') stop(); };
+    toggle.onclick = () => preview.paused ? play() : stop();
+    autoPreview.addEventListener('change', stop);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) playing?.pause();
+  });
+  const panes = [...compare.querySelectorAll('section')].map(section=>({
+    selector:section.querySelector('select')!,
+    frame:section.querySelector('iframe')!,
+    viewport:section.querySelector<HTMLElement>('.viewport')!,
+    link:section.querySelector<HTMLAnchorElement>('.direct')!,
+    reset:section.querySelector('button')!,
+  }));
+  if (matchMedia('(width <= 720px)').matches) size.value = '390';
+  function fit(){
+    for (const {frame,viewport} of panes) {
+      if (!viewport.clientWidth) continue;
+      const width = Number(size.value) || viewport.clientWidth;
+      const scale = Math.min(1, viewport.clientWidth / width);
+      frame.style.width = `${width}px`;
+      frame.style.height = `${Math.ceil(viewport.clientHeight / scale)}px`;
+      frame.style.transform = `translateX(-50%) scale(${scale})`;
+    }
+    for (const preview of gallery.querySelectorAll('iframe')) {
+      const width = preview.parentElement!.clientWidth;
+      preview.style.transform = `scale(${width/1280})`;
+    }
+  }
+  function change() {
+    if (compare.hidden) return;
+    const [left, right] = location.pathname.split('/').filter(Boolean).slice(-2);
+    split.href = location.href;
+    document.title = `Plozz · ${left} / ${right}`;
+    panes.forEach(({frame,selector,link},i)=>{
+      selector.value = i===0 ? left : right;
+      const path = `/studio/${selector.value}/`;
+      frame.title = selector.selectedOptions[0].text;
+      if (frame.getAttribute('src') !== path) {
+        link.href = path;
+        frame.src = path;
+      }
+    });
+    fit();
+  }
+  for(const pane of panes){
+    pane.selector.onchange = () => {
+      const pair = panes.map(({ selector }) => selector.value).join('/');
+      history.pushState(null, '', `/studio/compare/${pair}/`);
+      change();
+    };
+    pane.frame.onload = () => {
+      const page = pane.frame.contentDocument;
+      if (!page || page.URL === 'about:blank') return;
+      pane.link.href = page.URL;
+      for (const link of page.links) {
+        if (link.origin !== location.origin) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
+      }
+    };
+    pane.reset.onclick = () => { pane.frame.src = `/studio/${pane.selector.value}/`; };
+  }
+  if(film){
+    const dialog=document.querySelector('dialog')!;
+    const video=dialog.querySelector('video')!;
+    film.onclick=()=>{
+      playing?.pause();
+      dialog.showModal();
+      video.currentTime=0;
+      video.play().catch(error=>{ if(error.name!=='AbortError') console.warn('Use the video controls to start the recording.',error); });
+    };
+    dialog.onclose=()=>video.pause();
+    dialog.onclick=event=>{if(event.target===dialog)dialog.close();};
+  }
+  size.onchange=fit;
+  window.addEventListener('popstate',change);
+  const observer=new ResizeObserver(fit);
+  for(const pane of panes)observer.observe(pane.viewport);
+  observer.observe(gallery);
+  change();
+</script>
+<style>
+  :global(body) {background:#101011;color:#f6f6f7;--edge:clamp(20px,4vw,68px);--border:#ffffff1c;--muted:#aaaab2}
+  .sr-only {clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  svg {width:18px;height:18px;flex-shrink:0}
+  header {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:68px;padding:0 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#101011f5;z-index:2}
+  .logo,nav,.tools,nav a,button,.bar,.bar a,.label,.heading,.dialog-header,.try {display:flex;align-items:center}
+  .logo {justify-self:start;gap:16px;min-height:44px;font-size:16px;letter-spacing:-.025em}
+  .logo span {border-left:1px solid var(--border);padding-left:16px;color:#c1c1c6}
+  .logo img {width:61px}
+  nav {gap:4px}
+  nav a,button,.bar a,.try {gap:8px;min-height:44px;justify-content:center;font-size:14px;font-weight:550}
+  nav a,button,.bar a {border-radius:40px;padding-inline:16px;color:var(--muted)}
+  nav a[aria-current=page] {background:#27272b;color:white}
+  nav a:hover,button:hover,.bar a:hover {color:white;background:#ffffff0d}
+  .tools {justify-content:flex-end}
+  #show-film {border:1px solid var(--border);color:#e2e2e5}
+  #show-film svg {width:14px}
+  main {max-width:1600px;margin-inline:auto;padding:60px var(--edge) 120px;scroll-margin-top:68px}
+  .heading {align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+  h1 {font-size:clamp(30px,3.5vw,50px);font-weight:550;letter-spacing:-.052em;line-height:1.08}
+  sup {font:500 16px/1 var(--font);color:var(--muted);vertical-align:top;letter-spacing:0}
+  .heading p,.label span {font-size:14px;color:var(--muted)}
+  .wall {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px clamp(16px,2.8vw,44px)}
+  article {position:relative;min-width:0}
+  article > a:first-child {display:block;border-radius:18px}
+  .shot {background:#18181c;aspect-ratio:1280/850;position:relative;overflow:hidden;border-radius:16px;isolation:isolate}
+  .shot::after {content:'';position:absolute;inset:0;border:1px solid var(--border);border-radius:inherit;pointer-events:none}
+  .shot img {width:100%;height:100%;object-fit:cover;object-position:center top;transition:scale .4s cubic-bezier(.2,.75,.2,1)}
+  .shot video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .22s}
+  .playing .shot video {opacity:1}
+  .shot span {position:absolute;right:14px;top:14px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#151518e0;color:white;opacity:0;transition:opacity .15s}
+  .shot iframe {width:1280px;height:850px;max-width:none;transform-origin:top left;pointer-events:none}
+  article > a:first-child:is(:hover,:focus-visible) .shot span {opacity:1}
+  article > a:first-child:is(:hover,:focus-visible) .shot img {scale:1.016}
+  .label {gap:12px;min-height:52px;padding-right:90px}
+  .label strong {font-size:19px;letter-spacing:-.035em;font-weight:600}
+  .pair,.preview {display:grid;place-items:center;position:absolute;right:0;bottom:4px;border-radius:50%;width:44px;height:44px;color:var(--muted);padding:0}
+  .preview {right:44px}
+  article:not(.playing) .preview svg:last-child,.playing .preview svg:first-child {display:none}
+  .pair:hover,.preview:hover,.preview[aria-pressed=true] {color:white;background:#ffffff12}
+  #compare {height:calc(100dvh - 68px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--border);gap:1px}
+  section {display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;background:#101011}
+  .bar {gap:4px;padding:6px 14px;border-bottom:1px solid var(--border)}
+  .bar button,.bar a {padding:0;width:44px}
+  label {position:relative;display:flex;align-items:center}
+  .bar label {margin-right:auto}
+  label svg {width:14px;height:14px;position:absolute;right:12px;pointer-events:none}
+  select {appearance:none;outline-offset:0;background:transparent;border:none;font-size:14px;font-weight:550;min-height:44px;padding:0 34px 0 12px;cursor:pointer;border-radius:12px}
+  select:hover {background:#ffffff0a}
+  .viewport {min-height:0;overflow:hidden;position:relative;background:#070708}
+  iframe {display:block;border:0}
+  .viewport iframe {position:absolute;left:50%;top:0;transform-origin:top center}
+  dialog {border:none;border-radius:20px;background:#171719;color:#eee;margin:auto;padding:0;width:min(1150px,94vw);max-height:95dvh}
+  dialog::backdrop {background:#000c;backdrop-filter:blur(16px)}
+  dialog :global(video) {width:100%;max-height:calc(95dvh - 124px);display:block;aspect-ratio:auto 2;background:#090909}
+  .dialog-header {font-size:14px;color:#eee;padding:8px 10px 8px 22px;justify-content:space-between}
+  .try {min-height:60px}
+  @media(width<720px){
+    header{display:flex;justify-content:space-between;padding-inline:14px;min-height:60px}
+    .logo img{width:48px}
+    .logo span,#show-film span,nav svg {display:none}
+    nav a,button{padding-inline:12px;font-size:13px}
+    #show-film{width:44px}
+    select{font-size:13px;padding:0 22px 0 6px}
+    label svg{right:4px}
+    .tools label{max-width:85px}
+    main{padding-block:36px 80px}
+    .wall{grid-template-columns:minmax(0,1fr);row-gap:22px}
+    .label span{font-size:12px}
+    .heading{gap:10px;margin-bottom:24px}
+    #compare{height:calc(100dvh - 60px);grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+    .bar{padding:0 12px}
+  }
+  @media(width<400px){.label{gap:4px;flex-direction:column;justify-content:center;align-items:start;min-height:62px}}
+</style>

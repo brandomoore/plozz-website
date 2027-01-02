@@ -1,0 +1,169 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { DeviceKind } from './Device.astro';
+
+interface Props {
+  kind: DeviceKind;
+  library?: boolean;
+}
+const { kind, library } = Astro.props;
+const sidebar = [
+  ['house-fill', 'Home'], ['magnifying-glass-bold', 'Search'], ['bookmark-simple', 'Watchlist'],
+  ['film-slate', 'Movies'], ['monitor', 'TV Shows'], ['broadcast-bold', 'Live TV'],
+  ['music-notes-fill', 'Music'], ['arrow-circle-down-fill', 'Downloads'],
+];
+const tvRail = ['magnifying-glass-bold', 'house-fill', 'broadcast-bold', 'stack-fill', 'film-slate', 'squares-four-fill', 'gear-six-fill'];
+---
+<div class:list={['chrome', kind]} aria-hidden="true">
+  {kind === 'tv' && (
+    <div class="symbols">
+      <span class="avatar">🍿</span>
+      {tvRail.map(name => <span><Icon name={`ph:${name}`} /></span>)}
+    </div>
+  )}
+  {kind === 'mac' && (
+    <div class="sidebar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      {sidebar.map(([name, label]) => <span><Icon name={`ph:${name}`} />{label}</span>)}
+      <span><b>🍿</b> Me <Icon name="ph:gear-six" /></span>
+    </div>
+  )}
+  {(kind === 'ipad' || kind === 'iphone') && (
+    <>
+      <div class="status">
+        {kind === 'ipad' ? '9:41 AM' : '9:41'}
+        <span>
+          {kind === 'iphone' && <Icon name="ph:cell-signal-full-fill" />}
+          <Icon name="ph:wifi-high-bold" />
+          <Icon name="ph:battery-full-fill" />
+        </span>
+      </div>
+      {!library && <span class="avatar">🍿</span>}
+      <div class="tabs">
+        <span><Icon name="ph:house-fill" />Home</span>
+        <span><Icon name="ph:broadcast-bold" />Live TV</span>
+        <span><Icon name="ph:arrow-circle-down-fill" />Downloads</span>
+        <span><Icon name="ph:magnifying-glass-bold" /></span>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .chrome {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    line-height: 1;
+    font-weight: 500;
+    color: #fafafa;
+  }
+  .chrome :global(svg) { width: 1em; height: 1em; flex: none; }
+  .avatar { display: grid; place-items: center; border-radius: 50%; background: #47484ac9; }
+  .symbols {
+    position: absolute;
+    left: 1.5cqw;
+    top: 2.2cqw;
+    display: grid;
+    justify-items: center;
+    gap: .64cqw;
+    font-size: 1.65cqw;
+  }
+  .symbols span { display: grid; width: 3.5cqw; aspect-ratio: 1; place-items: center; border-radius: 50%; }
+  .symbols .avatar { width: 2.52cqw; margin: .47cqw auto .9cqw; font-size: 1.52cqw; }
+  .symbols span:nth-child(3) { background: #ffffff38; }
+  .sidebar {
+    width: 16%;
+    height: 100%;
+    padding: 1.1cqw .72cqw;
+    display: flex;
+    flex-direction: column;
+    color: #ededef;
+    background: #121214;
+    font-size: 1.17cqw;
+    border-right: .075cqw solid #ffffff1f;
+  }
+  .lights { display: flex; gap: .58cqw; padding: .3cqw 0 1.65cqw .67cqw; }
+  .lights i { width: 1.08cqw; aspect-ratio: 1; border-radius: 50%; background: #ff6159; }
+  .lights i:nth-child(2) { background: #ffbd44; }
+  .lights i:last-child { background: #27c840; }
+  .sidebar span {
+    display: flex;
+    gap: .6cqw;
+    align-items: center;
+    padding: .68cqw .55cqw;
+    border-radius: .65cqw;
+  }
+  .sidebar span:nth-child(2) { background: #414143; }
+  .sidebar span:last-child { margin-top: auto; border-top: .08cqw solid #fff1; border-radius: 0; padding-bottom: 0; }
+  .sidebar span:last-child :global(svg) { margin-left: auto; }
+  .sidebar :global(svg) { font-size: 1.36cqw; }
+
+  .status {
+    position: absolute;
+    width: 100%;
+    top: 1.05cqw;
+    padding: 0 2.5cqw;
+    font-size: 1.6cqw;
+    font-weight: 600;
+    text-shadow: 0 .05em .22em #0008;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .status span { display: flex; align-items: center; gap: .28em; }
+  .status :global(svg) { font-size: 1.18em; }
+  .status :global(svg:last-child) { font-size: 1.5em; }
+  .ipad .avatar, .iphone .avatar {
+    position: absolute;
+    right: 1.75cqw;
+    top: 3.8cqw;
+    width: 4cqw;
+    aspect-ratio: 1;
+    font-size: 2cqw;
+    box-shadow: inset 0 .05em .05em #fff4;
+  }
+  .tabs {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    border-radius: 30cqw;
+    background: #202024ae;
+    box-shadow: inset 0 .06em .09em #fff5,0 .1em .8em #0003;
+    backdrop-filter: blur(1.8cqw);
+  }
+  .tabs span { display: flex; align-items: center; justify-content: center; }
+  .tabs span:first-child { color: white; background: #ffffff2a; border-radius: 20cqw; }
+  .ipad .tabs {
+    top: 3.62cqw;
+    padding: .45cqw;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.75cqw;
+  }
+  .ipad .tabs span { padding: .8cqw 1.45cqw; white-space: nowrap; }
+  .ipad .tabs span:not(:last-child) :global(svg) { display: none; }
+  .iphone .status { padding: 0 8.3cqw 0 12.2cqw; top: 3.3cqw; font-size: 4.08cqw; }
+  .iphone .avatar { top: 14.1cqw; right: 4cqw; width: 10.6cqw; font-size: 5.6cqw; }
+  .iphone .tabs {
+    left: 4.8cqw;
+    bottom: 5.3cqw;
+    width: 72.5cqw;
+    padding: 1.3cqw;
+    height: 15.4cqw;
+    font-size: 2.55cqw;
+    background: #242424c9;
+  }
+  .iphone .tabs span { flex: 1; flex-direction: column; height: 100%; gap: .7cqw; }
+  .iphone .tabs :global(svg) { font-size: 6.6cqw; }
+  .iphone .tabs span:last-child {
+    position: absolute;
+    right: -18cqw;
+    width: 15.4cqw;
+    border-radius: 50%;
+    background: #252528ed;
+    box-shadow: inherit;
+  }
+</style>

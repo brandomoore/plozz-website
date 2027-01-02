@@ -1,0 +1,132 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+import Device from './Device.astro';
+import Console from './Console.astro';
+
+const channels = [13, 27, 44, 15].map(id => media[id]);
+---
+<section class="live" id="live" aria-labelledby="live-title">
+  <div class="handoff-line">
+    <h2 id="live-title">Live TV in Multiview.</h2>
+    <p>Watch up to four channels and choose which one you hear.</p>
+    <a class="learn" href="/live-tv/">Explore Live TV <Icon name="ph:caret-right-bold" aria-hidden="true" /></a>
+    <div class="big-screen" data-handoff-product>
+      <Device kind="tv">
+        <div class="channels" data-channels role="group" aria-label="Preview Multiview audio selection. This demo is silent.">
+          {channels.map((title, i) => (
+            <button type="button" aria-pressed={String(i === 0)} aria-label={`Select audio for ${title.title}`}>
+              <img class="still" src={title.thumb} alt="" loading="lazy" />
+              <img class="logo" src={title.logo} alt="" loading="lazy" />
+              <span>
+                <Icon name="ph:speaker-high-fill" aria-hidden="true" />
+                <Icon name="ph:speaker-slash-fill" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </Device>
+      <div class="accessories"><Console /></div>
+    </div>
+    <small>Use channels from your library or IPTV. Provider stream limits apply.</small>
+  </div>
+</section>
+
+<script>
+  const channels = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-channels] button'));
+  for (const [index, channel] of channels.entries()) {
+    channel.addEventListener('click', () => {
+      for (const button of channels) button.setAttribute('aria-pressed', String(button === channel));
+    });
+    channel.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      // In this two-by-two layout the low bit is the column and the next bit is the row.
+      const next = channels[index ^ (['ArrowRight', 'ArrowLeft'].includes(event.key) ? 1 : 2)];
+      next.focus();
+      next.click();
+    });
+  }
+</script>
+
+<style>
+  .live {
+    background: #09090b;
+    color: white;
+    text-align: center;
+    padding-block: var(--chapter) calc(var(--chapter) * .72);
+  }
+  .live p { color: #c2c2c8; margin-block: .92rem .5rem; }
+  .big-screen {
+    position: relative;
+    width: min(86%, 56rem);
+    margin: clamp(2.35rem,3.8vw,3.35rem) auto 0;
+    padding-bottom: 9%;
+  }
+  .accessories { position: absolute; bottom: 3.3%; left: -12.2%; width: 19%; pointer-events: none; }
+  .channels {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(2,1fr);
+    gap: .48cqw;
+    padding: .45cqw;
+    background: #060606;
+  }
+  .channels button { position: relative; overflow: hidden; border-radius: 1.25cqw; text-align: left; isolation: isolate; }
+  .channels button::before, .channels button::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    border-radius: inherit;
+  }
+  .channels button::before {
+    background: linear-gradient(0deg,#000a,transparent 53%);
+    z-index: -1;
+  }
+  .channels button::after { box-shadow: inset 0 0 0 .37cqw transparent; transition: box-shadow .21s; }
+  .channels button[aria-pressed=true]::after { box-shadow: inset 0 0 0 .38cqw white; }
+  .channels button:focus-visible { outline: max(2px,.38cqw) solid white; outline-offset: -.85cqw; }
+  .still { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .logo {
+    position: absolute;
+    left: 2.25cqw;
+    bottom: 2.2cqw;
+    width: 20cqw;
+    height: 6.5cqw;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+  .channels span {
+    display: grid;
+    place-items: center;
+    width: max(23px, 4.4cqw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    position: absolute;
+    top: 1.6cqw;
+    right: 1.55cqw;
+    color: white;
+    background: #1010129e;
+    backdrop-filter: blur(1cqw);
+    transition: transform .2s var(--ease),background .17s,color .17s;
+  }
+  .channels button[aria-pressed=true] span { color: #111; background: white; }
+  .channels span :global(svg) { width: 53%; height: 53%; }
+  .channels [aria-pressed=true] :global(svg:last-child), .channels [aria-pressed=false] :global(svg:first-child) { display: none; }
+  @media (hover: hover) {
+    .channels button:hover span { transform: scale(1.11); }
+  }
+  .channels button:active span { transform: scale(.92); }
+  small { display: block; color: #aaaab0; font-size: .95rem; line-height: 1.45; letter-spacing: -.014em; text-wrap: balance; }
+  @media (max-width: 42rem) {
+    .live { text-align: left; }
+    .big-screen { width: 106%; margin-inline: -3%; padding-bottom: 23%; }
+    .accessories { width: 24%; bottom: 3.2%; left: .2%; }
+    .channels button:nth-child(3) .logo { left: 7.6cqw; }
+    .channels button[aria-pressed=true]::after { box-shadow: inset 0 0 0 2px white; }
+    .channels button:focus-visible { outline-offset: -4px; }
+    small { text-wrap: pretty; }
+  }
+</style>

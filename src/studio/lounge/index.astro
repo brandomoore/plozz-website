@@ -1,0 +1,433 @@
+---
+import { Icon } from 'astro-icon/components';
+import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../../data/site';
+import Actions from '../Actions.astro';
+import Frame from '../Frame.astro';
+import { media } from '../media';
+import { navigation } from '../navigation';
+import Showcase from './Showcase.astro';
+import Dialogs from './Dialogs.astro';
+import Player from './Player.astro';
+import { viewers } from './library';
+
+const links = [
+  { icon: 'broadcast-bold', label: 'Live TV', detail: 'Watch up to four of your channels at once.', href: '/live-tv/' },
+  { icon: 'music-notes-fill', label: 'Music', detail: 'Follow synced lyrics from Plex, Jellyfin or Emby.', href: '/studio/lounge/music/' },
+  { icon: 'download-simple-bold', label: 'Offline', detail: 'Save movies and episodes on Mac, iPhone and iPad.', href: '/studio/lounge/offline/' },
+];
+---
+
+<Frame title="Plozz — Your media player for Apple TV, Mac, iPhone and iPad">
+  <meta slot="head" name="description" content="A free, open-source player for your own movies, music and live TV. Connect media servers, network shares and IPTV." />
+  <header class="masthead">
+    <a class="brand" href="/studio/lounge/" aria-label="Plozz home"><img src="/plozz-wordmark.svg" width="896" height="464" alt="Plozz" /></a>
+    <h1>A free player for your own media.</h1>
+    <button data-site-menu aria-label="Menu" aria-controls="site-menu" aria-expanded="false">
+      <Icon name="ph:list" /><Icon name="ph:x" />
+    </button>
+    <nav id="site-menu" aria-label="Website">
+      {navigation('lounge').map(({ label, href }) => <a href={href}>{label}</a>)}
+      <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+    </nav>
+    <Actions compact />
+  </header>
+  <main class="lounge-main">
+    <Showcase />
+    <section class="sources measure" id="features" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">One Home for every source.</h2>
+      <nav aria-label="Supported sources">
+        <a href="/jellyfin/"><img src="/providers/jellyfin.svg" alt="Jellyfin" /></a>
+        <a href="/plex/"><img src="/providers/plex.svg" alt="Plex" /></a>
+        <a href="/emby/"><img src="/providers/emby.png" alt="Emby" /></a>
+        <a href="/silo/"><img src="/providers/silo.svg" alt="" />Silo</a>
+        <a href="/network-shares/" aria-label="NAS and network shares"><Icon name="ph:hard-drives-fill" aria-hidden="true" />NAS</a>
+        <a href="/live-tv/"><Icon name="ph:broadcast-bold" aria-hidden="true" />IPTV</a>
+      </nav>
+    </section>
+
+    <section class="playback measure" id="playback" aria-labelledby="playback-heading">
+      <div class="intro">
+        <h2 id="playback-heading">4K straight from your NAS.</h2>
+        <div>
+          <p>Play Blu-ray remuxes without a media server.</p>
+          <a class="more" href="/formats/">Supported formats <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+        </div>
+      </div>
+      <Player initial={16} />
+    </section>
+
+    <section class="sync measure" id="watchlist" aria-labelledby="sync-heading">
+      <div class="selection">
+        <h2 id="sync-heading">Your Watchlist,<br /> on every screen.</h2>
+        <p>iCloud can sync your saved titles, profiles and Home layout.</p>
+        <div class="picks" role="group" aria-label="Add or remove titles from the preview Watchlist">
+          {[4, 0, 3].map(id => (
+            <button data-save={id} aria-label={`Add ${media[id].title} to Watchlist`} aria-pressed="false">
+              <img src={media[id].posterSmall} alt="" loading="lazy" width="320" height="480" />
+              <span>
+                <Icon name="ph:bookmark-simple-bold" aria-hidden="true" />
+                <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="phone" data-screen role="group" aria-label="iPhone Watchlist preview">
+        <div class="glass">
+          <div class="status" aria-hidden="true">
+            <span>9:41</span>
+            <Icon name="ph:cell-signal-full-fill" />
+            <Icon name="ph:wifi-high-bold" />
+            <Icon name="ph:battery-full-fill" />
+          </div>
+          <div class="phone-head">
+            <strong>Watchlist</strong>
+            <button data-page="saved" aria-label="Open full Watchlist"><Icon name="ph:arrows-out-simple-bold" aria-hidden="true" /></button>
+          </div>
+          <div class="scope" role="group" aria-label="Filter iPhone Watchlist">
+            {['All', 'Movies', 'TV Shows'].map((label, i) => (
+              <button data-kind={['', 'Movie', 'Series'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+            ))}
+          </div>
+          <div class="phone-list">
+            {viewers[0].saved.map(id => (
+              <button data-details={id} aria-label={media[id].title}>
+                <img src={media[id].posterSmall} alt="" loading="lazy" width="320" height="480" />
+                <span>{media[id].title}</span>
+                <small>{media[id].year}</small>
+              </button>
+            ))}
+          </div>
+          <p class="empty" hidden>No saved titles</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="directory measure" aria-label="More features">
+      {links.map(({icon, label, detail, href}) => (
+        <a href={href}>
+          <Icon name={`ph:${icon}`} aria-hidden="true" />
+          <strong>{label}</strong>
+          <span>{detail}</span>
+          <Icon name="ph:arrow-up-right" aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+    <section class="lounge-download" id="download" aria-labelledby="download-heading">
+      <h2 id="download-heading"><img src="/plozz-wordmark.svg" width="896" height="464" alt="Get Plozz" /></h2>
+      <p>Free and open source on Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+      <Actions />
+      <small>Media isn’t included.</small>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Resources">
+      <a href={DOCS_URL}>Docs</a>
+      <a href={DISCORD_URL}>Discord</a>
+      <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </footer>
+  <Dialogs />
+  <div class="notification" role="status" aria-live="polite"></div>
+</Frame>
+
+<script>
+  import './lounge';
+</script>
+
+<style is:global>
+  :root:has(.lounge-main) {
+    --system: var(--font);
+    --lounge-sub: #b0b1b6;
+    --measure: min(83.2vw, 1420px);
+    --edge-pad: max(24px, 3.72vw);
+    --ease: cubic-bezier(.22,.72,.24,1);
+    background: #090a0b;
+    color: #f8f8f9;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+  html:has(.lounge-main):has(dialog[open]) { overflow: hidden }
+  body:has(.lounge-main) {
+    background: #090a0b;
+    color: #f8f8f9;
+    font: 500 16px/1.35 var(--font);
+    letter-spacing: normal;
+    margin: 0;
+    padding: 0;
+  }
+  body:has(.lounge-main) :is(button, summary, a) { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+  body:has(.lounge-main) .studio-actions {
+    --action-radius: 999px;
+    margin: 0;
+  }
+  body:has(.lounge-main) .studio-actions :is(summary, a) { min-height:44px; letter-spacing:normal }
+  body:has(.lounge-main) [data-save][aria-pressed="true"] svg:first-of-type,
+  body:has(.lounge-main) [data-save][aria-pressed="false"] svg:last-of-type { display:none }
+  body:has(.lounge-main) [data-save][aria-pressed="true"] svg:last-of-type { animation: lounge-saved .3s var(--ease) }
+  body:has(.lounge-main) [data-screen] { transition: filter .65s ease }
+  .warm:has(.lounge-main) [data-screen] { filter: sepia(.38) brightness(.79) saturate(1.13) }
+  .hide-progress:has(.lounge-main) :is(.position, .resume .meter, .poster-time) { display: none }
+  .hide-logos:has(.lounge-main) .tile .emblem { display: none }
+  body:has(.lounge-main) :is([data-tile="5"] .emblem, [data-logo][data-item="5"]) { filter: invert(1) }
+  body:has(.lounge-main) .notification {
+    position: fixed;
+    bottom: max(30px, 7vh);
+    left: 50%;
+    z-index: 12;
+    padding: 13px 20px;
+    border-radius: 30px;
+    color: #fff;
+    font: 550 15px/1.4 var(--system);
+    white-space: nowrap;
+    background: #242527e5;
+    backdrop-filter: blur(20px);
+    border: 1px solid #fff2;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(.96);
+    transition: opacity .19s ease, transform .28s var(--ease);
+  }
+  body:has(.lounge-main) .notification.visible { opacity: 1; transform: translate(-50%, 0) }
+  @keyframes lounge-saved { 0% { transform: scale(.65) } 50% { transform: scale(1.12) } }
+  @media (max-width:760px) {
+    :root:has(.lounge-main) { --edge-pad: clamp(16px, 5.2vw, 38px); --measure: calc(100% - var(--edge-pad) * 2) }
+  }
+</style>
+
+<style>
+  .lounge-main, .masthead, footer { margin: 0; width: 100%; max-width: none; padding: 0 }
+  .masthead, footer { display: flex; align-items: center; padding-inline: var(--edge-pad); }
+  .masthead {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    min-height: clamp(84px, 7.2vw, 122px);
+    gap: clamp(20px, 2.25vw, 40px);
+    font-size: clamp(14px, .98vw, 16px);
+    font-weight: 600;
+    letter-spacing: -.016em;
+    color: #fff;
+    text-shadow: 0 1px 8px #0005;
+  }
+  .brand { display: grid; min-height: 44px; align-items: center; flex-shrink: 0 }
+  .brand img { width: clamp(87px, 6.8vw, 117px); height: auto; filter: drop-shadow(0 1px 8px #0003) }
+  .masthead h1 { font: inherit; letter-spacing: -.012em; border-left: 1px solid #ffffff42; padding-left: 1.5em; line-height: 1.6 }
+  .masthead nav, footer nav { display: flex; align-items: center; gap: clamp(17px, 2.1vw, 38px) }
+  .masthead nav { margin-left: auto }
+  .masthead [data-site-menu] { display: none; }
+  .masthead nav a, footer a, .more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+    min-height: 44px;
+    transition: color .18s, opacity .18s;
+  }
+  nav :global(svg) { width: 1.25em; height: 1.25em }
+  .masthead :global(.studio-actions) { text-shadow: none }
+  .masthead :global(.studio-actions summary) { background: #10111354; backdrop-filter: blur(16px); border-color: #ffffff4d }
+  .masthead :global(.compact > a) { padding-inline: 19px }
+  .masthead :global(.packages) { width: min(285px, 88vw); min-width: 0 }
+  .measure { width: var(--measure); margin-inline: auto }
+  .measure h2 {
+    font-size: clamp(44px, 4.55vw, 83px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.067em;
+    text-wrap: balance;
+  }
+  .measure p, .lounge-download p {
+    color: var(--lounge-sub);
+    font-size: clamp(17px, 1.35vw, 24px);
+    letter-spacing: -.024em;
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .sources {
+    padding-block: clamp(100px, 10.5vw, 180px) clamp(105px, 12vw, 215px);
+    text-align: center;
+  }
+  .sources nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: clamp(44px, 5vw, 90px) auto 0;
+    width: min(93%, 1190px);
+    font-size: clamp(19px, 1.9vw, 35px);
+    font-weight: 650;
+    letter-spacing: -.05em;
+  }
+  .sources a {
+    min-height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .32em;
+    transition: transform .25s var(--ease), opacity .2s;
+  }
+  .sources a img { height: 1.1em; width: auto }
+  .sources a:first-child img { height: 1.48em }
+  .sources a:nth-child(2) img { height: 1.17em }
+  .sources a:nth-child(4) img { height: 1.3em; margin-inline: -.3em; }
+  .sources a :global(svg) { width: 1.21em; height: 1.21em }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 8%; margin-bottom: clamp(30px, 3.8vw, 66px); }
+  .intro h2 { max-width: 11em }
+  .intro > div { width: 34% }
+  .intro p { max-width: 21em }
+  .more { margin-top: 6px; font-size: clamp(15px, 1.1vw, 20px); letter-spacing: -.015em; font-weight: 600 }
+  .more :global(svg) { width: 1em; height: 1em; transition: transform .2s }
+  .sync { display: grid; grid-template-columns: 53% 47%; align-items: center; padding-block: clamp(110px, 11vw, 195px) }
+  .selection p { margin-top: 22px; max-width: 22em }
+  .picks { display: flex; gap: clamp(11px, 1.3vw, 25px); margin-top: clamp(36px, 4.5vw, 68px); max-width: min(90%, 630px); }
+  .picks button { position: relative; flex: 1 1 0; min-width: 0; border-radius: 1vw; transition: transform .3s var(--ease) }
+  .picks img { width: 100%; height: auto; border-radius: inherit; box-shadow: 0 10px 34px #0003 }
+  .picks span {
+    position: absolute;
+    bottom: 6%;
+    right: 8%;
+    width: clamp(32px, 3vw, 49px);
+    aspect-ratio: 1;
+    border: 1px solid #fff5;
+    background: #1314169e;
+    border-radius: 100%;
+    display: grid;
+    place-items: center;
+    font-size: clamp(16px, 1.44vw, 22px);
+    backdrop-filter: blur(12px);
+  }
+  .picks button[aria-pressed="true"] span { background: white; color: #131416 }
+  .phone {
+    --size: clamp(310px, 24.2vw, 401px);
+    width: var(--size);
+    height: calc(var(--size) * 2.035);
+    padding: 10px;
+    justify-self: center;
+    border-radius: calc(var(--size) * .151);
+    background: #060607;
+    box-shadow: 0 0 0 1px #4f5052, 0 0 0 2px #8a8b8e, 0 0 0 3.5px #494a4d, 0 0 0 4.5px #87898e, 0 30px 75px #0008;
+    font: 500 clamp(11px, .9vw, 14px)/1.2 var(--system);
+    scroll-margin: 60px;
+  }
+  .glass { background: #0e0e10; border-radius: calc(var(--size) * .13); overflow: hidden; height: 100%; padding-inline: 4.8%; }
+  .status { display: flex; align-items: center; gap: 4px; position: relative; justify-content: flex-end; padding-inline: 6%; height: 6.4%; font-size: 1.05em; }
+  .status::before { content: ''; position: absolute; width: 34%; height: 64%; border-radius: 50px; background: black; left: 33%; top: 20% }
+  .status span { margin-right: auto; font-weight: 700 }
+  .status :global(svg) { font-size: 1.08em }
+  .status :global(svg:last-child) { font-size: 1.55em }
+  .phone-head { display: flex; align-items: center; justify-content: space-between; margin-top: 3%; }
+  .phone-head strong { font-size: 2em; letter-spacing: -.04em }
+  .phone-head button { font-size: 1.4em; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; border-radius: 50% }
+  .scope { display: flex; align-items: center; gap: 1px; margin: 2% 0 4%; }
+  .scope button { position: relative; min-width: 44px; height: 44px; padding-inline: 1.03em; border-radius: 30px; color: #c6c6c9; font-weight: 560; font-size: 1.07em; }
+  .scope button[aria-pressed="true"] { background: #303033; color: #fff; }
+  .phone-list {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-content: start;
+    gap: 13px 8px;
+    max-height: calc(100% - 8% - 5% - 88px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 5px 3px 28px;
+    margin-inline: -3px;
+  }
+  .phone-list button { min-width: 0; border-radius: 9px; outline-offset: 1px }
+  .phone-list img { width: 100%; height: auto; border-radius: 8px; background: #242428 }
+  .phone-list span { display: block; font-size: .93em; margin: .5em 0 .24em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .phone-list small { color: #b9babd; font-size: .85em }
+  .phone .empty { margin-top: 60%; text-align: center; font-size: 1.18em }
+  .directory { display: grid; border-top: 1px solid #fff2; }
+  .directory a { display: grid; grid-template-columns: 42px 1fr 51% auto; align-items: center; column-gap: 18px; min-height: clamp(87px, 7.7vw, 136px); border-bottom: 1px solid #fff2; }
+  .directory :global(svg) { width: 1.12em; height: 1.12em; font-size: clamp(21px, 2.2vw, 34px); transition: transform .25s var(--ease) }
+  .directory strong { font-size: clamp(22px, 2.2vw, 37px); letter-spacing: -.046em; font-weight: 560 }
+  .directory span { color: var(--lounge-sub); font-size: clamp(16px, 1.25vw, 21px); line-height: 1.42; letter-spacing: -.02em; }
+  .lounge-download { padding: clamp(105px, 12.8vw, 214px) 20px clamp(96px, 11vw, 196px); display: grid; justify-items: center; text-align: center; }
+  .lounge-download h2 img { width: clamp(196px, 22vw, 415px); height: auto }
+  .lounge-download p { margin: clamp(26px, 3vw, 40px) 0 28px; color: #e3e4e5; text-wrap: balance }
+  .lounge-download :global(.studio-actions) { justify-content: center; gap: 10px; }
+  .lounge-download :global(.studio-actions > a), .lounge-download :global(.studio-actions summary) { min-height: 51px; padding-inline: 22px; font-size: 15px }
+  .lounge-download small { margin-top: 18px; font-size: 13px; color: #a6a7ab; line-height: 1.4 }
+  footer { padding-block: 24px; font-size: 14px; font-weight: 550; border-top: 1px solid #ffffff19; color: #c1c2c5; justify-content: space-between; }
+  @media (hover:hover) and (pointer:fine) {
+    .masthead nav a:hover, footer a:hover { opacity: .72 }
+    .sources a:hover { transform: scale(1.08) }
+    .picks button:hover { transform: translateY(-7px) }
+    .directory a:hover :global(svg:last-child), .more:hover :global(svg) { transform: translate(3px, -3px) }
+    .phone button:hover { opacity: .8 }
+  }
+  @media (max-width: 990px) {
+    .masthead [data-site-menu] {
+      display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+      order: 1; font-size: 23px; margin-right: -10px;
+    }
+    [aria-expanded=false] :global(svg:last-child), [aria-expanded=true] :global(svg:first-child),
+    [aria-expanded=false] + nav { display: none; }
+    .masthead nav {
+      position: absolute; top: 94%; right: var(--edge-pad); padding: 10px;
+      background: #1c1c1e; border: 1px solid #ffffff24; border-radius: 16px;
+      flex-direction: column; gap: 0; align-items: stretch; width: 174px;
+    }
+    .masthead nav a { justify-content: flex-start; padding-inline: 12px; }
+    .masthead :global(.studio-actions.compact) { margin-left: auto; }
+    .intro { gap: 5% }
+    .intro > div { width: 48% }
+    .sync { grid-template-columns: 50% 50%; }
+    .picks { max-width: 91% }
+    .sources nav { width: 100% }
+  }
+  @media (max-width: 760px) {
+    .masthead { min-height: 72px; gap: 5px; padding-inline: 18px; }
+    .masthead :global(.studio-actions.compact) { gap: 6px; }
+    .masthead :global(.packages) { width: min(285px, 100vw - 86px); }
+    .masthead :global(.compact > a), .masthead :global(.compact summary) { padding-inline: 12px; gap: 6px; }
+    .brand img { width: 64px }
+    .masthead h1 {
+      font-size: 13px;
+      position: absolute;
+      left: var(--edge-pad);
+      top: 70px;
+      padding: 0;
+      border: 0;
+      letter-spacing: -.016em;
+      font-weight: 550;
+      text-shadow: 0 1px 6px #000b;
+    }
+    .measure h2 { font-size: clamp(36px, 8.3vw, 51px); line-height: 1.1; letter-spacing: -.059em; }
+    .measure p, .lounge-download p { font-size: 16px }
+    .sources { padding-block: 95px 107px }
+    .sources h2 { max-width: 12em; margin-inline: auto }
+    .sources nav { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px 6px; font-size: clamp(18px, 4.5vw, 25px); margin-top: 34px }
+    .intro { display: block; margin-bottom: 21px }
+    .intro > div { width: 100%; margin-top: 17px; }
+    .intro p { max-width: none; }
+    .intro h2 { max-width: 11em }
+    .more { margin-top: 0 }
+    .sync { padding-block: 100px; grid-template-columns: 1fr; gap: 46px; }
+    .picks { margin-top: 32px; max-width: 405px }
+    .picks button { border-radius: 11px }
+    .selection p { margin-top: 16px }
+    .phone { --size: min(78vw, 330px); font-size: clamp(10px, 3vw, 12px) }
+    .scope button { padding-inline: .85em }
+    .directory a { grid-template-columns: 26px 1fr auto; padding-block: 23px; column-gap: 11px; row-gap: 6px }
+    .directory :global(svg:last-child) { grid-column: 3; grid-row: 1 }
+    .directory strong { font-size: 22px }
+    .directory span { grid-column: 2; font-size: 15px }
+    .lounge-download p { margin-bottom: 22px }
+    .lounge-download :global(.studio-actions > a), .lounge-download :global(.studio-actions summary) { padding-inline: 13px; font-size: 13px }
+    footer { font-size: 13px; padding-block: 19px; }
+    footer nav { gap: 16px }
+  }
+  @media (max-width: 370px) {
+    .masthead { padding-inline: 14px; }
+    .masthead :global(.compact > a), .masthead :global(.compact summary) { padding-inline: 8px; gap: 4px; font-size: 12.5px; }
+    .brand img { width: 52px }
+    .lounge-download :global(.studio-actions > a), .lounge-download :global(.studio-actions summary) { padding-inline: 9px; }
+    .lounge-download { padding-inline: 10px }
+    footer nav { gap: 11px }
+  }
+</style>

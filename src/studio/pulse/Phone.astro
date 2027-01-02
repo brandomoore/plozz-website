@@ -1,0 +1,362 @@
+---
+import { Icon } from 'astro-icon/components';
+import { library, watching } from './library';
+import TitleActions from './TitleActions.astro';
+
+const first = library[0];
+const initialPosition = (i: number) => i <= 2 ? i : i - library.length;
+---
+<div class="deck" data-deck role="group" aria-label="Plozz app preview">
+  <div class="spread">
+    {library.map((item, index) => (
+      <button
+        type="button"
+        class="cover"
+        data-cover={item.id}
+        data-place={initialPosition(index)}
+        disabled={index === 0 || Math.abs(initialPosition(index)) > 2}
+        aria-label={`Show ${item.title}`}
+      >
+        <img src={item.posterSmall} alt="" draggable="false" width="320" height="480" />
+      </button>
+    ))}
+    <div class="phone" id="phone" data-phone>
+      <div class="display">
+        <div class="status" aria-hidden="true">
+          <span>9:41</span>
+          <span class="signal">
+            <Icon name="ph:cell-signal-full-fill" />
+            <Icon name="ph:wifi-high-bold" />
+            <Icon name="ph:battery-full-fill" />
+          </span>
+        </div>
+        <div class="home" data-home>
+          <div class="feature" data-feature data-id={first.id}>
+            <div class="art">
+              <img src={first.backdrop} data-art alt="" draggable="false" fetchpriority="high" />
+            </div>
+            <div class="info" aria-live="polite" aria-atomic="true">
+              <img data-logo src={first.logo} alt={first.title} draggable="false" />
+              <p data-meta>{first.meta}</p>
+            </div>
+            <TitleActions item={first} />
+          </div>
+          <section class="queue" aria-label="Continue Watching">
+            <h3>Continue Watching</h3>
+            <div class="watch-rail" data-queue>
+              {watching.map(item => (
+                <button
+                  type="button"
+                  class="resume-card"
+                  data-pick={item.id}
+                  aria-label={`Show ${item.title}`}
+                  hidden={!item.elapsed}
+                >
+                  <img class="still" src={item.thumb} alt="" loading="lazy" draggable="false" />
+                  <img data-logo class:list={{ reverse:item.lightLogo }} src={item.logo} alt="" loading="lazy" draggable="false" />
+                  <span class="remaining" aria-hidden="true">
+                    <Icon name="ph:play-fill" />
+                    <span class="track"><i style={`transform:scaleX(${item.elapsed / (item.minutes * 60)})`}></i></span>
+                    <span data-time>{item.minutes - item.elapsed / 60}m</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+        <section class="finder" data-finder hidden>
+          <h3>Watchlist</h3>
+          <label hidden>
+            <Icon name="ph:magnifying-glass" aria-hidden="true" />
+            <input type="search" placeholder="Movies and TV shows" aria-label="Search the preview library" autocomplete="off" />
+          </label>
+          <div class="grid" data-catalog>
+            {library.map(item => (
+              <button
+                type="button"
+                data-pick={item.id}
+                data-backdrop={item.backdrop}
+                data-logo-url={item.logo}
+                data-meta-text={item.meta}
+                data-duration={item.minutes * 60}
+                data-elapsed={item.elapsed}
+                data-kind={item.kind}
+                data-reverse={item.lightLogo ? '' : undefined}
+              >
+                <img src={item.posterSmall} alt={item.title} loading="lazy" width="320" height="480" />
+              </button>
+            ))}
+            <p role="status" hidden></p>
+          </div>
+        </section>
+        <div class="tab-bar" role="group" aria-label="Preview navigation">
+          <div class="tabs">
+            <button type="button" data-view="home" aria-pressed="true">
+              <Icon name="ph:house-fill" aria-hidden="true" /> Home
+            </button>
+            <button type="button" data-view="saved" aria-pressed="false">
+              <Icon name="ph:bookmark-simple-fill" aria-hidden="true" /> Watchlist
+            </button>
+          </div>
+          <button type="button" class="search" data-view="search" aria-pressed="false" aria-label="Search the preview library">
+            <Icon name="ph:magnifying-glass-bold" aria-hidden="true" />
+          </button>
+        </div>
+        <div class="toast" role="status" data-toast></div>
+      </div>
+    </div>
+  </div>
+  <div class="browse">
+    <button type="button" data-step="-1" aria-label="Previous title">
+      <Icon name="ph:arrow-left" aria-hidden="true" />
+    </button>
+    <span>Swipe to browse</span>
+    <button type="button" data-step="1" aria-label="Next title">
+      <Icon name="ph:arrow-right" aria-hidden="true" />
+    </button>
+  </div>
+</div>
+<style>
+  .deck {
+    --width:clamp(278px, min(23vw, 35svh), 306px);
+    min-width:0;
+    display:grid;
+    gap:24px;
+    justify-items:center;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .spread { position:relative; display:grid; place-items:center; isolation:isolate; }
+  .cover {
+    position:absolute;
+    width:min(74%, 15.8vw);
+    aspect-ratio:2/3;
+    background:#0a0b0c;
+    border-radius:6%/4%;
+    isolation:isolate;
+    box-shadow:0 8px 32px #000b;
+    transform:scale(.92);
+    opacity:0;
+    visibility:hidden;
+    transition:transform 250ms var(--ease-out), opacity 200ms ease, visibility 200ms, translate 200ms var(--ease-out);
+  }
+  .cover::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    border:1px solid #ffffff45;
+  }
+  .cover img { display:block; width:100%; height:100%; position:absolute; inset:0; object-fit:cover; border-radius:inherit; }
+  .cover[data-place="-1"], .cover[data-place="-2"] { --sign:-1; }
+  .cover[data-place="1"], .cover[data-place="2"] { --sign:1; }
+  .cover[data-place="-1"], .cover[data-place="1"] {
+    z-index:2;
+    transform:translate(calc(var(--sign) * 69%), -3%) rotate(calc(var(--sign) * 9deg));
+    opacity:1;
+    visibility:visible;
+  }
+  .cover[data-place="-2"], .cover[data-place="2"] {
+    z-index:1;
+    transform:translate(calc(var(--sign) * 104%), 4%) rotate(calc(var(--sign) * 17deg)) scale(.91);
+    opacity:.84;
+    visibility:visible;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .spread:not(.used) .cover { transition-duration:600ms, 300ms, 200ms, 200ms; }
+    @starting-style {
+      .spread .cover[data-place] { transform:scale(.92); }
+    }
+  }
+  .phone {
+    position:relative;
+    z-index:3;
+    width:var(--width);
+    scroll-margin-block-start:32px;
+    aspect-ratio:1/2.045;
+    padding:6px;
+    border-radius:16.5%/8.07%;
+    background:#020203;
+    box-shadow:0 0 0 1px #151516, 0 0 0 2px #7b7c7f, 0 0 0 4px #36373a, 0 0 0 5px #68696b,
+               0 0 0 6px #060707, 0 16px 44px 12px #000b;
+    transition:transform 250ms var(--ease-out);
+  }
+  .phone.dragging { transition:none; }
+  .display {
+    container-type:inline-size;
+    position:relative;
+    overflow:hidden;
+    height:100%;
+    border-radius:14.9%/7.28%;
+    background:#0c0e10;
+    color:white;
+    font-family:system-ui,sans-serif;
+  }
+  .status {
+    z-index:3;
+    position:absolute;
+    inset:0 0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:4.6cqi 8.5cqi 0 10cqi;
+    pointer-events:none;
+    font-size:4.6cqi;
+    font-weight:660;
+    line-height:1.1;
+    text-shadow:0 1px 5px #0007;
+  }
+  .status::before {
+    position:absolute;
+    content:"";
+    width:29cqi;
+    height:8.1cqi;
+    top:3.1cqi;
+    left:35.5cqi;
+    border-radius:99px;
+    background:#050505;
+  }
+  .signal { display:flex; align-items:center; gap:1cqi; }
+  .signal :global(svg) { width:4.8cqi; height:4.8cqi; }
+  .signal :global(svg:last-child) { width:7cqi; height:5.5cqi; }
+  .home { height:100%; }
+  .feature {
+    height:66%;
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    align-items:center;
+    justify-content:end;
+    flex-direction:column;
+    touch-action:pan-y pinch-zoom;
+    cursor:grab;
+  }
+  .feature:active { cursor:grabbing; }
+  .art, .art::after, .art :global(img), .still { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .art { z-index:-1; }
+  .art::after { content:""; background:linear-gradient(#0007, transparent 22%, transparent 41%, #0c0e10d9 75%, #0c0e10 97%); }
+  .info { width:100%; text-align:center; }
+  .info img { margin:auto; width:67%; height:27cqi; object-fit:contain; object-position:bottom; }
+  .info p { margin:4.2cqi 0 5.2cqi; font-size:3.96cqi; font-weight:530; letter-spacing:-.014em; }
+  .queue { margin-top:8.1cqi; }
+  .queue h3 { padding-left:5.5cqi; font-size:5.15cqi; letter-spacing:-.035em; line-height:1.15; font-weight:680; }
+  .watch-rail { display:flex; max-width:100%; gap:2.7cqi; padding:3.1cqi 5.5cqi; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; }
+  .resume-card {
+    position:relative;
+    isolation:isolate;
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:36cqi;
+    aspect-ratio:1.43;
+    border-radius:3cqi;
+    overflow:hidden;
+    scroll-snap-align:center;
+  }
+  .resume-card:focus-visible { outline-offset:1px; }
+  .still { z-index:-1; }
+  .resume-card::after { content:""; position:absolute; inset:0; background:linear-gradient(#0002, #0004 58%, #000d); z-index:-1; }
+  .resume-card [data-logo] { width:77%; height:46%; object-fit:contain; }
+  .remaining {
+    display:flex;
+    align-items:center;
+    gap:1.1cqi;
+    position:absolute;
+    bottom:2cqi;
+    left:2.2cqi;
+    font-size:3.1cqi;
+    font-weight:600;
+  }
+  .remaining :global(svg) { height:1em; width:1em; }
+  .track { width:6.2cqi; height:2.5px; background:#fff6; border-radius:3px; overflow:hidden; }
+  i { display:block; height:100%; background:white; transform-origin:left; }
+  .tab-bar { position:absolute; bottom:4.1cqi; inset-inline:4.5cqi; display:flex; gap:2.3cqi; }
+  .tabs, .search {
+    display:flex;
+    padding:1cqi;
+    border-radius:999px;
+    background:#232426dd;
+    border:1px solid #ffffff26;
+    backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 1px #ffffff18;
+  }
+  .tabs { flex:1; }
+  .tab-bar button { display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:99px; }
+  .tabs button {
+    flex:1;
+    min-height:44px;
+    font-size:3.25cqi;
+    font-weight:600;
+    gap:.35cqi;
+    transition:background-color 180ms ease, color 180ms ease;
+  }
+  .tab-bar button[aria-pressed=true] { color:white; background:#ffffff26; }
+  .search { width:calc(46px + 2cqi); }
+  .tab-bar :global(svg) { width:7cqi; height:7cqi; }
+  .finder { display:flex; flex-direction:column; height:100%; padding:19cqi 0 0; }
+  .finder h3 { font-size:8.3cqi; padding:0 6cqi; letter-spacing:-.04em; }
+  label { display:flex; align-items:center; padding-inline:4cqi 1cqi; gap:1.7cqi; margin:4cqi 6cqi 0; border-radius:5cqi; background:#222426; }
+  label :global(svg) { width:5.5cqi; height:5.5cqi; }
+  input { width:100%; border:none; background:transparent; height:44px; font-size:16px; }
+  input::placeholder { color:#b2b6ba; }
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    align-content:start;
+    gap:2.6cqi;
+    overflow:auto;
+    padding:5cqi 6cqi 27cqi;
+    scrollbar-width:none;
+    scroll-padding-bottom:27cqi;
+  }
+  .grid p { grid-column:1 / -1; margin-top:14cqi; color:#c4c9ce; text-align:center; font-size:14px; }
+  .grid button, .grid img { width:100%; height:auto; border-radius:2cqi; }
+  .grid button:focus-visible { outline-offset:1px; }
+  .toast {
+    position:absolute;
+    z-index:4;
+    top:16cqi;
+    left:50%;
+    padding:3cqi 5cqi;
+    border-radius:99px;
+    font-size:4cqi;
+    font-weight:600;
+    color:white;
+    background:#121519ef;
+    white-space:nowrap;
+    transform:translate(-50%, -20%);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 200ms ease, transform 200ms var(--ease-out);
+  }
+  .toast.show { transform:translate(-50%, 0); opacity:1; }
+  .browse { display:flex; align-items:center; gap:14px; font-size:14px; font-weight:500; color:var(--muted); }
+  .browse button { color:var(--ink); width:44px; height:44px; display:grid; place-items:center; border-radius:50%; }
+  .browse :global(svg) { width:19px; height:19px; }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .cover:hover { translate:0 -8px; opacity:1; }
+    .cover:enabled:active { translate:0 -2px; }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .resume-card:hover .still { opacity:.78; }
+    .browse button:hover, .tab-bar button:hover { background:#ffffff1a; }
+  }
+  @media (max-width:1030px) and (min-width:901px) {
+    .cover { width:63%; }
+    .cover[data-place="-2"], .cover[data-place="2"] { display:none; }
+  }
+  @media (max-width:900px) {
+    .deck { --width:clamp(263px, 56vw, 305px); gap:17px; }
+    .cover { width:74%; }
+  }
+  @media (max-width:600px) {
+    .cover[data-place="-2"], .cover[data-place="2"] { display:none; }
+  }
+  @media (max-width:520px) {
+    .deck { --width:clamp(254px, 70vw, 291px); }
+    .cover { width:67%; }
+    .cover[data-place="-1"], .cover[data-place="1"] {
+      transform:translate(calc(var(--sign) * 65%), -3%) rotate(calc(var(--sign) * 8deg));
+    }
+  }
+</style>

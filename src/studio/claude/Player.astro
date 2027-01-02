@@ -1,0 +1,154 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Title } from '../media';
+import { clock } from './household';
+
+interface Props { item: Title; embedded?: boolean }
+const { item, embedded = false } = Astro.props;
+const total = item.minutes * 60;
+const start = Math.round(total * .36);
+---
+<div class:list={['player', { embedded }]} data-player hidden={embedded} role="group" aria-label="Player controls preview">
+  <img class="still" src={item.backdrop} alt="" loading="lazy" />
+  {embedded && (
+    <button type="button" class="exit" data-close aria-label="Close player preview">
+      <Icon name="ph:caret-left-bold" aria-hidden="true" />
+    </button>
+    <span class="preview">Player preview</span>
+  )}
+  <div class="transport">
+    <p>{item.title}</p>
+    <div class="timeline">
+      <button type="button" class="toggle" aria-label="Play preview">
+        <Icon name="ph:play-fill" aria-hidden="true" />
+        <Icon name="ph:pause-fill" aria-hidden="true" />
+      </button>
+      <span class="elapsed">{clock(start)}</span>
+      <input type="range" min="0" max={total} value={start} aria-label="Playback position" />
+      <span class="duration">{clock(total)}</span>
+    </div>
+  </div>
+</div>
+<style>
+  .player {
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #0e0e0f;
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  .embedded { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; z-index: 3; }
+  .still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: max(44px, 5.5cqw);
+    height: max(44px, 5.5cqw);
+    border-radius: 50%;
+    transition: background .2s;
+  }
+  button :global(svg) { width: max(17px, 2.7cqw); height: auto; }
+  .exit, .preview {
+    position: absolute;
+    top: max(15px, 3cqw);
+    background: #0a0a0aba;
+  }
+  .exit { left: 3cqw; }
+  .preview {
+    right: 3cqw;
+    font-size: max(11px, 1.55cqw);
+    font-weight: 550;
+    border-radius: 99px;
+    padding: .6em 1em;
+  }
+  .transport {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12cqw 5cqw 3cqw;
+    background: linear-gradient(transparent, #010206a6 60%, #010206df);
+  }
+  p { font-size: max(15px, 2.6cqw); font-weight: 630; margin-bottom: .5cqw; }
+  .timeline {
+    display: flex;
+    align-items: center;
+    gap: 1.75cqw;
+    font-size: max(12px, 1.7cqw);
+    font-variant-numeric: tabular-nums;
+  }
+  .toggle { margin-left: -1.5cqw; flex-shrink: 0; }
+  .toggle:not(.playing) :global(svg:last-child), .toggle.playing :global(svg:first-child) { display: none; }
+  button:hover { background: #ffffff38; }
+  input {
+    accent-color: white;
+    margin: 0;
+    min-width: 0;
+    height: 44px;
+    flex: 1;
+    cursor: pointer;
+  }
+  @container (max-width: 500px) {
+    .toggle { margin-left: -12px; }
+    .embedded .still { object-fit: contain; }
+    .embedded .transport { padding-bottom: 9cqw; }
+    .exit, .preview { top: 12%; }
+  }
+</style>
+<script>
+  import { clock } from './household';
+
+  for (const player of document.querySelectorAll<HTMLElement>('[data-player]')) {
+    const button = player.querySelector<HTMLButtonElement>('.toggle')!;
+    const scrubber = player.querySelector<HTMLInputElement>('input')!;
+    const elapsed = player.querySelector<HTMLElement>('.elapsed')!;
+    const duration = player.querySelector<HTMLElement>('.duration')!;
+    let timer: number | undefined;
+
+    function pause() {
+      window.clearInterval(timer);
+      timer = undefined;
+      button.classList.remove('playing');
+      button.setAttribute('aria-label', 'Play preview');
+    }
+
+    function seek() {
+      const time = scrubber.valueAsNumber;
+      elapsed.textContent = clock(time);
+      duration.textContent = clock(Number(scrubber.max));
+      scrubber.setAttribute('aria-valuetext', `${elapsed.textContent} of ${duration.textContent}`);
+      if (time >= Number(scrubber.max)) pause();
+    }
+
+    function play() {
+      if (timer !== undefined) return;
+      if (scrubber.value === scrubber.max) scrubber.value = '0';
+      seek();
+      button.classList.add('playing');
+      button.setAttribute('aria-label', 'Pause preview');
+      timer = window.setInterval(() => {
+        scrubber.valueAsNumber += 1;
+        seek();
+      }, 1000);
+    }
+
+    seek();
+    button.addEventListener('click', () => timer === undefined ? play() : pause());
+    scrubber.addEventListener('input', seek);
+    player.addEventListener('play', play);
+    player.addEventListener('pause', pause);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pause();
+    }).observe(player);
+  }
+</script>

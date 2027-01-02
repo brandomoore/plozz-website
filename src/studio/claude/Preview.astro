@@ -1,0 +1,587 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media, type Title } from '../media';
+import { collection, profiles, progress, remaining } from './household';
+import Profiles from './Profiles.astro';
+import Player from './Player.astro';
+
+interface Props { pocket?: boolean }
+const { pocket = false } = Astro.props;
+const initial = profiles[0];
+const first = media[initial.watching[0]];
+const list = pocket ? initial.saved : initial.watching;
+const items = [...list, ...collection.filter(id => !list.includes(id))].map(id => media[id]);
+const facts = (item: Title) => [item.year, ...item.genres.slice(0, 2)].join(' · ');
+const shortcuts = [
+  { key: 'search', label: 'Search', icon: 'ph:magnifying-glass-bold' },
+  { key: 'home', label: 'Home', icon: 'ph:house-fill' },
+  { key: 'library', label: 'Libraries', icon: 'ph:stack-fill' },
+  { key: 'watchlist', label: 'Watchlist', icon: 'ph:bookmark-fill' },
+];
+const firstPage = pocket ? 'watchlist' : 'home';
+---
+<div class:list={['app', { pocket }]} data-app data-page={firstPage} role="group" aria-label={pocket ? 'Plozz on iPhone' : 'Plozz Home preview'}>
+  <div class="screen" data-screen>
+    {pocket && (
+      <div class="status-bar" aria-hidden="true">
+        9:41
+        <span></span>
+        <Icon name="ph:wifi-high-bold" />
+        <Icon name="ph:battery-full-fill" />
+      </div>
+    )}
+    <div class="workspace">
+      <div class="feature">
+        <div class="art">
+          <img src={first.backdrop} alt="" loading={pocket ? 'lazy' : 'eager'} fetchpriority={pocket ? 'auto' : 'high'} />
+        </div>
+        <button type="button" class="back glass" aria-label="Back to browsing">
+          <Icon name="ph:caret-left-bold" aria-hidden="true" />
+        </button>
+        <div class="intro">
+          <div class="title" aria-live="polite" aria-atomic="true">
+            <img class="wordmark" src={first.logo} alt={first.title} />
+            <p class="facts">{facts(first)}</p>
+            <p class="extra"></p>
+          </div>
+          <div class="buttons">
+            <button type="button" class="play" aria-label={`Preview playback controls for ${first.title}`}>
+              <Icon name="ph:play-fill" aria-hidden="true" />
+              <span class="progress" style={`--progress:${progress(first.id) * 100}%`} aria-hidden="true"></span>
+              <span class="left">{remaining(Math.ceil(first.minutes * (1 - progress(first.id))))}</span>
+            </button>
+            <button type="button" class="bookmark glass" aria-label="Add to Watchlist" aria-pressed="false" title="Add to Watchlist">
+              <Icon name="ph:bookmark-bold" aria-hidden="true" />
+              <Icon name="ph:bookmark-fill" aria-hidden="true" />
+            </button>
+            <button type="button" class="info glass" aria-label="Title details" title="Title details">
+              <Icon name="ph:info-bold" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="navigation" role="group" aria-label="Plozz navigation">
+        <button type="button" class="person" aria-label="Switch profile" title="Switch profile">
+          <span aria-hidden="true" data-avatar>{initial.avatar}</span>
+        </button>
+        <div class="shortcuts">
+          {shortcuts.map(({ key, label, icon }) => (
+            <button type="button" data-destination={key} aria-current={key === firstPage ? 'page' : undefined} title={label}>
+              <Icon name={icon} aria-hidden="true" />
+              <span>{label}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" class="edit" title="Customize Home" aria-label="Customize Home">
+          <Icon name="ph:gear-fill" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="browser">
+        <div class="row-heading">
+          <h3>{pocket ? 'Watchlist' : 'Continue Watching'}</h3>
+          <div class="arrows">
+            <button type="button" class="previous" aria-label="Previous titles" disabled>
+              <Icon name="ph:caret-left-bold" aria-hidden="true" />
+            </button>
+            <button type="button" class="next" aria-label="More titles">
+              <Icon name="ph:caret-right-bold" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter titles">
+          <button type="button" data-kind="all" aria-pressed="true">All</button>
+          <button type="button" data-kind="Movie" aria-pressed="false">Movies</button>
+          <button type="button" data-kind="Series" aria-pressed="false">TV Shows</button>
+        </div>
+        <input type="search" aria-label="Search all libraries" placeholder="Search all libraries" />
+        <div class="tiles">
+          {items.map((item, index) => (
+            <button
+              type="button"
+              hidden={!list.includes(item.id)}
+              aria-label={item.title}
+              aria-current={!pocket && first.id === item.id ? 'true' : undefined}
+              data-id={item.id}
+              data-name={item.title}
+              data-type={item.kind}
+              data-minutes={item.minutes}
+              data-facts={facts(item)}
+              data-extra={[item.rating, item.kind === 'Series' ? 'TV Show' : 'Movie', item.kind === 'Movie' && remaining(item.minutes)].filter(Boolean).join(' · ')}
+              data-art={item.backdrop}
+              data-poster={item.posterSmall}
+              data-print-src={item.poster}
+              data-thumb={item.thumb}
+            >
+              <img class="cover" src={pocket ? item.posterSmall : item.thumb} alt="" loading={index < 5 && !pocket ? 'eager' : 'lazy'} />
+              <span class="caption">
+                <img src={item.logo} alt="" loading="lazy" />
+                <span class="progress" style={`--progress:${progress(item.id) * 100}%`}></span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <p class="empty" hidden></p>
+      </div>
+    </div>
+
+    <div class="sheet" hidden>
+      <div class="switcher">
+        <h3>Switch profile</h3>
+        <Profiles />
+      </div>
+      <div class="settings">
+        <h3>Customize Home</h3>
+        <fieldset>
+          <legend>First row</legend>
+          <button type="button" data-row="watching" aria-pressed="true">Continue Watching</button>
+          <button type="button" data-row="saved" aria-pressed="false">Watchlist</button>
+        </fieldset>
+        <fieldset>
+          <legend>Layout</legend>
+          <button type="button" data-layout="landscape" aria-pressed="true">Landscape</button>
+          <button type="button" data-layout="posters" aria-pressed="false">Posters</button>
+        </fieldset>
+      </div>
+      <button type="button" class="done">Done</button>
+    </div>
+    <Player item={first} embedded />
+    <p class="notice" role="status"></p>
+  </div>
+</div>
+
+<style>
+  .app {
+    position: relative;
+    container: app / inline-size;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 18px;
+    color: white;
+    background: #0d0e0f;
+    color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 1px 2px #18160d1a, 0 16px 34px -10px #18160d29, 0 32px 72px -36px #18160d2b;
+  }
+  .screen {
+    --edge: 8.3cqw;
+    --aim: max(44px, 5cqw);
+    --height: 10.75cqw;
+    --row: calc(var(--height) + 3cqw + 44px);
+    --top: 3.4cqw;
+    position: relative;
+    aspect-ratio: 1.66;
+  }
+  .pocket {
+    width: min(100%, 292px);
+    border-radius: 42px;
+    border: 6px solid #111;
+    box-shadow: 0 0 0 1px #6d6b69, 0 0 0 3px #b2afaa, 0 0 0 4px #565652, 0 14px 18px #1f1a1521, 0 44px 50px -15px #17130a38;
+  }
+  .pocket .screen { aspect-ratio: .49; --top: 14.5cqw; }
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 7.5%;
+    height: 12.5cqw;
+    font-size: 4.35cqw;
+    font-weight: 600;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .status-bar span {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+    height: 8.5cqw;
+    width: 28cqw;
+    background: black;
+    border-radius: 24px;
+  }
+  .status-bar :global(svg) { width: 5cqw; height: 5cqw; }
+  .status-bar :global(svg:first-of-type) { margin-left: auto; }
+  .status-bar :global(svg:last-of-type) { width: 6.6cqw; height: 6.6cqw; }
+  .workspace, .feature, .sheet { position: absolute; inset: 0; }
+  .app:not([data-page="home"]):not([data-info]) .feature,
+  .app:not([data-info]) :is(.back,.extra),
+  .app[data-info] :is(.navigation,.browser,.info) { display: none; }
+  .art {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 82%;
+    overflow: hidden;
+  }
+  .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% 50%;
+    animation: focus-image .42s ease;
+  }
+  .app[data-page="home"][data-posters] .screen { --height: 13.5cqw; }
+  .art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg, #0d0e0f 1%, #0d0e0fe8 8%, #0d0e0f33 27%, transparent 50%),
+      linear-gradient(90deg, #080a0de6, #080a0da8 24%, #080a0d29 48%, transparent 69%);
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    left: var(--edge);
+    right: 5%;
+    bottom: calc(var(--row) + 1.7cqw);
+    gap: 1.35cqw;
+  }
+  .title { display: grid; gap: 1.25cqw; }
+  .wordmark {
+    width: 28cqw;
+    height: 10cqw;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: drop-shadow(0 2px 5px #000a);
+  }
+  .facts, .extra {
+    font-size: max(12px, 1.62cqw);
+    font-weight: 520;
+    line-height: 1.45;
+    text-shadow: 0 1px 3px #000;
+  }
+  .extra { color: #eee; }
+  .buttons { display: flex; align-items: center; gap: .85cqw; }
+  .buttons button, .back, .navigation button, .arrows button {
+    display: grid;
+    place-items: center;
+    height: var(--aim);
+    width: var(--aim);
+    border-radius: 50%;
+    transition: background .18s, transform .18s;
+  }
+  button:focus-visible { outline-color: #fff; outline-offset: 2px; }
+  button :global(svg) { width: max(17px, 2.2cqw); height: auto; }
+  .buttons .play {
+    display: flex;
+    gap: .9cqw;
+    background: white;
+    color: #101011;
+    width: auto;
+    min-width: 14cqw;
+    padding-inline: max(14px, 2cqw);
+    line-height: 1.2;
+    font-size: max(13px, 1.75cqw);
+    font-weight: 630;
+    border-radius: 999px;
+  }
+  .play :global(svg) { width: max(14px, 1.85cqw); }
+  .glass {
+    flex: none;
+    background: #10101470;
+    border: 1px solid #ffffff38;
+    backdrop-filter: blur(8px);
+  }
+  .bookmark[aria-pressed="true"] :global(svg:first-child),
+  .bookmark[aria-pressed="false"] :global(svg:last-child) { display: none; }
+  .progress { overflow: hidden; border-radius: 8px; height: 4px; background: #0004; width: 4.7cqw; }
+  .progress::before { content: ''; display: block; width: var(--progress); height: 100%; background: currentColor; }
+  .back { position: absolute; top: var(--top); left: 2.5cqw; }
+  .app[data-info] .intro { bottom: 8%; }
+  .app[data-info] .art { height: 100%; }
+  .app[data-info] .wordmark { width: 34cqw; height: 16cqw; }
+  .navigation {
+    position: absolute;
+    top: 2.5cqw;
+    left: .8cqw;
+    display: grid;
+    justify-items: center;
+    z-index: 1;
+    row-gap: .6cqw;
+  }
+  .navigation button { position: relative; color: #eee; }
+  .person span {
+    width: max(26px, 3.4cqw);
+    height: max(26px, 3.4cqw);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: max(16px, 2.2cqw);
+    background: #e7e5e130;
+  }
+  .navigation [aria-current] { background: #ffffff36; color: white; }
+  .shortcuts { display: grid; gap: .25cqw; }
+  .shortcuts span {
+    position: absolute;
+    inset: auto auto auto 110%;
+    font-size: 13px;
+    font-weight: 550;
+    background: #19191ce6;
+    padding: 6px 10px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s;
+  }
+  .shortcuts button:is(:hover,:focus-visible) span { opacity: 1; }
+  .browser {
+    position: absolute;
+    inset: var(--top) 3.4cqw 0 var(--edge);
+    display: flex;
+    flex-direction: column;
+  }
+  .row-heading, .arrows, .filters { display: flex; align-items: center; }
+  .row-heading { min-height: 44px; justify-content: space-between; }
+  h3 { font-size: max(20px, 3.3cqw); line-height: 1.1; font-weight: 680; letter-spacing: -.035em; }
+  .app[data-page="home"] .browser {
+    inset: auto 0 0 var(--edge);
+    height: var(--row);
+  }
+  .app[data-page="home"] .row-heading { height: 44px; padding-right: 1cqw; }
+  .app[data-page="home"] .row-heading h3 { font-size: max(14px, 1.95cqw); letter-spacing: -.02em; }
+  .app:not([data-page="home"]) .arrows,
+  .app:not([data-page="search"]) input,
+  .app:is([data-page="search"],[data-page="home"]) .filters { display: none; }
+  .arrows button { height: 44px; }
+  .arrows button:disabled { visibility: hidden; }
+  .arrows :global(svg) { width: max(13px, 1.65cqw); }
+  .filters { gap: 5px; margin: 4px 0; }
+  .filters button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: max(13px, 1.7cqw);
+    font-weight: 550;
+  }
+  .filters [aria-pressed="true"] { background: white; color: #161617; }
+  input {
+    background: #29292b;
+    padding: 0 14px;
+    height: 44px;
+    flex: none;
+    border: 0;
+    margin: 7px 4px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+  .tiles {
+    --columns: 6;
+    --gutter: 1.7cqw;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: var(--gutter);
+    overflow: auto;
+    margin-inline: -6px;
+    padding: 8px 6px 6cqw;
+    scrollbar-width: none;
+  }
+  .tiles::-webkit-scrollbar { display: none; }
+  .tiles button {
+    display: block;
+    position: relative;
+    flex: none;
+    width: calc((100% + var(--gutter)) / var(--columns) - var(--gutter));
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    border-radius: max(5px, 1.1cqw);
+    transition: transform .22s ease, outline-color .18s;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    animation: focus-image .28s ease;
+  }
+  .tiles button[aria-current], .tiles button:focus-visible { outline-color: white; }
+  .cover { width: 100%; height: 100%; object-fit: cover; }
+  .app[data-page="home"] .tiles {
+    flex-wrap: nowrap;
+    gap: 1.9cqw;
+    padding-block: 6px;
+    overflow-y: hidden;
+    margin-right: 0;
+    padding-right: 4cqw;
+    scroll-padding-inline: 6px 4cqw;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+  }
+  .app[data-page="home"] .tiles button {
+    width: auto;
+    height: var(--height);
+    scroll-snap-align: start;
+  }
+  .app[data-page="home"]:not([data-posters]) .tiles button { aspect-ratio: 16 / 9; }
+  .caption {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#0001, #0006, #000a);
+  }
+  .app[data-page="home"]:not([data-posters]) .caption { display: grid; place-items: center; }
+  .caption img { width: 72%; height: calc(.42 * var(--height)); object-fit: contain; }
+  .caption .progress { position: absolute; left: 7%; width: 86%; bottom: 9%; background: #ffffff52; height: 3px; }
+  .empty { opacity: .78; font-size: 14px; text-align: center; }
+  .sheet {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 5%;
+    --profile-align: center;
+  }
+  .sheet:not([hidden]) { animation: focus-image .25s ease; }
+  .sheet h3 { font-size: max(21px, 3.4cqw); text-align: center; margin-bottom: 28px; }
+  .settings { width: min(360px, 100%); }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    border: 0;
+    border-radius: 14px;
+    background-color: #2c2c2d;
+    margin-top: 15px;
+    padding: 4px;
+    min-width: 0;
+  }
+  legend { float: left; width: 100%; padding: 5px 8px; font-size: 13px; font-weight: 550; color: #c3c3c5; }
+  fieldset button {
+    flex: auto;
+    font-size: 14px;
+    min-height: 44px;
+    font-weight: 530;
+    border-radius: 10px;
+  }
+  fieldset [aria-pressed="true"] { color: #101010; background-color: #fff; }
+  .done {
+    background: #303033;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0 24px;
+    min-height: 44px;
+    margin-top: 28px;
+  }
+  .notice:not(:empty) {
+    position: absolute;
+    right: 3cqw;
+    top: 3cqw;
+    padding: 10px 15px;
+    border-radius: 99px;
+    background: #101113e6;
+    font-size: max(12px, 1.6cqw);
+    pointer-events: none;
+    animation: focus-image .2s;
+  }
+  @keyframes focus-image { from { opacity: .65; } }
+  @media (hover: hover) {
+    .tiles button:hover { transform: scale(1.035); }
+    .navigation button:hover, .arrows button:hover, .done:hover,
+    .filters button[aria-pressed="false"]:hover, fieldset button[aria-pressed="false"]:hover { background: #ffffff24; }
+    .buttons button:hover, .back:hover { transform: scale(1.06); }
+  }
+  @container app (min-width: 541px) and (max-width: 720px) {
+    .screen { --edge: 10cqw; aspect-ratio: 1.54; }
+    .navigation, .shortcuts { gap: 0; }
+    .intro { gap: 1cqw; }
+    .sheet h3 { margin-bottom: 12px; }
+    .sheet { padding-block: 10px; }
+    .done { margin-top: 15px; }
+  }
+  @container app (max-width: 540px) {
+    .screen {
+      --edge: 4cqw;
+      --height: 21cqw;
+      --row: calc(var(--height) + 44px + 5cqw);
+      --nav: 68px;
+      aspect-ratio: .72;
+    }
+    .app[data-page="home"][data-posters] .screen { --height: max(68px, 24cqw); }
+    .art { height: 64%; }
+    .art img { object-position: 72% center; }
+    .art::after {
+      background: linear-gradient(0deg, #0d0e0f, #0d0e0fe8 13%, #0d0e0f80 44%, transparent 70%, #0003);
+    }
+    .intro {
+      align-items: center;
+      text-align: center;
+      bottom: calc(var(--row) + var(--nav) + 1.8cqw);
+      gap: 2.6cqw;
+    }
+    .title { justify-items: center; gap: 2.5cqw; }
+    .wordmark, .app[data-info] .wordmark {
+      width: 50cqw;
+      height: 19cqw;
+      object-position: center bottom;
+    }
+    .app[data-info] .intro { bottom: 12%; }
+    .buttons { gap: 2.5cqw; }
+    .buttons .play { padding-inline: 5cqw; gap: 2.3cqw; }
+    .play .progress { width: 10cqw; }
+    .navigation { display: contents; }
+    .navigation .person, .navigation .edit {
+      position: absolute;
+      z-index: 1;
+      top: var(--top);
+      right: 3cqw;
+      background: #0a0a0c99;
+      backdrop-filter: blur(14px);
+    }
+    .person span { background: transparent; font-size: 22px; }
+    .navigation .edit { left: 3cqw; }
+    .app:not([data-page="home"]) .edit { display: none; }
+    .shortcuts {
+      display: flex;
+      position: absolute;
+      bottom: 10px;
+      left: 4%;
+      right: 4%;
+      z-index: 1;
+      background: #28282bc9;
+      border: 1px solid #ffffff26;
+      backdrop-filter: blur(18px);
+      border-radius: 99px;
+      padding: 4px;
+    }
+    .shortcuts button {
+      flex: 1;
+      gap: 3px;
+      align-content: center;
+      border-radius: 99px;
+    }
+    .shortcuts button[aria-current] { color: white; background: #ffffff24; }
+    .shortcuts [data-destination="search"] { order: 1; }
+    .shortcuts span {
+      position: static;
+      opacity: 1;
+      font-size: clamp(9px, 3cqw, 11px);
+      padding: 0;
+      background: transparent;
+    }
+    .browser { bottom: var(--nav); }
+    .app[data-page="home"] .browser { bottom: var(--nav); }
+    .app:not([data-page="home"]) .row-heading { padding-right: 45px; }
+    .row-heading h3 { font-size: 8.6cqw; }
+    .app[data-page="home"] .row-heading h3 { font-size: max(14px, 4.65cqw); }
+    .filters { align-self: stretch; gap: 0; border-radius: 99px; padding: 3px; background: #29292b; }
+    .filters button { font-size: 12px; padding-inline: 5px; flex: 1; white-space: nowrap; }
+    .tiles { --columns: 3; --gutter: 2.6cqw; }
+    .app[data-page="home"] .tiles { gap: 3.1cqw; }
+    .tiles button { border-radius: 7px; }
+    .app[data-page="home"] .tiles button { border-radius: 8px; }
+    .notice:not(:empty) { top: 24%; right: 50%; translate: 50%; white-space: nowrap; }
+    fieldset button { font-size: 12px; }
+    .pocket .art { height: 75%; }
+  }
+  @container app (max-width: 303px) {
+    .screen { aspect-ratio: .61; }
+  }
+  @container app (max-width: 265px) {
+    .play .progress { display: none; }
+    .buttons .play { padding-inline: 10px; white-space: nowrap; }
+  }
+</style>

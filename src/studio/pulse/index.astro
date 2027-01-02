@@ -1,0 +1,287 @@
+---
+import { Icon } from 'astro-icon/components';
+import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../../data/site';
+import Actions from '../Actions.astro';
+import Frame from '../Frame.astro';
+import Phone from './Phone.astro';
+import Player from './Player.astro';
+import Watchlist from './Watchlist.astro';
+import { library } from './library';
+import { navigation } from '../navigation';
+
+const chapters = navigation('pulse');
+const features = [
+  { name:'4K Blu-ray remuxes', icon:'ph:hard-drives', text:'Play straight from your NAS without a media server.', href:'/network-shares/' },
+  { name:'Live TV', icon:'ph:broadcast', text:'Watch up to four channels from your IPTV service at once.', href:'/live-tv/' },
+  { name:'Dual subtitles', icon:'ph:subtitles', text:'Read two languages at once.', href:`${DOCS_URL}/subtitles/` },
+  { name:'Music', icon:'ph:music-notes', text:'Follow synced lyrics from Plex, Jellyfin or Emby.', href:'/studio/pulse/music/' },
+  { name:'Offline downloads', icon:'ph:download-simple', text:'Save movies and episodes on Mac, iPhone and iPad.', href:'/studio/pulse/offline/' },
+];
+---
+<Frame title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad">
+  <meta slot="head" name="description" content="Play your own movies, music and live TV in Plozz, a free, open-source player for Apple TV, Mac, iPhone and iPad." />
+  <div class="pulse" id="top">
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="pulse-mark" href="/studio/pulse/"><img src="/plozz-wordmark.svg" alt="Plozz" width="76" height="40" /></a>
+        <div class="chapters">
+          {chapters.map(({ label, href }) => <a href={href}>{label}</a>)}
+        </div>
+        <a class="docs" href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+        <details class="navigation" data-menu>
+          <summary>Menu <Icon name="ph:caret-down-bold" aria-hidden="true" /></summary>
+          <div>
+            {chapters.map(({ label, href }) => <a href={href}>{label}</a>)}
+            <a href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+          </div>
+        </details>
+        <a class="github" href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <div class="wrap">
+        <section class="hero" aria-labelledby="landing">
+          <div class="lead">
+            <h1 id="landing">Your media.<br />One player.</h1>
+            <p>Free and open source for Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+            <Actions />
+          </div>
+          <Phone />
+        </section>
+      </div>
+      <div class="connections" id="sources">
+        <nav class="sources wrap" aria-label="Supported sources">
+          <a href="/plex/"><img src="/providers/plex.svg" alt="Plex" width="75" height="34" /></a>
+          <a href="/jellyfin/"><img src="/providers/jellyfin.svg" alt="Jellyfin" width="109" height="31" /></a>
+          <a href="/emby/"><img src="/providers/emby.png" alt="Emby" width="84" height="25" /></a>
+          <a href="/silo/" class="silo"><img src="/providers/silo.svg" alt="" width="31" height="31" />Silo</a>
+          <a href="/network-shares/"><Icon name="ph:hard-drives" aria-hidden="true" />Network shares</a>
+          <a href="/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
+        </nav>
+      </div>
+      <div class="wrap">
+        <Watchlist />
+        <Player />
+        <section class="features" aria-labelledby="more-heading">
+          <div class="index">
+            <h2 id="more-heading">More to play.</h2>
+            <a href="/formats/">Supported formats <Icon name="ph:arrow-up-right" aria-hidden="true" /></a>
+          </div>
+          <ul>
+            {features.map(({ name, icon, text, href }) => (
+              <li>
+                <a href={href}>
+                  <Icon name={icon} aria-hidden="true" />
+                  <span><strong>{name}</strong> {text}</span>
+                  <Icon name="ph:arrow-up-right" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section class="download" aria-labelledby="download-title">
+          <div>
+            <h2 id="download-title">Get Plozz.</h2>
+            <p>No ads or subscriptions. Bring your own media.</p>
+          </div>
+          <Actions />
+        </section>
+      </div>
+    </main>
+    <footer>
+      <nav class="wrap" aria-label="Footer">
+        <a class="pulse-mark" href="/studio/pulse/" aria-label="Plozz home"><img src="/plozz-wordmark.svg" alt="" width="70" height="36" /></a>
+        <a href={DOCS_URL}>Docs</a>
+        <a href={DISCORD_URL}>Discord</a>
+        <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/studio/pulse/library/" class="up" aria-label="Explore the library" data-library>
+          <span>
+            {[library[library.length - 1], library[0], library[1]].map(item => (
+              <img src={item.posterSmall} loading="lazy" alt="" width="26" height="39" />
+            ))}
+          </span>
+          <Icon name="ph:arrow-right" aria-hidden="true" />
+        </a>
+      </nav>
+    </footer>
+  </div>
+</Frame>
+
+<script>
+  import './preview';
+</script>
+
+<style>
+  :global(body:has(#top.pulse)) { background:#000; margin:0; padding:0; }
+  :global(html:has(#top.pulse dialog[open])) { overflow:hidden; }
+  .pulse {
+    --ink:#f7f9f9;
+    --muted:#a0a7ad;
+    --line:#272b2f;
+    --ease-out:cubic-bezier(.23, 1, .32, 1);
+    --space:clamp(76px, 8.8vw, 120px);
+    --gutter:clamp(22px, 6vw, 98px);
+    background:#000;
+    color:var(--ink);
+    font-weight:400;
+    line-height:1.3;
+    letter-spacing:-.015em;
+    overflow:clip;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pulse > main { width:100%; max-width:none; margin:0; padding:0; }
+  .wrap { width:min(1180px, 100% - 2 * var(--gutter)); margin-inline:auto; padding-inline:0; max-width:none; }
+  .pulse :global(:focus-visible) { outline:2px solid white; outline-offset:4px; }
+  .pulse :global(:where(button, a, summary)) { transition:transform 160ms var(--ease-out), color 160ms ease, background-color 160ms ease; }
+  .pulse[data-keyboard] :global(*) { transition:none !important; }
+  .pulse :global([data-logo]) { filter:drop-shadow(0 1px 5px #0005); }
+  .pulse :global([data-logo].reverse) { filter:brightness(0) invert(1) drop-shadow(0 1px 5px #0005); }
+  .pulse :global(.studio-actions) { --action-radius:999px; gap:12px; }
+  .lead :global(.studio-actions .prefix) { display:none; }
+  .pulse :global(.studio-actions > a), .pulse :global(.studio-actions summary) {
+    padding:0 22px;
+    min-height:51px;
+    font-size:15px;
+    font-weight:650;
+    letter-spacing:-.018em;
+  }
+  .pulse :global(.studio-actions summary) { border-color:#454b51; }
+  .pulse :global(.studio-actions > a svg), .pulse :global(.studio-actions summary svg:first-child) { width:19px; height:19px; }
+  header, .connections { border-bottom:1px solid var(--line); }
+  nav, nav a, .chapters { display:flex; align-items:center; }
+  header nav, footer nav { min-height:74px; gap:28px; font-size:15px; font-weight:560; }
+  nav a { min-height:44px; min-width:44px; color:#b6bbc0; gap:.42em; }
+  .pulse-mark { margin-right:28px; }
+  .pulse-mark img { object-fit:contain; }
+  .chapters { gap:32px; }
+  .docs { margin-left:auto; }
+  .docs :global(svg), .index :global(svg) { width:16px; height:16px; }
+  .navigation { display:none; margin-left:auto; position:relative; z-index:35; }
+  .navigation summary { display:flex; align-items:center; gap:7px; height:44px; list-style:none; }
+  .navigation summary::-webkit-details-marker { display:none; }
+  .navigation :global(svg) { width:14px; height:14px; }
+  .navigation > div {
+    position:absolute;
+    right:0;
+    top:calc(100% + 4px);
+    width:165px;
+    padding:7px 18px;
+    border:1px solid #34383d;
+    border-radius:16px;
+    background:#111315;
+    box-shadow:0 8px 36px #0009;
+  }
+  .navigation a { color:var(--ink); }
+  nav .github { gap:8px; min-height:44px; padding:0 18px; border:1px solid #454545; border-radius:99px; color:white; font-weight:600; }
+  .github :global(svg), footer :global(svg) { width:19px; height:19px; }
+  .hero { display:grid; grid-template-columns:44% 56%; align-items:center; padding-block:clamp(38px,5.2svh,72px) 18px; }
+  .lead { z-index:1; padding-bottom:64px; }
+  h1, .pulse :global(h2) { color:#f7f9fa; text-wrap:balance; font-weight:750; }
+  h1 { font-size:clamp(60px, 6.2vw, 86px); line-height:1.01; letter-spacing:-.046em; word-spacing:.04em; margin-left:-.042em; }
+  .lead p, .pulse :global(.intro p), .pulse :global(.settings p), .download p {
+    color:var(--muted);
+    line-height:1.4;
+    letter-spacing:-.024em;
+    font-size:clamp(18px, 1.57vw, 22px);
+    text-wrap:pretty;
+  }
+  .lead p { margin:25px 0 32px; max-width:29ch; font-size:clamp(20px,1.73vw,25px); line-height:1.34; text-wrap:balance; }
+  .connections { border-top:1px solid var(--line); }
+  .sources { min-height:104px; justify-content:space-between; gap:16px; }
+  .sources a { justify-content:center; color:#e6e8eb; font-weight:620; font-size:19px; letter-spacing:-.035em; }
+  .sources .silo { gap:2px; font-size:25px; letter-spacing:-.052em; }
+  .sources :global(svg) { width:28px; height:28px; }
+  .pulse :global(h2) { font-size:clamp(42px,4.55vw,65px); line-height:1.03; letter-spacing:-.046em; margin-left:-.035em; }
+  .features, .download, footer { border-top:1px solid var(--line); }
+  .features, .download { padding-block:var(--space); }
+  .features { display:grid; grid-template-columns:40% 60%; align-items:start; }
+  .index a { display:inline-flex; align-items:center; gap:4px; min-height:44px; margin-top:9px; color:white; font-size:17px; font-weight:510; }
+  ul { list-style:none; }
+  li + li { border-top:1px solid var(--line); }
+  li a { display:flex; align-items:center; gap:22px; padding:23px 0; color:var(--muted); font-size:17px; line-height:1.44; }
+  li:first-child a { padding-top:2px; }
+  li:last-child a { padding-bottom:2px; }
+  li :global(svg) { width:28px; height:28px; flex-shrink:0; color:var(--ink); }
+  li :global(svg:last-child) { margin-left:auto; width:20px; height:20px; color:var(--muted); transition:transform 160ms var(--ease-out); }
+  li strong { display:block; font-size:21px; color:var(--ink); font-weight:640; margin-bottom:1px; letter-spacing:-.032em; }
+  .download { display:flex; align-items:center; justify-content:space-between; gap:32px; }
+  .download p { margin-top:15px; font-size:19px; }
+  footer .pulse-mark { margin-right:auto; }
+  footer nav { min-height:114px; }
+  .up { gap:15px; padding-inline:10px 14px; height:54px; border:1px solid #3a3e41; border-radius:99px; color:white; }
+  .up span { display:grid; place-items:center; width:62px; }
+  .up img { grid-area:1/1; border-radius:4px; border:1px solid #000; object-fit:cover; transition:transform 200ms var(--ease-out); }
+  .up img:first-child { transform:translateX(-55%) rotate(-12deg) scale(.9); }
+  .up img:nth-child(2) { z-index:1; }
+  .up img:last-child { transform:translateX(55%) rotate(12deg) scale(.9); }
+  @media (hover:hover) and (pointer:fine) {
+    nav a:not(.github):hover, li a:hover { color:white; }
+    nav .github:hover { background:#ffffff14; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .pulse :global(:is(button:enabled:not(.cover),a,summary):active) { transform:scale(.97); }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .up:hover img:nth-child(2) { transform:translateY(-3px); }
+    .up:hover img:first-child { transform:translateX(-74%) rotate(-15deg) scale(.96); }
+    .up:hover img:last-child { transform:translateX(74%) rotate(15deg) scale(.96); }
+    .sources a:hover { transform:translateY(-2px); }
+    li a:hover :global(svg:last-child) { transform:translate(2px,-2px); color:white; }
+    .index a:hover { text-decoration:underline; text-underline-offset:4px; }
+  }
+  @media (max-width:1180px) {
+    .pulse :global(.studio-actions .prefix) { display:none; }
+    .pulse :global(.studio-actions > a), .pulse :global(.studio-actions summary) { padding:0 16px; }
+  }
+  @media (max-width:1000px) {
+    .pulse { --gutter:4vw; }
+    .chapters { gap:20px; }
+    .pulse-mark { margin-right:12px; }
+  }
+  @media (max-width:900px) {
+    .pulse { --gutter:clamp(22px, 6vw, 48px); }
+    header .chapters, header .docs { display:none; }
+    .navigation { display:block; }
+    .hero { display:flex; flex-direction:column; align-items:center; gap:54px; padding-top:56px; }
+    .lead { padding-bottom:0; text-align:center; }
+    h1 { font-size:clamp(54px, 11.5vw, 78px); }
+    .lead p { margin:20px auto 25px; max-width:30ch; }
+    .lead :global(.studio-actions) { margin-inline:auto; justify-content:center; }
+    .sources { display:grid; grid-template-columns:repeat(3,1fr); gap:18px 0; padding-block:28px; }
+    .features { grid-template-columns:1fr; gap:30px; }
+    .download { align-items:start; flex-direction:column; }
+  }
+  @media (max-width:620px) {
+    .pulse { --space:65px; }
+    header nav { min-height:64px; gap:17px; font-size:14px; }
+    .pulse-mark img { width:63px; }
+    nav .github { padding:0 13px; gap:6px; }
+    .github :global(svg) { width:17px; height:17px; }
+    .hero { padding-block:40px 18px; gap:48px; }
+    h1 { font-size:clamp(49px, 13.8vw, 69px); }
+    .lead p { font-size:18px; margin:17px auto 23px; max-width:29ch; }
+    .pulse :global(.studio-actions) { gap:8px; }
+    .pulse :global(.studio-actions > a), .pulse :global(.studio-actions summary) { font-size:14px; min-height:46px; padding:0 14px; gap:6px; }
+    .pulse :global(.studio-actions > a svg), .pulse :global(.studio-actions summary svg:first-child) { width:17px; height:17px; }
+    .sources { grid-template-columns:1fr 1.4fr 1fr; padding-block:18px; gap:9px 0; }
+    .sources a { font-size:14px; gap:5px; }
+    .sources :global(svg) { width:21px; height:21px; }
+    .sources .silo { font-size:20px; }
+    .sources img { max-width:80%; height:auto; max-height:26px; object-fit:contain; }
+    .pulse :global(h2) { font-size:clamp(32px,9.2vw,48px); }
+    li a { font-size:16px; gap:14px; }
+    li strong { font-size:19px; }
+    li :global(svg) { width:24px; height:24px; }
+    .download p { font-size:17px; }
+    footer nav { gap:18px; flex-wrap:wrap; padding-block:23px; font-size:14px; }
+    footer .pulse-mark { flex-basis:calc(100% - 152px); order:-2; }
+    footer .up { order:-1; }
+  }
+  @media (max-width:365px) {
+    .pulse { --gutter:16px; }
+    .pulse :global(.studio-actions summary), .pulse :global(.studio-actions > a) { padding-inline:10px; font-size:13px; }
+    .sources a { font-size:13px; }
+    footer nav { gap:12px; }
+  }
+</style>

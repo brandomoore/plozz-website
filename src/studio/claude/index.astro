@@ -1,0 +1,574 @@
+---
+import { Icon } from 'astro-icon/components';
+import Frame from '../Frame.astro';
+import Actions from '../Actions.astro';
+import { media } from '../media';
+import { navigation } from '../navigation';
+import { GITHUB_URL, DISCORD_URL, DOCS_URL, SERVER_LINKS } from '../../data/site';
+import Preview from './Preview.astro';
+import Profiles from './Profiles.astro';
+import Player from './Player.astro';
+import { profiles } from './household';
+
+const features = [
+  {
+    name: '4K Blu-ray remuxes from your NAS',
+    benefit: 'Play MKV files over SMB, NFS or WebDAV without a media server.',
+    link: 'Network shares', href: '/network-shares/',
+  },
+  {
+    name: 'Live TV in Multiview',
+    benefit: 'Watch up to four channels at once with your own M3U playlist or Xtream account.',
+    link: 'Live TV sources', href: '/live-tv/',
+  },
+  {
+    name: 'Music with synced lyrics',
+    benefit: 'Listen to albums from Plex, Jellyfin or Emby on Apple TV, Mac, iPhone and iPad.',
+    link: 'Music player', href: '/studio/claude/music/',
+  },
+  {
+    name: 'Dual subtitles',
+    benefit: 'Read two languages at once and choose which one appears on top.',
+    link: 'Subtitle options', href: `${DOCS_URL}/subtitles/`,
+  },
+  {
+    name: 'Offline downloads',
+    benefit: 'Save movies and episodes on iPhone, iPad or Mac for when you’re away from Wi-Fi.',
+    link: 'Download guide', href: `${DOCS_URL}/downloads/`,
+  },
+];
+---
+<Frame theme="light" title="Plozz — Free media player for Apple TV, Mac, iPhone and iPad">
+  <meta slot="head" name="description" content="Play your own movies, music and live TV in Plozz, a free, open-source player for media servers, network shares and IPTV." />
+  <a id="top" class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="rail masthead">
+      <a class="brand" href="/studio/claude/" aria-label="Plozz home">
+        <img src="/plozz-wordmark.svg" width="86" height="45" alt="Plozz" />
+      </a>
+      <nav class="menu" id="nav" aria-label="Main">
+        {navigation('claude').map(({ label, href }) => <a href={href}>{label}</a>)}
+        <a href={DOCS_URL}>Docs</a>
+        <a class="github" href={GITHUB_URL}>
+          <Icon name="simple-icons:github" aria-hidden="true" />GitHub
+        </a>
+      </nav>
+      <a class="get primary-action" href="/studio/claude/download/">Get Plozz</a>
+      <button data-site-menu class="toggle-menu" type="button" aria-label="Main menu" aria-controls="nav" aria-expanded="false">
+        <Icon name="ph:list" aria-hidden="true" />
+        <Icon name="ph:x" aria-hidden="true" />
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="rail hero" aria-labelledby="headline">
+      <div class="copy">
+        <h1 id="headline">One home for <br />all your media</h1>
+        <p>Plozz is a free, open-source player for Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+        <Actions light />
+      </div>
+      <Preview />
+    </section>
+
+    <nav id="sources" class="sources" aria-label="Supported sources">
+      <div class="rail">
+        <p>Bring your own media</p>
+        <div class="sources-list">
+          {SERVER_LINKS.map(({ href, label }) => (
+            <a href={href} class={label.toLowerCase()}>
+              <img src={`/providers/${label.toLowerCase()}.${label === 'Emby' ? 'png' : 'svg'}`} alt={label} />
+              {label === 'Silo' && <span aria-hidden="true">Silo</span>}
+            </a>
+          ))}
+          <a href="/network-shares/"><Icon name="ph:folder-simple" aria-hidden="true" />Network shares</a>
+          <a href="/live-tv/"><Icon name="ph:broadcast" aria-hidden="true" />IPTV</a>
+        </div>
+      </div>
+    </nav>
+
+    <section id="profiles" aria-labelledby="profile-heading">
+      <div class="rail profiles">
+        <div class="copy">
+          <h2 id="profile-heading">A Watchlist for each of you</h2>
+          <p>iCloud can keep your profile, Watchlist and Home layout in sync across devices.</p>
+          <Profiles />
+          <a class="read" href={`${DOCS_URL}/profiles-and-sync/`}>How profiles work</a>
+        </div>
+        <div class="collection">
+          {profiles[0].saved.slice(0, 2).map(id => (
+            <img class="print" data-print src={media[id].poster} width="320" height="480" alt="" loading="lazy" />
+          ))}
+          <Preview pocket />
+        </div>
+      </div>
+    </section>
+
+    <section id="playback" class="rail playback" aria-labelledby="playback-heading">
+      <div class="copy">
+        <h2 id="playback-heading">Softer light after sunset</h2>
+        <p>Circadian Mode warms and dims the whole app on your schedule, even during playback.</p>
+        <fieldset class="light">
+          <legend>Circadian Mode</legend>
+          <label>
+            <Icon name="ph:sun" aria-hidden="true" />
+            Warmth
+            <input type="range" id="warmth" min="0" max="100" value="25" style="--amount:25%" />
+            <output for="warmth">25%</output>
+          </label>
+          <label>
+            <Icon name="ph:moon" aria-hidden="true" />
+            Dimming
+            <input type="range" id="dimming" min="0" max="100" value="10" style="--amount:10%" />
+            <output for="dimming">10%</output>
+          </label>
+        </fieldset>
+      </div>
+      <div class="cinema">
+        <Player item={media[16]} />
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-heading">
+      <div class="rail">
+        <h2 id="features-heading">More ways to play</h2>
+        <div class="options">
+          {features.map(({ name, benefit, link, href }, index) => (
+            <details open={index === 0}>
+              <summary>{name}<Icon name="ph:plus" aria-hidden="true" /></summary>
+              <p>{benefit} <a class="read" href={href}>{link}</a></p>
+            </details>
+          ))}
+        </div>
+        <a class="read" href="/studio/claude/features/">All features</a>
+      </div>
+    </section>
+
+    <section id="download" class="download" aria-labelledby="download-heading">
+      <div class="rail">
+        <h2 id="download-heading">Get Plozz</h2>
+        <p>Every feature is free. You bring the media.</p>
+        <Actions light />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="rail">
+      <div class="colophon">
+        <a href="/studio/claude/" aria-label="Plozz home">
+          <img src="/plozz-wordmark.svg" width="98" height="51" alt="Plozz" loading="lazy" />
+        </a>
+      </div>
+      <nav aria-label="Player">
+        <h3>Player</h3>
+        <a href="/studio/claude/features/">Features</a>
+        <a href="/formats/">Formats</a>
+        <a href="/network-shares/">Network shares</a>
+        <a href="/studio/claude/live-tv/">Live TV</a>
+      </nav>
+      <nav aria-label="Guides">
+        <h3>Guides</h3>
+        <a href={`${DOCS_URL}/servers/`}>Connect a server</a>
+        <a href={`${DOCS_URL}/browse-home-rows/`}>Customize Home</a>
+        <a href={`${DOCS_URL}/watchlist/`}>Watchlist</a>
+        <a href={`${DOCS_URL}/troubleshooting/`}>Troubleshooting</a>
+      </nav>
+      <nav aria-label="Project">
+        <h3>Project</h3>
+        <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+        <a href={DISCORD_URL}>Discord</a>
+        <a href={`${GITHUB_URL}/issues/new/choose`}>Report a bug</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</Frame>
+
+<style>
+  :global(body) {
+    --paper: #faf9f5;
+    --linen: #f0eee6;
+    --ink: #1a1917;
+    --subtle: #5b5952;
+    --line: #dcd9ce;
+    --clay: #4c4943;
+    --action-radius: 9px;
+    --space: clamp(78px, 8.8vw, 146px);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+  .rail { width: min(90%, 1320px); margin-inline: auto; }
+  h1, h2 {
+    font-weight: 540;
+    line-height: 1.04;
+    text-wrap: balance;
+    letter-spacing: -.043em;
+  }
+  h1 { font-size: clamp(46px, 4.8vw, 74px); }
+  h2 { font-size: clamp(42px, 4.25vw, 64px); }
+  .copy > p, .download p {
+    color: var(--subtle);
+    font-size: clamp(17px, 1.42vw, 21px);
+    line-height: 1.53;
+    letter-spacing: -.017em;
+    margin: 23px 0 34px;
+    text-wrap: pretty;
+  }
+  a, summary { transition: color .2s, background .2s; }
+  .read {
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: #a5a295;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .28em;
+    font-weight: 550;
+    font-size: 15px;
+    transition: color .17s, text-decoration-color .17s;
+  }
+  .read:hover { color: var(--clay); text-decoration-color: currentColor; }
+  .skip {
+    position: absolute;
+    z-index: 40;
+    top: 0;
+    left: 5%;
+    padding: 12px;
+    background: var(--paper);
+  }
+  .skip:not(:focus-visible) { clip-path: inset(50%); }
+  header { position: sticky; top: 0; z-index: 35; background: var(--paper); }
+  :global(html) { scroll-padding-top: 84px; }
+  .masthead, .menu, .masthead a {
+    display: flex;
+    align-items: center;
+  }
+  .masthead { padding: 19px 0; gap: 11px; font-size: 15px; }
+  .brand { margin-right: auto; padding: 2px 9px; background: var(--ink); border-radius: 12px; }
+  .brand img { width: 79px; height: auto; }
+  .menu { gap: clamp(18px, 2.35vw, 36px); }
+  .menu a { min-height: 44px; }
+  .menu a:hover { color: var(--clay); }
+  .github, .get {
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 17px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: var(--action-radius);
+  }
+  .github { border: 1px solid #d3d0c5; }
+  .github :global(svg), footer nav :global(svg) { width: 17px; height: 17px; }
+  .toggle-menu { display: none; }
+  .hero, .playback {
+    display: grid;
+    grid-template-columns: minmax(0, 34.5fr) minmax(0, 61.5fr);
+    gap: 4%;
+    align-items: center;
+  }
+  .hero { padding-block: clamp(48px, 5vw, 78px) clamp(70px, 7vw, 103px); }
+  .hero .copy { padding-bottom: 2%; }
+  .hero .copy > p { max-width: 21em; }
+  .hero :global(.studio-actions), .download :global(.studio-actions) { gap: 10px; }
+  .hero :global(.studio-actions summary), .download :global(.studio-actions summary) {
+    background: #eceae2;
+    border-color: #dad7ca;
+    color: #3a3832;
+  }
+  .hero :global([data-app]) { animation: settle .65s cubic-bezier(.17,.83,.35,1); }
+  @keyframes settle { from { opacity: .85; translate: 0 10px; } }
+  .sources { color: var(--paper); background: var(--ink); }
+  .sources .rail, .sources-list, .sources-list a { display: flex; align-items: center; }
+  .sources .rail { gap: 7%; padding-block: 36px; }
+  .sources p { font-size: clamp(19px, 1.9vw, 27px); letter-spacing: -.032em; }
+  .sources-list { flex: 1; justify-content: space-between; gap: 20px; }
+  .sources-list a {
+    min-height: 44px;
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: 570;
+    gap: 8px;
+    transition: translate .2s;
+  }
+  .sources-list a:hover { translate: 0 -3px; }
+  .sources-list img { height: 26px; width: auto; }
+  .sources-list :global(svg) { flex: none; width: 24px; height: 24px; }
+  .sources-list .plex img { height: 28px; }
+  .sources-list .emby img { height: 24px; }
+  .sources-list .silo { gap: 1px; font-size: 20px; font-weight: 700; }
+  .silo img { margin-left: -8px; }
+  #profiles { background: var(--linen); overflow: clip; }
+  .profiles {
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 35fr);
+    align-items: center;
+    gap: 10%;
+    padding-block: var(--space);
+  }
+  .profiles .copy { max-width: 425px; }
+  .profiles .copy > p { margin-bottom: 42px; }
+  .profiles .read { margin-top: 27px; }
+  .collection {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+  .print {
+    position: absolute;
+    z-index: -1;
+    left: 6%;
+    width: 39%;
+    max-width: 260px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #14130819, 0 24px 60px -20px #24170657;
+    rotate: -11deg;
+  }
+  .print:nth-child(2) { left: auto; right: 6%; rotate: 11deg; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .print {
+        animation: collect linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+        --inset: 39%;
+      }
+      .print:nth-child(2) { --inset: -39%; }
+      @keyframes collect { from { rotate: 0deg; translate: var(--inset) 0; } }
+    }
+  }
+  .playback { padding-block: var(--space); grid-template-columns: minmax(0, 34fr) minmax(0, 57fr); gap: 9%; }
+  .light { border: none; display: grid; gap: 5px; min-width: 0; }
+  .light legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .light label {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 22px 5.3em minmax(0, 1fr) 3.3em;
+    gap: 10px;
+    font-weight: 580;
+    font-size: 15px;
+  }
+  .light :global(svg) { width: 21px; height: 21px; }
+  .light input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    cursor: pointer;
+    appearance: none;
+    background: linear-gradient(to right, var(--clay) var(--amount), var(--line) var(--amount)) center / 100% 4px no-repeat;
+  }
+  .light input::-webkit-slider-thumb {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--clay);
+    box-shadow: 0 1px 4px #51210f33;
+  }
+  .light input::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--clay);
+  }
+  .light output { color: var(--subtle); text-align: right; font-variant-numeric: tabular-nums; }
+  .cinema { border-radius: 17px; overflow: hidden; isolation: isolate; position: relative; }
+  .cinema::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: rgb(255 115 14 / var(--warmth, .14));
+    mix-blend-mode: multiply;
+  }
+  .cinema :global(.player) { filter: brightness(var(--brightness, .94)); }
+  .features { background: white; padding-block: var(--space); text-align: center; }
+  .options {
+    max-width: 740px;
+    margin: clamp(40px, 5.4vw, 78px) auto 34px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .options details { border-top: 1px solid var(--line); }
+  .options summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    list-style: none;
+    font-weight: 530;
+    font-size: clamp(21px, 1.85vw, 26px);
+    letter-spacing: -.025em;
+    line-height: 1.32;
+    padding: 27px 0;
+  }
+  .options summary::-webkit-details-marker { display: none; }
+  .options summary:hover { color: var(--clay); }
+  .options :global(svg) {
+    width: 21px;
+    height: 21px;
+    flex: none;
+    color: var(--subtle);
+    transition: rotate .2s;
+  }
+  .options details[open] :global(svg) { rotate: 45deg; color: var(--clay); }
+  .options p { color: var(--subtle); margin: -12px 30px 22px 0; }
+  .options p .read { margin-block: -8px; }
+  .download { text-align: center; padding-block: var(--space); }
+  .download h2 { font-size: clamp(54px, 5.4vw, 80px); }
+  .download p { margin-block: 20px 30px; }
+  .download :global(.studio-actions) { margin-inline: auto; }
+  footer { padding: 72px 0 84px; background: #171715; color: var(--paper); font-size: 15px; }
+  footer .rail {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr .85fr;
+    gap: 30px;
+  }
+  footer h3 { font-size: 15px; font-weight: 650; margin: 0 0 10px; }
+  footer a { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; color: #c2c0b8; }
+  footer a:hover { color: white; }
+  .colophon { display: flex; flex-direction: column; justify-content: space-between; }
+
+  @media (max-width: 1435px) {
+    .hero :global(.studio-actions .prefix) { display: none; }
+  }
+  @media (max-width: 1090px) {
+    .hero .copy > p { margin-block: 18px 25px; }
+    .hero :global(.studio-actions > a), .hero :global(.studio-actions summary) {
+      font-size: 13px;
+      padding-inline: 12px;
+      gap: 6px;
+    }
+    .sources .rail { gap: 4%; }
+    .profiles { gap: 8%; grid-template-columns: minmax(0, 54fr) minmax(0, 38fr); }
+    .print { left: 0; }
+    .print:nth-child(2) { right: 0; }
+    .playback { gap: 6%; grid-template-columns: minmax(0, 39fr) minmax(0, 55fr); }
+  }
+  @media (max-width: 980px) {
+    .hero, .playback { grid-template-columns: minmax(0, 1fr); gap: 46px; max-width: 770px; }
+    .copy { text-align: center; margin-inline: auto; }
+    h1 { font-size: clamp(52px, 7vw, 68px); }
+    .hero { padding-top: 38px; }
+    .hero h1 br { display: none; }
+    .hero .copy { padding: 0; }
+    .hero .copy > p { margin-inline: auto; max-width: 30em; text-wrap: balance; }
+    .hero :global(.studio-actions) { margin-inline: auto; }
+    .hero :global(.studio-actions .prefix) { display: inline; }
+    .hero :global(.studio-actions > a), .hero :global(.studio-actions summary) {
+      font-size: 14px;
+      padding-inline: 16px;
+    }
+    .sources .rail { flex-direction: column; gap: 20px; padding-block: 34px; }
+    .sources-list { width: 100%; max-width: 760px; }
+    .profiles { display: flex; flex-direction: column; gap: 42px; }
+    .profiles .copy { --profile-align: center; max-width: 520px; }
+    .profiles .copy > p { margin-block: 18px 30px; }
+    .profiles .read { margin-top: 12px; }
+    .collection { width: min(90%, 590px); }
+    .playback .copy { max-width: 490px; }
+    .playback p { margin: 18px 0 22px; }
+    .light { max-width: 420px; margin: auto; text-align: left; }
+  }
+  @media (max-width: 805px) {
+    .menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      align-items: start;
+      flex-direction: column;
+      gap: 0;
+      padding: 0 5% 20px;
+      background: var(--paper);
+      box-shadow: 0 18px 20px -18px #17171326;
+    }
+    .masthead { padding: 14px 0; gap: 6px; }
+    .menu a { width: 100%; padding: 8px 0; border: 0; justify-content: flex-start; }
+    .toggle-menu { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; }
+    .toggle-menu :global(svg) { width: 25px; height: 25px; }
+    .toggle-menu[aria-expanded="false"] :global(svg:last-child),
+    .toggle-menu[aria-expanded="true"] :global(svg:first-child) { display: none; }
+    .masthead:has(.toggle-menu[aria-expanded="true"]) .menu { display: flex; }
+    .get { font-size: 14px; padding-inline: 14px; }
+    .brand img { width: 69px; }
+    .brand { padding: 4px 8px; }
+    .hero h1 br { display: initial; }
+    .sources-list { max-width: 530px; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 14px 9px; justify-items: center; }
+    .sources-list a { text-align: center; line-height: 1.3; }
+    .sources-list a:nth-last-child(2) { white-space: nowrap; }
+    footer { padding: 60px 0; }
+    footer .rail { grid-template-columns: repeat(3, 1fr); }
+    .colophon { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  }
+  @media (max-width: 540px) {
+    :global(body) { --space: 68px; }
+    h1 { font-size: clamp(42px, 11.7vw, 60px); }
+    h2 { font-size: clamp(36px, 9.8vw, 46px); }
+    .hero { padding-block: 27px 46px; gap: 33px; }
+    .hero .copy > p { font-size: 16px; margin-block: 17px 22px; }
+    .hero :global(.studio-actions .prefix) { display: none; }
+    .hero :global(.studio-actions > a), .hero :global(.studio-actions summary) { padding-inline: 12px; font-size: 13px; }
+    .hero :global(.studio-actions), .download :global(.studio-actions) { justify-content: center; gap: 8px; }
+    .sources-list { max-width: 390px; }
+    .sources-list a { font-size: 13px; gap: 6px; }
+    .sources-list :global(svg) { width: 19px; height: 19px; }
+    .sources-list img { height: 23px; }
+    .sources-list .emby img { height: 21px; }
+    .sources-list .plex img { height: 25px; }
+    .profiles { gap: 28px; }
+    .collection { width: 100%; }
+    .collection :global(.pocket) { width: min(255px, 70vw); }
+    .print { width: 52%; left: -12%; }
+    .print:nth-child(2) { right: -12%; }
+    .playback { gap: 28px; }
+    .cinema { border-radius: 12px; }
+    .light label { font-size: 14px; gap: 6px; }
+    .options { margin-block: 32px 21px; }
+    .options summary { padding: 21px 0; }
+    .options p { margin: -4px 20px 20px 0; }
+    footer { font-size: 14px; padding-block: 44px 58px; }
+    footer .rail { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    footer h3 { margin-bottom: 5px; }
+    .colophon { grid-column: 1; flex-direction: column; align-items: start; }
+  }
+  @media (max-width: 355px) {
+    .sources-list { grid-template-columns: repeat(2, 1fr); }
+    .hero :global(.studio-actions .prefix) { display: inline; }
+    .hero :global(.studio-actions), .download :global(.studio-actions) {
+      display: grid; gap: 6px; width: min(240px, 100%); justify-content: stretch;
+    }
+  }
+</style>
+<script>
+  import './demo';
+
+  const cinema = document.querySelector<HTMLElement>('.cinema')!;
+  for (const slider of document.querySelectorAll<HTMLInputElement>('.light input')) {
+    slider.addEventListener('input', () => {
+      const value = slider.valueAsNumber;
+      slider.style.setProperty('--amount', `${value}%`);
+      slider.closest('label')!.querySelector('output')!.textContent = `${value}%`;
+      if (slider.id === 'warmth') cinema.style.setProperty('--warmth', String(value * .0056));
+      else cinema.style.setProperty('--brightness', String(1 - value * .006));
+    });
+  }
+</script>

@@ -1,0 +1,143 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+import { frames } from './collection';
+import Heading from './Heading.astro';
+
+const rows = ['Continue Watching', 'Watchlist', 'Recently Added', 'Next Up'];
+---
+<section id="personal" class="chapter">
+  <Heading label="Profiles" title="A different Home for each viewer."
+    lead="Choose what you see without changing anyone else’s library."
+    href="https://docs.plozz.app/profiles-and-locks/" link="Profile settings" />
+  <div class="settings">
+    <div class="sample">
+      <h3>Home rows</h3>
+      <p>Put the rows you use most at the top.</p>
+      <div class="arrange">
+        <ol role="list">
+          {rows.map((row,idx) => (
+            <li>
+              <span>{row}</span>
+              <button data-dir="-1" aria-label={`Move ${row} up`} disabled={idx===0}><Icon name="ph:caret-up-bold" /></button>
+              <button data-dir="1" aria-label={`Move ${row} down`} disabled={idx===rows.length-1}><Icon name="ph:caret-down-bold" /></button>
+            </li>
+          ))}
+        </ol>
+        <div class="mini-home" aria-live="polite">
+          <strong>{rows[0]}</strong>
+          {[[0,2,3],[10,4,16],[8,15,31],[5,11,17]].map((group,i) => (
+            <div data-id={rows[i]} hidden={i!==0}>{group.map(id => <img loading="lazy" src={media[id].thumb} alt={media[id].title} />)}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="sample">
+      <h3>Spoiler protection</h3>
+      <p>Hide stills and titles until you’ve seen the episode.</p>
+      <div class="spoilers">
+        <button role="switch" aria-checked="true">Hide spoilers <i></i></button>
+        {frames[5].slice(1,4).map(({image,name,time},i) => (
+          <div>
+            <img src={image} alt="" loading="lazy" />
+            <span>
+              <small>Episode {i+2} · {time}m</small>
+              <strong>{name}</strong>
+              <em>Unwatched</em>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="sample">
+      <h3>Poster size</h3>
+      <p>Fit more movies on screen or give each cover room.</p>
+      <div class="density">
+        <label>
+          <Icon name="ph:squares-four" />
+          <input type="range" min="2" max="5" value="3" step="1" aria-label="Posters per row" />
+          <Icon name="ph:grid-nine" />
+        </label>
+        <div class="posters">
+          {[7,11,14,3,6,20,2,19,4,18,28,13,29,33,10,5,30,27,16,34].map(id=>(
+            <img loading="lazy" src={media[id].posterSmall} alt={media[id].title} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const order = document.querySelector<HTMLElement>('.arrange')!;
+  const list = order.querySelector('ol')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const move of list.querySelectorAll('button')) {
+    move.onclick = () => {
+      const row = move.closest('li')!;
+      const up = move.dataset.dir === '-1';
+      const other = up ? row.previousElementSibling : row.nextElementSibling;
+      if (!other) return;
+      if(up) other.before(row);
+      else other.after(row);
+      if (!reduced.matches) {
+        const distance = row.offsetHeight * (up ? 1 : -1);
+        row.animate([{translate:`0 ${distance}px`},{translate:'0'}],{duration:200,easing:'ease-out'});
+        other.animate([{translate:`0 ${-distance}px`},{translate:'0'}],{duration:200,easing:'ease-out'});
+      }
+      for (const item of list.querySelectorAll('li')) {
+        const [raise,lower] = item.querySelectorAll('button');
+        raise.disabled = !item.previousElementSibling;
+        lower.disabled = !item.nextElementSibling;
+      }
+      const first = list.querySelector('span')!.textContent!;
+      order.querySelector('strong')!.textContent = first;
+      for (const sample of order.querySelectorAll<HTMLElement>('[data-id]')) sample.hidden = sample.dataset.id !== first;
+      (move.disabled ? row.querySelector<HTMLButtonElement>('button:enabled')! : move).focus({preventScroll:true});
+    };
+  }
+  const spoiler = document.querySelector<HTMLButtonElement>('.spoilers button')!;
+  spoiler.onclick = () => { spoiler.ariaChecked = String(spoiler.ariaChecked!=='true'); };
+  const range = document.querySelector<HTMLInputElement>('.density input')!;
+  const grid = document.querySelector<HTMLElement>('.posters')!;
+  range.oninput = () => {
+    grid.style.setProperty('--columns', range.value);
+    if(!reduced.matches)grid.animate([{opacity:.55},{opacity:1}],{duration:180});
+  };
+</script>
+<style>
+  .settings { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap); }
+  .sample { border-radius:var(--radius);background:var(--card);padding:var(--inner) var(--inner) 0;display:flex;flex-direction:column;overflow:hidden;min-height:448px }
+  h3 { font-size:24px;font-weight:550;line-height:1.15;letter-spacing:-.025em }
+  p { color:#c7c6c5;margin:12px 0 36px;line-height:1.5;font-size:14.5px;max-width:28ch; }
+  .sample > div { margin-top:auto;font:500 14px/1.25 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif; }
+  .arrange,.spoilers,.density { height:280px; }
+  ol,.spoilers button,.density label { background:var(--panel);border:1px solid var(--line);border-radius:16px;list-style:none; }
+  li,.spoilers button,label,.spoilers>div { display:flex;align-items:center; }
+  li { padding:0 3px 0 14px; }
+  li + li { border-top:1px solid var(--line); }
+  li span { margin-right:auto; }
+  li button { width:44px;height:44px;flex:none;display:grid;place-items:center; }
+  li button:disabled { opacity:.2;cursor:default; }
+  li button:enabled:hover { color:white; background:#ffffff0d; }
+  svg { width:14px; height:14px;flex:none }
+  .mini-home { margin-top:22px; }
+  .mini-home div { display:flex;gap:6px;margin-top:10px; }
+  .mini-home img { width:40%;max-width:none;border-radius:8px;aspect-ratio:1.6;object-fit:cover; }
+  .spoilers button,.density label { width:100%;height:48px;padding-inline:14px;justify-content:space-between;margin-bottom:12px; }
+  i { display:flex;align-items:center;padding:3px;background:#555;width:36px;height:22px;border-radius:30px;transition:background .22s; }
+  i::before { content:'';width:16px;height:16px;border-radius:50%;background:#fff;transition:translate .22s var(--ease); }
+  [aria-checked=true] i { background:#34c759; }
+  [aria-checked=true] i::before { translate:14px 0; }
+  .spoilers>div { gap:12px;padding:9px 0; }
+  .spoilers img { width:34%;aspect-ratio:1.8;object-fit:cover;border-radius:8px;transition:filter .35s; }
+  .spoilers small { display:block;color:var(--muted);font-size:12px;margin-bottom:4px; }
+  .spoilers em { font-style:normal; }
+  [aria-checked=true] ~ div img { filter:blur(6px);clip-path:inset(0 round 8px); }
+  [aria-checked=true] ~ div strong,[aria-checked=false] ~ div em { display:none; }
+  label svg { width:19px;height:19px; }
+  .density input { width:70%;min-height:44px;accent-color:white;cursor:ew-resize; }
+  .posters {display:grid;grid-template-columns:repeat(var(--columns,3), minmax(0,1fr)); gap:7px; }
+  .posters img { width:100%;border-radius:7px;aspect-ratio:2/3; }
+  @media(width < 920px) { .settings {grid-template-columns:1fr} .sample{min-height:0} .sample > div { width:100%;max-width:420px;margin-inline:auto; } }
+  @media(width < 380px) { .sample > div{font-size:13px} li {padding-left:9px} }
+</style>

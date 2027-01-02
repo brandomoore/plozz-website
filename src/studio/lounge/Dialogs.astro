@@ -1,0 +1,284 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+import { viewers } from './library';
+import Player from './Player.astro';
+
+const libraryChannels = [[3, 0], [7, 2], [15, 0], [6, 0]].map(([id, genre]) => ({
+  item: media[id], category: media[id].genres[genre],
+}));
+---
+
+<dialog id="browse" aria-labelledby="browse-heading">
+  <div data-screen>
+    <div class="tools">
+      <div class="bar">
+        <button class="back" data-back aria-label="Back"><Icon name="ph:caret-left-bold" aria-hidden="true" /></button>
+        <h2 id="browse-heading">Library</h2>
+        <label class="sort">
+          <Icon name="ph:sort-ascending-bold" aria-hidden="true" />
+          <select aria-label="Sort by">
+            <option value="original">Date added</option>
+            <option value="name">Name</option>
+            <option value="year">Release date</option>
+          </select>
+        </label>
+      </div>
+      <div class="query" hidden>
+        <Icon name="ph:magnifying-glass-bold" aria-hidden="true" />
+        <input type="search" aria-label="Search your libraries" placeholder="Search your libraries" autocomplete="off" />
+      </div>
+      <div class="filters" role="group" aria-label="Filter by type">
+        {['All', 'Movies', 'TV Shows'].map((label, i) => (
+          <button data-kind={['', 'Movie', 'Series'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+    </div>
+    <div class="grid" aria-label="Titles" role="group">
+      {media.map(item => (
+        <button
+          data-details={item.id}
+          data-backdrop={item.backdrop}
+          data-emblem={item.logo}
+          data-thumb={item.thumb}
+          data-runtime={item.minutes}
+          data-media={item.kind}
+          data-rating={item.rating}
+          data-score={item.score}
+          data-genres={item.genres.join(' · ')}
+        >
+          <div class="poster">
+            <img src={item.posterSmall} loading="lazy" alt="" width="320" height="480" />
+            <span class="poster-time" hidden></span>
+          </div>
+          <span class="name">{item.title}</span>
+          <small>{item.year}</small>
+        </button>
+      ))}
+    </div>
+    <p class="empty" hidden role="status"></p>
+  </div>
+</dialog>
+
+<dialog id="details" aria-labelledby="detail-name">
+  <section class="movie" data-screen>
+    <div class="still" data-art><img src={media[0].backdrop} alt="" loading="lazy" /></div>
+    <button class="back" data-back aria-label="Back"><Icon name="ph:caret-left-bold" aria-hidden="true" /></button>
+    <div class="about">
+      <h2 id="detail-name"><img data-logo src={media[0].logo} alt={media[0].title} loading="lazy" /></h2>
+      <p class="genres"></p>
+      <p class="facts"><span></span><Icon name="ph:star-fill" aria-hidden="true" /><span></span></p>
+      <div class="actions">
+        <button data-play><Icon name="ph:play-fill" aria-hidden="true" /><span>Resume</span></button>
+        <button data-restart aria-label="Start over" title="Start over"><Icon name="ph:arrow-counter-clockwise-bold" aria-hidden="true" /></button>
+        <button data-save>
+          <Icon name="ph:bookmark-simple-bold" aria-hidden="true" />
+          <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+          <span>Watchlist</span>
+        </button>
+      </div>
+    </div>
+    <div class="suggestions">
+      <h3>More like this</h3>
+      <div class="related">
+        {media.slice(1, 10).map(item => (
+          <button data-details={item.id}><img src={item.posterSmall} loading="lazy" alt={item.title} width="320" height="480" /></button>
+        ))}
+      </div>
+    </div>
+  </section>
+</dialog>
+
+<dialog id="viewer" aria-label="Player preview">
+  <Player initial={0} expanded />
+</dialog>
+
+<dialog id="channels" aria-labelledby="live-heading">
+  <section data-screen>
+    <div class="bar">
+      <button class="back" data-back aria-label="Back"><Icon name="ph:caret-left-bold" aria-hidden="true" /></button>
+      <h2 id="live-heading">Plozz Channels</h2>
+      <button class="expand" data-channel-view aria-label="Expand selected channel" aria-pressed="false">
+        <Icon name="ph:arrows-out-simple-bold" aria-hidden="true" />
+        <Icon name="ph:squares-four-fill" aria-hidden="true" />
+      </button>
+    </div>
+    <div class="stations">
+      {libraryChannels.map(({item, category}, i) => (
+        <button data-channel={item.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${category} — ${item.title}`}>
+          <img src={item.thumb} loading="lazy" alt="" />
+          <span>{category}<small>{item.title}</small></span>
+          <Icon name="ph:speaker-high-fill" aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+    <p>Multiview preview · Select a channel for audio</p>
+  </section>
+</dialog>
+
+<dialog id="preferences" aria-labelledby="profile-heading">
+  <div class="sheet">
+    <div class="bar">
+      <h2 id="profile-heading">Profiles</h2>
+      <button class="back" data-back aria-label="Close settings"><Icon name="ph:x-bold" aria-hidden="true" /></button>
+    </div>
+    <div class="profiles">
+      {viewers.map(({ avatar, name }, index) => (
+        <button data-profile={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+          <span aria-hidden="true">{avatar}</span>
+          {name}
+          <Icon name="ph:check-circle-fill" aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+    <h3>Appearance</h3>
+    {['Circadian Mode', 'Show progress bars', 'Show title logos on cards'].map((label, i) => (
+      <label>
+        {label}
+        <input type="checkbox" role="switch" data-option={['night', 'progress', 'logos'][i]} checked={i !== 0} />
+      </label>
+    ))}
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    overscroll-behavior: contain;
+    color: white;
+    background: #0d0e10;
+    font: 500 clamp(15px, 1.16vw, 21px)/1.4 var(--system);
+    --inset: clamp(28px, 5vw, 118px);
+  }
+  dialog[open] { animation: arrive .24s var(--ease) }
+  @keyframes arrive { from { opacity: 0; transform: translateY(6px) } }
+  dialog::backdrop { background: #000a; backdrop-filter: blur(14px) }
+  .tools, .about, .suggestions h3, #channels section { padding-inline: var(--inset) }
+  .tools { position: sticky; top: 0; z-index: 2; background: #0d0e10f5; backdrop-filter: blur(17px); padding-block: clamp(20px, 5svh, 68px) 22px }
+  .bar, .back, .expand, .sort, .query, .actions, .actions button, .facts { display:flex; align-items:center }
+  .bar, .actions { gap: .9em }
+  .bar h2 { letter-spacing: -.045em; font-size: clamp(26px, 2.7vw, 50px); font-weight: 650; }
+  .back, .expand, .actions button, .sort, .filters button {
+    background: #ffffff1a;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 70px;
+    justify-content: center;
+    transition: background-color .17s, color .17s, transform .2s var(--ease);
+  }
+  .back, .expand { width: max(44px, 3vw); aspect-ratio: 1; font-size: 1.25em; backdrop-filter: blur(24px) }
+  .sort, .expand, .sheet .back { margin-left:auto }
+  .sort { position: relative; }
+  .sort :global(svg) { position:absolute; left:1em; pointer-events:none; }
+  select { appearance: none; cursor:pointer; border:none; background:transparent; min-height:44px; border-radius:inherit; padding-inline: 2.6em 1.2em; }
+  option { background: #1a1b1e; color:white }
+  .query { max-width: 750px; margin-top: 1.25em; background:#ffffff1c; padding: .18em 1.1em; gap:.7em; border-radius: 15px; }
+  .query input { flex:1; min-width:0; font-size:1.1em; background:transparent; border:none; min-height:44px; }
+  .query:focus-within { box-shadow: 0 0 0 2px white }
+  .query input:focus-visible { outline: none }
+  .query input::placeholder { color: #c5c5c7 }
+  .filters { display:flex; gap: 3px; width: fit-content; margin-top: 1.3em; border-radius:70px; padding:4px; background: #0006; }
+  .filters button { background:transparent; padding-inline: 1.25em; color: #c6c7ca; font-weight: 600; }
+  .filters button[aria-pressed=true], .actions [data-play] { background:white; color:#08090a }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(clamp(143px, 11.15vw, 245px), 1fr)); gap: 2.35em 1.38em; padding: 13px var(--inset) 5em; }
+  .grid button, .related button { min-width:0; border-radius: 1vw; scroll-margin-top: clamp(235px, 33vh, 330px); }
+  .poster, .related img { position:relative; border-radius: inherit; overflow: hidden; transition: transform .23s var(--ease), box-shadow .23s; }
+  .poster img, .related img { width:100%; height:auto; object-fit:cover; background:#212225; }
+  .poster-time { position:absolute; height:4px; background:linear-gradient(90deg, #fff var(--played), #ffffff6e var(--played)); bottom:7%; left:14%; width:72%; border-radius: 8px; box-shadow: 0 1px 5px #0008; }
+  .poster:has(.poster-time[hidden])::after { content:''; position:absolute; right:0; top:0; border: .95em solid transparent; border-top-color:white; border-right-color:white; }
+  .grid .name { display:block; margin-top:.72em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:550; }
+  .grid small { color:#b5b6ba; }
+  .empty { color:#c5c6c9; text-align:center; padding: 22vh var(--inset); font-size: 1.2em; }
+  .movie { min-height: 100%; display:flex; position:relative; isolation:isolate; flex-direction:column; justify-content: flex-end; padding-top: max(127px, 17svh); overflow:hidden; }
+  .movie .back { position:absolute; left:var(--inset); top:clamp(25px,4.8svh,70px); background:#131416a3; }
+  .still { position:absolute; inset:0 0 13%; z-index:-1; }
+  .still img { position:absolute; right:0; width:84%; height:100%; object-fit:cover; object-position:center 35%; mask-image: linear-gradient(90deg, transparent, #000 40%); }
+  .still::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#0d0e10 0%,#0d0e10e5 22%,transparent 58%),linear-gradient(90deg,#0d0e10 7%,#0d0e10c9 25%,transparent 67%); }
+  .about [data-logo] { width:min(34vw,600px); height:min(18svh,220px); object-fit:contain; object-position:left bottom; margin-bottom:1em; }
+  .genres { font-weight:600; font-size:1.16em; letter-spacing:-.025em; }
+  .facts { color:#d1d2d5; gap:.28em; margin-top:.48em; white-space:pre-wrap; }
+  .facts :global(svg) { font-size:.98em; margin-left:.64em; }
+  .actions { margin-top:1.5em; gap:.58em; }
+  .actions button { padding-inline:1.2em; gap:.5em; min-height:max(46px, 3.2vw); font-weight:650; }
+  .actions [data-restart] { padding:0; width:max(46px,3.2vw) }
+  .actions button:focus-visible { outline:2px solid white; outline-offset:4px; }
+  .actions :global(svg) { font-size:1.18em; flex-shrink:0; }
+  .suggestions { margin-top:clamp(40px, 7svh,94px) }
+  .suggestions h3 { font-size: 1.36em; letter-spacing:-.03em; }
+  .related { display:flex; align-items:flex-start; padding: 1.2em var(--inset) 3.5svh; gap:1.35em; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; scroll-padding-inline:var(--inset); }
+  .related button { flex:0 0 clamp(118px, min(11.5vw,18svh), 227px); scroll-snap-align:start; }
+  #channels section { min-height:100%; display:flex; flex-direction:column; justify-content:space-between; gap: 22px; padding-block:4svh; }
+  .stations { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:center; width:min(100%, 133svh); margin-inline:auto; }
+  .stations button { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:15px; display:flex; align-items:flex-end; justify-content:space-between; text-align:left; padding:4%; isolation:isolate; }
+  .stations img, .stations button::before { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; z-index:-2; }
+  .stations button::before { content:''; background:linear-gradient(0deg,#000c,transparent 70%); z-index:-1; }
+  .stations span { font-weight:650; font-size:1.17em; }
+  .stations small { display:block; font-size:.79em; font-weight:500; }
+  .stations :global(svg) { font-size:1.5em; }
+  .stations button[aria-pressed=true] { box-shadow:0 0 0 3px white; }
+  .stations button[aria-pressed=false] :global(svg), .expand[aria-pressed=true] :global(svg:first-child), .expand[aria-pressed=false] :global(svg:last-child) { display:none }
+  .stations.single { display:block }
+  .stations.single button[aria-pressed=false] { display:none }
+  .stations.single button { width:100%; box-shadow:none }
+  #channels p { color:var(--lounge-sub); text-align:center; }
+  #preferences { margin:auto; width:min(430px, 92%); height:fit-content; max-height:90dvh; background:#232426ee; border:1px solid #fff2; border-radius:30px; }
+  .sheet { padding: 22px 26px 28px; font-size:16px; }
+  .sheet h2 { font-size:26px; }
+  .profiles { display:flex; gap:12px; margin-block:22px 33px; }
+  .profiles button { flex:1; position:relative; display:grid; justify-items:center; gap:8px; padding:17px; border-radius:22px; background:#ffffff10; border:1px solid transparent; }
+  .profiles button span { font-size:35px; }
+  .profiles button[aria-pressed=true] { background:#ffffff24; border-color:#fff6; }
+  .profiles button :global(svg) { position:absolute; top:10px; right:10px; }
+  .profiles button[aria-pressed=false] :global(svg) { display:none; }
+  .sheet h3 { font-size:21px; margin-bottom:12px; letter-spacing:-.028em; }
+  .sheet label { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:56px; border-top:1px solid #ffffff17; cursor:pointer; }
+  .sheet input { flex-shrink:0; appearance:none; width:48px; height:29px; border-radius:20px; background:#626266; margin:0; padding:3px; cursor:pointer; }
+  .sheet input:checked { background:#30af57; }
+  .sheet input::after { content:''; display:block; background:white; border-radius:100%; width:23px; height:23px; transition:transform .2s var(--ease); }
+  .sheet input:checked::after { transform:translateX(19px); }
+  @media (hover:hover) and (pointer:fine) {
+    .grid button:hover .poster, .related button:hover img { transform:scale(1.055); box-shadow:0 0 0 2px #fff; }
+    .actions button:hover, .back:hover, .profiles button:hover, .expand:hover { background:white; color:#111; transform:scale(1.045); }
+    .filters button[aria-pressed=false]:hover { background:#ffffff1a; color:#fff }
+  }
+  @media (max-width: 760px) {
+    dialog { --inset: var(--edge-pad); font-size:14px; }
+    .tools { padding-block:16px 13px; }
+    .bar { gap:10px; }
+    .bar h2 { font-size:22px; }
+    .sort select { padding-inline:2.6em .6em; font-size:13px; width:9em; }
+    .filters, .query { margin-top:12px; }
+    .filters button { padding-inline:1em; }
+    .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:19px 10px; }
+    .grid button, .related button { border-radius:10px; }
+    .grid .name { font-size:13px; }
+    .movie { padding-top:min(43svh, 305px); }
+    .still img { width:100%; mask-image:none; height:75%; }
+    .still::after { background:linear-gradient(0deg, #0d0e10 25%,#0d0e10e5 41%,transparent 72%); }
+    .about [data-logo] { width:min(70vw,320px); height:min(14svh, 121px); }
+    .genres { font-size:15px; }
+    .facts { font-size:13px; }
+    .actions button { padding-inline:1em; white-space:nowrap; }
+    .actions [data-save] span { display:none }
+    .actions [data-save] { width:46px; padding:0; }
+    .suggestions { margin-top:46px; }
+    .related { gap:13px; }
+    .stations { gap:12px; grid-template-columns:1fr; max-width:410px; }
+    .stations button { aspect-ratio:2.5; }
+    .stations.single button { aspect-ratio:1.5; }
+  }
+  @media (max-width:369px) {
+    .sort :global(svg) { display:none }
+    .sort select { width:7.7em; padding-inline:.55em; }
+    .bar h2 { font-size:20px }
+    .actions button { font-size:13px; padding-inline:.68em; }
+  }
+</style>

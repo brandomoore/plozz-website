@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Pick } from './library';
+
+interface Props { item: Pick }
+const { item } = Astro.props;
+const { elapsed, minutes, saved, title } = item;
+---
+<div class="buttons">
+  <button type="button" class="play" data-play aria-label={`Preview ${title} in the player`}>
+    <Icon name="ph:play-fill" aria-hidden="true" />
+    <span class="track" hidden={!elapsed}><i style={`transform:scaleX(${elapsed / (minutes * 60)})`}></i></span>
+    <span data-time>{elapsed ? `${minutes - elapsed / 60}m` : 'Play'}</span>
+  </button>
+  <button
+    type="button"
+    class="save"
+    data-save
+    aria-label={`Save ${title} to Watchlist`}
+    title={saved ? 'Remove from Watchlist' : 'Add to Watchlist'}
+    aria-pressed={String(saved)}
+  >
+    <Icon name="ph:bookmark-simple" aria-hidden="true" />
+    <Icon name="ph:bookmark-simple-fill" aria-hidden="true" />
+  </button>
+</div>
+<style>
+  .buttons, button { display:flex; align-items:center; justify-content:center; }
+  .buttons { gap:10px; width:fit-content; }
+  button {
+    height:var(--key, 44px);
+    border-radius:999px;
+    font-size:calc(var(--key, 44px) * .36);
+    font-weight:660;
+    transition:transform 160ms var(--ease-out), background-color 160ms ease;
+  }
+  button:focus-visible { outline-color:white; }
+  .play { padding:0 1.2em; background:#fff; color:#08090a; gap: .44em; font-variant-numeric:tabular-nums; }
+  .play :global(svg) { width:1.1em; height:1.1em; }
+  .track { width:2.6em; height:.3em; overflow:hidden; border-radius:99px; background:#bababc; }
+  i { display:block; height:100%; background:currentColor; transform-origin:left; }
+  .save { width:var(--key, 44px); background:#191a1cc9; color:#fff; border:1px solid #ffffff26; }
+  .save :global(svg) { width:1.34em; height:1.34em; }
+  .save[aria-pressed="true"] { color:#111; background:white; }
+  .save[aria-pressed="true"] :global(svg:first-child),
+  .save[aria-pressed="false"] :global(svg:last-child) { display:none; }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    button:hover { transform:scale(1.045); }
+  }
+</style>

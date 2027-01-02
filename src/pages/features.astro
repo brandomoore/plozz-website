@@ -27,27 +27,27 @@ import '../styles/features.css';
 const title = 'Plozz features — Free native media player for Apple TV, Mac, iPhone and iPad';
 const description =
   'Play 4K remuxes with AetherEngine, pre-roll trailers and dual subtitles. Stream music from Plex, Jellyfin or Emby. Free on Apple TV, Mac, iPhone and iPad.';
-// Viewer tasks from Plozz's docs/features/README.md. Link to demos first, then setup guides.
+// Viewer tasks from Plozz's docs/features/README.md.
 const featureMap = [
   ['Setup & connections', [
     ['Media servers', `${DOCS_URL}/servers/`], ['Network shares', '/network-shares/'],
-    ['Music servers', '#music'], ['IPTV', '/live-tv/'], ['iCloud Sync', '#built-for-apple-tv-iphone-and-ipad'],
+    ['Music servers', `${DOCS_URL}/music/`], ['IPTV', '/live-tv/'], ['iCloud Sync', `${DOCS_URL}/profiles-and-sync/`],
   ]],
   ['Profiles & personalization', [
-    ['Home rows', '/#setup'], ['Kids & PINs', `${DOCS_URL}/parental-controls/`],
-    ['Spoiler protection', '#will-it-spoil-the-next-episode'], ['Circadian mode', '/#circadian'],
+    ['Home rows', `${DOCS_URL}/custom-home-rows/`], ['Kids & PINs', `${DOCS_URL}/parental-controls/`],
+    ['Spoiler protection', `${DOCS_URL}/spoiler-protection/`], ['Circadian mode', `${DOCS_URL}/circadian-mode/`],
   ]],
   ['Discovery & browsing', [
-    ['Search', `${DOCS_URL}/discover/`], ['Libraries', '#library'],
-    ['Requests', '#what-if-i-don-t-have-it-yet'], ['Upcoming', `${DOCS_URL}/upcoming/`],
+    ['Search', `${DOCS_URL}/discover/`], ['Libraries', `${DOCS_URL}/library/`],
+    ['Requests', `${DOCS_URL}/media-requests/`], ['Upcoming', `${DOCS_URL}/upcoming/`],
   ]],
   ['Watch history, lists & tracking', [
     ['Continue Watching', `${DOCS_URL}/browse-home-rows/`], ['Watchlist', `${DOCS_URL}/watchlist/`],
-    ['Trackers', '#requests'], ['Ratings', '#which-ratings-do-i-see'],
+    ['Trackers', `${DOCS_URL}/trackers/`], ['Ratings', `${DOCS_URL}/metadata-and-ratings/`],
   ]],
   ['Playback & entertainment', [
-    ['Video & discs', '#playback'], ['Subtitles', '#dual-subtitles'], ['Live TV', '#can-i-bring-my-own-tv-channels'],
-    ['Plozz Channels', `${DOCS_URL}/library-channels/`], ['Music', '#music'], ['Downloads', '#can-i-watch-on-a-plane'],
+    ['Video & discs', '/formats/'], ['Subtitles', `${DOCS_URL}/subtitles/`], ['Live TV', '/live-tv/'],
+    ['Plozz Channels', `${DOCS_URL}/library-channels/`], ['Music', `${DOCS_URL}/music/`], ['Downloads', `${DOCS_URL}/downloads/`],
   ]],
   ['Device integration & support', [
     ['Siri & Shortcuts', `${DOCS_URL}/platform-controls/`], ['Mac widgets', '/mac/'],

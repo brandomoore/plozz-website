@@ -1,0 +1,83 @@
+---
+import { Icon } from 'astro-icon/components';
+import { APP_STORE_URL, MAC_INSTALLERS, MAC_RELEASE } from '../data/site';
+
+interface Props { light?: boolean; compact?: boolean }
+const { light = false, compact = false } = Astro.props;
+---
+<div class:list={['studio-actions', {light, compact}]}>
+  <a class="primary-action" href={APP_STORE_URL} target="_blank" rel="noopener">
+    <Icon name="simple-icons:apple" aria-hidden="true" />
+    <span>{!compact && <span class="prefix">Download on the </span>}App Store</span>
+  </a>
+  <details>
+    <summary>
+      <Icon name="ph:desktop" aria-hidden="true" />
+      {compact ? 'Mac' : 'Get Plozz for Mac'}
+      <Icon name="ph:caret-down" aria-hidden="true" />
+    </summary>
+    <div class="packages">
+      <p>macOS 15+ · Beta {MAC_RELEASE}</p>
+      {MAC_INSTALLERS.map(({label,href}) => (
+        <a href={href}><Icon name="ph:download-simple" aria-hidden="true" />{label}<span>DMG</span></a>
+      ))}
+      <p>Some third-party integrations are unavailable in direct downloads.</p>
+    </div>
+  </details>
+</div>
+<style>
+  .studio-actions {
+    --ink:#fbfbfc;--line:#ffffff36;--panel:#202024;
+    position:relative;display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:8px;
+    font-size:14px;line-height:1.35;letter-spacing:normal;text-align:left;
+  }
+  .light { --ink:#17171a;--line:#0003;--panel:#fff; }
+  .studio-actions > a,summary,.packages a {
+    display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    min-height:44px;padding:10px 17px;font-size:14px;font-weight:550;line-height:1.35;
+    transition:opacity .18s,background .18s;
+  }
+  .studio-actions > a,summary{border-radius:var(--action-radius,999px);white-space:nowrap}
+  summary{color:var(--ink);border:1px solid var(--line);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  .studio-actions :is(summary,.packages a):hover{opacity:.8}
+  .studio-actions :global(svg){width:17px;height:17px;flex-shrink:0}
+  summary :global(svg:last-child){width:13px}
+  details[open] summary :global(svg:last-child){rotate:180deg}
+  .studio-actions:has([open]){z-index:30}
+  .packages{
+    position:absolute;z-index:1;top:calc(100% + 6px);right:0;min-width:min(250px,100%);width:min(288px,100%);
+    background:var(--panel);color:var(--ink);border-radius:16px;border:1px solid var(--line);padding:12px;
+    box-shadow:0 12px 46px #0003;max-height:min(320px,60dvh);overflow:auto;
+  }
+  .packages.above { top:auto;bottom:calc(100% + 6px); }
+  .packages a{justify-content:start;width:100%;padding-inline:6px;color:inherit}
+  .packages a span{margin-left:auto;font-size:12px;opacity:.72}
+  .packages p{font-size:13px;line-height:1.4;opacity:.8;padding:6px;margin:0;text-align:left;color:inherit}
+  .compact > a,.compact summary{padding-inline:14px}
+  @media(max-width:540px){
+    .prefix {display:none}
+    .studio-actions > a,summary {font-size:13px;padding-inline:12px;gap:6px}
+  }
+</style>
+<script>
+  for (const picker of document.querySelectorAll<HTMLDetailsElement>('.studio-actions details')) {
+    const menu = picker.querySelector<HTMLElement>('.packages')!;
+    const summary = picker.querySelector('summary')!;
+    picker.addEventListener('toggle', () => {
+      if (!picker.open) return;
+      const bounds = summary.getBoundingClientRect();
+      menu.classList.toggle('above', innerHeight - bounds.bottom < menu.offsetHeight + 12 && bounds.top > menu.offsetHeight + 12);
+    });
+    picker.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !picker.open) return;
+      picker.open = false;
+      summary.focus();
+    });
+    const dismiss = (e: Event) => {
+      if (picker.open && e.target instanceof Node && !picker.contains(e.target)) picker.open = false;
+    };
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
+  }
+</script>

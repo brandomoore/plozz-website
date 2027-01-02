@@ -1,0 +1,210 @@
+---
+export type DeviceKind = 'tv' | 'mac' | 'ipad' | 'iphone';
+interface Props {
+  kind: DeviceKind;
+  wide?: boolean;
+}
+const { kind, wide } = Astro.props;
+---
+<div class:list={['device', kind, { wide }]}>
+  {kind === 'tv' && <div class="foot" aria-hidden="true"></div>}
+  {kind === 'iphone' && <div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i></div>}
+  <div class="rim">
+    <div class="bezel">
+      <div class="screen">
+        <slot />
+      </div>
+      {(kind === 'mac' || kind === 'iphone') && <div class="lens" aria-hidden="true"></div>}
+    </div>
+  </div>
+  {kind === 'mac' && <div class="base" aria-hidden="true"></div>}
+</div>
+
+<style>
+  .device {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .device::before,
+  .device::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 2% -1.1% 2%;
+    height: 2.7%;
+    background: #08090b85;
+    border-radius: 50%;
+    filter: blur(.41cqw);
+    pointer-events: none;
+  }
+  .device::after {
+    inset: auto -2% -3.2% -2%;
+    height: 5.8%;
+    background: #08090b38;
+    filter: blur(1.7cqw);
+  }
+
+  .rim, .bezel, .screen { position: absolute; inset: 0; }
+  .bezel { background: #030304; }
+  .screen {
+    overflow: hidden;
+    isolation: isolate;
+    background: #0a0a0b;
+    color: white;
+    container-type: inline-size;
+  }
+
+  .tv { aspect-ratio: 1.75; }
+  .tv::before { inset: auto 25% -9.3% 25%; height: 1.8%; }
+  .tv::after { inset: auto 7% -10.2% 7%; }
+  .tv .rim {
+    border-radius: .7cqw;
+    background: linear-gradient(95deg,#626469,#37383b 26%,#97989a 72%,#424344 97%,#656566);
+    box-shadow: inset 0 -.18cqw .12cqw #141415, inset 0 .07cqw .05cqw #ededee,
+      0 .12cqw .3cqw #0004;
+  }
+  .tv .bezel { inset: max(.17cqw, 1px); border-radius: .55cqw; }
+  .tv .screen { inset: .44cqw .44cqw .64cqw; border-radius: .1cqw; }
+  .tv .bezel::after {
+    content: "";
+    position: absolute;
+    left: 48.75%;
+    bottom: -.26cqw;
+    width: 2.5%;
+    height: .45cqw;
+    border-radius: .09cqw;
+    background: radial-gradient(circle at 75% 50%, #babcc3 .07cqw, transparent .1cqw), #191919;
+  }
+  .foot {
+    position: absolute;
+    inset: 98% 26% -8.9%;
+    background: linear-gradient(to bottom,#050505,#212124 72%,#464648 73%,#303134 75%,#0e0f12 90%,#272629 92%,#080808);
+    clip-path: polygon(10% 0,90% 0,90% 72%,100% 90%,100% 100%,0 100%,0 90%,10% 72%);
+    border-radius: .18cqw;
+  }
+
+  .mac { aspect-ratio: 1.786; }
+  .mac .rim {
+    inset: 0 7.15% 5.2%;
+    border-radius: 2.35cqw 2.35cqw .6cqw .6cqw;
+    background: linear-gradient(90deg,#818184,#e3e2e2 .45%,#a3a3a5 1%,#eeeeef 20%,#a8a8ac 68%,#e1e1e4 96%,#717277);
+    box-shadow: 0 .3cqw 1.7cqw #0203063d, 0 .12cqw .35cqw #0007;
+  }
+  .mac .bezel {
+    inset: .27cqw;
+    border-radius: 2.11cqw 2.11cqw .3cqw .3cqw;
+    box-shadow: inset 0 0 .21cqw .08cqw #383839;
+  }
+  .mac .screen { inset: 1.02cqw .98cqw 1.35cqw; border-radius: 1.12cqw 1.12cqw 0 0; }
+  .mac .lens {
+    position: absolute;
+    top: .99cqw;
+    left: 45%;
+    width: 10%;
+    height: 1.58cqw;
+    background: radial-gradient(circle at 50% 32%,#222537 .16cqw, #060606 .31cqw);
+    border-radius: 0 0 .45cqw .45cqw;
+  }
+  .mac .base {
+    position: absolute;
+    inset: 94.35% 0 .25%;
+    background:
+      linear-gradient(0deg,#303035,#76767a 13%,#ffffff08 40%,#fff3 95%,#fff9),
+      linear-gradient(90deg,#7a797d 0%,#fafafa .5%,#78787d 1.1%,#f5f5f7 2%,#bdbdc1 4%,#e2e3e5 9%,#cbcbd0 35%,#f2f2f4 80%,#b8b7bc 98%,#f8f8f8 99%,#767779);
+    border-radius: .2cqw .2cqw 2.2cqw 2.2cqw;
+    box-shadow: inset 0 .08cqw #fff7,0 .17cqw .15cqw #0006;
+  }
+  .mac .base::before {
+    content: "";
+    display: block;
+    margin-inline: auto;
+    width: 14.5%;
+    height: 42%;
+    background: linear-gradient(90deg,#8b8b8e,#737479 5%,#c2c1c5 17%,#cfcfd1 75%,#89898c 96%,#737477);
+    border-radius: 0 0 .85cqw .85cqw;
+    box-shadow: inset 0 .1cqw .16cqw #0004,0 .11cqw #fff8;
+  }
+  .mac .base::after {
+    content: "";
+    position: absolute;
+    bottom: -.33cqw;
+    left: 9%;
+    width: 6.5%;
+    height: .33cqw;
+    background: #262629;
+    box-shadow: 75.5cqw 0 #262629;
+    border-radius: 0 0 .4cqw .4cqw;
+  }
+
+  .ipad { aspect-ratio: .744; }
+  .ipad .rim,
+  .iphone .rim {
+    background:
+      linear-gradient(180deg,#fff7,transparent 4%,#1515165e 12%,transparent 30%,#fff5 86%,#17171855 98%),
+      linear-gradient(90deg,#454444,#e9e8e5 .6%,#9c9b98 1.4%,#737374 2.1%,#eae9e8 17%,#a6a7a9 48%,#f9f9f9 92%,#82807f 98%,#eeece8 99.25%,#49474a);
+    box-shadow: inset 0 0 .27cqw .17cqw #575658,0 .12cqw .3cqw #0006,
+      .5cqw .8cqw 3cqw #0003;
+  }
+  .ipad .rim { border-radius: 6.1cqw; }
+  .ipad .bezel {
+    inset: .68cqw;
+    border-radius: 5.55cqw;
+    box-shadow: inset 0 .12cqw .12cqw #454545,0 0 .17cqw .08cqw #222;
+  }
+  .ipad .bezel::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 1.51cqw;
+    width: .9cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle,#1b2044 15%,#070709 60%,#19191a);
+  }
+  .ipad .screen { inset: 3.96cqw; border-radius: 2.1cqw; }
+  @media (min-width: 42.01rem) {
+    .wide.ipad { aspect-ratio: 1.438; }
+    .wide.ipad .rim { border-radius: 4.1cqw; }
+    .wide.ipad .bezel { inset: .42cqw; border-radius: 3.8cqw; }
+    .wide.ipad .bezel::after { top: .92cqw; left: 50%; width: .65cqw; }
+    .wide.ipad .screen { inset: 2.34cqw; border-radius: 1.6cqw; }
+  }
+
+  .iphone { aspect-ratio: .485; }
+  .iphone .rim {
+    border-radius: 15.8cqw;
+    box-shadow: inset 0 0 .4cqw .25cqw #575554,0 .1cqw .2cqw .12cqw #494844,
+      -.7cqw .45cqw 5cqw #05050645;
+  }
+  .iphone .bezel {
+    inset: 1.68cqw;
+    border-radius: 14.5cqw;
+    box-shadow: 0 0 .32cqw .22cqw #0c0b0b,inset 0 0 .18cqw .12cqw #363534;
+  }
+  .iphone .screen { inset: 2.54cqw; border-radius: 12.1cqw; }
+  .iphone .lens {
+    position: absolute;
+    inset: 5.17cqw auto auto 50%;
+    transform: translateX(-50%);
+    width: 28cqw;
+    height: 7.8cqw;
+    border-radius: 10cqw;
+    background: radial-gradient(circle at 85% 50%, #242a56 .22cqw, #090e1b .86cqw,#000 1.8cqw);
+  }
+  .keys i {
+    position: absolute;
+    border-radius: .6cqw;
+    width: 1.8cqw;
+    height: 7.4%;
+    left: -.85cqw;
+    background: linear-gradient(#333,#c2c0b9 10%,#9c9a95 80%,#464441 97%,#aaa);
+    box-shadow: inset .18cqw 0 .26cqw #565453;
+  }
+  .keys i:first-child { top: 17%; height: 3.8%; }
+  .keys i:nth-child(2) { top: 24%; }
+  .keys i:nth-child(3) { top: 33.7%; }
+  .keys i:last-child { top: 29%; left: auto; right: -.85cqw; height: 11%; }
+</style>

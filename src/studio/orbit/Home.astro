@@ -1,0 +1,344 @@
+---
+import { Icon } from 'astro-icon/components';
+import { channels, collection, continuing } from './library';
+
+const first = continuing[0];
+const remaining = Math.ceil(first.minutes * (1 - first.progress / 100));
+const controls = [
+  { view: 'search', text: 'Search', icon: 'ph:magnifying-glass-bold' },
+  { view: 'home', text: 'Home', icon: 'ph:house-fill' },
+  { view: 'live', text: 'Live TV', icon: 'ph:broadcast-bold' },
+  { view: 'library', text: 'Libraries', icon: 'ph:stack-fill' },
+  { view: 'watchlist', text: 'Watchlist', icon: 'ph:bookmark-simple-fill' },
+];
+---
+<div class="screen" id="plozz-preview" role="region" aria-label="Interactive Plozz preview" data-view="home">
+  <div class="art">
+    <img class="backdrop" src={first.backdrop} alt="" width="1920" height="1080" fetchpriority="high" />
+  </div>
+  <div class="phone-time" aria-hidden="true">9:41</div>
+  <nav class="app-nav" aria-label="Plozz preview">
+    <button type="button" class="profile" aria-label="Switch profile" title="Switch profile" data-go="profiles">
+      <span aria-hidden="true">🍿</span>
+    </button>
+    <div class="destinations">
+      {controls.map(({ view, text, icon }) => (
+        <button type="button" data-go={view} aria-label={text} title={text} aria-current={view === 'home' ? 'page' : undefined}>
+          <Icon name={icon} aria-hidden="true" />
+          <span>{text}</span>
+        </button>
+      ))}
+    </div>
+  </nav>
+
+  <div class="spotlight">
+    <div class="feature">
+      <img class="title-art" src={first.logo} alt={first.title} />
+      <p class="meta">{first.year} · {first.genres.slice(0, 3).join(' · ')}</p>
+      <p class="overview">{first.intro}</p>
+      <p class="origin"></p>
+      <div class="actions">
+        <button class="resume" type="button" aria-label="Open player preview" title="Open player preview">
+          <span>
+            <Icon name="ph:play-fill" />
+            <span class="meter"><span style={`width:${first.progress}%`}></span></span>
+            <span class="remaining">{Math.floor(remaining / 60)}h {remaining % 60}m</span>
+          </span>
+        </button>
+        <button class="save round" type="button" aria-pressed="false" aria-label="Add to Watchlist" title="Add to Watchlist">
+          <Icon name="ph:bookmark-simple-bold" /><Icon name="ph:bookmark-simple-fill" />
+        </button>
+        <button class="info round" type="button" aria-expanded="false" aria-label="Show details" title="Show details">
+          <Icon name="ph:info-bold" /><Icon name="ph:x-bold" />
+        </button>
+        <a class="multiview" href="/studio/orbit/live-tv/"><Icon name="ph:squares-four-fill" />Multiview</a>
+      </div>
+    </div>
+    <div class="shelf">
+      <h3>Continue Watching</h3>
+      <div class="queue" role="group" aria-label="Continue Watching">
+        {continuing.map((item, index) => (
+          <button type="button" data-continue={item.id} data-progress={item.progress} aria-label={item.title}
+            aria-pressed={index === 0} class:list={['tile', { 'dark-logo': item.id === 5 }]}>
+            <img class="scene" src={item.thumb} alt="" width="720" height="405" />
+            <img class="word" src={item.logo} alt="" />
+            <span class="meter"><span style={`width:${item.progress}%`}></span></span>
+          </button>
+        ))}
+      </div>
+      <div class="queue" role="group" aria-label="Live TV channels" hidden>
+        {channels.map(({ id, channel, title, thumb }, i) =>
+          <button type="button" data-program={id} data-station={channel} aria-label={`${channel}: ${title}`}
+            aria-pressed={i === 0} class="tile channel">
+            <img class="scene" src={thumb} alt="" width="720" height="405" loading="lazy" />
+            <span>{channel}</span>
+          </button>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="catalog panel" hidden>
+    <h3>Libraries</h3>
+    <label class="search-box" hidden>
+      <Icon name="ph:magnifying-glass" />
+      <input type="search" aria-label="Search all libraries" placeholder="Search all libraries" autocomplete="off" />
+    </label>
+    <div class="covers">
+      {collection.map(item => (
+        <button type="button" data-id={item.id} data-provider={item.source} data-logo={item.logo} data-art={item.backdrop}
+          data-thumb={item.thumb} data-intro={item.intro} data-synopsis={item.overview} data-duration={item.minutes}
+          data-meta={`${item.year} · ${item.genres.slice(0, 3).join(' · ')}`} data-rating={item.rating}>
+          <img src={item.posterSmall} alt={item.title} width="320" height="480" loading="lazy" />
+        </button>
+      ))}
+    </div>
+    <p class="empty" hidden></p>
+  </div>
+
+  <div class="people panel" hidden>
+    <h3>Who’s watching?</h3>
+    <div>
+      <button type="button" data-person="me" aria-pressed="true"><span>🍿</span>Me</button>
+      <button type="button" data-person="family" aria-pressed="false"><span>🐻</span>Family</button>
+    </div>
+  </div>
+
+  <div class="player" hidden>
+    <div class="player-head">
+      <button type="button" class="round" aria-label="Close player preview" title="Close player preview"><Icon name="ph:x-bold" /></button>
+      Player preview
+    </div>
+    <div class="transport">
+      <h3>{first.title}</h3>
+      <div class="timeline">
+        <span class="elapsed"></span>
+        <input type="range" min="0" step="1" aria-label="Playback position" />
+        <span class="duration"></span>
+      </div>
+      <div class="controls">
+        <button type="button" data-seek="-10" aria-label="Back 10 seconds"><Icon name="ph:rewind-fill" /></button>
+        <button type="button" class="play" aria-label="Pause">
+          <Icon name="ph:pause-fill" /><Icon name="ph:play-fill" />
+        </button>
+        <button type="button" data-seek="10" aria-label="Forward 10 seconds"><Icon name="ph:fast-forward-fill" /></button>
+      </div>
+    </div>
+  </div>
+  <span class="announcement" role="status"></span>
+</div>
+
+<style>
+  .screen {
+    position: absolute; inset: 0; color: white; overflow: clip; isolation: isolate;
+    container: app / size; border-radius: inherit; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: #0b0d0e; letter-spacing: -.02em;
+  }
+  .screen :is(a, button):focus-visible { outline-offset: -3px; outline-color: white; }
+  .screen button { touch-action: manipulation; }
+  .art, .art::after, .spotlight, .player, .panel { position: absolute; inset: 0; }
+  .art { z-index: -1; }
+  .art::after {
+    content: '';
+    background:
+      linear-gradient(0deg, #0b0d0e 24%, #0b0d0e7d 42%, transparent 66%),
+      linear-gradient(90deg, #030608e8, #030608a6 26%, transparent 64%);
+  }
+  .backdrop { position: absolute; inset: 0; width: 100%; height: 89%; object-fit: cover; object-position: 50% 32%; }
+  .phone-time, .app-nav button span { display: none; }
+  .app-nav {
+    position: absolute; z-index: 2; inset: 3% auto auto .65%;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .destinations { display: contents; }
+  .app-nav button, .actions > button, .round, .controls button {
+    display: grid; place-items: center;
+    width: max(44px, 4.8cqw); height: max(44px, 4.8cqw); position: relative; border-radius: 100%;
+    font-size: clamp(15px, 1.94cqw, 27px);
+  }
+  .app-nav button::before, .round::before {
+    content: ''; position: absolute; inset: 8%; border-radius: 100%;
+    transition: background-color .2s;
+  }
+  .app-nav button:is(:hover, [aria-current])::before { background: #ffffff38; }
+  .app-nav :global(svg), .round :global(svg) { position: relative; }
+  .app-nav .profile span {
+    position: relative; display: grid; place-items: center; width: 1.55em; height: 1.55em;
+    border-radius: 50%; background-color: #ffffff36; font-size: 1em;
+  }
+  .feature { position: absolute; left: 8%; bottom: 18cqw; right: 4%; }
+  .title-art {
+    width: 34cqw; height: 8.5cqw; object-fit: contain; object-position: left bottom;
+    filter: drop-shadow(0 2px 6px #0007);
+  }
+  .tile.dark-logo .word, .title-art.dark-logo { filter: invert(1); }
+  .meta, .overview, .origin {
+    font-size: clamp(11px, 1.56cqw, 22px);
+    line-height: 1.37; text-shadow: 0 1px 3px #0006;
+  }
+  .meta { margin-block: 1.4cqw .62cqw; font-weight: 550; }
+  .overview {
+    max-width: 41cqw; color: #e0e1e3; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .origin { display: none; margin-top: 1cqw; }
+  .actions { display: flex; align-items: center; gap: .45cqw; margin-top: .88cqw; }
+  .actions > .resume { width: auto; border-radius: 99px; margin-right: .4cqw; }
+  .resume > span, .multiview {
+    display: flex; align-items: center; justify-content: center; gap: .85cqw;
+    color: #070808; background: #fff; border-radius: 99px; font-size: clamp(13px, 1.84cqw, 24px);
+    letter-spacing: -.035em; font-weight: 650; height: 89%; padding-inline: 1.8cqw;
+    white-space: nowrap; box-shadow: 0 3px 8px #0004; transition: transform .2s var(--ease);
+  }
+  .resume:hover > span, .multiview:hover { transform: scale(1.04); }
+  .meter { display: block; width: 4.9cqw; height: .36cqw; min-height: 3px; border-radius: 10px; background: #0004; overflow: hidden; }
+  .meter span { display: block; height: 100%; background-color: currentColor; border-radius: inherit; }
+  .round::before { box-shadow: inset 0 0 0 1px #ffffff2b; background: #03050566; }
+  .round:hover::before { background: #ffffff40; }
+  .save[aria-pressed="false"] :global(svg:last-child),
+  .save[aria-pressed="true"] :global(svg:first-child),
+  .info[aria-expanded="false"] :global(svg:last-child),
+  .info[aria-expanded="true"] :global(svg:first-child),
+  .play[aria-label="Play"] :global(svg:first-child),
+  .play[aria-label="Pause"] :global(svg:last-child) { display: none; }
+  .multiview { display: none; }
+  .shelf { position: absolute; bottom: .4cqw; width: 100%; }
+  .shelf h3 { padding-left: 8%; font-size: clamp(13px, 1.9cqw, 27px); font-weight: 650; letter-spacing: -.025em; }
+  .queue {
+    position: relative; display: flex; gap: 1.45cqw; padding: 1.4cqw 4% 1.6cqw 8%;
+    scroll-padding-inline: 8% 4%; scroll-snap-type: x proximity;
+    overflow: auto hidden; scrollbar-width: none;
+  }
+  .queue::-webkit-scrollbar, .panel::-webkit-scrollbar { display: none; }
+  .tile {
+    position: relative; flex: 0 0 18.6cqw; aspect-ratio: 16/9; overflow: hidden; border-radius: 1.05cqw;
+    scroll-snap-align: start; background: #17191b;
+    transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+  }
+  .tile::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px #ffffff18; border-radius: inherit; }
+  .tile:hover, .tile:focus-visible { transform: scale(1.055); z-index: 1; }
+  .tile:is(:focus-visible, [aria-pressed=true]) { box-shadow: 0 0 0 2px #fff; }
+  .tile .scene { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; opacity: .59; }
+  .tile .word {
+    width: 76%; height: 46%; object-fit: contain; position: absolute; left: 12%; top: 22%;
+    filter: drop-shadow(0 2px 4px #000d);
+  }
+  .tile .meter { position: absolute; bottom: 9%; width: 85%; left: 7.5%; background: #ffffff52; height: .27cqw; min-height: 2px; }
+  .channel span { position: relative; font-size: 1.8cqw; font-weight: 650; text-shadow: 0 2px 8px #000; }
+  [data-view=live] .actions button { display: none; }
+  [data-view=live] .multiview { display: flex; height: max(44px, 4.4cqw); }
+  [data-view=detail] .shelf { display: none; }
+  [data-view=detail] .feature { bottom: 5%; }
+  [data-view=detail] .art::after {
+    background: linear-gradient(0deg, #050709f2, #050709c9 29%, transparent 80%), linear-gradient(90deg, #030608e8, transparent 82%);
+  }
+  [data-view=detail] .overview {
+    max-width: 65cqw; display: block; max-height: 17cqw;
+    overflow: auto; color: #eceef0; font-size: clamp(12px, 1.9cqw, 24px);
+  }
+  [data-view=detail] .origin { display: block; }
+  .panel { background: #111315; padding: 4.2cqw 4cqw 4cqw 10cqw; overflow: auto; scrollbar-width: thin; }
+  .panel h3 { font-size: max(22px, 3.7cqw); letter-spacing: -.05em; line-height: 1.1; }
+  .covers {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5cqw;
+    padding-block: 2cqw;
+  }
+  .covers button { border-radius: .8cqw; overflow: clip; transition: transform .2s var(--ease); }
+  .covers button:hover { transform: scale(1.055); }
+  .covers img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; }
+  .search-box {
+    display: flex; align-items: center; gap: .5em; border-radius: 10px; background: #272a2e;
+    min-height: 44px; padding: 0 1em; margin-top: 1em; font-size: max(15px, 1.9cqw);
+  }
+  .search-box:focus-within { outline: 2px solid white; }
+  .search-box input { width: 100%; border: none; background: none; outline: none; padding: .65em 0; min-width: 0; }
+  .empty { padding: 10% 0; font-size: clamp(14px, 1.9cqw, 25px); text-align: center; color: #b8bac1; }
+  .people {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #06080cce; backdrop-filter: blur(16px); text-align: center;
+  }
+  .people > div { display: flex; gap: 5cqw; margin-top: 4cqw; }
+  .people button { display: grid; justify-items: center; gap: .55em; font-size: max(15px, 2.25cqw); }
+  .people button span {
+    display: grid; place-items: center; width: 1.96em; height: 1.96em; border-radius: 50%;
+    font-size: max(31px, 6.5cqw); background: #ffffff23;
+  }
+  .people button:is(:hover, [aria-pressed=true]) span { box-shadow: 0 0 0 3px #fff; }
+  [data-view=player] .app-nav, [data-view=player] .phone-time { display: none; }
+  [data-view=player] .art::after { background: linear-gradient(0deg, #010203fa, transparent 55%, transparent 75%, #020305aa); }
+  [data-view=player] .backdrop { height: 100%; }
+  .player { display: flex; flex-direction: column; justify-content: space-between; padding: 2.6cqw 4cqw; }
+  .player-head, .controls, .timeline { display: flex; align-items: center; gap: 1cqw; }
+  .player-head { font-size: max(13px, 1.65cqw); font-weight: 550; }
+  .transport h3 { font-size: max(18px, 2.8cqw); letter-spacing: -.04em; text-shadow: 0 1px 9px #000; }
+  .timeline { font-size: max(11px, 1.5cqw); font-variant-numeric: tabular-nums; }
+  .timeline input { width: 100%; margin: 0; height: 44px; min-width: 0; accent-color: white; cursor: pointer; }
+  .controls { justify-content: center; }
+  .controls button { font-size: max(17px, 2.3cqw); }
+  .controls .play { background: white; color: #111; }
+  .controls button:hover { opacity: .8; }
+  .announcement { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  @container app (max-width: 600px) and (orientation: landscape) {
+    .app-nav { left: .25%; }
+    .feature { bottom: 17cqw; left: 9%; }
+    .shelf h3, .queue { padding-left: 9%; }
+    .overview { max-width: 50cqw; }
+  }
+  @container app (orientation: portrait) {
+    .phone-time { display: block; position: absolute; z-index: 1; top: 3.1%; left: 10%; font-size: 4.5cqw; font-weight: 650; text-shadow: 0 1px 5px #0006; }
+    .art::after { background: linear-gradient(0deg, #0b0d0e 34%, #0b0d0e9c 50%, transparent 72%, #0001 90%, #0009); }
+    .backdrop { width: 100%; height: 66%; object-position: 50% 30%; }
+    .app-nav { inset: 0; pointer-events: none; }
+    .destinations {
+      --search-size: max(44px, 19.35%);
+      display: flex; position: absolute; inset: auto 4% 3.3%; height: max(44px, 17.8cqw);
+    }
+    .destinations::before, .app-nav button[data-go=search] {
+      background: #282a2bd9; box-shadow: 0 0 0 1px #ffffff28, 0 2px 12px #0005;
+      backdrop-filter: blur(14px); border-radius: 99px;
+    }
+    .destinations::before { content: ''; position: absolute; inset: 0 calc(var(--search-size) + 2.6cqw) 0 0; }
+    .app-nav button { pointer-events: auto; width: calc((100% - var(--search-size) - 2.6cqw) / 3); height: 100%; font-size: 6cqw; }
+    .app-nav button[data-go=library] { display: none; }
+    .app-nav button[data-go=search] { order: 5; margin-left: auto; width: var(--search-size); flex-shrink: 0; }
+    .app-nav button:not(.profile, [data-go=search]) { padding-block: 2.1cqw 1.65cqw; gap: 1px; }
+    .app-nav button:not(.profile, [data-go=search]) span {
+      display: block; position: relative; font-size: 3.1cqw; font-weight: 600; line-height: 1;
+    }
+    .app-nav button[data-go]::before { border-radius: 50px; inset: 5%; background: none; }
+    .app-nav button[aria-current]::before { background: #ffffff1c; }
+    .app-nav button[aria-current] { color: white; }
+    .app-nav .profile { position: absolute; right: 4%; top: 5.5%; width: 44px; height: 44px; font-size: 6.7cqw; }
+    .profile span { box-shadow: 0 0 0 1px #ffffff38; backdrop-filter: blur(14px); }
+    .feature { bottom: 62.5cqw; inset-inline: 5%; text-align: center; }
+    .title-art { margin-inline: auto; width: 71cqw; height: 20cqw; object-position: center bottom; }
+    .meta, .overview, .origin { font-size: max(10px, 4.25cqw); line-height: 1.33; }
+    .meta { margin-block: 3cqw 1.75cqw; }
+    .overview { max-width: 100%; }
+    .actions { justify-content: center; margin-top: 1.75cqw; gap: 0; }
+    .actions > button, .round { width: max(44px, 15cqw); height: max(44px, 15cqw); font-size: 5.9cqw; }
+    .resume > span, .multiview { font-size: max(12px, 4.75cqw); gap: 2cqw; padding-inline: 4.2cqw; height: 81%; }
+    .meter { width: 12cqw; }
+    .shelf { bottom: 24.7cqw; }
+    .shelf h3 { padding-left: 5%; font-size: max(13px, 5cqw); }
+    .queue { gap: 3cqw; padding: 3cqw 5% 2.6cqw; scroll-padding-inline: 5%; }
+    .tile { flex-basis: 40cqw; border-radius: 3cqw; }
+    .channel span { font-size: 4.7cqw; }
+    .panel { padding: 22cqw 5.5cqw 30cqw; }
+    .panel h3 { font-size: 8.6cqw; }
+    .covers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3cqw; padding-top: 5cqw; }
+    .covers button { border-radius: 2.3cqw; }
+    .people > div { gap: 10cqw; margin-top: 10cqw; }
+    .people button span { font-size: 14cqw; }
+    .search-box { padding: 0 8px; font-size: 16px; }
+    [data-view=detail] .feature { bottom: 29cqw; }
+    [data-view=detail] .overview { font-size: max(12px, 4.7cqw); max-height: 56cqw; max-width: 100%; }
+    [data-view=detail] .origin { margin-top: 3cqw; }
+    .player { padding: 6cqw 4cqw 11cqw; }
+    [data-view=player] .backdrop { object-fit: contain; }
+  }
+  @container app (max-width: 232px) {
+    .resume > span { font-size: 11px; gap: 1.5cqw; padding-inline: 3cqw; }
+    .resume .meter { width: 8.5cqw; }
+    .actions { margin-inline: -3cqw; }
+  }
+</style>

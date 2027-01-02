@@ -1,0 +1,420 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+
+const featured = media[0];
+const queue = [6, 2, 1, 3, 20];
+const progress = new Map([[featured.id, 29], [6, 53], [2, 18], [1, 65], [3, 38], [20, 22]]);
+const providers = [
+  { name: 'Plex', mark: '/providers/plex.svg' },
+  { name: 'Jellyfin', mark: '/providers/jellyfin.svg' },
+  { name: 'Emby', mark: '/providers/emby.png' },
+  { name: 'Silo', mark: '/providers/silo.svg' },
+];
+const navigation = [
+  ['search', 'Search', 'ph:magnifying-glass-bold'],
+  ['home', 'Home', 'ph:house-fill'],
+  ['movies', 'Movies', 'ph:film-slate'],
+  ['series', 'TV Shows', 'ph:television-bold'],
+  ['watchlist', 'Watchlist', 'ph:bookmark-simple-bold'],
+];
+function remaining(id: number) {
+  const minutes = Math.round(media[id].minutes * (1 - (progress.get(id) ?? 0) / 100));
+  const hours = Math.floor(minutes / 60);
+  return `${hours ? `${hours}h ` : ''}${minutes % 60}m`;
+}
+---
+<figure class="demo" id="demo">
+  <div class="app" id="player" role="region" aria-label="Interactive Plozz preview" data-screen="home">
+    <div class="scene">
+      <img class="backdrop current" data-art={featured.id} src={featured.backdrop} fetchpriority="high" alt="" />
+      <img class="backdrop" data-art={featured.id} src={featured.backdrop} alt="" />
+    </div>
+    <details class="profile">
+      <summary aria-label="Customize Home" title="Customize Home"><span aria-hidden="true">🍿</span></summary>
+      <div>
+        <strong>Customize Home</strong>
+        <label>Title logos <input type="checkbox" name="logos" checked /></label>
+        <label>Progress <input type="checkbox" name="progress" checked /></label>
+      </div>
+    </details>
+    <nav aria-label="Plozz preview">
+      {navigation.map(([id, label, icon]) => (
+        <button data-tab={id} aria-label={label} aria-current={id === 'home' ? 'page' : undefined}>
+          <Icon name={icon} /><span>{label}</span>
+        </button>
+      ))}
+    </nav>
+    <button class="circle back" aria-label="Back" hidden><Icon name="ph:caret-left-bold" /></button>
+    <div class="spotlight">
+      <h2 class="title">
+        <img src={featured.logo} alt={featured.title} />
+        <span>{featured.title}</span>
+      </h2>
+      <p class="facts">{[featured.year, ...featured.genres].join('  ·  ')}</p>
+      <div class="controls">
+        <button class="resume" aria-label={`Preview playback controls for ${featured.title}`}>
+          <Icon name="ph:play-fill" />
+          <span class="meter" style={`--played:${progress.get(featured.id)}%`}></span>
+          <span class="time">{remaining(featured.id)}</span>
+        </button>
+        <button class="circle save" aria-pressed="false" aria-label="Watchlist" title="Add to Watchlist">
+          <Icon name="ph:bookmark-simple-bold" /><Icon name="ph:bookmark-simple-fill" />
+        </button>
+        <button class="circle info" aria-label="Show details" title="Show details"><Icon name="ph:info-bold" /></button>
+      </div>
+    </div>
+    <div class="queue">
+      <h3>Continue Watching</h3>
+      <div class="reel">
+        {queue.map(id => (
+          <button class="tile" data-pick={id} aria-label={`Open ${media[id].title}`}>
+            <img class="tile-image" src={media[id].thumb} alt="" />
+            <img class="tile-logo" src={media[id].logo} alt="" />
+            <span class="position">
+              <Icon name="ph:play-fill" />
+              <span class="meter" style={`--played:${progress.get(id)}%`}></span>
+              <span class="time">{remaining(id)}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="details" hidden>
+      <div>
+        <h3>Available on</h3>
+        <div class="providers">
+          {providers.map(({ name, mark }) => (
+            <button data-provider={name} aria-label={name} aria-pressed="false">
+              <img src={mark} alt="" />{name === 'Silo' && name}<Icon name="ph:check-bold" />
+            </button>
+          ))}
+        </div>
+      </div>
+      <dl>
+        <div><dt>Runtime</dt><dd class="runtime"></dd></div>
+        <div><dt>Rating</dt><dd class="rating"></dd></div>
+      </dl>
+    </div>
+    <div class="catalog" hidden>
+      <label class="search">
+        <Icon name="ph:magnifying-glass-bold" />
+        <input type="search" placeholder="Search movies and TV shows" aria-label="Search movies and TV shows"
+          autocomplete="off" spellcheck="false" data-example={media[12].title} />
+      </label>
+      <h3 aria-live="polite">Discover</h3>
+      <div class="results">
+        {media.map(item => {
+          const sources = item.id === featured.id || item.id === 6 ? providers.slice(0, 2) : [providers[item.id % providers.length]];
+          return (
+            <button class="result" data-id={item.id} data-name={item.title} data-kind={item.kind}
+              data-art={item.backdrop} data-logo={item.logo} data-year={item.year} data-minutes={item.minutes}
+              data-genres={item.genres.slice(0, 3).join('  ·  ')} data-rating={item.rating}
+              data-progress={progress.get(item.id) ?? 0} data-sources={sources.map(source => source.name).join(',')}>
+              <img class="poster" src={item.posterSmall} loading="lazy" alt="" />
+              <strong>{item.title}</strong>
+              <span>{item.year}<small>{sources.map(source => source.name).join(' · ')}</small></span>
+            </button>
+          );
+        })}
+      </div>
+      <p class="empty" hidden></p>
+    </div>
+    <div class="playback" hidden>
+      <div class="transport">
+        <p><strong></strong><span></span></p>
+        <input class="seek" type="range" min="0" step="1" aria-label="Playback position" />
+        <div class="transport-buttons">
+          <span class="elapsed"></span>
+          <button class="jump" data-skip="-10" aria-label="Back ten seconds"><Icon name="ph:rewind-fill" /></button>
+          <button class="toggle-play" aria-label="Pause preview">
+            <Icon name="ph:pause-fill" /><Icon name="ph:play-fill" />
+          </button>
+          <button class="jump" data-skip="10" aria-label="Forward ten seconds"><Icon name="ph:fast-forward-fill" /></button>
+          <span class="total"></span>
+        </div>
+      </div>
+    </div>
+    <div class="sr" role="status"></div>
+  </div>
+  <figcaption>
+    <button id="tour" data-example={featured.id}>
+      <Icon name="ph:play-circle-fill" /><Icon name="ph:pause-circle-fill" />
+      <span>Search across servers</span>
+    </button>
+    <span>Sample library. Media not included.</span>
+  </figcaption>
+</figure>
+
+<script>
+  import './preview';
+</script>
+
+<style>
+  .demo { width: min(84%, max(920px, 127svh), 1232px); margin-inline: auto; }
+  .app {
+    --base: #0b0c0d; --inset: 8.4cqw; --hit: clamp(44px, 4cqw, 56px);
+    container-type: inline-size;
+    position: relative; isolation: isolate; overflow: hidden;
+    background: var(--base); color: #fff; color-scheme: dark;
+    width: 100%; aspect-ratio: 2.04; min-height: 420px; border-radius: clamp(10px, 1vw, 15px);
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    letter-spacing: -.012em; box-shadow: 0 8px 28px #00000012;
+  }
+  .app button { touch-action: manipulation; }
+  .app :is(input, button, summary):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scene, .scene::after, .playback, .catalog { position: absolute; inset: 0; }
+  .scene { z-index: -1; transition: opacity .3s; }
+  .scene::after {
+    content: '';
+    background: linear-gradient(0deg, var(--base) 9%, #0b0c0dec 21%, #0b0c0d8c 33%, transparent 57%),
+      linear-gradient(90deg, var(--base) 14%, #0b0c0dc4 25%, transparent 56%);
+  }
+  .backdrop {
+    position: absolute; top: 0; right: 0; height: 91%; width: 86%; object-fit: cover;
+    object-position: center 22%; opacity: 0; transition: opacity .48s ease-in-out;
+  }
+  .backdrop.current { opacity: 1; }
+  .backdrop[data-art="6"] { width: 78%; object-position: 28% center; mask-image: linear-gradient(to right, transparent, black 24%); }
+  nav, .profile { display: flex; align-items: center; flex-direction: column; position: absolute; left: 1.15cqw; z-index: 3; }
+  nav { top: max(8cqw, 68px); gap: .34cqw; }
+  .profile { top: 2.05cqw; z-index: 5; }
+  nav button, summary, .circle {
+    position: relative; width: var(--hit); height: var(--hit);
+    border-radius: 50%; display: grid; place-items: center;
+    transition: transform .24s var(--ease), background .24s var(--ease);
+  }
+  nav button { color: #f1f1f1; }
+  nav button::before, summary::before {
+    content: ''; position: absolute; inset: 6%; z-index: -1; border-radius: 50%; transition: background .25s;
+  }
+  nav button[aria-current]::before { background: #ffffff30; }
+  nav :global(svg) { width: 45%; height: 45%; }
+  nav button span {
+    position: absolute; left: calc(100% + 7px); background: #242426f2;
+    border-radius: 7px; padding: 8px 12px; white-space: nowrap; pointer-events: none;
+    font-size: 14px; line-height: 1.2; opacity: 0; transform: translateX(-3px); transition: opacity .15s, transform .15s;
+  }
+  nav button:is(:hover, :focus-visible) span { opacity: 1; transform: translateX(0); transition-delay: .18s; }
+  summary { font-size: clamp(14px, 1.55cqw, 22px); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { inset: 12%; background: #ffffff26; box-shadow: inset 0 0 0 1px #ffffff0f; }
+  .profile > div {
+    position: absolute; top: 0; left: calc(100% + 8px); width: 212px;
+    padding: 14px 17px 6px; border-radius: 15px; font-size: 14px;
+    background: #191919f5; backdrop-filter: blur(20px); box-shadow: 0 8px 20px #0004;
+  }
+  .profile strong { display: block; margin-bottom: 6px; }
+  .profile label { display: flex; min-height: 44px; align-items: center; justify-content: space-between; cursor: pointer; }
+  .profile input { width: 17px; height: 17px; accent-color: white; }
+  .app:has([name="logos"]:not(:checked)) :is(.title img, .tile-logo),
+  .app:has([name="progress"]:not(:checked)) :is(.meter, .position) { display: none; }
+  .app:has([name="logos"]:not(:checked)) .title span, .app[data-text] .title span { display: block; }
+  .app[data-text] .title img { display: none; }
+  .spotlight { position: absolute; left: var(--inset); bottom: 37.5%; max-width: 55%; }
+  .title {
+    font-weight: 700; font-size: clamp(26px, 3.45cqw, 48px); line-height: 1.07;
+    letter-spacing: -.04em; margin-bottom: 1.5cqw; text-wrap: balance;
+  }
+  .title img { width: 29cqw; height: auto; max-height: 10.5cqw; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 3px 6px #0007); }
+  .title span { display: none; }
+  .facts { white-space: pre-wrap; font-size: clamp(13px, 1.24cqw, 18px); font-weight: 550; text-shadow: 0 1px 4px #000a; }
+  .controls { display: flex; align-items: center; gap: .9cqw; margin-top: 1.5cqw; }
+  .controls :global(svg), .back :global(svg) { height: 46%; width: auto; }
+  .resume {
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; color: #000; border-radius: 100px; height: var(--hit); padding: 0 1.65cqw;
+    font-size: clamp(14px, 1.5cqw, 21px); font-weight: 670; gap: .74cqw; letter-spacing: -.024em;
+    transition: transform .23s var(--ease);
+  }
+  .time { white-space: nowrap; }
+  .meter { background: #0003; display: block; width: 4cqw; height: .44cqw; border-radius: 99px; }
+  .meter::after { content: ''; display: block; width: var(--played); height: 100%; background: currentColor; border-radius: inherit; }
+  .circle { background: #0b0b0b9c; box-shadow: inset 0 0 0 1px #ffffff25; backdrop-filter: blur(14px); }
+  .save[aria-pressed="true"] { background: white; color: black; }
+  .save[aria-pressed="true"] :global(svg:first-child), .save[aria-pressed="false"] :global(svg:last-child) { display: none; }
+  .save[aria-pressed="true"] :global(svg) { animation: pop .38s var(--ease); }
+  .queue { position: absolute; left: var(--inset); right: 3.6cqw; bottom: 0; }
+  .app h3 { font-size: clamp(16px, 1.55cqw, 22px); line-height: 1.25; letter-spacing: -.024em; font-weight: 675; }
+  .reel { display: flex; gap: 1.35cqw; padding: 1.35cqw 0 2.65cqw; animation: enter .65s var(--ease); }
+  .tile {
+    position: relative; flex: 1; aspect-ratio: 16/9.3; background: #191919;
+    border-radius: 1cqw; transition: box-shadow .24s, transform .28s var(--ease);
+  }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 10%, #0003 46%, #000b); border-radius: inherit; }
+  .tile-image { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; border-radius: inherit; }
+  .tile-logo {
+    position: absolute; z-index: 1; left: 12%; top: 31%; width: 76%; height: 32%;
+    object-fit: contain; filter: drop-shadow(0 2px 3px #000c);
+  }
+  .position {
+    display: flex; align-items: center; gap: .42cqw; position: absolute; bottom: 7.5%; left: 7.5%;
+    z-index: 1; color: #fff; font-size: clamp(10px, .96cqw, 14px); font-weight: 560;
+  }
+  .position .meter { background: #ffffff66; width: 3.1cqw; height: max(3px, .3cqw); }
+  .position :global(svg) { width: .95em; height: .95em; }
+  .tile:is(:hover, :focus-visible) { transform: scale(1.046); box-shadow: 0 0 0 2px #fff; z-index: 2; }
+  .back { position: absolute; top: 2.1cqw; left: var(--inset); z-index: 4; }
+  .details {
+    display: flex; align-items: start; justify-content: space-between;
+    position: absolute; bottom: 6.5%; left: var(--inset); right: 8%;
+    border-top: 1px solid #ffffff26; padding-top: 2.1cqw; animation: enter .42s var(--ease);
+  }
+  .details h3 { font-size: clamp(15px, 1.46cqw, 21px); }
+  .providers { margin-top: 1cqw; display: flex; gap: 9px; }
+  .providers button {
+    display: inline-flex; align-items: center; background: #242527; border-radius: 10px;
+    min-height: 44px; padding: 0 14px; gap: 8px; font-size: clamp(14px, 1.26cqw, 18px);
+  }
+  .providers button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #fff; }
+  .providers button:disabled { cursor: default; color: white; background: none; box-shadow: none; padding-left: 0; }
+  .providers button:disabled :global(svg) { display: none; }
+  .providers button:not([aria-pressed="true"]) :global(svg) { visibility: hidden; }
+  .providers img { height: 21px; width: auto; object-fit: contain; }
+  .providers [data-provider="Silo"] img { height: 25px; margin-right: -6px; }
+  .details dl { display: flex; gap: 5cqw; margin: 0; font-size: clamp(14px, 1.35cqw, 19px); font-weight: 600; }
+  .details dd { margin: 1.1cqw 0 0; }
+  .details dt { color: #bdbdbd; font-size: .92em; }
+  .catalog {
+    display: flex; flex-direction: column; gap: 2cqw;
+    padding: 3.2cqw 4cqw 0 var(--inset); background: #0c0c0ef7; animation: enter .33s var(--ease);
+  }
+  .search {
+    display: flex; align-items: center; gap: .68em; padding: 0 1em;
+    background: #232326; border-radius: 12px; max-width: 65%; color: #bbb;
+    font-size: clamp(16px, 1.65cqw, 22px);
+  }
+  .search:focus-within { box-shadow: 0 0 0 2px #fff9; }
+  .search input { flex: 1; width: 0; height: max(48px, 4.6cqw); background: none; border: none; color: #fff; }
+  .search input::placeholder { color: #aaa; }
+  .catalog .search input:focus-visible { outline: none; }
+  .catalog h3 { font-size: clamp(19px, 2.1cqw, 28px); }
+  .results {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start;
+    gap: 2cqw; overflow: auto; scrollbar-width: thin;
+    margin: -1.2cqw; padding: 1.2cqw 1.2cqw 4cqw;
+  }
+  .result { text-align: left; border-radius: 8px; }
+  .poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: .9cqw; transition: transform .3s var(--ease), box-shadow .3s; }
+  .app .result:focus-visible { outline: none; }
+  .result:is(:hover, :focus-visible, .highlight) .poster { transform: scale(1.035); box-shadow: 0 0 0 3px #fff; }
+  .result strong, .result span { display: block; margin-top: .75cqw; font-size: clamp(13px, 1.35cqw, 18px); }
+  .result strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .result span { display: flex; flex-wrap: wrap; gap: 0 .7em; align-items: center; margin-top: .2em; font-size: clamp(12px, 1.2cqw, 16px); color: #ccc; }
+  .result small { font-size: inherit; }
+  .empty { color: #ccc; font-size: clamp(14px, 1.5cqw, 19px); }
+  [data-screen="playback"] .backdrop { width: 100%; height: 100%; object-position: center; mask-image: none; }
+  [data-screen="playback"] .scene::after { background: linear-gradient(transparent 42%, #000c); }
+  [data-screen="playback"] .back { left: 3.2cqw; }
+  .playback { display: flex; align-items: end; padding: 3.6cqw; }
+  .transport { width: 100%; font-size: clamp(13px, 1.36cqw, 18px); font-variant-numeric: tabular-nums; animation: enter .4s var(--ease); }
+  .transport p { display: flex; flex-direction: column; text-shadow: 0 1px 4px #000; }
+  .transport strong { font-size: clamp(21px, 2.2cqw, 33px); line-height: 1.2; }
+  .transport p span { margin-top: .4em; color: #eee; }
+  .seek { width: 100%; height: 44px; accent-color: #fff; display: block; cursor: pointer; margin: 0; }
+  .transport-buttons { display: flex; gap: 1.6cqw; align-items: center; }
+  .transport-buttons span { flex: 1; }
+  .total { text-align: right; }
+  .transport-buttons button { width: var(--hit); height: var(--hit); display: grid; place-items: center; }
+  .transport-buttons :global(svg) { width: 62%; height: 62%; }
+  .toggle-play[data-paused] :global(svg:first-child), .toggle-play:not([data-paused]) :global(svg:last-child) { display: none; }
+  figcaption {
+    display: flex; align-items: center; justify-content: space-between; margin-top: 9px; gap: 16px;
+    font-size: 14px; color: var(--muted);
+  }
+  figcaption button { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; letter-spacing: -.022em; color: #000; }
+  figcaption button :global(svg) { width: 21px; height: 21px; transition: transform .24s var(--ease); }
+  #tour[data-running] :global(svg:first-child), #tour:not([data-running]) :global(svg:last-of-type) { display: none; }
+  @media (hover: hover) {
+    nav button:hover::before, summary:hover::before { background: #ffffff40; }
+    .circle:hover, .resume:hover, #tour:hover :global(svg) { transform: scale(1.07); }
+    .providers button:enabled:hover { background: #39393d; }
+  }
+  .changing { animation: enter .45s var(--ease); }
+  @keyframes enter { from { opacity: .4; transform: translateY(8px); } }
+  @keyframes pop { from { transform: scale(.6); } 60% { transform: scale(1.14); } }
+  @media (max-width: 1060px) {
+    .demo { width: calc(100% - 2 * var(--gutter)); }
+    .app { --inset: 9.2cqw; }
+    .reel { padding-bottom: 3.6cqw; }
+  }
+  @media (max-width: 840px) {
+    .results { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .app { --inset: max(10cqw, 64px); }
+    .tile { aspect-ratio: 1.48; }
+    .spotlight { bottom: 41%; }
+    .title img { width: 34cqw; }
+  }
+  @media (min-width: 681px) and (max-width: 840px) {
+    .backdrop[data-art="0"] { object-position: 30% center; }
+  }
+  @media (max-width: 680px) {
+    .app {
+      --inset: 5cqw;
+      min-height: 535px; height: clamp(535px, 156vw, 680px); aspect-ratio: auto;
+      border-radius: 20px;
+    }
+    .profile { top: 11px; left: auto; right: 12px; }
+    .profile > div { right: 0; top: calc(100% + 6px); left: auto; }
+    summary { font-size: 18px; }
+    summary::before { inset: 7%; background: #1c1c1eaa; backdrop-filter: blur(12px); }
+    nav {
+      top: auto; bottom: 12px; flex-direction: row; justify-content: space-between; gap: 0;
+      left: var(--inset); right: var(--inset); height: 58px; padding: 4px;
+      background: #252628db; backdrop-filter: blur(20px); border-radius: 100px; box-shadow: inset 0 0 0 1px #ffffff1c;
+    }
+    nav button { flex: 1; width: auto; height: 100%; gap: 2px; align-content: center; }
+    nav button::before { border-radius: 99px; inset: 0; }
+    nav button[aria-current] { color: #fff; background: #ffffff21; }
+    nav button[aria-current]::before { background: #ffffff18; }
+    nav :global(svg) { width: 21px; height: 21px; }
+    nav button span {
+      font-size: clamp(9px, 2.7cqw, 11px); opacity: 1; position: static; background: none;
+      transform: none; padding: 0; line-height: 1.1;
+    }
+    nav button:first-child { order: 2; }
+    .back { top: 13px; }
+    .scene::after { background: linear-gradient(to top, var(--base) 33%, #0b0c0de6 46%, #0b0c0d73 64%, transparent 75%); }
+    .backdrop, .backdrop[data-art="6"] { width: 100%; height: 69%; object-position: center top; mask-image: none; }
+    .backdrop[data-art="6"] { object-position: 22% center; }
+    .spotlight { left: var(--inset); right: var(--inset); max-width: none; text-align: center; bottom: 41%; }
+    .title { margin-bottom: 15px; font-size: min(7cqw, 34px); }
+    .title img { object-position: center bottom; width: min(74cqw, 330px); height: auto; max-height: 96px; margin-inline: auto; }
+    .facts { font-size: clamp(12px, 3.25cqw, 15px); line-height: 1.4; text-wrap: balance; }
+    .controls { justify-content: center; margin-top: 18px; gap: 10px; }
+    .resume { gap: 9px; padding-inline: 17px; font-size: 16px; }
+    .meter { width: 42px; height: 4px; }
+    .queue { left: 0; right: 0; bottom: 74px; }
+    .queue h3 { padding-left: var(--inset); }
+    .reel { padding: 13px var(--inset) 16px; gap: 11px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+    .tile { flex: none; width: clamp(125px, 41cqw, 178px); height: clamp(77px, 24cqw, 104px); border-radius: 9px; scroll-snap-align: center; }
+    .position { font-size: 10px; gap: 4px; }
+    .position .meter { width: 24px; }
+    [data-screen="detail"] .spotlight { bottom: 42.5%; }
+    .details { flex-direction: column; gap: 20px; bottom: 89px; right: var(--inset); padding-top: 16px; }
+    .details h3 { font-size: 16px; }
+    .providers { margin-top: 10px; }
+    .providers button { font-size: 13px; padding: 0 10px; gap: 6px; }
+    .providers img { height: 19px; }
+    .details dl { display: none; }
+    .catalog { padding: 18px var(--inset) 70px; gap: 18px; }
+    .search { max-width: none; padding-inline: 13px; font-size: 16px; }
+    .search input { height: 44px; }
+    .results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px 10px; margin: -7px; padding: 7px 7px 28px; }
+    .poster { border-radius: 8px; }
+    .result strong { margin-top: 6px; font-size: 12px; }
+    .result span { font-size: 11px; }
+    .result small { width: 100%; }
+    .playback { padding: 22px 5cqw; }
+    .transport-buttons { gap: 4px; font-size: 12px; }
+    figcaption { margin-top: 6px; font-size: 12px; gap: 8px; }
+    figcaption button { flex-shrink: 0; gap: 5px; }
+    figcaption > span { text-align: right; text-wrap: balance; max-width: 17ch; line-height: 1.3; }
+  }
+  @media (max-width: 370px) {
+    .resume { padding-inline: 13px; font-size: 14px; gap: 6px; }
+    .controls { gap: 8px; }
+    .meter { width: 32px; }
+  }
+</style>

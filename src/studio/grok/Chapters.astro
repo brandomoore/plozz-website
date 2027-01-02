@@ -1,0 +1,124 @@
+---
+import { Icon } from 'astro-icon/components';
+import Heading from './Heading.astro';
+import { clock, frames } from './collection';
+import { media } from '../media';
+
+const movies = [0, 6];
+---
+<section class="chapter" id="player">
+  <Heading label="Playback" title="Go straight to the scene."
+    lead="Jump between chapters in your video file without leaving the player."
+    link="Playback controls" href="/studio/precision/" />
+  <div class="options" role="group" aria-label="Choose movie for chapter preview">
+    {movies.map((id,i) => <button aria-pressed={i===0?'true':'false'} aria-controls={`movie-${id}`}>{media[id].title}</button>)}
+  </div>
+  {movies.map((id,i) => {
+    const chapters = frames[id].filter(chapter => chapter.time > 0).slice(0,-1);
+    const start = i === 0 ? 4 : 7;
+    return (
+      <div class="player" id={`movie-${id}`} hidden={i!==0}>
+        <img class="background" src={chapters[start].image} loading="lazy" alt="" />
+        <img class="movie-logo" src={media[id].logo} alt={media[id].title} loading="lazy" />
+        <div class="controls">
+          <div class="readout">
+            <span class="time" aria-live="polite">{clock(chapters[start].time)}</span>
+            <input type="range" min="0" step="1" max={chapters.length-1} value={start}
+              aria-label={`Chapter in ${media[id].title}`} aria-valuetext={chapters[start].name}
+              style={`--position:${start/(chapters.length-1)*100}%`} />
+            <span>{clock(media[id].minutes * 60)}</span>
+          </div>
+          <div class="chapter-row">
+            <strong>Chapters</strong>
+            <span><button aria-label="Previous chapter" data-step="-1"><Icon name="ph:caret-left-bold" /></button>
+            <button aria-label="Next chapter" data-step="1"><Icon name="ph:caret-right-bold" /></button></span>
+          </div>
+          <div class="frames">
+            {chapters.map((chapter,j) => (
+              <button aria-pressed={start === j ? 'true':'false'} data-clock={clock(chapter.time)}>
+                <img src={chapter.image} alt="" loading="lazy" />
+                <span>{chapter.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  })}
+  <div class="caption"><span>Chapter preview</span><span>Drag the timeline or select a thumbnail.</span></div>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>('#player')!;
+  const movies = section.querySelectorAll<HTMLButtonElement>('.options button');
+  const players = section.querySelectorAll<HTMLElement>('.player');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const [index, player] of players.entries()) {
+    const strip = player.querySelector<HTMLElement>('.frames')!;
+    const choices = [...strip.querySelectorAll('button')];
+    const range = player.querySelector('input')!;
+    const frame = player.querySelector<HTMLImageElement>('.background')!;
+    const steps = player.querySelectorAll<HTMLButtonElement>('[data-step]');
+    const time = player.querySelector('.time')!;
+    function select(value:number, animate = true) {
+      const item = choices[value];
+      if (!item) return;
+      for (const button of choices) button.ariaPressed = String(item===button);
+      range.valueAsNumber = value;
+      range.setAttribute('aria-valuetext', item.innerText);
+      range.style.setProperty('--position', `${100 * value / (choices.length-1)}%`);
+      time.textContent = item.dataset.clock!;
+      frame.src = item.querySelector('img')!.src;
+      steps[0].disabled = value === 0;
+      steps[1].disabled = value === choices.length-1;
+      strip.scrollTo({
+        left: item.offsetLeft - (strip.clientWidth-item.offsetWidth)/2,
+        behavior: animate && !reduced.matches ? 'smooth' : 'instant',
+      });
+    }
+    for (const step of steps) step.onclick = () => select(range.valueAsNumber + Number(step.dataset.step));
+    range.oninput = () => select(range.valueAsNumber, false);
+    choices.forEach((option,j) => option.onclick = () => select(j));
+    movies[index].onclick = () => {
+      movies.forEach((movie,i)=>movie.ariaPressed=String(i===index));
+      players.forEach((panel,i)=>panel.hidden=i!==index);
+      select(range.valueAsNumber, false);
+    };
+    if (!player.hidden) select(range.valueAsNumber, false);
+  }
+</script>
+<style>
+  .player {position:relative;isolation:isolate;aspect-ratio:1.85;background:#000;border-radius:var(--radius);overflow:hidden;
+    margin-top:12px;container-type:inline-size;color:white;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+  .background {width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2;scale:1.24}
+  .player::before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#0006,transparent 23%,transparent 38%,#000f 100%)}
+  .movie-logo {position:absolute;width:24%;max-height:12%;object-fit:contain;object-position:top left;left:4%;top:6%;filter:drop-shadow(0 1px 2px #0009)}
+  .controls {position:absolute;inset:auto 0 4%}
+  .readout,.chapter-row,.chapter-row>span {display:flex;align-items:center;justify-content:space-between}
+  .readout,.chapter-row {margin:0 4%}
+  .readout {font-size:max(12px,1.24cqi);font-variant-numeric:tabular-nums;gap:1.5cqi;font-weight:500}
+  input {flex:1;min-width:0;height:44px;appearance:none;cursor:ew-resize;background:transparent;margin:0}
+  input::-webkit-slider-runnable-track {border-radius:4px;background:linear-gradient(to right,white var(--position),#ffffff53 0);height:5px}
+  input::-moz-range-track {border-radius:4px;background:linear-gradient(to right,white var(--position),#ffffff53 0);height:5px}
+  input::-webkit-slider-thumb {width:13px;height:13px;background:white;border-radius:50%;appearance:none;margin-top:-4px}
+  input::-moz-range-thumb {width:13px;height:13px;background:white;border-radius:50%;border:0}
+  .chapter-row {font-size:max(16px,2cqi)}
+  .chapter-row button {width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+  .chapter-row button:hover {background:#ffffff2b}
+  button:disabled {opacity:.32;cursor:default}
+  svg {width:16px;height:16px}
+  .frames {position:relative;display:flex;gap:1.6cqi;overflow-x:auto;padding:1.25cqi 4%;scrollbar-width:none}
+  .frames button {text-align:left;flex:none;width:19%;color:#ccc;font-size:max(12px,1.4cqi);font-weight:500}
+  .frames button[aria-pressed=true] {color:white}
+  .frames img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1cqi;transition:scale .2s;box-shadow:0 0 0 1px #fff2;margin-bottom:1.2cqi}
+  .frames [aria-pressed=true] img {box-shadow:0 0 0 max(2px,.28cqi) white;scale:1.035}
+  @media(hover:hover) { .frames button:hover img {scale:1.045} }
+  @media(width < 720px) {
+    .player{aspect-ratio:1/1.14}
+    .background{height:64%;scale:1.18}
+    .movie-logo{width:40%;top:8%;left:6%}
+    .frames{gap:12px;padding-block:8px}
+    .frames button{width:40%}
+    .frames img{margin-bottom:9px;border-radius:7px}
+    .readout{gap:10px}
+  }
+</style>

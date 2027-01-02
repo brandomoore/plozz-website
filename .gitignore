@@ -3,6 +3,8 @@ dist/
 .output/
 # scratch renders: font contact sheets and anything else tools/ composes
 build/
+# Local-only media and review captures for the design studio
+/.build/studio/
 
 # wrangler / cloudflare local state
 .wrangler/

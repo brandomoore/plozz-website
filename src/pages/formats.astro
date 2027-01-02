@@ -6,7 +6,7 @@ import SiteScripts from '../components/SiteScripts.astro';
 import PageSection from '../components/PageSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import PageHero from '../components/PageHero.astro';
-import PageNav from '../components/PageNav.astro';
+import FormatFilter from '../components/FormatFilter.astro';
 import Closer from '../components/Closer.astro';
 import { FORMAT_TABLE, FORMAT_CAVEATS } from '../data/site';
 
@@ -54,8 +54,8 @@ const faqLd = {
   <main class="format-guide">
     <PageHero category="Playback" title="Supported formats" />
 
-    <PageNav label="Format categories" links={[...FORMAT_TABLE.map(({ id, group }) => ({ id, label: group })), { id: 'caveats', label: 'Limitations' }]} />
-    <div class="format-categories">
+    <FormatFilter />
+    <div class="format-categories" id="format-categories">
       {FORMAT_TABLE.map((section) => (
         <PageSection class="reference-section" layout="index" headingId={section.id}>
           <Fragment slot="title">{section.group}</Fragment>
@@ -72,19 +72,18 @@ const faqLd = {
           </ul>
         </PageSection>
       ))}
+      <PageSection class="reference-section" layout="index" headingId="caveats">
+        <Fragment slot="title">Worth knowing</Fragment>
+        <ul class="fmt-rows">
+          {FORMAT_CAVEATS.map((caveat) => (
+            <li>
+              <span class="fmt-name">{caveat.name}</span>
+              <span class="fmt-note">{caveat.note}</span>
+            </li>
+          ))}
+        </ul>
+      </PageSection>
     </div>
-
-    <PageSection class="reference-section" layout="index" headingId="caveats">
-      <Fragment slot="title">Worth knowing</Fragment>
-      <ul class="fmt-rows">
-        {FORMAT_CAVEATS.map((caveat) => (
-          <li>
-            <span class="fmt-name">{caveat.name}</span>
-            <span class="fmt-note">{caveat.note}</span>
-          </li>
-        ))}
-      </ul>
-    </PageSection>
 
     <FaqSection title="Common questions" items={faqs} />
 

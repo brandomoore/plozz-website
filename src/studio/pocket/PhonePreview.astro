@@ -1,0 +1,440 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media, type Title } from '../media';
+
+const featured = [16, 0, 1, 3, 27].map(id => media[id]);
+const queue = [0, 1, 3, 17, 27, 16, 6].map(id => media[id]);
+const saved = [4, 11, 1, 3, 2, 20, 28];
+const downloads = [6, 27, 0, 44];
+const progress: Record<number, number> = { 16: 46, 0: 70, 1: 35, 3: 75, 17: 18, 27: 32, 6: 45 };
+const first = featured[0];
+const duration = (item: Title) => {
+  const h = Math.floor(item.minutes / 60);
+  return `${h ? h + 'h ' : ''}${item.minutes % 60}m`;
+};
+const remaining = (item: Title) => `${Math.ceil(item.minutes * (1 - progress[item.id] / 100))}m`;
+const tabs = [
+  ['home', 'Home', 'ph:house-fill'],
+  ['watchlist', 'Watchlist', 'ph:bookmark-simple-fill'],
+  ['downloads', 'Downloads', 'ph:arrow-circle-down-fill'],
+];
+---
+
+<div class="phone" id="pocket-phone" role="region" aria-label="Interactive iPhone preview">
+  <i class="key mute"></i><i class="key up"></i><i class="key down"></i><i class="key power"></i>
+  <div class="screen">
+    <div class="status" aria-hidden="true">
+      <span>9:41</span>
+      <i class="island"></i>
+      <span class="signals">
+        <Icon name="ph:cell-signal-full-bold" />
+        <Icon name="ph:wifi-high-bold" />
+        <i></i>
+      </span>
+    </div>
+
+    <div class="base">
+      <div class="home" data-panel="home">
+        <div class="features" data-strip aria-label="Featured titles" role="group" aria-roledescription="carousel">
+          {featured.map((item, index) => (
+            <button data-title={item.id} type="button" class="feature" inert={index !== 0}
+              aria-label={`Details for ${item.title}`}>
+              <img class="art" src={index === 0 ? item.backdrop : item.thumb}
+                alt="" width="720" height="405" draggable="false"
+                fetchpriority={index === 0 ? 'high' : 'auto'} loading={index === 0 ? 'eager' : 'lazy'} />
+              <span class="description">
+                <img class="mark" src={item.logo} alt="" width="450" height="160" draggable="false" />
+                <span>{item.genres.slice(0, 3).join('  ·  ')}</span>
+                <span class="facts">{[item.year, duration(item), item.rating].filter(Boolean).join('  ·  ')}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <button type="button" data-info class="round corner" aria-label={`Details for ${first.title}`}>
+          <Icon name="ph:info-bold" />
+        </button>
+        <div class="commands">
+          <button type="button" class="play" data-play aria-label={`Preview playback of ${first.title}`}>
+            <Icon name="ph:play-fill" />
+            <span class="progress"><i style={{ width: `${progress[first.id]}%` }}></i></span>
+            <span class="time">{remaining(first)}</span>
+          </button>
+          <button type="button" class="round toggle" data-save aria-label="Add to Watchlist" aria-pressed="false">
+            <Icon name="ph:bookmark-simple" /><Icon name="ph:bookmark-simple-fill" />
+          </button>
+        </div>
+        <button type="button" class="pages" aria-label="Next featured title">
+          {featured.map((_, i) => <i class:list={{ selected: i === 0 }}></i>)}
+        </button>
+        <h3 id="resume-titles">Continue Watching</h3>
+        <div class="queue" data-strip role="group" aria-labelledby="resume-titles">
+          {queue.map(item => (
+            <button type="button" data-title={item.id} aria-label={`Details for ${item.title}`}>
+              <img src={item.thumb} alt="" width="360" height="203" draggable="false" />
+              <img class="short-logo" src={item.logo} alt="" width="185" height="64" draggable="false" />
+              <span class="resume">
+                <Icon name="ph:play-fill" />
+                <span class="progress"><i style={{ width: `${progress[item.id]}%` }}></i></span>
+                <span class="time">{remaining(item)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <section class="collection" data-panel="watchlist" aria-label="Watchlist" hidden>
+        <h3>Watchlist</h3>
+        <div class="filters" role="group" aria-label="Filter Watchlist">
+          <button type="button" data-kind="all" aria-pressed="true">All</button>
+          <button type="button" data-kind="Movie" aria-pressed="false">Movies</button>
+          <button type="button" data-kind="Series" aria-pressed="false">TV Shows</button>
+        </div>
+        <div class="scroller">
+          <div class="grid"></div>
+          <p hidden>No matching titles.</p>
+        </div>
+      </section>
+
+      <section class="collection" data-panel="downloads" aria-label="Downloads" hidden>
+        <h3>Downloads</h3>
+        <h4>On this iPhone</h4>
+        <div class="scroller">
+          <div class="copies"></div>
+          <p hidden>No downloads yet.</p>
+        </div>
+      </section>
+
+      <section class="collection" data-panel="search" aria-label="Search" hidden>
+        <h3>Search</h3>
+        <label>
+          <Icon name="ph:magnifying-glass-bold" />
+          <input type="search" placeholder="Movies and TV shows" aria-label="Search the sample library" autocomplete="off" />
+        </label>
+        <div class="scroller">
+          <h4>Discover</h4>
+          <div class="grid">
+            {media.map(item => (
+              <button type="button" class="tile" data-title={item.id} aria-label={item.title}
+                data-thumb={item.thumb} data-backdrop={item.backdrop} data-logo={item.logo}
+                data-runtime={item.minutes} data-kind={item.kind}
+                data-genres={item.genres.slice(0, 3).join('  ·  ')} data-progress={progress[item.id] ?? 0}
+                data-facts={[item.year, duration(item), item.rating].filter(Boolean).join('  ·  ')}
+                data-saved={saved.includes(item.id) || undefined}
+                data-downloaded={downloads.includes(item.id) || undefined}>
+                <img src={item.posterSmall} alt="" width="320" height="480" loading="lazy" draggable="false" />
+                <strong>{item.title}</strong><small>{item.year}</small>
+              </button>
+            ))}
+          </div>
+          <p hidden>No titles found.</p>
+        </div>
+      </section>
+
+      <nav aria-label="Preview navigation">
+        <div class="bar">
+          {tabs.map(([id, label, icon], i) => (
+            <button type="button" data-tab={id} aria-current={i === 0 ? 'page' : undefined}>
+              <Icon name={icon} />{label}
+            </button>
+          ))}
+        </div>
+        <button type="button" data-tab="search" aria-label="Search"><Icon name="ph:magnifying-glass-bold" /></button>
+      </nav>
+    </div>
+
+    <section class="detail layer" aria-label="Title details" inert>
+      <button type="button" class="round corner back" aria-label="Back" data-back><Icon name="ph:caret-left-bold" /></button>
+      <div class="hero-art">
+        <img class="art" src={first.thumb} alt="" width="720" height="405" draggable="false" />
+        <div class="description">
+          <img class="mark" src={first.logo} alt="" width="450" height="160" draggable="false" />
+          <span class="genres"></span>
+          <span class="facts"></span>
+        </div>
+      </div>
+      <div class="commands">
+        <button type="button" class="play" data-play>
+          <Icon name="ph:play-fill" />
+          <span class="progress"><i></i></span>
+          <span class="time">Play</span>
+        </button>
+        <button type="button" class="round toggle" data-save aria-label="Add to Watchlist" aria-pressed="false">
+          <Icon name="ph:bookmark-simple" /><Icon name="ph:bookmark-simple-fill" />
+        </button>
+        <button type="button" class="round toggle" data-copy aria-label="Add to demo Downloads" aria-pressed="false">
+          <Icon name="ph:arrow-circle-down" /><Icon name="ph:check-circle-fill" />
+        </button>
+      </div>
+      <h3 id="related-titles">More like this</h3>
+      <div class="related" data-strip role="group" aria-labelledby="related-titles"></div>
+    </section>
+
+    <section class="player layer" aria-label="Playback preview" inert>
+      <img class="ambient" src={first.thumb} alt="" width="720" height="405" />
+      <button type="button" class="round corner back" aria-label="Close player" data-back><Icon name="ph:x-bold" /></button>
+      <h3>Playback preview</h3>
+      <img class="picture" src={first.thumb} alt="" width="720" height="405" />
+      <div class="player-controls">
+        <strong></strong>
+        <input type="range" min="0" max="1" value="0" aria-label="Playback position" />
+        <div class="timestamps"><span></span><span></span></div>
+        <div class="transport">
+          <button type="button" data-skip="-10" aria-label="Rewind 10 seconds">
+            <Icon name="ph:arrow-counter-clockwise" /><span>10</span>
+          </button>
+          <button type="button" class="round toggle" data-pause aria-label="Pause preview" aria-pressed="false">
+            <Icon name="ph:pause-fill" /><Icon name="ph:play-fill" />
+          </button>
+          <button type="button" data-skip="10" aria-label="Skip forward 10 seconds">
+            <Icon name="ph:arrow-clockwise" /><span>10</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div role="status" class="notice"></div>
+    <i class="indicator"></i>
+  </div>
+</div>
+
+<style>
+  .phone {
+    width: var(--width); aspect-ratio: 1 / 2.065; flex: none; position: relative;
+    --rim: calc(var(--width) * .031);
+    --glass: #0a0c0f;
+    border-radius: calc(var(--width) * .157); padding: var(--rim); color-scheme: dark;
+    background: #07090b;
+    box-shadow:
+      inset 0 0 0 1px #777e83, inset 0 0 0 3px #202528, inset -2px -1px 0 4px #030405,
+      -1px 1px 1px #777d7f, -3px 3px 1px #272f39, -4px 4px 1px #8f9694,
+      -5px 6px 2px #152134a1, -8px 12px 19px -5px #0b192d5e,
+      -22px 44px 47px -16px #19375455, -32px 75px 96px -39px #27476566;
+    transform: rotateY(-7deg) rotateX(2deg) rotateZ(5deg);
+    transition: transform .65s cubic-bezier(.23,.81,.32,1);
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    color: white; letter-spacing: -.025em; -webkit-text-size-adjust: 100%;
+  }
+  .phone::before, .phone::after {
+    content: ''; position: absolute; border-radius: inherit; pointer-events: none;
+  }
+  .phone::before {
+    inset: 0;
+    background: linear-gradient(148deg, #bec0bc 1%, #fff 6%, #8e969c 10%, #292f36 18%, #e6e5de 30%,
+      #777e82 51%, #373e44 60%, #fafaf8 69%, #576067 84%, #a4a6a5 94%, #252b30 100%);
+    box-shadow: inset 0 0 0 .8px #4b535b;
+  }
+  .phone::after {
+    inset: calc(var(--rim) * .29); border-radius: calc(var(--width) * .148);
+    background: #030507; box-shadow: 0 0 0 1px #080b0c, inset 1px 1px 1px #3d4347;
+  }
+  .key {
+    position: absolute; width: 1.5%; left: -1.66%; border-radius: 3px 0 0 3px;
+    background: linear-gradient(#252934, #babfc0 4%, #707a80 17%, #616b70 91%, #a8b1b2 97%, #101926);
+    border: 1px solid #1b28319c; box-shadow: inset 1px 0 #c6ced3;
+  }
+  .mute { top: 16.6%; height: 4.5%; }
+  .up, .down { top: 25%; height: 7.6%; }
+  .down { top: 34.6%; }
+  .power { right: -.85%; left: auto; top: 29.7%; height: 12%; transform: scaleX(-1); }
+  .screen {
+    width: 100%; height: 100%; position: relative; isolation: isolate; z-index: 1;
+    border-radius: calc(var(--width) * .126); overflow: clip; background: var(--glass);
+    container-type: inline-size;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+  .phone:has(:focus-visible, [data-tab]:not([data-tab="home"])[aria-current]), .phone[data-layer],
+  :global(dialog) .phone { transform: none; }
+  .status, .signals, .commands, .pages, button, nav, .bar, .filters, label, .resume, .transport {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .status {
+    height: 14.4cqw; padding-inline: 12.6cqw 8.1cqw; position: absolute; inset: 0 0 auto;
+    justify-content: space-between; z-index: 6; pointer-events: none; font-size: 4.55cqw;
+    font-weight: 650; letter-spacing: -.03em; text-shadow: 0 1px 4px #0004;
+  }
+  .island {
+    position: absolute; left: 50%; top: 2.95cqw; transform: translateX(-50%);
+    width: 30.8cqw; height: 8.82cqw; border-radius: 99px; background: #000;
+  }
+  .island::after {
+    content: ''; position: absolute; top: 30%; right: 9%; width: 3.4cqw; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #394060, #0d1125 22%, #182437 38%, #06060b 60%);
+    box-shadow: 0 0 0 1px #0b0c13;
+  }
+  .signals { gap: 1cqw; }
+  .signals :global(svg) { width: 5cqw; height: 5cqw; }
+  .signals i {
+    position: relative; width: 6.5cqw; height: 3.45cqw; padding: .44cqw; border-radius: 1.12cqw;
+    background: white content-box; border: 1px solid #ffffffae;
+  }
+  .signals i::after {
+    content: ''; position: absolute; height: 1.4cqw; width: .51cqw; top: 50%; right: -1cqw;
+    transform: translateY(-50%); border-radius: 0 3px 3px 0; background: #ffffffaa;
+  }
+  .indicator {
+    position: absolute; z-index: 5; pointer-events: none; bottom: 1.55cqw; left: 33.5%;
+    width: 33%; height: 1.1cqw; border-radius: 9px; background: #fff;
+  }
+  .base, .home, .layer { position: absolute; inset: 0; }
+  .base, .layer { transition: transform .43s cubic-bezier(.32,.72,0,1), opacity .32s; }
+  .phone[data-layer] .base { transform: translateX(-14%); opacity: .42; }
+  .layer { isolation: isolate; overflow: clip; background: var(--glass); }
+  .detail { transform: translateX(100%); }
+  .player { transform: translateY(100%); }
+  .layer.active { transform: none; }
+  .phone[data-returning] :is(.base, .detail) { transition: none; }
+  button { font-weight: 600; letter-spacing: inherit; transition: scale .13s ease-out, opacity .13s; }
+  button:active { scale: .962; }
+  button:focus-visible { outline-color: white; outline-offset: -3px; }
+  button :global(svg) { width: 6.5cqw; height: 6.5cqw; }
+  .features { height: min(55%, calc(100% - 52.5cqw - 146px)); }
+  .hero-art, .feature { position: relative; width: 100%; overflow: hidden; }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .feature:first-child .art { object-position: 53% center; }
+  .feature::before, .hero-art::before, .queue button::before {
+    content: ''; position: absolute; z-index: 1; inset: 0;
+    background: linear-gradient(#0009, transparent 23%, transparent 46%, #0a0c0f40 63%, var(--glass) 97%);
+  }
+  .description {
+    position: absolute; z-index: 1; inset: auto 0 0;
+    display: flex; flex-direction: column; align-items: center; gap: 1.6cqw;
+    font-size: 3.92cqw; font-weight: 500; text-shadow: 0 1px 5px #000a;
+  }
+  .mark {
+    width: 64%; height: 25cqw; object-fit: contain; object-position: center bottom; margin-bottom: 2cqw;
+    filter: drop-shadow(0 2px 4px #0009);
+  }
+  .facts { font-size: 3.8cqw; color: #bdc0c6; }
+  .round {
+    width: max(44px, 12.9cqw); height: max(44px, 12.9cqw); border-radius: 50%;
+    background: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff2b;
+  }
+  .corner {
+    position: absolute; z-index: 3; right: 4.2cqw; top: 15cqw;
+    background: #15182066; backdrop-filter: blur(16px) saturate(1.3);
+    box-shadow: inset 0 0 0 1px #ffffff42, inset 0 1px 1px #ffffff36;
+  }
+  .back { right: auto; left: 4.2cqw; }
+  .commands { margin-top: 4.25cqw; gap: 3.1cqw; }
+  .play {
+    gap: 2.3cqw; height: max(44px, 12.9cqw); padding-inline: 5.1cqw;
+    min-width: 37cqw; border-radius: 99px; background: #fafafa; color: #101116;
+    font-size: 4.55cqw; font-variant-numeric: tabular-nums;
+  }
+  .play :global(svg) { width: 5.6cqw; height: 5.6cqw; }
+  .progress { width: 15.3cqw; height: 1.15cqw; border-radius: 5px; overflow: hidden; background: #0003; }
+  .progress i { display: block; height: 100%; background: currentColor; border-radius: inherit; }
+  .toggle[aria-pressed="false"] :global(svg:last-child), .toggle[aria-pressed="true"] :global(svg:first-child) { display: none; }
+  [data-copy][aria-pressed="true"] { color: #65dfb0; }
+  .pages { margin: auto; min-height: 44px; gap: 1.6cqw; width: 42%; }
+  .pages i { height: 1.65cqw; width: 1.65cqw; border-radius: 50%; background: #66696f; transition: background .25s; }
+  .pages i.selected { background: #fff; }
+  h3 { margin: 0 5cqw 3cqw; font-size: 5.1cqw; line-height: 1.13; letter-spacing: -.035em; font-weight: 650; }
+  .queue, .related { gap: 3cqw; scroll-padding-inline: 5cqw; padding-inline: 5cqw; }
+  .queue button { position: relative; width: 55.7cqw; aspect-ratio: 16/9; border-radius: 3.3cqw; overflow: hidden; }
+  .queue button::before { background: linear-gradient(#0001, #0005 48%, #000c); box-shadow: inset 0 0 0 1px #fff2; border-radius: inherit; }
+  .queue img:first-child { width: 100%; height: 100%; object-fit: cover; }
+  .short-logo { width: 65%; height: 37%; object-fit: contain; position: absolute; z-index: 1; bottom: 37%; filter: drop-shadow(0 2px 5px #0009); }
+  .resume { gap: 1cqw; position: absolute; left: 3cqw; bottom: 2.5cqw; z-index: 1; font-size: 3cqw; }
+  .resume :global(svg) { width: 3.4cqw; height: 3.4cqw; }
+  .resume .progress { background: #ffffff6b; width: 10cqw; height: .9cqw; }
+  nav {
+    position: absolute; bottom: 5.1cqw; left: 4.2cqw; right: 4.2cqw; gap: 2cqw;
+    height: 16.2cqw; min-height: 48px;
+  }
+  .bar, [data-tab="search"] {
+    border-radius: 99px; height: 100%;
+    backdrop-filter: blur(22px) saturate(1.6);
+    background: #34353890;
+    box-shadow: 0 3px 10px #0003, inset 0 .9px 1px #ffffff65, inset 0 -1px .8px #ffffff29, inset 0 0 0 1px #ffffff0c;
+  }
+  .bar { flex: 1; padding: .85cqw; position: relative; }
+  .bar::before {
+    content: ''; position: absolute; left: .85cqw; width: calc((100% - 1.7cqw) / 3);
+    inset-block: .85cqw; border-radius: 99px; background-color: #ffffff22;
+    transition: transform .3s cubic-bezier(.32,.72,0,1), opacity .18s;
+  }
+  .bar:has([data-tab="watchlist"][aria-current])::before { transform: translateX(100%); }
+  .bar:has([data-tab="downloads"][aria-current])::before { transform: translateX(200%); }
+  .bar:not(:has([aria-current]))::before { opacity: 0; }
+  .bar button {
+    flex: 1; position: relative; border-radius: 99px; flex-direction: column; gap: .52cqw;
+    font-size: max(9px, 2.94cqw); font-weight: 550; height: 100%; min-height: 44px;
+    transition: color .2s, background-color .2s, scale .12s;
+  }
+  [data-tab="search"] { aspect-ratio: 1; }
+  [data-tab="search"] :global(svg) { width: 7.25cqw; height: 7.25cqw; }
+  [data-tab][aria-current] { color: white; }
+  .collection {
+    display: flex; flex-direction: column; height: 100%; padding-top: 18.2cqw;
+    background: #060708; transition: opacity .2s, transform .24s var(--ease);
+  }
+  @starting-style { .collection { opacity: .65; transform: translateY(2cqw); } }
+  .collection h3 { font-size: 8.3cqw; }
+  .collection h4 { margin: 1cqw 5cqw 4cqw; font-size: 4.5cqw; }
+  .collection p { text-align: center; margin-top: 15cqw; color: #bcc0c5; font-size: 4cqw; }
+  .filters, label {
+    margin: 1.4cqw 5cqw 4cqw; background: #222326; min-height: 44px; border-radius: 4cqw; flex: none;
+  }
+  .filters { border-radius: 99px; }
+  .filters button { flex: 1; height: 44px; font-size: max(12px, 3.5cqw); border-radius: inherit; }
+  .filters [aria-pressed="true"] { background: #fafafa; color: #13151a; }
+  label { padding: 0 3.5cqw; gap: 2cqw; }
+  label :global(svg) { width: 5cqw; height: 5cqw; color: #a1a3aa; }
+  input[type=search] { background: none; border: 0; min-width: 0; flex: 1; font-size: 16px; padding: 0; height: 44px; }
+  input[type=search]::placeholder { color: #a8a8af; }
+  .scroller { overflow-y: auto; scrollbar-width: none; padding-bottom: 26cqw; scroll-padding-block-end: 26cqw; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4.5cqw 3cqw; padding-inline: 5cqw; }
+  .tile { min-width: 0; flex-direction: column; align-items: start; justify-content: start; font-size: max(11px, 3.34cqw); text-align: left; }
+  .tile img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 2.9cqw; }
+  .tile strong, .tile small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; }
+  .tile strong { margin-top: 1.52cqw; font-weight: 550; }
+  .tile small { margin-top: .4cqw; color: #a8abb1; font-size: 1em; font-weight: 400; }
+  .copies { padding-inline: 5cqw; }
+  .copies button {
+    position: relative; display: grid; grid-template-columns: 36cqw minmax(0,1fr); column-gap: 3.5cqw;
+    width: 100%; padding-block: 3.5cqw; border-bottom: 1px solid #ffffff22; font-size: 4cqw;
+  }
+  .copies img { grid-row: 1/3; aspect-ratio: 16/9; }
+  .copies strong { align-self: end; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .copies small { align-self: start; font-size: 3.6cqw; }
+  .detail .hero-art { height: 51%; touch-action: pan-y pinch-zoom; user-select: none; }
+  .detail h3 { margin-top: 8.5cqw; }
+  .related .tile { width: 29cqw; }
+  .player { background: black; }
+  .ambient { width: 100%; height: 100%; object-fit: cover; filter: blur(34px); opacity: .4; position: absolute; z-index: -1; }
+  .player h3 { text-align: center; font-size: 4cqw; margin: 20cqw auto 33cqw; }
+  .picture { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+  .player-controls { padding: 10cqw 6cqw 0; }
+  .player-controls strong {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 5cqw; letter-spacing: -.03em; line-height: 1.18; font-weight: 650;
+  }
+  input[type=range] { margin: 1cqw 0 -2cqw; width: 100%; accent-color: white; height: 44px; cursor: pointer; }
+  .timestamps { display: flex; justify-content: space-between; font-size: max(12px, 3.5cqw); font-variant-numeric: tabular-nums; }
+  .transport { gap: 9cqw; margin-top: 5cqw; }
+  .transport button { position: relative; width: max(44px, 14cqw); height: max(44px, 14cqw); }
+  .transport span { position: absolute; font-size: 3.1cqw; padding-top: .5cqw; }
+  .transport :global(svg) { width: 10.5cqw; height: 10.5cqw; }
+  .transport .round { width: 19cqw; height: 19cqw; }
+  .notice {
+    position: absolute; z-index: 8; top: 15.4cqw; left: 50%; transform: translate(-50%,-12px);
+    color: #fff; background: #111318ee; padding: 3cqw 4.2cqw; font-size: max(12px, 3.7cqw); white-space: nowrap;
+    border-radius: 99px; font-weight: 550; box-shadow: inset 0 .5px 1px #fff6, 0 4px 18px #0005;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s var(--ease);
+  }
+  .notice:not(:empty) { opacity: 1; transform: translate(-50%,0); }
+  @media (hover: hover) and (pointer: fine) {
+    .round:hover, .bar button:hover, [data-tab="search"]:hover { background-color: #ffffff30; }
+    .play:hover { background-color: #eee; }
+    .queue button:hover, .tile:hover { opacity: .82; }
+  }
+  @media (max-width: 740px) {
+    .phone { transform: rotateZ(1.5deg); }
+  }
+  @container (max-width: 280px) {
+    .detail .hero-art { height: 48%; }
+    .player h3 { margin-bottom: 26cqw; }
+    .player-controls { padding-top: 7cqw; }
+  }
+</style>

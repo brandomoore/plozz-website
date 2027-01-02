@@ -1,0 +1,110 @@
+---
+import { Icon } from 'astro-icon/components';
+import { APP_STORE_URL, MAC_INSTALLERS, MAC_RELEASE } from '../data/site';
+import { isDesign, isTopic, topics, type Topic } from './navigation';
+import { media } from './media';
+import ProductShell from './ProductShell.astro';
+import Library from './grok/Library.astro';
+import Preferences from './grok/Preferences.astro';
+import Chapters from './grok/Chapters.astro';
+import Queue from './grok/Queue.astro';
+import Channels from './grok/Channels.astro';
+import Series from './grok/Series.astro';
+import Sources from './openai/Sources.astro';
+import Watchlist from './handoff/Watchlist.astro';
+import Offline from './handoff/Offline.astro';
+
+const { design, topic } = Astro.params;
+if (!isDesign(design) || !isTopic(topic)) return new Response('Unknown studio page', { status: 404 });
+const home = `/studio/${design}/`;
+const groups: [string, number, Topic[]][] = [
+  ['Connect your media', 6, ['sources', 'live-tv']],
+  ['Personalize Home', 10, ['profiles']],
+  ['Find something to watch', 1, ['library', 'episodes']],
+  ['Save it for later', 3, ['watchlist']],
+  ['Watch and listen', 0, ['playback', 'music']],
+  ['Take it with you', 16, ['devices', 'offline']],
+];
+---
+<ProductShell {design} {topic}>
+  {topic === 'features' && (
+    <section class="directory">
+      <h1>Plozz features</h1>
+      {groups.map(([label, id, pages]) => (
+        <div class="group">
+          <img src={media[id].thumb} alt="" width="720" height="405" />
+          <h2>{label}</h2>
+          <div>
+            {pages.map(page => (
+              <a href={`${home}${page}/`}>{topics[page]} <Icon name="ph:arrow-right" /></a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+  {(topic === 'library' || topic === 'watchlist') && <Library />}
+  {topic === 'playback' && <Chapters />}
+  {topic === 'profiles' && <Preferences />}
+  {topic === 'live-tv' && <Channels />}
+  {topic === 'music' && <Queue />}
+  {topic === 'episodes' && <Series />}
+  {topic === 'sources' && <Sources />}
+  {topic === 'offline' && <Offline />}
+  {topic === 'devices' && (
+    <section class="screens">
+      <h1>One library. Four screens.</h1>
+      <Watchlist />
+    </section>
+  )}
+  {topic === 'download' && (
+    <section class="install">
+      <h1>Get Plozz</h1>
+      <p>Free and open source. Bring your own media.</p>
+      <div class="platforms">
+        <article>
+          <Icon name="ph:television-simple" />
+          <h2>Apple TV, iPhone and iPad</h2>
+          <a class="primary-action" href={APP_STORE_URL}><Icon name="simple-icons:apple" />Download on the App Store</a>
+          <p><a href="/testflight/">Try the beta on TestFlight <Icon name="ph:arrow-right" /></a></p>
+        </article>
+        <article>
+          <Icon name="ph:laptop" />
+          <h2>Mac</h2>
+          <p>macOS 15+ · Beta {MAC_RELEASE}</p>
+          {MAC_INSTALLERS.map(({ href, label }) => (
+            <a class="primary-action" href={href}><Icon name="ph:download-simple" />{label} DMG</a>
+          ))}
+          <p>Some third-party integrations are unavailable in direct downloads.</p>
+        </article>
+      </div>
+    </section>
+  )}
+</ProductShell>
+<style>
+  .directory h1, .screens h1 { margin-bottom: clamp(32px, 5vw, 64px); }
+  .group { display: grid; grid-template-columns: 16% 1fr auto; align-items: center; gap: 8px 4%; padding-block: 20px; border-top: 1px solid var(--line); }
+  .group img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+  h2 { font-size: clamp(22px, 2.3vw, 34px); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; }
+  a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 550; }
+  .group a + a { margin-left: 20px; }
+  a:not(.primary-action):hover { text-decoration: underline; text-underline-offset: .3em; }
+  a :global(svg) { width: 1.1em; height: 1.1em; }
+  .screens { text-align: center; }
+  .screens :global(.stage) { max-width: 100%; }
+  .screens :global(figcaption p) { color: var(--muted); }
+  .install > p { font-size: 18px; margin-top: 20px; }
+  p { color: var(--muted); text-wrap: pretty; }
+  .platforms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: clamp(34px, 5vw, 68px); }
+  article { border-top: 1px solid var(--line); padding: 36px 0 0; }
+  article > :global(svg) { width: 38px; height: 38px; margin-bottom: 22px; }
+  article p { margin-top: 14px; max-width: 39ch; }
+  .primary-action { margin: 22px 10px 0 0; padding: 10px 18px; border-radius: var(--action-radius, 100px); }
+  @media (width < 780px) {
+    .group { grid-template-columns: 24% 1fr; gap: 4px 5%; }
+    .group img { grid-row: span 2; aspect-ratio: 1; }
+    .group a + a { margin-left: 10px; }
+    .group a { gap: 4px; font-size: 14px; }
+    .platforms { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import { Icon } from 'astro-icon/components';
+import { records, clock, queue } from './collection';
+import Heading from './Heading.astro';
+---
+<section class="chapter" id="music">
+  <Heading label="Music" title="Choose what plays next."
+    lead="Queue music from Plex, Jellyfin or Emby without changing the original playlist."
+    href="https://docs.plozz.app/music/" link="Music guide" />
+  <div class="listening">
+    <div class="now">
+      <img class="blur" src={records[0].art} alt="" loading="lazy" />
+      <img class="sleeve" src={records[0].art} alt={records[0].title} loading="lazy" />
+    </div>
+    <div class="tracks">
+      <p>Up Next <span>Choose a track to move it up.</span></p>
+      <ol role="list">
+        {queue.map((n,i) => {
+          const {art,title,songs:[song]}=records[n];
+          return <li>
+            <button aria-pressed={i===0?'true':'false'} aria-label={`${i===0?'Move to end':'Move to top'}: ${song.name}, ${song.artist}`} data-song={`${song.name}, ${song.artist}`}>
+              <img src={art} alt="" data-album={title} loading="lazy" />
+              <span>{song.name}<small>{song.artist}</small></span>
+              <time>{clock(song.duration)}</time>
+              <Icon name="ph:arrow-line-up" aria-hidden="true" />
+            </button>
+          </li>;
+        })}
+      </ol>
+      <span role="status" class="sr-only"></span>
+    </div>
+  </div>
+  <div class="caption"><span>Queue preview · No audio</span><span>Navidrome and Subsonic are in beta on Apple TV, iPhone and iPad.</span></div>
+</section>
+<script>
+  const music = document.querySelector<HTMLElement>('#music')!;
+  const list = music.querySelector('ol')!;
+  const sleeve = music.querySelector<HTMLImageElement>('.sleeve')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const track of list.querySelectorAll('button')) {
+    track.onclick = () => {
+      const rows = [...list.querySelectorAll('li')];
+      const top = rows.map(row => row.getBoundingClientRect().top);
+      const wasFirst = rows[0].contains(track);
+      if (wasFirst) list.append(rows[0]);
+      else list.prepend(track.closest('li')!);
+      const first = list.querySelector('button')!;
+      for (const [i,row] of rows.entries()) {
+        const button = row.querySelector('button')!;
+        button.ariaPressed = String(row.contains(first));
+        button.ariaLabel = `${button===first?'Move to end':'Move to top'}: ${button.dataset.song}`;
+        const delta = top[i] - row.getBoundingClientRect().top;
+        if (!reduced.matches && delta) row.animate([{translate:`0 ${delta}px`},{translate:'0'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'});
+      }
+      const image = first.querySelector('img')!;
+      sleeve.src = music.querySelector<HTMLImageElement>('.blur')!.src = image.src;
+      sleeve.alt = image.dataset.album!;
+      if (!reduced.matches) sleeve.animate([{opacity:.3,scale:.985},{opacity:1,scale:1}],{duration:260,easing:'ease-out'});
+      music.querySelector('[role=status]')!.textContent = `Up next: ${first.querySelector('span')!.innerText}`;
+      track.focus({preventScroll:true});
+    };
+  }
+</script>
+<style>
+  .listening {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;background:var(--card);border-radius:var(--radius);overflow:hidden}
+  .now {position:relative;display:grid;place-items:center;padding:56px 0;isolation:isolate;min-width:0}
+  .blur {position:absolute;inset:12% 15%;width:70%;height:76%;filter:blur(66px);z-index:-1;opacity:.38}
+  .sleeve {width:min(70%,390px);aspect-ratio:1;object-fit:cover;border-radius:16px;box-shadow:0 15px 55px #0006,0 0 0 1px #fff2}
+  .tracks {min-width:0;padding:36px 36px 36px 20px}
+  .tracks p {display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:15px;margin:0 10px 14px}
+  .tracks p span {font-size:13px;color:var(--muted)}
+  ol {list-style:none}
+  button {width:100%;text-align:left;display:flex;align-items:center;gap:13px;padding:10px 12px;
+    transition:background .2s;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+  button:hover {background:#ffffff09}
+  button[aria-pressed=true] {background:#ffffff10}
+  button img {width:44px;aspect-ratio:1;border-radius:6px}
+  button span {font-size:15px;font-weight:550;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  small,time {font-size:13px;font-weight:400;color:#aaa}
+  small {display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  time {margin-left:auto;font-variant-numeric:tabular-nums}
+  svg {width:16px;height:16px;color:var(--muted);flex:none}
+  button[aria-pressed=true] svg {transform:rotate(180deg)}
+  @media(width < 920px) { .tracks{padding:24px 16px 24px 0} }
+  @media(width < 720px) {
+    .listening{grid-template-columns:1fr}
+    .now{padding-block:30px}
+    .tracks{padding:0 10px 12px}
+    .tracks p span{font-size:12px}
+    button{gap:10px;padding:8px}
+    button img{width:38px}
+  }
+</style>

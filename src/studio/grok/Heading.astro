@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Props { label: string; title: string; lead?: string; link: string; href: string }
+const { label, title, lead, link, href } = Astro.props;
+const Title = Astro.params.topic ? 'h1' : 'h2';
+---
+<header class="section-heading">
+  <p class="eyeline">{label}</p>
+  <Title>{title}</Title>
+  <a href={href}>{link} <Icon name={href.startsWith('https:') ? 'ph:arrow-up-right' : 'ph:arrow-right'} aria-hidden="true" /></a>
+  {lead && <p class="lead">{lead}</p>}
+</header>
+<style>
+  .section-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:center;margin-bottom:40px}
+  .eyeline {grid-column:1/-1}
+  h1 {margin-top:16px;text-wrap:balance}
+  h2 {font-size:34px;line-height:1.15;letter-spacing:-.027em;font-weight:550;margin-top:16px;text-wrap:balance}
+  .lead {grid-column:1/-1;max-width:555px;line-height:28px;font-size:15px;color:var(--muted);margin-top:16px;text-wrap:pretty}
+  a {display:flex;gap:6px;align-items:center;min-height:44px;margin:16px 0 -4px;line-height:20px;font-size:14px}
+  a:hover {text-decoration:underline;text-underline-offset:4px}
+  svg {width:15px;height:15px}
+  @media(width < 720px){
+    .section-heading {display:flex;flex-direction:column;align-items:start;margin-bottom:24px}
+    h2{font-size:29px}
+    .lead{margin-top:12px;line-height:1.6}
+    a{order:1;margin:6px 0 0}
+  }
+</style>

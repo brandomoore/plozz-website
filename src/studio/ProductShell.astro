@@ -1,0 +1,63 @@
+---
+import { Icon } from 'astro-icon/components';
+import { GITHUB_URL, DOCS_URL, DISCORD_URL, SERVER_LINKS, APP_STORE_URL } from '../data/site';
+import { WORDMARK_PATH } from '../data/brand';
+import Frame from './Frame.astro';
+import { navigation, topics, type Design, type Topic } from './navigation';
+import './grok/style.css';
+
+interface Props { design: Design; topic?: Topic }
+const { design, topic } = Astro.props;
+const home = `/studio/${design}/`;
+const light = ['openai', 'claude', 'journal', 'pocket', 'handoff'].includes(design);
+const footer = [
+  ['Player', [['Library', `${home}library/`], ['Playback', `${home}playback/`], ['Music', `${home}music/`], ['Live TV', `${home}live-tv/`], ['Episodes', `${home}episodes/`]]],
+  ['Sources', [...SERVER_LINKS.map(({label, href}) => [label, href]), ['Network shares', '/network-shares/']]],
+  ['Features', [['Profiles', `${home}profiles/`], ['Devices', `${home}devices/`], ['Watchlist', `${home}watchlist/`], ['Formats', '/formats/'], ['Offline', `${home}offline/`]]],
+  ['Resources', [['Documentation', DOCS_URL], ['Beta', '/testflight/'], ['Support', `${DOCS_URL}/troubleshooting/`], ['Media credits', '/media-credits/']]],
+  ['Project', [['GitHub', GITHUB_URL], ['Discord', DISCORD_URL], ['Roadmap', '/roadmap/'], ['Report a bug', `${GITHUB_URL}/issues/new/choose`]]],
+] as const;
+---
+<Frame theme={light ? 'light' : 'dark'} title={topic === 'download' ? 'Get Plozz' : topic && `${topics[topic]} · Plozz`}>
+  <header class="top">
+    <a class="brand" href={home} aria-label="Plozz home"><img src={WORDMARK_PATH} alt="Plozz" /></a>
+    <nav id="menu" aria-label="Main navigation">
+      {navigation(design).map(({ id, label, href }) => (
+        <a href={href} aria-current={topic === id ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+    <div class="corner">
+      <a href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+      {topic !== 'download' && <a class="get primary-action" href={`${home}download/`}>Get Plozz</a>}
+      <button data-site-menu id="toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+  <main data-design={design} data-topic={topic}><slot /></main>
+  <footer>
+    <div class="help">
+      <p><strong>Getting started?</strong> Connect your first source.</p>
+      <a href={`${DOCS_URL}/getting-started/`}>Setup guide <Icon name="ph:arrow-up-right" /></a>
+      <a href={DOCS_URL}>Docs <Icon name="ph:arrow-up-right" /></a>
+    </div>
+    <div class="foot-grid">
+      <div class="about">
+        <a href={home}><img src={WORDMARK_PATH} alt="Plozz" /></a>
+        <p>A free, open-source media player for Apple TV, Mac, iPhone and iPad.</p>
+        <a class="store primary-action" href={APP_STORE_URL}>App Store <Icon name="ph:arrow-up-right" /></a>
+      </div>
+      {footer.map(([heading,items]) => (
+        <nav aria-label={heading}>
+          <strong>{heading}</strong>
+          {items.map(([name,href]) => <a href={href}>{name === 'GitHub' && <Icon name="simple-icons:github" />}{name}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="legal"><span>© {new Date().getFullYear()} Plozz</span><a href="/privacy/">Privacy</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a></div>
+  </footer>
+</Frame>
+<script>
+  const header = document.querySelector('header.top')!;
+  const update = () => header.classList.toggle('compact', scrollY > 40);
+  update();
+  addEventListener('scroll', update, { passive: true });
+</script>

@@ -1,0 +1,163 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+import { clock, viewers } from './library';
+
+interface Props { initial: number; expanded?: boolean }
+const { initial, expanded = false } = Astro.props;
+const item = media[initial];
+const viewer = viewers[0];
+const percent = viewer.progress[viewer.watching.indexOf(initial)] ?? 0;
+const duration = item.minutes * 60;
+const elapsed = Math.round(duration * percent / 100);
+---
+
+<section class:list={['player', {expanded}]} data-player={initial} data-screen aria-label="Video player controls preview">
+  <img class="picture" src={item.backdrop} loading="lazy" alt="" />
+  <div class="bar">
+    {expanded && <button data-back aria-label="Close player"><Icon name="ph:caret-left-bold" aria-hidden="true" /></button>}
+    <span class="label">Player preview</span>
+    <button data-night aria-pressed="false" aria-label="Circadian Mode" title="Circadian Mode">
+      <Icon name="ph:moon-stars-fill" aria-hidden="true" /><span>Circadian Mode</span>
+    </button>
+    {!expanded && <button data-expand aria-label="Expand player"><Icon name="ph:arrows-out-simple-bold" aria-hidden="true" /></button>}
+  </div>
+  <div class="transport">
+    <button data-jump="-10" aria-label="Back 10 seconds"><Icon name="ph:arrow-counter-clockwise-bold" aria-hidden="true" /><span>10</span></button>
+    <button data-toggle aria-label="Play preview" aria-pressed="false">
+      <Icon name="ph:play-fill" aria-hidden="true" />
+      <Icon name="ph:pause-fill" aria-hidden="true" />
+    </button>
+    <button data-jump="10" aria-label="Forward 10 seconds"><Icon name="ph:arrow-clockwise-bold" aria-hidden="true" /><span>10</span></button>
+  </div>
+  <div class="controls">
+    <div class="controls-top">
+      <strong>{item.title}</strong>
+      <label>
+        <select aria-label="Playback speed">
+          {[.5, .75, 1, 1.25, 1.5, 2].map(speed => <option value={speed} selected={speed === 1}>{speed}×</option>)}
+        </select>
+      </label>
+      <button data-subtitles aria-label="Subtitles" aria-expanded="false">
+        <Icon name="ph:subtitles-bold" aria-hidden="true" />
+      </button>
+    </div>
+    <input type="range" value={elapsed} min="0" max={duration} step="1" style={`--played:${percent}%`} aria-label="Playback position" />
+    <div class="time">
+      <span data-elapsed>{clock(elapsed)}</span>
+      <span data-tracks></span>
+      <span data-left>−{clock(duration - elapsed)}</span>
+    </div>
+  </div>
+  <div class="tracks" hidden>
+    <div><strong>Subtitles</strong><button data-hide-tracks aria-label="Close subtitles"><Icon name="ph:x-bold" aria-hidden="true" /></button></div>
+    {['Primary', 'Secondary'].map(label => (
+      <label>
+        {label}
+        <select aria-label={`${label} subtitles`}>
+          <option value="">Off</option>
+          <option>English</option>
+          <option>Español</option>
+          <option>Japanese</option>
+        </select>
+      </label>
+    ))}
+  </div>
+</section>
+
+<style>
+  .player {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1.9;
+    width: 100%;
+    border-radius: clamp(15px, 2vw, 36px);
+    overflow: hidden;
+    background: #050506;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    font: 550 clamp(15px, 1.15vw, 22px)/1.25 var(--system);
+  }
+  .player.expanded { height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .picture, .player::before { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .player::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(0deg, #060709e6, #0607094d 27%, transparent 50%, transparent 72%, #06070999);
+  }
+  .bar, .controls-top, .transport, .time, .tracks > div, .tracks label { display:flex; align-items:center; }
+  .bar { gap: .6em; padding: 2.6% 3.6%; }
+  .label { text-shadow: 0 1px 5px #000c; letter-spacing: -.01em; }
+  button, select {
+    height: 44px;
+    min-width: 44px;
+    border-radius: 60px;
+    background: #12131687;
+    border: 1px solid #ffffff25;
+    backdrop-filter: blur(22px);
+    color: white;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .22s var(--ease);
+    font: inherit;
+  }
+  button { display:flex; align-items:center; justify-content:center; font-size: 1.26em; }
+  select { width: auto; text-align: center; text-align-last: center; appearance: none; padding: 0 .85em }
+  option { background: #161719; color: white }
+  [data-night] { margin-left: auto; gap: .45em; padding-inline: .88em; }
+  [data-night] span { font-size: .68em; }
+  [data-night][aria-pressed=true], [data-subtitles][aria-expanded=true] { background: white; color: #111 }
+  .transport { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); gap: min(3vw, 46px); }
+  .transport button { width: clamp(52px, 4.3vw, 76px); height: auto; aspect-ratio: 1; font-size: clamp(28px, 2.2vw, 44px); }
+  .transport [data-toggle] { width: clamp(70px, 6.3vw, 110px); font-size: clamp(32px, 3vw, 54px); }
+  [data-toggle][aria-pressed="true"] :global(svg:first-child), [data-toggle][aria-pressed="false"] :global(svg:last-child) { display:none }
+  [data-jump] span { font-size: .33em; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-37%); font-weight: 650; }
+  .controls { padding: 0 4.6% 3.1% }
+  .controls-top { gap: .55em }
+  .controls-top strong { margin-right: auto; font-size: clamp(21px, 2vw, 42px); max-width: 70%; letter-spacing: -.036em; font-weight: 650; text-wrap: balance }
+  .controls-top button { font-size: 1.52em }
+  input { width: 100%; display:block; height: 44px; margin: 0; appearance:none; background: transparent; cursor:pointer; }
+  input::-webkit-slider-runnable-track { background: linear-gradient(to right, #fff var(--played), #ffffff57 var(--played)); height: 6px; border-radius: 10px }
+  input::-webkit-slider-thumb { appearance:none; width: 16px; height: 16px; margin-top: -5px; border-radius: 100%; background:white; box-shadow: 0 1px 7px #0003 }
+  input::-moz-range-track { background: #ffffff57; height: 6px; border-radius: 10px }
+  input::-moz-range-progress { background: white; height: 6px; border-radius: 10px }
+  .time { justify-content: space-between; margin-top: -.4em; font-variant-numeric: tabular-nums; font-size: .91em; font-weight: 500; }
+  [data-tracks] { font-size: .92em; }
+  .tracks {
+    position: absolute;
+    bottom: 18%;
+    right: 4.6%;
+    padding: .7em 1.2em 1em;
+    border: 1px solid #fff2;
+    background: #131417eb;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 14px 64px #0004;
+    border-radius: 22px;
+    width: min(335px, 92%);
+    font-size: max(15px, 1em);
+  }
+  .tracks div, .tracks label { justify-content: space-between; gap: 14px }
+  .tracks div button { background: transparent; border-color: transparent; margin-right: -.5em; font-size: .96em }
+  .tracks label { min-height: 54px }
+  .tracks select { border: 0; background: #ffffff15; min-width: 8em; text-align: right; }
+  @media (hover:hover) and (pointer:fine) {
+    button:hover, select:hover { background: white; color: #111 }
+    .transport button:hover { transform: scale(1.08) }
+  }
+  @media (max-width: 760px) {
+    .player { aspect-ratio: 1.13; min-height: 295px; font-size: 13px }
+    .bar { padding: 13px 12px 0 16px; gap: 5px }
+    .bar [data-night] { padding: 0; font-size: 17px }
+    [data-night] span { display: none }
+    .transport { top: 45%; gap: 13px }
+    .transport button { width: 45px }
+    .transport [data-toggle] { width: 60px; font-size: 28px }
+    .controls { padding: 0 17px 14px }
+    .controls-top { gap: 5px }
+    .controls-top strong { font-size: 17px; max-width: 65% }
+    input { margin-block: -4px 0 }
+    .time { font-size: 11px }
+    .tracks { right: 4%; bottom: 7% }
+  }
+</style>

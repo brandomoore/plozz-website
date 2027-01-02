@@ -32,6 +32,16 @@ const metadata = (html, key) => {
 const structured = (html) => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json));
 
+test('the private design studio and its local media never ship with the public site', () => {
+  const files = readdirSync(new URL('../../dist/', import.meta.url), { recursive: true });
+  for (const file of files) {
+    assert.doesNotMatch(file, /^(?:\.build|studio)(?:\/|$)/);
+    if (/\.(?:html|css|js|json|xml)$/.test(file)) {
+      assert.doesNotMatch(built(file), /\/\.build\/studio\/|(?:\b(?:src|href)=["']|https:\/\/plozz\.app)\/studio\//, file);
+    }
+  }
+});
+
 test('all pages, including standalone account screens, load the shared design stylesheet from the build', async () => {
   const pages = readdirSync(new URL('../../dist/', import.meta.url), { recursive: true })
     .filter((file) => file.endsWith('.html')).map((file) => [file, built(file)]);
@@ -339,6 +349,13 @@ test('internal page links point directly to sitemap URLs, including links with f
 test('navigation is organized by feature rather than singling out a platform', () => {
   for (const file of readdirSync(new URL('../../dist/', import.meta.url), { recursive: true }).filter(file => file.endsWith('.html'))) {
     const html = built(file);
+    const page = new URL(file.replace(/index\.html$/, ''), 'https://plozz.app/');
+    for (const [menu] of html.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)) {
+      for (const [, href] of menu.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+        const link = new URL(href, page);
+        assert(!(link.origin === page.origin && link.pathname === page.pathname && link.hash), `${file}: ${href}`);
+      }
+    }
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert.match(footer, /href="https:\/\/docs\.plozz\.app"[^>]*>\s*Docs\s*<\/a>/);
     if (file === 'privacy/index.html') continue;
@@ -424,11 +441,12 @@ test('homepage serves the original PQ image only for HDR displays and keeps an S
   assert.match(plain(built('media-credits/index.html')), /Venice Sunset.*Greg Zaal.*CC0/);
 });
 
-test('formats guide exposes categories and device limits without search', () => {
+test('formats guide filters its categories in place and preserves links to device limits', () => {
   assert.doesNotMatch(formats, /<search\b|type="search"|data-aliases=/);
-  const nav = formats.match(/<nav\b[^>]*aria-label="Format categories"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const filter = formats.match(/<fieldset\b[^>]*id="format-filter"[^>]*>([\s\S]*?)<\/fieldset>/)[1];
+  assert.match(filter, /value="all"[^>]*checked/);
   for (const id of ['containers-and-sources', 'video', 'high-dynamic-range', 'audio', 'subtitles', 'caveats']) {
-    assert(nav.includes(`href="#${id}"`) && formats.includes(`id="${id}"`), id);
+    assert(filter.includes(`value="${id}"`) && formats.includes(`aria-labelledby="${id}"`), id);
   }
   const av1 = formats.match(/<li\b[^>]*id="av1"[^>]*>([\s\S]*?)<\/li>/)[1];
   assert.match(plain(av1), /AV1.*[Ss]oftware decoding.*Apple TV 4K \(1st gen\).*4K files may stutter/);
@@ -637,9 +655,8 @@ test('the feature map and incoming links lead to unique destinations in the feat
   const main = built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
   assert.doesNotMatch(main, /<details\b|No Plozz account required|north-sound-/);
   const map = main.match(/<nav\b[^>]*class="feature-map"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  for (const [, page, fragment] of map.matchAll(/href="(\/?)#([^"]+)"/g)) {
-    assert((page ? home : main).includes(`id="${fragment}"`), fragment);
-  }
+  assert.match(map, /href="https:\/\/docs\.plozz\.app\/profiles-and-sync\/"/);
+  assert.match(map, /href="\/formats\/"/);
   const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, 'Illustrations must not shadow selector or section IDs');
   for (const [, fragment] of home.matchAll(/href="\/features\/#([^"]+)"/g)) {

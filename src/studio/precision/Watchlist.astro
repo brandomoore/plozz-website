@@ -1,0 +1,58 @@
+---
+import { Icon } from 'astro-icon/components';
+import { media } from '../media';
+import { queue } from './collection';
+
+const saved = [8, 10, 14, 38, 18, 29, 16, 12, 32].map(id => media[id]);
+---
+
+<figure class="phone-crop" aria-label="Watchlist on iPhone">
+  <div class="phone app">
+    <div class="status" aria-hidden="true">
+      9:41
+      <span></span>
+      <Icon name="ph:cell-signal-full" />
+      <Icon name="ph:wifi-high-bold" />
+      <Icon name="ph:battery-full-fill" />
+    </div>
+    <div class="name">Watchlist</div>
+    <div class="posters">
+      {queue.map(({ item }) => (
+        <img alt={item.title} data-poster={item.id} src={item.posterSmall} width="320" height="480" loading="lazy" hidden />
+      ))}
+      {saved.map(item => <img alt={item.title} src={item.posterSmall} width="320" height="480" loading="lazy" />)}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .phone-crop {
+    display: flex; justify-content: center; overflow: clip;
+    padding-top: 68px; height: clamp(384px, 33vw, 480px);
+    mask-image: linear-gradient(black 80%, #0008 100%);
+  }
+  .phone {
+    background: #0c0e10; position: relative;
+    width: clamp(260px, 23vw, 336px); height: fit-content; aspect-ratio: 9 / 19.5;
+    border-radius: 16% / 7.38%; container-type: inline-size;
+    box-shadow: 0 0 0 8px #020203, 0 0 0 9px #535456, 0 0 0 11px #242527,
+      0 0 0 12px #818284, 0 24px 62px 4px #0009;
+  }
+  .status {
+    display: flex; align-items: center; height: 14.7cqw; padding-inline: 12% 8%;
+    font-size: 4.4cqw; font-weight: 600; gap: 1cqw; letter-spacing: -.04em;
+  }
+  .status span {
+    position: absolute; left: 34%; top: 3cqw; height: 9cqw; width: 32%;
+    background: black; border-radius: 50px;
+  }
+  .status :global(svg:first-of-type) { margin-left: auto; }
+  .status :global(svg:last-child) { font-size: 1.36em; }
+  .name { margin: 6cqw 5% 3.5cqw; font-size: 8.4cqw; letter-spacing: -.045em; font-weight: 700; }
+  .posters { display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: 4%; gap: 2cqw; }
+  .posters img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 2cqw; }
+  @media (max-width: 720px) {
+    .phone-crop { padding-top: 20px; height: 350px; }
+    .phone { width: min(280px, 82%); }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+<div class="console" aria-hidden="true">
+  <div class="box">
+    <div class="top"><Icon name="simple-icons:apple" />tv</div>
+  </div>
+  <div class="remote">
+    <i class="power"><Icon name="ph:power-bold" /></i>
+    <div class="pad"></div>
+    <div class="controls">
+      <i class="back"><Icon name="ph:caret-left-bold" /></i>
+      <i><Icon name="ph:monitor-bold" /></i>
+      <i><Icon name="ph:play-pause-fill" /></i>
+      <i class="volume"><Icon name="ph:plus-bold" /><Icon name="ph:minus-bold" /></i>
+      <i><Icon name="ph:speaker-simple-slash-fill" /></i>
+    </div>
+  </div>
+</div>
+
+<style>
+  .console {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    container-type: inline-size;
+    user-select: none;
+    pointer-events: none;
+  }
+  .console::before, .console::after {
+    content: "";
+    position: absolute;
+    inset: 94% -12% -2%;
+    background: #0004;
+    border-radius: 50%;
+    filter: blur(3.1cqw);
+  }
+  .console::after {
+    inset: 97% 1% 0 8%;
+    filter: blur(.86cqw);
+    background: #0009;
+  }
+  .box {
+    position: absolute;
+    bottom: 1.6%;
+    right: 0;
+    width: 78%;
+    height: 25%;
+    border-radius: 13% 13% 17% 17% / 13% 13% 15% 15%;
+    background:
+      radial-gradient(circle .82cqw at 85% 48%, white,#ddd 30%,#ffffff24 70%,transparent),
+      linear-gradient(#2224,transparent 72%,#0009 100%),
+      linear-gradient(90deg,#050505,#181817 17%,#0a0a0b 65%,#151515 91%,#28272a 97%,#080809);
+    box-shadow: 0 .8cqw .66cqw #0009,inset -.13cqw -.2cqw #08080a;
+  }
+  .top {
+    position: absolute;
+    inset: -15.1% 0 auto;
+    height: 28%;
+    background: linear-gradient(15deg,#2f2e2f,#202021 45%,#3b3a3a);
+    border-radius: 20% 20% 12% 12% / 70% 70% 28% 28%;
+    box-shadow: inset 0 .21cqw .24cqw #7777,0 .32cqw .3cqw #020203;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5.8cqw;
+    font-weight: 650;
+    color: #121214;
+    letter-spacing: -.04em;
+    line-height: 1;
+  }
+  .top :global(svg) { width: .9em; }
+  .remote {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 1%;
+    width: 26%;
+    border-radius: 4.7cqw;
+    background:
+      linear-gradient(140deg,#fff4,transparent 30%,#fff1 60%,#0001 90%),
+      linear-gradient(90deg,#7b7b7c,#efefef 5%,#cecfd0 9%,#e1e1e1 75%,#f6f6f6 94%,#818284);
+    box-shadow: inset .16cqw .29cqw .38cqw #fffd, inset -.2cqw -.3cqw .6cqw #5559,
+      0 0 0 .35cqw #929194,0 1cqw 1.4cqw #0005,1.9cqw .6cqw 2.2cqw #0002;
+  }
+  .remote i, .pad {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: linear-gradient(160deg,#272729,#17171a);
+    border-radius: 50%;
+    box-shadow: inset 0 .28cqw .21cqw #fff3,0 0 0 .28cqw #111,0 .43cqw .45cqw #0009;
+    color: white;
+  }
+  .remote :global(svg) { width: 50%; height: auto; }
+  .power { position: absolute; top: 2.4%; right: 10%; width: 22%; }
+  .pad {
+    position: absolute;
+    top: 10.4%;
+    left: 6.5%;
+    width: 87%;
+    background: radial-gradient(circle,#161719 46%,#030405 48%,#27272a 50%,#1b1b1c 68%);
+  }
+  .pad::before, .pad::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 87%;
+    height: 4%;
+    background: radial-gradient(circle at .46cqw,#b5b5b3 .36cqw,transparent .46cqw),
+      radial-gradient(circle at calc(100% - .46cqw),#b5b5b3 .36cqw,transparent .46cqw);
+  }
+  .pad::after { rotate: 90deg; }
+  .controls {
+    position: absolute;
+    inset: 36.6% 9% auto;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-auto-rows: 9.1cqw;
+    gap: 3cqw;
+  }
+  .controls i { width: 100%; }
+  .controls .back { border: .59cqw solid white; }
+  .controls .volume {
+    grid-area: 2 / 2 / span 2;
+    border-radius: 10cqw;
+    aspect-ratio: auto;
+    grid-template-rows: 9.1cqw 9.1cqw;
+    gap: 3cqw;
+  }
+</style>

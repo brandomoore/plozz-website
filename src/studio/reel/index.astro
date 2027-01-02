@@ -1,0 +1,525 @@
+---
+import { Icon } from 'astro-icon/components';
+import Frame from '../Frame.astro';
+import Actions from '../Actions.astro';
+import { media } from '../media';
+import { navigation } from '../navigation';
+import { DOCS_URL, DISCORD_URL, GITHUB_URL } from '../../data/site';
+import Library from './Library.astro';
+import Transport from './Transport.astro';
+import Viewer from './Viewer.astro';
+import Watchlist from './Watchlist.astro';
+
+const watching = [[4, 27], [0, 58], [2, 63], [1, 44], [14, 22], [6, 71], [22, 51]]
+  .map(([id, played]) => ({ film: media[id], played }));
+const featured = watching[2];
+const recent = [3, 16, 20, 10, 17].map(id => media[id]);
+const saved = [16, 3, 14, 6, 4, 1].map(id => media[id]);
+const sources = [
+  ['Plex', 'plex.svg', '/plex/'],
+  ['Jellyfin', 'jellyfin.svg', '/jellyfin/'],
+  ['Emby', 'emby.png', '/emby/'],
+  ['Silo', 'silo.svg', '/silo/'],
+];
+const features = [
+  ['Network shares', 'Play 4K Blu-ray remuxes straight from your NAS without a media server.', '/network-shares/'],
+  ['Live TV', 'Watch up to four channels at once with your own IPTV service.', '/live-tv/'],
+  ['Music', 'Play albums with synced lyrics from Plex, Jellyfin or Emby.', '/studio/reel/music/'],
+  ['Downloads', 'Save movies and episodes for offline playback on Mac, iPhone and iPad.', '/studio/reel/offline/'],
+];
+---
+<Frame title="Plozz · One free player for all your media">
+  <main>
+    <div class="opening" id="top">
+      <div class="stage">
+        <div class="first">
+          <div class="preface">
+            <header class="rail">
+              <a href="/studio/reel/" class="brand" aria-label="Plozz home">
+                <img src="/plozz-wordmark.svg" alt="Plozz" width="896" height="464" />
+              </a>
+              <nav aria-label="Main">
+                {navigation('reel').map(({ id, label, href }) => <a class:list={{ wide: id === 'sources' }} href={href}>{label}</a>)}
+                <a href={DOCS_URL}>Docs</a>
+              </nav>
+              <a class="github" href={GITHUB_URL} aria-label="GitHub">
+                <Icon name="simple-icons:github" aria-hidden="true" /><span>GitHub</span>
+              </a>
+            </header>
+            <div class="introduction rail">
+              <h1>One player for<br />all your media.</h1>
+              <div class="get">
+                <p>Free and open source for Apple&nbsp;TV, Mac, iPhone and iPad.</p>
+                <Actions />
+              </div>
+            </div>
+          </div>
+          <div class="album" role="group" aria-label="Choose a title in the library">
+            {watching.slice(0, 5).map(({ film }, index) => (
+              <div class="sheet-space" data-slot={film.id}>
+                <div class:list={['leaf', { hero: film === featured.film }]}>
+                  <button type="button" aria-haspopup="dialog" aria-label={`Details for ${film.title}`} data-open={film.id}>
+                    <img
+                      class="cover" src={film.poster} alt={film.title} width="660" height="990"
+                      fetchpriority={index === 2 ? 'low' : 'high'}
+                    />
+                    {film === featured.film && (
+                      <span class="jacket">
+                        <img class="still" src={film.backdrop} alt="" fetchpriority="high" />
+                        <span class="jacket-label">
+                          <img class="title" src={film.logo} alt="" />
+                          <span>{film.year} &nbsp;·&nbsp; {film.genres[0]} &nbsp;·&nbsp; {film.rating}</span>
+                        </span>
+                      </span>
+                    )}
+                  </button>
+                  {film === featured.film && (
+                    <div class="hero-actions">
+                      <Transport film={film} played={featured.played} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div id="library" tabindex="-1"></div>
+        <Library featured={featured.film} {watching} {recent} />
+      </div>
+    </div>
+
+    <section class="sources rail" id="sources" aria-labelledby="source-heading">
+      <div>
+        <h2 id="source-heading">Bring your<br />own media.</h2>
+        <p>Browse all your sources together.</p>
+        <div class="providers">
+          {sources.map(([name, asset, href]) => (
+            <a href={href} aria-label={name}>
+              <img src={`/providers/${asset}`} alt={name} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </div>
+      <ul>
+        {features.map(([label, text, href]) => (
+          <li>
+            <a href={href}>
+              <h3>{label}</h3>
+              <p>{text}</p>
+              <Icon name="ph:arrow-up-right" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <Watchlist {saved} />
+    <section class="end rail" aria-labelledby="get-plozz">
+      <img src="/plozz-wordmark.svg" width="896" height="464" alt="Plozz" loading="lazy" />
+      <div>
+        <h2 id="get-plozz">Get Plozz for free.</h2>
+        <p>No ads or subscriptions. Media isn’t included.</p>
+        <Actions />
+      </div>
+    </section>
+  </main>
+  <footer class="rail">
+    <nav aria-label="Project">
+      <a class="github" href={GITHUB_URL}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+      <a href={DISCORD_URL}>Discord</a>
+      <a href={DOCS_URL}>Docs</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </footer>
+  <Viewer films={[...watching.map(item => item.film), ...recent]} />
+</Frame>
+
+<script>
+  import './sequence';
+  import './interactions';
+</script>
+
+<style>
+  :global(body) {
+    --paper:#0d0e0f;
+    --ink:#f7f7f5;
+    --muted:#b7b8bb;
+    --line:#ffffff2e;
+    --action-radius:13px;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:clip;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(html) { scroll-behavior:smooth }
+  }
+  :global(.rail) {
+    width:min(88vw,1510px);
+    margin-inline:auto;
+  }
+  .opening { position:relative }
+  .stage { overflow-x:clip }
+  .opening.moving { --travel:clamp(430px,87svh,1060px) }
+  .opening.moving::after { content:"";display:block;height:var(--travel) }
+  .moving .stage { display:grid;position:sticky;top:0;isolation:isolate }
+  .moving .first, .moving :global([data-library]) { grid-area:1/1;min-width:0 }
+  .moving .first { z-index:1;align-self:start;pointer-events:none }
+  .moving .preface,.moving .leaf { pointer-events:auto }
+  .moving .first[inert] .leaf,.moving .first[inert] .preface { pointer-events:none }
+  #library { height:0;outline:none }
+  .moving #library { position:absolute;top:var(--travel);width:100% }
+  .first {
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    justify-content:space-between;
+    min-height:min(100svh,74vw,1260px);
+    padding-bottom:min(7.4svh,5.45vw);
+  }
+  .preface {
+    position:relative;
+    z-index:2;
+    transform:translateY(var(--depart,0));
+    opacity:var(--title-in,1);
+  }
+  header,footer,nav,.github,footer a {
+    display:flex;
+    align-items:center;
+  }
+  header,footer {
+    justify-content:space-between;
+    font-size:15px;
+    font-weight:550;
+    letter-spacing:-.025em;
+  }
+  header {
+    padding-top:clamp(15px,2.55svh,32px);
+    position:relative;
+    gap:28px;
+  }
+  .brand { width:clamp(72px,6.35vw,100px);display:flex;align-items:center }
+  .brand img,.end img { width:100%;height:auto }
+  header a,footer a { min-height:44px;display:flex;align-items:center;transition:color .2s }
+  nav { gap:clamp(22px,3vw,52px);color:#d6d7d8 }
+  nav a:hover,footer a:hover,.github:hover { color:#fff;text-decoration:underline;text-underline-offset:5px }
+  .github,footer a { gap:8px }
+  .github :global(svg),footer a :global(svg) { width:20px;height:20px }
+  .introduction {
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:32px;
+    padding-top:min(5.65svh,4.1vw);
+    padding-bottom:min(7.65svh,5.6vw);
+  }
+  h1 {
+    font-size:min(8.08vw,11.65svh,139px);
+    line-height:.98;
+    letter-spacing:-.06em;
+    word-spacing:.022em;
+    font-weight:620;
+    white-space:nowrap;
+    margin-left:-.035em;
+  }
+  .get { flex:0 1 auto;margin:0 .35vw .38vw 0 }
+  .get p {
+    font-size:clamp(19px,1.72vw,29px);
+    font-weight:490;
+    line-height:1.4;
+    letter-spacing:-.027em;
+    color:#d2d2d3;
+    max-width:17.5em;
+    margin-bottom:1em;
+    text-wrap:pretty;
+  }
+  :global(.studio-actions > a),:global(.studio-actions summary) {
+    min-height:50px;
+    font-size:15px;
+    font-weight:630;
+    letter-spacing:-.025em;
+    padding-inline:18px;
+  }
+  :global(.studio-actions > a:focus-visible) { outline-color:#fff }
+  :global(.studio-actions summary:hover) { background:#ffffff0d }
+  .album {
+    isolation:isolate;
+    margin-inline:auto;
+    position:relative;
+    width:min(91vw,149svh,1570px);
+    aspect-ratio:2.94;
+    display:grid;
+    grid-template-columns:1fr .92fr 1.17fr .92fr 1fr;
+    filter:drop-shadow(0 24px 28px #0006);
+    opacity:var(--book-in,1);
+  }
+  .sheet-space { position:relative;min-width:0 }
+  .sheet-space:focus-within { z-index:3 }
+  .leaf {
+    position:absolute;
+    inset:0;
+    transform-origin:left center;
+    background:#101112;
+    border-radius:var(--corner,2px);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .leaf > button,.leaf .cover,.jacket,.jacket .still {
+    display:block;
+    width:100%;
+    height:100%;
+  }
+  .leaf > button:focus-visible { outline-offset:-4px;outline-width:3px }
+  .leaf .cover { transition:filter .3s }
+  .leaf:hover .cover { filter:brightness(1.1) }
+  .leaf::before,.leaf::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    opacity:var(--crease,1);
+    pointer-events:none;
+  }
+  .leaf::before {
+    background:linear-gradient(to right,#090a0c4d,#0000000b 24%,transparent 76%,#ffffff11);
+    box-shadow:inset -1px 0 #ffffff4f,inset 1px 1px #ffffff14;
+  }
+  .sheet-space:nth-child(even) .leaf::before {
+    background:linear-gradient(to left,#090a0c74,transparent 50%,#0000001c);
+    box-shadow:inset 1px 0 #000a,inset -1px 1px #ffffff12;
+  }
+  .leaf::after { border-block:1px solid #ffffff20 }
+  .hero { container:hero / size }
+  .hero .cover { transform:translateY(var(--lift-print,0%)) }
+  .hero-actions,.jacket-label { opacity:var(--controls-in,1) }
+  .jacket {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    text-align:center;
+    background:#0c1012;
+    mask-image:linear-gradient(black calc(var(--jacket-edge,120%) - 20%),transparent var(--jacket-edge,120%));
+    color:white;
+    font-family:system-ui,sans-serif;
+  }
+  .jacket .still { object-fit:cover;object-position:49% 45%;height:81% }
+  .jacket::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 26%,#0c101246 44%,#0c1012f4 74%,#0c1012 81%);
+  }
+  .jacket-label {
+    position:absolute;
+    z-index:1;
+    bottom:calc(16% + 44px);
+    inset-inline:4%;
+  }
+  .jacket .title { width:88%;margin-inline:auto;filter:drop-shadow(0 1px 8px #000a) }
+  .jacket-label span {
+    display:block;
+    margin-top:5cqw;
+    font-size:clamp(12px,4.55cqw,17px);
+    line-height:1.2;
+    text-shadow:0 1px 5px #0009;
+  }
+  .hero-actions {
+    position:absolute;
+    z-index:2;
+    inset:0;
+    pointer-events:none;
+    display:flex;
+    align-items:end;
+    padding-bottom:10cqh;
+    justify-content:center;
+    --control:clamp(44px,15.2cqw,54px);
+  }
+  .hero-actions :global(button) { pointer-events:auto }
+  .sources,.end {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:start;
+    padding-block:clamp(95px,11.3vw,205px);
+  }
+  .sources h2, :global(.spread h2), .end h2 {
+    font-size:clamp(54px,5.7vw,102px);
+    line-height:1.02;
+    font-weight:585;
+    letter-spacing:-.059em;
+    margin-left:-.045em;
+  }
+  .sources > div > p,.end p {
+    margin-top:1.25em;
+    font-size:clamp(17px,1.4vw,24px);
+    line-height:1.5;
+    color:var(--muted);
+    letter-spacing:-.022em;
+    text-wrap:pretty;
+  }
+  .providers {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:min(2vw,30px);
+    margin-top:26px;
+  }
+  .providers a { display:grid;place-items:center;min-height:44px;transition:opacity .2s }
+  .providers a:hover { opacity:.76 }
+  .providers img { width:auto;height:clamp(22px,2vw,33px) }
+  .providers [href="/jellyfin/"] img { height:clamp(25px,2.18vw,37px) }
+  .providers [href="/silo/"] { width:44px;overflow:hidden }
+  .providers [href="/silo/"] img { height:clamp(37px,3vw,50px);max-width:none }
+  .sources ul { list-style:none;border-top:1px solid var(--line) }
+  .sources li { border-bottom:1px solid var(--line) }
+  .sources li a {
+    display:grid;
+    grid-template-columns:31% 1fr 1.3em;
+    align-items:start;
+    gap:5%;
+    padding-block:clamp(24px,2.4vw,42px);
+    font-size:clamp(15px,1.18vw,21px);
+    line-height:1.48;
+    letter-spacing:-.02em;
+  }
+  .sources li h3 { font-size:1.17em;font-weight:640;line-height:1.32;letter-spacing:-.035em }
+  .sources li p { color:var(--muted);text-wrap:pretty }
+  .sources li :global(svg) { width:1.3em;height:auto;transition:transform .22s }
+  .sources li a:hover :global(svg) { transform:translate(3px,-3px) }
+  .sources li a:hover p { color:var(--ink) }
+  .end { align-items:center;padding-block:clamp(86px,10vw,165px) }
+  .end h2 { font-size:clamp(44px,4.3vw,86px) }
+  .end > img { width:min(65%,410px) }
+  .end p { margin:.85em 0 1.4em }
+  footer { border-top:1px solid var(--line);padding-block:24px 39px }
+  @media (prefers-reduced-motion:no-preference) {
+    @supports (animation-timeline:view()) {
+      .sources li, .end > img {
+        animation:settle both linear;
+        animation-timeline:view();
+        animation-range:entry 0% entry 100%;
+      }
+      @keyframes settle { from { transform:translateY(16px);opacity:.8 } }
+    }
+  }
+  @media (max-width:1250px) {
+    :global(.studio-actions > a),:global(.studio-actions summary) { font-size:14px;padding-inline:14px }
+    .get p { font-size:clamp(18px,1.8vw,22px);max-width:17em }
+    .introduction { gap:2.5vw }
+  }
+  @media (max-width:1150px) {
+    :global(.studio-actions .prefix) { display:none }
+    .get { flex-shrink:1 }
+    h1 { font-size:min(8.2vw,11.6svh) }
+    .sources { grid-template-columns:46% 54% }
+    .sources li a { grid-template-columns:33% 1fr 1.3em;gap:4% }
+    .providers { gap:14px }
+  }
+  @media (min-width:701px) and (max-width:970px) {
+    .introduction { display:block;padding-top:5.9vw;padding-bottom:7.5vw }
+    h1 { font-size:10.5vw }
+    .get { display:flex;align-items:center;justify-content:space-between;gap:32px;margin:3.6vw 0 0 }
+    .get p { max-width:45%;margin:0 }
+    .album { width:104vw;margin-left:-2vw;aspect-ratio:2.62 }
+    .sources { grid-template-columns:43% 57%;padding-block:90px }
+    .providers { display:grid;grid-template-columns:75px 100px;gap:2px 26px;justify-items:start }
+    .sources li a { grid-template-columns:1fr 1.3em;gap:6px 4% }
+    .sources li p { grid-row:2 }
+    .sources li :global(svg) { grid-area:1/2 }
+    .end { grid-template-columns:42% 58% }
+  }
+  @media (min-width:701px) and (max-aspect-ratio:4/5) {
+    .first { min-height:min(98svh,137vw);padding-bottom:6svh }
+    .introduction { display:block;padding-block:10vw 7vw }
+    h1 { font-size:11vw }
+    .get { display:flex;align-items:center;justify-content:space-between;gap:24px;margin:4vw 0 0 }
+    .get p { max-width:46%;margin:0 }
+    .album {
+      width:102vw;
+      margin-inline:-1vw;
+      aspect-ratio:1.49;
+      grid-template-columns:1fr 1.5fr 1fr;
+    }
+    .sheet-space:first-child,.sheet-space:last-child { display:none }
+    .moving .first { margin-bottom:-10svh }
+  }
+  @media (max-width:700px) {
+    :global(.rail) { width:calc(100% - 44px) }
+    header { font-size:14px;gap:12px;padding-top:11px }
+    nav { gap:clamp(14px,4.65vw,26px) }
+    .brand { width:67px }
+    header .github { width:44px;justify-content:center;margin-right:-10px }
+    header .github span,header .wide { display:none }
+    .first { min-height:min(100svh,221vw);padding-bottom:7.5svh }
+    .introduction { display:block;padding-top:clamp(30px,5.3svh,65px);padding-bottom:6.2svh }
+    h1 { font-size:min(13.48vw,8.9svh,80px);line-height:1.01 }
+    .get { margin:21px 0 0 }
+    .get p { font-size:clamp(17px,4.7vw,21px);max-width:17.6em;line-height:1.4 }
+    :global(.studio-actions > a),:global(.studio-actions summary) {
+      font-size:14px;
+      min-height:46px;
+      padding-inline:16px;
+    }
+    .album {
+      width:min(112vw,666px);
+      margin:0;
+      left:50%;
+      translate:-50%;
+      grid-template-columns:1fr 1.94fr 1fr;
+      aspect-ratio:1.21;
+    }
+    .sheet-space:first-child,.sheet-space:last-child { display:none }
+    .jacket .title { width:96% }
+    .sources,.end { display:block;padding-block:78px }
+    .sources h2,:global(.spread h2),.end h2 { font-size:clamp(42px,11.65vw,67px) }
+    .sources > div > p { margin-top:1em }
+    .providers { margin-top:15px;gap:clamp(10px,4vw,21px) }
+    .providers img { height:min(5.6vw,28px) }
+    .providers [href="/jellyfin/"] img { height:min(6.4vw,31px) }
+    .providers [href="/silo/"] img { height:min(10vw,44px) }
+    .sources ul { margin-top:36px }
+    .sources li a { grid-template-columns:1fr 22px;gap:6px 5%;padding-block:20px }
+    .sources li p { grid-row:2 }
+    .sources li :global(svg) { grid-area:1/2 }
+    .end > img { width:min(41vw,210px);margin-bottom:40px }
+    .end h2 { font-size:clamp(33px,9vw,56px) }
+    footer { font-size:14px }
+    footer .github :global(svg) { width:17px }
+  }
+  @media (max-width:385px) {
+    :global(.rail) { width:calc(100% - 34px) }
+    :global(.studio-actions > a),:global(.studio-actions summary) { font-size:13px;padding-inline:11px }
+    footer nav { gap:12px }
+    footer { font-size:13px }
+    footer a { gap:5px }
+  }
+  @media (max-width:350px) {
+    :global(.studio-actions > a),:global(.studio-actions summary) { font-size:12.5px;padding-inline:8px;gap:5px }
+  }
+  @media (max-width:700px) and (max-height:740px) {
+    .first { padding-bottom:4svh }
+    .introduction { padding-block:3.2svh 4svh }
+    .get { margin-top:15px }
+    .get p { margin-bottom:14px }
+    .album { width:min(112vw,64svh);aspect-ratio:1.29 }
+  }
+  @media (max-width:700px) and (max-height:590px) {
+    .album { aspect-ratio:1.43 }
+  }
+  @container hero (max-width:238px) {
+    .hero-actions :global(.transport) { gap:6px;font-size:15px }
+    .hero-actions :global(button[data-play]) { padding-inline:13px }
+    .hero-actions :global(.track) { width:2.15em }
+  }
+  @container hero (max-width:187px) {
+    .hero-actions :global(.transport) { gap:4px;font-size:14px }
+    .hero-actions :global(button[data-play]) { padding-inline:9px }
+    .hero-actions :global(.track) { width:1.85em }
+  }
+  @media (max-height:590px) and (min-width:701px) {
+    .introduction { display:flex;align-items:end;padding-block:4.5vw 6vw }
+    h1 { font-size:7vw }
+    .get { display:block;margin:0 }
+    .get p { max-width:17em;margin-bottom:16px }
+    .album { width:92vw;aspect-ratio:2.94;margin-inline:auto }
+    .first { padding-bottom:5vw }
+  }
+</style>

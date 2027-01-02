@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { queue } from './collection';
+
+interface Props {
+  cue: typeof queue[number];
+  home?: boolean;
+  current: boolean;
+}
+
+const { cue: { item, elapsed, duration }, current, home = false } = Astro.props;
+---
+
+<button
+  class="landscape" data-card={item.id} hidden={!home && current}
+  aria-pressed={home ? String(current) : undefined}
+  aria-label={home ? item.title : `Switch to ${item.title}`}
+>
+  <img class="art" src={item.thumb} alt="" loading="lazy" width="720" height="405" />
+  <img class="logo" src={item.logo} alt="" loading="lazy" />
+  <span class="position">
+    <Icon name="ph:play-fill" aria-hidden="true" />
+    <span class="bar"><span data-progress={item.id} style={`transform:scaleX(${elapsed / duration})`}></span></span>
+    <span data-remaining={item.id}>{Math.ceil((duration - elapsed) / 60)}m</span>
+  </span>
+</button>
+
+<style>
+  .landscape {
+    display: block; position: relative; isolation: isolate; flex: none; width: var(--card-width);
+    aspect-ratio: 1.68; border-radius: clamp(8px, 1.1vw, 14px);
+    background: #16181c; scroll-snap-align: start; container-type: inline-size;
+    transition: transform 200ms var(--out), box-shadow 200ms ease;
+  }
+  .art, .landscape::before, .logo { position: absolute; }
+  .art { inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; z-index: -2; }
+  .landscape::before {
+    content: ''; inset: 0; border-radius: inherit; z-index: -1;
+    background: linear-gradient(transparent, #0004 39%, #0009 82%, #000b);
+    box-shadow: inset 0 0 0 1px #ffffff14;
+  }
+  .logo {
+    width: 70%; height: 38%; object-fit: contain; inset: 26% 15% auto;
+    filter: drop-shadow(0 2px 4px #0008);
+  }
+  .position {
+    position: absolute; bottom: 8%; left: 7%; display: flex; align-items: center;
+    gap: 2.4cqw; font-size: clamp(11px, 6.4cqw, 15px); font-weight: 600; text-shadow: 0 0 3px #000;
+  }
+  .position :global(svg) { font-size: .89em; }
+  .bar { width: 19cqw; height: max(3px, 1.95cqw); background: #fff6; overflow: hidden; border-radius: 30px; }
+  .bar span { display: block; height: 100%; background: currentColor; transform-origin: left; }
+  .landscape[aria-pressed=true] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px white; }
+  .landscape[aria-pressed=true]:focus-visible { outline-offset: 7px; }
+  @media (hover: hover) and (pointer: fine) {
+    .landscape:hover { transform: translateY(-3px); }
+    .landscape:active { transform: scale(.98); }
+  }
+</style>
