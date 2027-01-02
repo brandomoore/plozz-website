@@ -5,8 +5,9 @@ import phone from '../assets/hero/iphone-screen.webp';
 import pad from '../assets/hero/ipad-screen.webp';
 import kit from '../assets/hero/studio-hardware.webp';
 import scene from '../assets/hero/sol-preview.webp';
+import Shot from './Shot.astro';
 
-const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
+const screens = { tv: tv.src, pad: pad.src, phone: phone.src };
 ---
 <div class="platform-preview">
   <div class="choices" role="group" aria-label="Preview a device">
@@ -20,6 +21,8 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
     <div class="picture">
       <button type="button" class="home" aria-label="Play Sol Levante artwork preview">
         {Object.entries(screens).map(([id, src]) => <img data-screen={id} src={src} alt="" loading="lazy" />)}
+        <Shot name="plozz-demo-mac-detail" alt="" rest={{ 'data-screen': 'mac' }}
+          sizes="(max-width: 800px) min(77vw, 450px), min(50vw, 660px)" />
       </button>
       <div class="player" hidden>
         <img class="scene" src={scene.src} loading="lazy" alt="Sol Levante">
@@ -34,7 +37,7 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
     </div>
   </div>
   <button type="button" class="kit" aria-label="Play preview with Apple TV remote"><img src={kit.src} width={kit.width} height={kit.height} loading="lazy" alt="Apple TV box and remote"></button>
-  <figcaption>iPad app shown · <a href="/mac/">Get the native Mac app</a></figcaption>
+  <figcaption><a href="/mac/">Get the native Mac app</a></figcaption>
 </figure>
 </div>
 
@@ -143,14 +146,13 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
   [data-frame=tv]::before { content: ""; position: absolute; pointer-events: none; inset: 72% 8% -6%; z-index: -1; background: radial-gradient(ellipse 36% 44% at 42% 53%,#77c9ed1a,transparent),radial-gradient(ellipse 22% 27% at 63% 59%,#abcfe811,transparent); }
   .device { position: absolute; background: #050507; border-radius: var(--radius); padding: var(--edge); box-shadow: 0 0 0 1px #3c3d42,0 0 0 2px #b9bbc0,0 0 0 3px #46484d,0 2cqw 3cqw #000a; }
   .picture { height: 100%; overflow: hidden; position: relative; border-radius: calc(var(--radius) - var(--edge)); background: #080809; isolation: isolate; }
-  .home,.home img,.scene,.player { display: block; width: 100%; height: 100%; }
+  .home,.home :global(img),.scene,.player { display: block; width: 100%; height: 100%; }
   .home { position: absolute; inset: 0; }
-  .home img { position: absolute; inset: 0; object-fit: cover; object-position: center top; opacity: 0; }
+  .home :global(img) { position: absolute; inset: 0; object-fit: cover; object-position: center top; opacity: 0; }
   [data-frame=tv] .home img[data-screen=tv],
-  [data-frame=mac] .home img[data-screen=mac],
+  [data-frame=mac] .home :global(img[data-screen=mac]),
   [data-frame=pad] .home img[data-screen=pad],
   [data-frame=phone] .home img[data-screen=phone] { opacity: 1; transition-delay: .12s; }
-  .home img[data-screen=mac] { top: 9.5%; height: 90.5%; object-position: center 12%; }
   figcaption { position: absolute; bottom: 0; color: var(--text-muted); font-size: .875rem; }
   figcaption a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; padding-block: 13px; }
   figure:not([data-frame=mac]) figcaption { display: none; }
@@ -162,8 +164,7 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
   .kit:active { transform: scale(.97); }
   figure:not([data-frame=tv]) .kit { visibility: hidden; opacity: 0; transform: translateY(14%); }
   [data-frame=mac] .device { --radius: 2cqw; --edge: 1.06cqw; width: 84%; height: 53.25cqw; padding-bottom: 1.65cqw; }
-  [data-frame=mac] .home { background: #17181c; }
-  [data-frame=mac] .home::before { content: ""; position: absolute; left: 2.3%; top: 4.4%; width: 1.25%; aspect-ratio: 1; background: #ff605b; border-radius: 50%; box-shadow: 1.7cqw 0 #ffbd44,3.4cqw 0 #00ca4e; }
+  [data-frame=mac] .home :global(img[data-screen=mac]) { object-fit: contain; object-position: center; }
   [data-frame=mac] .device::after { content: ""; position: absolute; bottom: -3%; left: -8%; height: 4%; width: 116%; border-radius: 2px 2px 6% 6%/2px 2px 95% 95%; background: linear-gradient(#fff3,transparent 23%,#07070b50 63%,#09090d 100%),linear-gradient(90deg,#41444c,#eee 2%,#838489 8%,#d1d2d5 45%,#909197 94%,#eee 98%,#49494f); }
   [data-frame=mac] .device::before { content: ""; position: absolute; bottom: -.7%; left: 42%; width: 16%; height: 1.6%; border-radius: 0 0 .8cqw .8cqw; background: linear-gradient(90deg,#64646a,#a4a4ac,#696970); z-index: 1; }
   [data-frame=pad] .device { --radius: 3.2cqw; --edge: 1.88cqw; width: 50%; height: 65.4cqw; }
@@ -211,7 +212,7 @@ const screens = { tv: tv.src, mac: pad.src, pad: pad.src, phone: phone.src };
    /* Resize inside the isolated stage so images crop rather than stretching between aspect ratios. */
    .device { transition-property: width,height,transform,padding,border-radius,box-shadow; transition-duration: .68s; transition-timing-function: cubic-bezier(.22,.8,.15,1); }
    .picture { transition: border-radius .68s cubic-bezier(.22,.8,.15,1); }
-   .home img { transition: opacity .32s ease; }
+   .home :global(img) { transition: opacity .32s ease; }
    .device::before,.device::after { animation: reveal-base .35s .32s ease backwards; }
    @keyframes reveal-base{from { opacity: 0; } }
   }

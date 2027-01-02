@@ -1,4 +1,29 @@
 .features :where(article, div, p)[id] { scroll-margin-top: calc(var(--site-header-height) + 20px); }
+.feature-map {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--column-space); width: min(100%, 988px); margin-inline: auto;
+}
+.feature-map a {
+  display: flex; align-items: center; gap: clamp(16px, 2vw, 28px);
+  border-top: 1px solid var(--rule); padding-block: clamp(18px, 2.3vw, 32px);
+  color: var(--text-muted); font-size: .9375rem; line-height: 1.5;
+}
+.feature-map a:is(:hover, :focus-visible) { color: var(--pearl); border-color: currentColor; }
+.feature-map strong {
+  display: block; color: var(--text); margin-bottom: 4px;
+  font: 550 clamp(1.125rem, 1.8vw, 1.5rem)/1.25 var(--font); letter-spacing: var(--track-heading);
+}
+.feature-map svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.feature-map svg:last-child { margin-left: auto; width: 1.125rem; }
+.features .library-shot {
+  width: min(100%, 960px); height: auto; justify-self: center;
+  border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--border), 0 0 64px #b3d5ff12;
+}
+@media (width < 768px) {
+  .feature-map { grid-template-columns: 1fr; }
+  .feature-map a { font-size: .8125rem; gap: 14px; }
+  .feature-map svg { width: 1.5rem; height: 1.5rem; }
+}
 @media (width >= 1024px) and (height < 870px) {
   .features #playback { --guide-stage: var(--guide-group); }
 }
@@ -37,7 +62,6 @@
 .features .feature-labs > article {
   display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; min-width: 0;
 }
-.features .library-tools { padding-top: var(--guide-space); border-top: var(--divider-subtle); margin-top: var(--guide-group); }
 .features .sync-preview {
   display: flex; align-items: flex-end; justify-content: center; container-type: inline-size;
   width: 100%; max-width: 636px; justify-self: center;
@@ -74,5 +98,4 @@
   .features #trailers-before-playback { display: block; }
   .features #trailers-before-playback h3 { margin-top: var(--heading-gap); }
   .features .film-stills p, .features .library-tools p { align-self: start; font-size: .875rem; }
-  .features .library-tools { margin-top: 8px; padding-top: var(--guide-group); }
 }

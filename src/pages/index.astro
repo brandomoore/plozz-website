@@ -20,7 +20,7 @@ import MusicPreview from "../components/MusicPreview.astro";
 import PlatformLineup from "../components/PlatformLineup.astro";
 import PlatformPreview from "../components/PlatformPreview.astro";
 import { clips } from "../data/previewClips";
-import HeroIntro from "../components/HeroIntro.astro";
+import WatchlistStudio from "../components/WatchlistStudio.astro";
 import HouseholdPortraits from "../components/HouseholdPortraits.astro";
 import TrackerList from "../components/TrackerList.astro";
 import { trackers } from "../data/trackers";
@@ -47,7 +47,7 @@ const softwareLd = {
   featureList: [
     "Jellyfin, Plex, Emby and native Silo libraries and playback",
     "SMB, NFS, WebDAV, SFTP and FTP network shares",
-    "Combined libraries, watchlists and optional watch-history sync",
+    "Combined libraries, profile Watchlist sync through iCloud and optional watch-history sync",
     ...trackers.map(({ name, detail }) => `${name}: ${detail}`),
     "In-player subtitle search and downloads with OpenSubtitles where available",
     "Dolby Vision playback on compatible devices and displays",
@@ -112,12 +112,15 @@ const faqLd = {
   <main class="homepage-content">
     <section class="hero">
       <SectionFrame>
-        <HeroIntro category="Apple TV, Mac, iPhone and iPad">
-          <Copy slot="title" field="heroTitle" />
-          <Fragment slot="lead"><strong><Copy field="heroMedia" /></strong> <Copy field="heroSources" /></Fragment>
-          <DownloadButton />
-          <MacDownload />
-        </HeroIntro>
+        <div class="hero-copy">
+          <h1><Copy field="heroTitle" /></h1>
+          <p class="page-hero-lead"><Copy field="heroMedia" /></p>
+          <div class="page-hero-cta">
+            <DownloadButton />
+            <MacDownload />
+          </div>
+        </div>
+        <WatchlistStudio />
       </SectionFrame>
     </section>
 
@@ -127,8 +130,9 @@ const faqLd = {
         <h2 class="chapter-label" id="merge-heading"><Copy field="sourcesTitle" /></h2>
         <div class="source-figure">
           <div class="source-intro">
-            <h3><Copy field="libraryTitle" /><span>Home</span></h3>
+            <h3><Copy field="libraryTitle" /></h3>
             <Copy field="libraryBody" optionalTag="p" />
+            <a class="control-link" href="/features/#discovery">Search and Upcoming<span class="cell-arrow" aria-hidden="true"></span></a>
           </div>
           <Confluence />
         </div>
@@ -168,10 +172,6 @@ const faqLd = {
       </SectionFrame>
     </section>
 
-    <PageSection id="format-support" headingId="plays-heading">
-      <FormatPlate />
-    </PageSection>
-
     <section id="setup" class="band" aria-labelledby="setup-heading">
       <SectionFrame>
         <h2 class="chapter-label" id="setup-heading"><Copy field="syncTitle" /></h2>
@@ -179,6 +179,7 @@ const faqLd = {
           <details name="setup" open>
             <summary><Copy field="profilesTitle" /></summary>
             <Copy field="profilesBody" optionalTag="p" />
+            <a class="control-link" href="/features/#personalization">Kids profiles and spoiler protection<span class="cell-arrow" aria-hidden="true"></span></a>
             <div class="setup-demo">
               <Shot name="plozz-demo-tv-store-library" sizes={SETUP_DEMO}
                 alt="Recommendations and Continue Watching in Plozz on Apple TV" defer="viewport" />
@@ -233,6 +234,10 @@ const faqLd = {
       </SectionFrame>
     </section>
 
+    <PageSection id="format-support" headingId="plays-heading">
+      <FormatPlate />
+    </PageSection>
+
     <PageSection id="music" layout="demo" headingId="music-heading">
       <Fragment slot="title"><Copy field="musicTitle" /></Fragment>
       <div slot="intro">
@@ -244,6 +249,10 @@ const faqLd = {
 
     <PageSection id="trackers" headingId="trackers-heading" layout="index">
       <Copy slot="title" field="trackersTitle" />
+      <div slot="intro">
+        <p>Choose where each profile reports what you watch.</p>
+        <a class="control-link" href="/features/#watch-history">Watch history and lists<span class="cell-arrow" aria-hidden="true"></span></a>
+      </div>
       <TrackerList />
     </PageSection>
 

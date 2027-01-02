@@ -10,6 +10,10 @@ import FilmPreview from './FilmPreview.astro';
 ---
 
 <div class="examples">
+  <div class="format-intro">
+    <h2 id="plays-heading"><Copy field="formatsTitle" /></h2>
+    <a class="control-link" href="/formats/"><Copy field="formatListLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
+  </div>
   <div class="video-card">
     <a href="/formats/#av1">
       <h3><Copy field="formatVideoTitle" /></h3>
@@ -29,10 +33,6 @@ import FilmPreview from './FilmPreview.astro';
       <div class="subtrack"><Icon name="ph:subtitles" />English · PGS</div>
     </div>
   </a>
-  <div class="format-intro">
-    <h2 id="plays-heading"><Copy field="formatsTitle" /></h2>
-    <a class="control-link" href="/formats/"><Copy field="formatListLink" /><Icon name="ph:arrow-right" aria-hidden="true" /></a>
-  </div>
   <a href="/formats/#high-dynamic-range">
     <h3><Copy field="formatHdrTitle" /></h3>
     <p><Copy field="dolbyVisionBody" /></p>
@@ -68,9 +68,7 @@ import FilmPreview from './FilmPreview.astro';
   }
   .format-intro {
     display: flex; gap: 0 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-    grid-column: 1 / -1; margin-top: calc(var(--chapter-space) - var(--guide-gap));
-    padding-top: 28px;
-    background: linear-gradient(to right, var(--text) 8px, var(--rule) 8px) top / 100% 1px no-repeat;
+    grid-column: 1 / -1; margin-bottom: calc(var(--heading-gap) - var(--guide-gap));
   }
   .format-intro h2 { font: 575 var(--guide-heading) var(--font); letter-spacing: var(--track-heading); }
   .format-intro a { margin-top: 0; }
@@ -85,8 +83,9 @@ import FilmPreview from './FilmPreview.astro';
   p { color: var(--text-muted); font-size: .90625rem; line-height: 1.5; margin: 12px 0 28px; text-wrap: pretty; }
   .examples > .remux {
     grid-column: span 2; container-type: inline-size;
-    border: 1px dashed var(--border-bright); background: none;
+    background: linear-gradient(140deg, var(--tile), #18212b);
   }
+  .examples > a:not(.remux) { background: none; padding: var(--heading-gap) 0 0; }
   .examples > .remux:hover { border-color: var(--text-dim); }
   .remux p { max-width: 36ch; }
   .timeline {

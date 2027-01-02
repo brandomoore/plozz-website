@@ -463,7 +463,7 @@ test('screenshots reference only the reviewed capture inventory', () => {
   }
 });
 
-test('one source grid immediately follows the player and distinguishes servers, shares and live TV', () => {
+test('the source chapter follows the player and distinguishes servers, shares and live TV', () => {
   const sections = [...home.matchAll(/<section\b([^>]*)>/g)].map(([, attrs]) => attrs);
   assert.match(sections[0], /class="hero"/);
   assert.match(sections[1], /id="sources"/);
@@ -509,7 +509,14 @@ test('the hero describes the player and its platforms before the illustrated sou
   assert.match(plain(hero), /Apple TV, Mac, iPhone and iPad/);
   assert.match(plain(hero), /movies, music and live TV/i);
   assert(home.indexOf('<header') < home.indexOf('<main'), 'Navigation must not interrupt the feature grid');
-  assert.doesNotMatch(hero, /studio-stage|<picture\b|<video\b|type="radio"/);
+  assert.doesNotMatch(hero, /<video\b|type="radio"|role="tab"/);
+  for (const capture of ['tv-store-library', 'mac-detail', 'ipad-home', 'iphone-home']) {
+    assert.match(hero, new RegExp(`<img\\b[^>]*src="/screenshots/plozz-demo-${capture}-[^>]*loading="eager"`));
+  }
+  assert.match(plain(hero), /Save Sprite Fright on Mac.*iCloud Sync.*profile’s Watchlist/);
+  assert.match(hero, /aria-label="Replay Watchlist sync"[^>]*hidden/);
+  assert.match(home, /plozz-demo-mac-detail-[^>]*data-screen="mac"/);
+  assert.doesNotMatch(home, /iPad app shown/);
   const beta = built('testflight/index.html');
   assert.match(beta, /class="studio-stage"[^>]*aria-label="[^"]*Apple TV, iPhone and iPad/);
   assert.match(beta, /aria-label="Pause animation"[^>]*hidden/);
@@ -612,8 +619,12 @@ test('each homepage tracker logo has a searchable name and links to its matching
 test('feature and source pages name the features visitors can try', () => {
   const features = built('features/index.html');
   const hero = plain(features.match(/<section\b[^>]*class="page-section page-hero[^"]*"[\s\S]*?<\/section>/)[0]);
-  for (const term of ['native', 'free', 'Plex', 'Jellyfin', 'Emby', 'Silo', 'network shares', 'IPTV', 'Apple TV, Mac, iPhone and iPad']) {
+  for (const term of ['native', 'free', 'network shares', 'IPTV', 'Apple TV, Mac, iPhone and iPad']) {
     assert(hero.includes(term), term);
+  }
+  const sources = features.match(/<section\b[^>]*id="library"[\s\S]*?<\/section>/)[0];
+  for (const provider of ['plex', 'jellyfin', 'emby', 'silo', 'network-shares', 'live-tv']) {
+    assert(sources.includes(`href="/${provider}/"`), provider);
   }
   for (const route of ['features', 'plex', 'jellyfin', 'emby', 'silo', 'network-shares']) {
     const main = built(`${route}/index.html`).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
@@ -629,9 +640,19 @@ test('feature and source pages name the features visitors can try', () => {
   }
 });
 
-test('the feature tour keeps incoming links without a jump menu or a text accordion', () => {
+test('the feature map links six tasks to the tour and preserves incoming links', () => {
   const main = built('features/index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  assert.doesNotMatch(main, /<a\b[^>]+href="#|<details\b|No Plozz account required|north-sound-/);
+  assert.doesNotMatch(main, /<details\b|No Plozz account required|north-sound-/);
+  const map = main.match(/<nav\b[^>]*aria-label="Feature map"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const destinations = [...map.matchAll(/<a\b[^>]*href="#([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(new Set(destinations).size, 6);
+  for (const [, id] of main.matchAll(/<a\b[^>]*href="#([^"]+)"/g)) {
+    assert(main.includes(`id="${id}"`), `Missing feature destination: ${id}`);
+  }
+  for (const term of ['parental PIN', 'Upcoming', 'Seerr requests', 'Continue Watching',
+    'Plozz Channels', 'Top Shelf', 'local files', 'widgets', 'Pair Silo on each device']) {
+    assert(plain(main).includes(term), term);
+  }
   const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, 'Illustrations must not shadow selector or section IDs');
   for (const [, fragment] of home.matchAll(/href="\/features\/#([^"]+)"/g)) {

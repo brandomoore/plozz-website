@@ -57,17 +57,19 @@ The whole site uses the same layout system, including the utility pages:
   without loading the marketing shell or client scripts.
 
 - Give each viewport one dominant idea.
-- Use `HeroIntro` for a small, text-only category label,
-  a short headline on the left and one supporting sentence on the right.
-  Stack them on phones. Put the action under the headline, then the demo.
+- Center each page’s title, supporting sentence and actions above its demo.
+  Use `HeroIntro` for secondary pages. On Features, link the six tasks in the
+  feature map directly to their demonstrations and keep established anchors.
   On Home, pair the white App Store button with `MacDownload`. Offer the
   Apple silicon and Intel DMGs directly, with the macOS requirement and beta status.
   Lead with what Plozz is and where it runs, not a slogan or a demo selector.
-  Keep the device montage on TestFlight
-  with a pause control and a matching still for reduced motion.
-  Follow the intro with five playback examples: the library diagram, a NAS
-  file, Multiview, a playable codec sample and an MKV timeline. Keep the
-  examples compact and let the timeline span two columns on desktop.
+  Stage all four real captures together. Use the native Mac detail view, not
+  the iPad screenshot. Show a Watchlist save moving between devices once,
+  with replay and a static result for reduced motion. Keep the markers outside
+  the screenshots. This is optional profile sync, not universal playback resume.
+  Keep the separate looping TestFlight montage pausable.
+  Follow with sources, profiles and playback demonstrations. Let the MKV
+  timeline span two columns on desktop.
   Keep the hero focused on downloading. Before the optional donation, explain
   why the developer built Plozz in a short signed note. Follow it with a short
   invitation to vote on ideas in Discord, report a bug, or contribute on GitHub.

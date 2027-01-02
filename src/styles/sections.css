@@ -13,7 +13,7 @@
   position: absolute;
   inset: 0 var(--rail) auto;
   height: 1px;
-  background: linear-gradient(to right, var(--text) 8px, var(--rule) 8px);
+  background: linear-gradient(to right, var(--pearl) 8px, var(--rule) 8px, var(--rule) 88%, transparent);
   pointer-events: none;
 }
 .page-section, .feature-grid > .band, .source-grid {
@@ -68,64 +68,64 @@
 
 .hero, .page-hero, .notfound { padding-block: var(--guide-hero-space) var(--guide-space); }
 .hero-copy {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  column-gap: var(--guide-gap);
-  align-items: start;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 .hero-category {
-  display: flex; gap: 8px; align-items: center; grid-column: 1 / -1;
-  margin-bottom: 32px;
-  color: var(--text-muted); font: var(--w-regular) .8125rem/1.5 var(--font);
+  display: flex; gap: 10px; align-items: center;
+  margin-bottom: 20px;
+  color: var(--pearl); font: 550 .875rem/1.5 var(--font);
 }
-.hero-category strong { color: var(--text); font-weight: var(--w-bold); text-transform: uppercase; letter-spacing: .02em; }
-.hero-category span { margin-left: 8px; padding-left: 16px; border-left: 1px solid var(--border); }
+.hero-category strong { color: var(--text); }
+.hero-category span { display: flex; gap: 10px; align-items: center; }
+.hero-category span::before { content: ""; width: 20px; height: 1px; background: var(--border-bright); }
 .hero-copy h1, .reading-column h1, .notfound h1 {
   font: 575 var(--guide-title) var(--font);
   letter-spacing: var(--track-display); text-wrap: balance;
 }
-.hero-copy h1 { max-width: 16ch; }
-.hero .hero-copy h1 { max-width: none; hyphens: none; }
-.hero { padding-bottom: clamp(88px, 10.25vw, 136px); }
-.source-grid { padding-block: 24px var(--guide-gap); }
-.hero .page-hero-lead strong { color: var(--text); font-weight: 500; }
-.hero-copy:not(:last-child) { margin-bottom: clamp(40px, 5vw, 80px); }
+.hero-copy h1 { max-width: 24ch; line-height: 1.08; }
+.hero .hero-copy h1 { max-width: none; font-size: clamp(2.75rem, 4.8vw, 4.5rem); hyphens: none; }
+.hero { overflow: clip; padding-block: clamp(32px, 6svh, 76px) clamp(48px, 6vw, 80px); }
+.hero-copy:not(:last-child) { margin-bottom: clamp(36px, 5svh, 64px); }
+@media (width > 800px) {
+  .hero { padding-top: clamp(24px, 9svh - 46px, 65px); }
+  .hero .hero-copy { margin-bottom: clamp(28px, 4svh, 48px); }
+  .hero .page-hero-lead { margin-top: 12px; }
+  .hero .page-hero-cta { margin-top: 20px; }
+}
 .page-hero .layout-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
 .page-hero .product-art { max-width: 760px; justify-self: center; }
 .page-hero .audio { max-width: 640px; }
 .page-hero .hardware { width: 100%; }
 .page-hero :is(.shot, .mac-window) { max-width: 960px; justify-self: center; }
 .page-hero-lead {
-  margin-top: 8px; max-width: 42ch;
-  color: var(--text-muted); font-size: 1.125rem; line-height: 1.667; text-wrap: pretty;
+  margin-top: 16px; max-width: 58ch;
+  color: var(--text-muted); font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.55; text-wrap: balance;
 }
-.page-hero-cta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-@media (width >= 900px) {
-  .page-hero-lead { grid-area: 2 / 2 / span 2; }
+.page-hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.page-hero-cta .btn { min-height: 48px; padding-inline: 21px; }
+.page-hero-cta .btn-light { background: var(--bg-elev); }
+.page-hero-cta .btn-light:hover { background: var(--bg-card); }
+.page-hero-cta .installers { text-align: left; }
+@media (width < 640px) {
+  .page-hero-cta .installers { inset-inline: 0; margin-inline: auto; }
+  .hero .page-hero-lead { max-width: 32ch; }
 }
 @media (width < 370px) {
   .hero-category { font-size: .75rem; }
-  .hero-category span { padding-left: 8px; margin-left: 0; }
   .page-hero-cta .btn { padding-inline: 12px; font-size: .8125rem; }
 }
-@media (width < 900px) {
-  .hero-copy { grid-template-columns: minmax(0, 1fr); }
-  .hero-category { margin-bottom: 24px; }
-  .page-hero-lead { margin-top: 24px; }
-  .page-hero-cta { margin-top: 24px; }
-}
 @media (width < 540px) {
-  .hero .hero-copy h1 { font-size: clamp(1.875rem, 9.6vw, 2.75rem); }
+  .hero .hero-copy h1 { font-size: clamp(2rem, 9.6vw, 3rem); }
   .hero .page-hero-cta, .closer-cta:has(.mac-download) { gap: 6px; }
   :is(.hero, .closer) .btn-lg { padding-inline: 12px; font-size: .8125rem; gap: 6px; }
 }
+@media (width < 340px) {
+  .hero .btn-lg { padding-inline: 9px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *, .source-spread > :not(h2), .examples > :is(.video-card, .remux) {
+  .source-spread > :not(h2), .examples > :is(.video-card, .remux) {
     animation: enter .46s cubic-bezier(.2,.75,.25,1) backwards;
   }
-  .hero-copy h1 { animation-delay: .04s; }
-  .page-hero-lead { animation-delay: .08s; }
-  .page-hero-cta { animation-delay: .12s; }
   .source-spread > :nth-child(2) { animation-delay: .14s; }
   .source-spread > :nth-child(3) { animation-delay: .19s; }
   .source-spread > :nth-child(4) { animation-delay: .24s; }
@@ -148,7 +148,7 @@
 .layout-demo > .section-intro p, .showcase .section-intro p { line-height: 1.8; }
 .layout-demo > .section-intro:not(:has(div)) { display: block; max-width: 40rem; }
 .layout-demo > .section-intro:not(:has(div)) p { margin-top: 16px; }
-#music .section-intro p + p { margin-top: 12px; }
+.layout-demo .section-intro p + p { margin-top: 12px; }
 .feature-notes {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--guide-group) var(--guide-gap); list-style: none; padding: 0; margin: 0;
@@ -195,7 +195,8 @@
 .closer .layout-pair {
   display: flex; flex-direction: column; align-items: center; gap: 32px;
   padding: var(--guide-space) var(--gutter);
-  background: var(--bg-elev); border: 1px solid var(--rule); border-radius: var(--guide-radius);
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, #adcff81a, transparent);
+  border-bottom: 1px solid var(--rule);
 }
 .closer h2 { font-size: clamp(1.875rem, 3.125vw, 2.5rem); text-align: center; }
 .closer-cta { gap: 8px; justify-content: center; }

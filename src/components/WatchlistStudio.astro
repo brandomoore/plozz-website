@@ -1,0 +1,202 @@
+---
+import { Icon } from 'astro-icon/components';
+import Shot from './Shot.astro';
+import kit from '../assets/hero/studio-hardware.webp';
+import '../styles/tv-frame.css';
+
+// The light and the four bookmarks share a horizon below the captures.
+const devices = [
+  { name: 'Mac', id: 'mac', x: 20 },
+  { name: 'Apple TV', id: 'tv', x: 49 },
+  { name: 'iPhone', id: 'phone', x: 71 },
+  { name: 'iPad', id: 'pad', x: 87 },
+];
+const start = devices[0].x;
+const finish = devices[devices.length - 1].x;
+const timings = devices.map(({ id, x }) =>
+  `--${id}-time:calc(var(--start-time) + var(--travel-time) * ${(x - start) / (finish - start)})`
+).join(';');
+---
+
+<figure class="watchlist-studio" style={timings}>
+  <div class="ensemble">
+    <div class="tv-stage" data-frame="tv">
+      <div class="device">
+        <Shot name="plozz-demo-tv-store-library" alt="Plozz on Apple TV showing Sol Levante and Continue Watching"
+          loading="eager" fetchpriority="high" sizes="(max-width: 640px) 83vw, min(60vw, 680px)" />
+      </div>
+    </div>
+    <div class="mac">
+      <Shot name="plozz-demo-mac-detail" alt="Sprite Fright in the native Mac player"
+        loading="eager" sizes="(max-width: 640px) 42vw, min(32vw, 370px)" />
+    </div>
+    <img class="kit" src={kit.src} width={kit.width} height={kit.height} alt="Apple TV and remote" />
+    <div class="pad">
+      <Shot name="plozz-demo-ipad-home" alt="Plozz Home on iPad" loading="eager" sizes="min(23vw, 232px)" />
+    </div>
+    <div class="phone">
+      <Shot name="plozz-demo-iphone-home" alt="Plozz Home on iPhone" loading="eager" sizes="min(12vw, 104px)" />
+    </div>
+  </div>
+  <div class="signal" aria-hidden="true">
+    <span class="beam" style={`--start:${start}%;--finish:${finish}%`}></span>
+    {devices.map(({ name, x, id }) => (
+      <span class="stop" style={`left:${x}%;--arrival:var(--${id}-time)`}>
+        <span class="seal">
+          <Icon name="ph:bookmark-simple" />
+          <Icon name="ph:bookmark-simple-fill" />
+        </span>
+        {name}
+      </span>
+    ))}
+  </div>
+  <figcaption>
+    <div>
+      <strong>Save Sprite Fright on Mac.</strong>{' '}
+      <span>With iCloud Sync on, your profile’s Watchlist updates across devices.</span>
+    </div>
+    <button type="button" aria-label="Replay Watchlist sync" hidden>
+      <Icon name="ph:arrow-counter-clockwise" aria-hidden="true" />
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  const studio = document.querySelector<HTMLElement>('.watchlist-studio')!;
+  const replay = studio.querySelector('button')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncMotion() {
+    replay.hidden = reduced.matches;
+    studio.classList.toggle('playing', !reduced.matches);
+  }
+  replay.addEventListener('click', () => {
+    for (const animation of studio.getAnimations({ subtree: true })) {
+      if (animation instanceof CSSAnimation) {
+        animation.currentTime = 0;
+        animation.play();
+      }
+    }
+  });
+  reduced.addEventListener('change', syncMotion);
+  if (document.readyState === 'complete') syncMotion();
+  else window.addEventListener('load', syncMotion, { once: true });
+</script>
+
+<style>
+  .watchlist-studio {
+    --start-time: .5s; --travel-time: 3.24s;
+    width: min(100%, clamp(680px, 135svh - 270px, 1080px)); margin: 0 auto;
+    position: relative; isolation: isolate; container-type: inline-size;
+  }
+  .ensemble { position: relative; height: 43cqw; }
+  .ensemble::before, .ensemble::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+  }
+  .ensemble::before {
+    inset: -20% -18% -28%;
+    background:
+      radial-gradient(ellipse 39% 54% at 64% 50%, #6dcef62b, transparent),
+      radial-gradient(ellipse 37% 51% at 36% 52%, #b2abed24, transparent);
+  }
+  .ensemble::after {
+    inset: 76% -9% -24%;
+    background:
+      radial-gradient(ellipse 47% 12% at 50% 44%, #d2efff4a, transparent),
+      radial-gradient(ellipse 50% 43% at 50% 44%, #96b5d82e, transparent);
+  }
+  .device, .mac, .pad, .phone {
+    position: absolute; background: #040406; transform-origin: bottom;
+    box-shadow: 0 0 0 1px #71747b, 0 0 0 .18cqw #34363a, 0 1cqw 2cqw #000b;
+  }
+  .ensemble :global(img) { display: block; width: 100%; height: auto; border-radius: inherit; }
+  .tv-stage .device { left: 18%; top: 0; width: 64%; --arrival: var(--tv-time); }
+  .mac {
+    left: 3.4%; bottom: 1.6%; width: 35%; padding: .52cqw .52cqw .86cqw;
+    border-radius: .96cqw .96cqw .25cqw .25cqw;
+    transform: perspective(115cqw) rotateY(9deg); --arrival: var(--mac-time);
+  }
+  .mac::after {
+    content: ""; position: absolute; inset: 100% -7% auto; height: .95cqw;
+    background:
+      radial-gradient(ellipse 11% 58% at 50% 0, #383943 12%, transparent 70%),
+      linear-gradient(#fff6, transparent 30%, #0008 80%, #000a),
+      linear-gradient(90deg, #545964, #e4e7f0 2%, #8b9099 6%, #e0e1e5 55%, #8c919d 94%, #eee 98%, #575965);
+    border-radius: .1cqw .1cqw 5% 5% / .1cqw .1cqw 80% 80%;
+    box-shadow: 0 .45cqw .6cqw #000d;
+  }
+  .mac :global(img) { border-radius: .46cqw; }
+  .pad {
+    width: 22%; right: 3%; bottom: 3%; padding: .85cqw; border-radius: 1.43cqw;
+    transform: perspective(110cqw) rotateY(-13deg); --arrival: var(--pad-time);
+  }
+  .pad :global(img) { border-radius: .74cqw; }
+  .phone {
+    width: 10%; left: 66%; bottom: -1%; padding: .29cqw; border-radius: 1.74cqw;
+    transform: perspective(90cqw) rotateY(-8deg); --arrival: var(--phone-time);
+  }
+  .phone :global(img) { border-radius: 1.48cqw; }
+  .ensemble .kit { position: absolute; width: 21%; left: 40%; bottom: -.9%; filter: drop-shadow(0 .5cqw .45cqw #000b); }
+  .signal {
+    position: relative; margin: clamp(20px, 2.7cqw, 32px) auto 0; height: 56px;
+    background: linear-gradient(90deg, transparent 2%, #b8cadd57 25% 82%, transparent 99%) 0 14px / 100% 1px no-repeat;
+  }
+  .stop {
+    position: absolute; translate: -50% 0; display: grid; justify-items: center; gap: 5px;
+    font-size: .75rem; font-weight: 550; color: var(--text-muted); white-space: nowrap;
+  }
+  .seal {
+    display: grid; place-items: center; width: 28px; height: 28px;
+    border-radius: 50%; background: #11141a; box-shadow: inset 0 0 0 1px #ffffff21;
+  }
+  .seal :global(svg) { grid-area: 1/1; width: 15px; height: 15px; }
+  .seal :global(svg:last-child) {
+    color: #e6f6ff; width: 100%; height: 100%; padding: 6px;
+    border-radius: inherit; background: #222e39; box-shadow: inset 0 0 0 1px #ceeaff55;
+  }
+  figcaption {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    color: var(--text-muted); margin: 8px auto 0;
+    font-size: .9375rem; line-height: 1.6; text-wrap: balance;
+  }
+  figcaption strong { color: var(--text); font-weight: 550; }
+  button:not([hidden]) {
+    display: grid; place-items: center; flex: 0 0 44px; height: 44px; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--text);
+  }
+  button:is(:hover, :focus-visible) { background: var(--bg-elev); border-color: var(--text-dim); }
+  button :global(svg) { width: 18px; height: 18px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .playing .beam {
+      position: absolute; top: 13px; width: 15%; height: 3px; translate: -100% 0;
+      background: linear-gradient(90deg, transparent, #b2e5ff 92%, white); border-radius: 50%;
+      filter: drop-shadow(0 0 5px #91ceff); animation: transmit var(--travel-time) var(--start-time) linear both;
+    }
+    .playing .seal :global(svg:last-child) { animation: save .42s var(--arrival) cubic-bezier(.18,.9,.3,1.3) both; }
+    .playing :is(.device, .mac, .phone, .pad) { animation: receive .8s var(--arrival) ease-in-out both; }
+    @keyframes transmit {
+      0% { left: var(--start); opacity: 0; }
+      7%, 94% { opacity: 1; }
+      100% { left: var(--finish); opacity: 0; }
+    }
+    @keyframes save { from { opacity: 0; scale: .5; } }
+    @keyframes receive {
+      50% { translate: 0 -.6cqw; box-shadow: 0 0 0 1px #def5ff, 0 0 2cqw #a0dffa60, 0 1cqw 2cqw #000b; }
+    }
+  }
+  @media (max-width: 800px) {
+    figcaption { text-align: left; max-width: 26rem; font-size: .875rem; }
+    figcaption strong { display: block; }
+  }
+  @media (max-width: 640px) {
+    .watchlist-studio { width: 100vw; margin-inline: calc((100% - 100vw) / 2); }
+    .ensemble { height: 64cqw; }
+    .tv-stage .device { left: 8%; width: 84%; }
+    .mac { left: 6%; width: 42%; bottom: 2%; }
+    .ensemble .kit { left: 49.5%; width: 14%; bottom: 9%; }
+    .pad { width: 25%; right: 3%; bottom: 9%; }
+    .phone { width: 13%; left: 64.5%; bottom: 1%; border-radius: 2.1cqw; }
+    .phone :global(img) { border-radius: 1.9cqw; }
+    .signal { margin-top: 20px; }
+    figcaption { margin: 12px var(--rail) 0; max-width: none; }
+  }
+</style>
